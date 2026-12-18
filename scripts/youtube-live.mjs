@@ -55,7 +55,10 @@ async function check(entry) {
     // YouTube often asks datacenter visitors to sign in and hides the player data. The /live page
     // still redirects to the live video, so take its id from the canonical link and confirm
     // through oEmbed that the video belongs to this channel and may be embedded.
-    const vid = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(live.text)?.[1];
+    const vid = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(live.text)?.[1]
+      || /<meta property="og:url" content="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(live.text)?.[1]
+      || /"currentVideoEndpoint":\{.{0,400}?"videoId":"([\w-]{11})"/s.exec(live.text)?.[1]
+      || (pr?.playabilityStatus?.status === 'LOGIN_REQUIRED' && /"videoId":"([\w-]{11})"/.exec(live.text)?.[1]);
     if (vid && entry.handle) {
       const o = await get(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${vid}`);
       let meta = null;
