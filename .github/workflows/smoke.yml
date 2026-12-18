@@ -1,0 +1,19 @@
+name: Smoke test live site
+
+on:
+  workflow_dispatch:
+    inputs:
+      per_country:
+        description: Channels to try per country
+        default: '2'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright
+      - run: node tests/smoke.mjs https://user8friendly.github.io/TvZaman/ ${{ inputs.per_country }}
