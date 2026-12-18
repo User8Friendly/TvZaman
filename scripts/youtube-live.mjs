@@ -72,14 +72,17 @@ for (let i = 0; i < list.length; i += 6) {
   results.push(...await Promise.all(list.slice(i, i + 6).map(check)));
 }
 
-const good = results.filter(r => r.live && r.embeddable);
+// Live detection from a CI server is unreliable (YouTube often asks datacenter visitors to sign in),
+// so every channel with a known id is kept. A confirmed live video id is passed on when there is one;
+// otherwise the browser asks YouTube for the channel's current live stream, which works from home connections.
+const good = results.filter(r => r.channelId && r.embeddable !== false);
 console.log('country | handle | resolved channel | channelId | status');
 for (const r of results) {
   console.log([r.country, r.handle, r.title || '-', r.channelId || '-', r.live && r.embeddable ? `LIVE ${r.videoId} "${(r.videoTitle || '').slice(0, 60)}"` : r.why].join(' | '));
 }
-console.log(`\n${good.length}/${results.length} channels live and embeddable`);
+console.log(`\n${results.filter(r => r.live && r.embeddable).length}/${results.length} confirmed live from CI; ${good.length} kept`);
 
 fs.writeFileSync(OUT, JSON.stringify({
   generated: new Date().toISOString(),
-  channels: good.map(r => ({ country: r.country, handle: r.handle, channelId: r.channelId, title: r.title, name: r.name || '', nameAr: r.nameAr || '', videoId: r.videoId })),
+  channels: good.map(r => ({ country: r.country, handle: r.handle, channelId: r.channelId, title: r.title, name: r.name || '', nameAr: r.nameAr || '', videoId: r.live && r.embeddable ? r.videoId : '' })),
 }));

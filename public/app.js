@@ -218,8 +218,12 @@ async function tune() {
   for (const s of streams) {
     try {
       if (s.type === 'youtube') {
-        try { await playYouTube(s, token, false); }
-        catch (e) { if (token !== tuneToken || !s.channelId) throw e; stopPlayback(); await playYouTube(s, token, true); }
+        if (s.videoId) {
+          try { await playYouTube(s, token, false); }
+          catch (e) { if (token !== tuneToken || !s.channelId) throw e; stopPlayback(); await playYouTube(s, token, true); }
+        } else {
+          await playYouTube(s, token, true);
+        }
       } else {
         await playStream(s.url, token);
       }

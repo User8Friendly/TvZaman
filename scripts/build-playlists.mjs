@@ -236,10 +236,11 @@ async function main() {
     const norm = x => x.toLowerCase().replace(/^@/, '').replace(/\b(tv|channel|official|news|hd)\b/g, '').replace(/[^a-z0-9\u0600-\u06ff]/g, '');
     let joined = 0;
     for (const y of yt) {
-      const stream = { type: 'youtube', videoId: y.videoId, channelId: y.channelId, notes: [] };
+      const stream = { type: 'youtube', videoId: y.videoId, channelId: y.channelId, notes: y.videoId ? [] : ['unverified'] };
       const keys = [norm(y.handle), norm(y.title || ''), norm(y.name || '')].filter(k => k.length >= 3);
       const match = list.find(c => c.country === y.country && keys.some(k => { const n = norm(c.name); return n.length >= 3 && (n === k || (k.length >= 5 && (n.includes(k) || k.includes(n)))); }));
-      if (match) { match.streams.unshift(stream); joined++; }
+      // a confirmed live YouTube stream goes first; an unconfirmed one goes after the tested streams
+      if (match) { y.videoId ? match.streams.unshift(stream) : match.streams.push(stream); joined++; }
       else {
         list.push({
           id: `yt-${y.channelId}`,
