@@ -4,7 +4,7 @@ name: Refresh retro video list
 # and then keeps refreshing its oldest parts.
 on:
   schedule:
-    - cron: '20 */2 * * *' # every 2 hours
+    - cron: '20 * * * *' # every hour until the list is full, then each part is only refreshed weekly
   workflow_dispatch:
 
 permissions:
