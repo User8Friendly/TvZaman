@@ -31,6 +31,9 @@ jobs:
           git clone --depth 1 https://github.com/iptv-org/database vendor/database
           git clone --depth 1 https://github.com/iptv-org/iptv vendor/iptv
 
+      - name: Check broadcasters' YouTube live streams
+        run: node scripts/youtube-live.mjs
+
       - name: Build Arabic channel list (probing every stream)
         run: node scripts/build-playlists.mjs --check
 
