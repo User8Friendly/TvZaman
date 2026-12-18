@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>تلفزيون زمان · TvZaman</title>
-  <meta name="description" content="تلفزيون زمان: شاهد القنوات العربية المباشرة حسب البلد على جهاز تلفاز قديم.">
+  <meta name="description" content="تلفزيون زمان: إعلانات ومسلسلات وأغاني وبرامج التلفزيون العربي من السبعينات والثمانينات والتسعينات، حسب البلد.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,11 +14,17 @@
 <body class="era-70">
   <header class="top">
     <h1><span class="logo-ar">تلفزيون زمان</span><span class="logo-en">TvZaman</span></h1>
-    <nav class="eras" aria-label="شكل الجهاز">
-      <button data-era="70" class="active">السبعينات</button>
-      <button data-era="80">الثمانينات</button>
-      <button data-era="90">التسعينات</button>
-    </nav>
+    <div class="selectors">
+      <nav class="eras" aria-label="العقد">
+        <button data-era="70" class="active">السبعينات</button>
+        <button data-era="80">الثمانينات</button>
+        <button data-era="90">التسعينات</button>
+      </nav>
+      <nav class="modes" aria-label="نوع البث">
+        <button data-mode="retro" class="active" title="برامج وإعلانات ومسلسلات قديمة">زمان</button>
+        <button data-mode="live" title="القنوات العربية اليوم، بث مباشر">مباشر</button>
+      </nav>
+    </div>
   </header>
 
   <main class="room">
@@ -36,6 +42,7 @@
               <div class="osd-ch" id="osdCh">CH 01</div>
               <div class="osd-name" id="osdName"></div>
               <div class="osd-country" id="osdCountry"></div>
+              <div class="osd-title" id="osdTitle"></div>
             </div>
             <div class="nosignal" id="nosignal" hidden>
               <div>لا توجد إشارة</div>
@@ -94,11 +101,11 @@
 
   <footer class="foot">
     <p>
-      الأزرار: ▲▼ للقنوات · ◀▶ للبلد · M كتم · G الدليل · F ملء الشاشة
+      الأزرار: ▲▼ للقنوات · ◀▶ للبلد · M كتم · G الدليل · F ملء الشاشة · العقد يغيّر الجهاز والبرامج
     </p>
     <p class="credits">
-      قوائم القنوات من مشروع <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> المفتوح، وتُحدَّث يوميًا.
-      البث من مصادره الأصلية، وقد لا تعمل بعض القنوات خارج بلدها.
+      برامج زمان مقاطع منشورة على YouTube، يُعثر عليها ويُحدَّث اختيارها تلقائيًا. البث المباشر من مشروع
+      <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> ومن قنوات YouTube الرسمية، ويُحدَّث يوميًا.
       <span id="updated"></span>
     </p>
   </footer>

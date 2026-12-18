@@ -1,4 +1,5 @@
-// TvZaman: a retro TV that tunes into live Arabic channels, country by country.
+// TvZaman: a retro TV for Arabic television, country by country.
+// "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
 const $ = id => document.getElementById(id);
 const video = $('video');
 const screen = $('screen');
@@ -8,7 +9,10 @@ const osd = $('osd');
 const STORE = 'tvzaman:v1';
 const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
 const state = {
-  data: null,
+  live: null,   // data/channels.json
+  retro: null,  // data/retro.json, normalised to { 70: [countries], 80: [...], 90: [...] }
+  mode: saved.mode === 'live' ? 'live' : 'retro',
+  badVideos: new Set(saved.badVideos || []),
   country: 0,
   channel: 0,
   on: false,
@@ -20,9 +24,17 @@ const state = {
 
 const toArabicDigits = n => String(n).padStart(2, '0');
 
+// The countries (and their channels) the TV can tune to right now.
+function lineup() {
+  if (state.mode === 'live') return state.live?.countries || null;
+  return state.retro?.[state.era] || null;
+}
+
 function persist() {
-  const c = state.data?.countries[state.country];
+  const c = lineup()?.[state.country];
   localStorage.setItem(STORE, JSON.stringify({
+    mode: state.mode,
+    badVideos: [...state.badVideos].slice(-500),
     era: state.era,
     volume: state.volume,
     country: c?.code,
@@ -94,11 +106,12 @@ const noise = {
 // ---------- OSD ----------
 let osdTimer;
 function showOSD(sticky = false) {
-  const c = state.data.countries[state.country];
+  const c = lineup()[state.country];
   const ch = c.channels[state.channel];
   $('osdCh').textContent = `CH ${toArabicDigits(state.channel + 1)}`;
   $('osdName').textContent = ch.nameAr && ch.nameAr.length < 28 ? `${ch.name} · ${ch.nameAr}` : ch.name;
-  $('osdCountry').textContent = `${c.code} · ${c.ar}`;
+  $('osdCountry').textContent = state.mode === 'retro' ? `${c.ar} · ${eraLabel()}` : `${c.code} · ${c.ar}`;
+  $('osdTitle').textContent = state.mode === 'retro' && nowPlaying ? nowPlaying.title : '';
   osd.classList.add('show');
   clearTimeout(osdTimer);
   if (!sticky) osdTimer = setTimeout(() => osd.classList.remove('show'), 4000);
@@ -167,6 +180,82 @@ function playYouTube(stream, token, useChannel) {
   }));
 }
 
+// ---------- Zaman mode: old TV from YouTube, broadcast-style ----------
+// Each channel is a loop of old clips. Where the loop is "now" depends on the clock, so like a real
+// broadcast you join a programme already in progress, and everyone sees the same thing at the same time.
+let nowPlaying = null;
+const eraLabel = () => ({ 70: 'السبعينات', 80: 'الثمانينات', 90: 'التسعينات' })[state.era];
+
+function scheduleAt(videos, when = Date.now()) {
+  const lens = videos.map(v => v.secs || 300);
+  const total = lens.reduce((a, b) => a + b, 0);
+  let t = Math.floor(when / 1000) % total;
+  let i = 0;
+  while (t >= lens[i]) { t -= lens[i]; i++; }
+  return { i, offset: Math.max(0, t - 2) };
+}
+
+function playRetro(ch, token) {
+  const videos = ch.videos.filter(v => !state.badVideos.has(v.id));
+  if (!videos.length) return Promise.reject(new Error('no playable videos'));
+  let { i, offset } = scheduleAt(videos);
+  let failures = 0;
+
+  return loadYouTubeAPI().then(YT => new Promise((resolve, reject) => {
+    if (token !== tuneToken) return reject(new Error('stale'));
+    const host = $('yt');
+    host.hidden = false;
+    host.replaceChildren(Object.assign(document.createElement('div'), { id: 'ytPlayer' }));
+    let started = false;
+    let watchdog;
+    const arm = () => {
+      clearTimeout(watchdog);
+      watchdog = setTimeout(() => token === tuneToken && next(true), 9000); // stuck loading: skip
+    };
+    const next = failed => {
+      if (token !== tuneToken) return;
+      if (failed) {
+        state.badVideos.add(videos[i].id);
+        if (++failures >= 6) { clearTimeout(watchdog); if (!started) reject(new Error('videos unavailable')); else { $('nosignal').hidden = false; } return; }
+      }
+      i = (i + 1) % videos.length;
+      offset = 0;
+      // a short burst of snow between programmes
+      staticOn();
+      nowPlaying = videos[i];
+      yt.loadVideoById({ videoId: videos[i].id, startSeconds: 0 });
+      arm();
+    };
+    nowPlaying = videos[i];
+    yt = new YT.Player('ytPlayer', {
+      width: '100%', height: '100%',
+      videoId: videos[i].id,
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, modestbranding: 1, start: offset },
+      events: {
+        onReady: e => {
+          e.target.setVolume(Math.round(state.volume * 100));
+          if (state.muted) e.target.mute();
+          e.target.playVideo();
+          setTimeout(() => { if (!started && token === tuneToken && yt === e.target) { e.target.mute(); e.target.playVideo(); } }, 2500);
+          arm();
+        },
+        onStateChange: e => {
+          if (token !== tuneToken) return;
+          if (e.data === YT.PlayerState.PLAYING) {
+            clearTimeout(watchdog);
+            failures = 0;
+            if (!started) { started = true; resolve(); }
+            else { staticOff(); showOSD(); }
+          } else if (e.data === YT.PlayerState.ENDED) {
+            next(false);
+          }
+        },
+        onError: () => next(true), // removed, private or not embeddable: move on
+      },
+    });
+  }));
+}
+
 // Resolves when the stream starts playing, rejects if it fails or stalls.
 function playStream(url, token) {
   return new Promise((resolve, reject) => {
@@ -198,9 +287,9 @@ function playStream(url, token) {
 }
 
 async function tune() {
-  if (!state.on || !state.data) return;
+  if (!state.on || !lineup()) return;
   const token = ++tuneToken;
-  const c = state.data.countries[state.country];
+  const c = lineup()[state.country];
   const ch = c.channels[state.channel];
   clearTimeout(nosignalTimer);
   $('nosignal').hidden = true;
@@ -208,8 +297,25 @@ async function tune() {
   staticOn();
   showOSD(true);
   persist();
-  location.replace(`#${c.code}/${state.channel + 1}`);
+  location.replace(state.mode === 'live' ? `#live/${c.code}/${state.channel + 1}` : `#${state.era}/${c.code}/${state.channel + 1}`);
   renderGuide();
+
+  if (ch.videos) {
+    try {
+      await playRetro(ch, token);
+      if (token !== tuneToken) return;
+      staticOff();
+      showOSD();
+      persist();
+    } catch (e) {
+      if (token !== tuneToken) return;
+      console.warn(`[TvZaman] ${ch.name}: ${e.message}`);
+      $('nosignal').hidden = false;
+      noise.stop();
+      showOSD(true);
+    }
+    return;
+  }
 
   // try streams that haven't failed in this browser first
   const streams = [...ch.streams].sort((a, b) => state.bad.has(a.url) - state.bad.has(b.url));
@@ -252,8 +358,8 @@ function turnKnob(which, dir) {
 }
 
 function changeChannel(delta) {
-  if (!state.data) return;
-  const n = state.data.countries[state.country].channels.length;
+  if (!lineup()) return;
+  const n = lineup()[state.country].channels.length;
   state.channel = (state.channel + delta + n) % n;
   turnKnob('channel', delta);
   tune();
@@ -266,8 +372,8 @@ function setChannel(i) {
 }
 
 function changeCountry(delta) {
-  if (!state.data) return;
-  const n = state.data.countries.length;
+  if (!lineup()) return;
+  const n = lineup().length;
   setCountry((state.country + delta + n) % n);
   turnKnob('country', delta);
 }
@@ -306,10 +412,45 @@ function powerOff() {
 }
 
 function setEra(era) {
+  const code = lineup()?.[state.country]?.code;
   state.era = era;
   document.body.className = `era-${era}`;
   document.querySelectorAll('.eras button').forEach(b => b.classList.toggle('active', b.dataset.era === era));
+  if (state.mode === 'retro') relineup(code);
   persist();
+}
+
+function setMode(mode) {
+  const code = lineup()?.[state.country]?.code;
+  state.mode = mode;
+  document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  relineup(code);
+  persist();
+}
+
+// After the decade or mode changes: rebuild the country dial, stay in the same country if it exists.
+function relineup(code) {
+  const countries = lineup();
+  if (!countries?.length) {
+    // nothing for this decade yet: an empty dial and snow
+    tuneToken++;
+    stopPlayback();
+    $('countrySelect').replaceChildren();
+    if (state.on) { staticOn(); $('nosignal').hidden = false; }
+    return;
+  }
+  const ci = countries.findIndex(c => c.code === code);
+  state.country = Math.max(0, ci);
+  state.channel = Math.min(state.channel, countries[state.country].channels.length - 1);
+  fillCountries();
+  renderGuide();
+  if (state.on) tune();
+}
+
+function fillCountries() {
+  $('countrySelect').replaceChildren(...lineup().map((c, i) =>
+    Object.assign(document.createElement('option'), { value: String(i), textContent: `${c.ar} (${c.channels.length})` })));
+  $('countrySelect').value = String(state.country);
 }
 
 function setVolume(v) {
@@ -333,14 +474,14 @@ function toggleGuide(force) {
 }
 
 function renderGuide() {
-  if (!state.data) return;
-  const c = state.data.countries[state.country];
+  if (!lineup()) return;
+  const c = lineup()[state.country];
   $('guideTitle').textContent = `قنوات ${c.ar} (${c.channels.length})`;
   const ol = $('guideList');
   ol.replaceChildren(...c.channels.map((ch, i) => {
     const li = document.createElement('li');
     if (i === state.channel) li.className = 'current';
-    if (ch.streams.every(s => s.url && state.bad.has(s.url))) li.classList.add('bad');
+    if (ch.streams?.every(s => s.url && state.bad.has(s.url))) li.classList.add('bad');
     const b = document.createElement('button');
     const num = document.createElement('span');
     num.className = 'num'; num.textContent = toArabicDigits(i + 1);
@@ -356,7 +497,7 @@ function renderGuide() {
     names.className = 'names';
     const name = document.createElement('b'); name.textContent = ch.name;
     const sub = document.createElement('small');
-    sub.textContent = [ch.streams[0]?.type === 'youtube' && '▶ YouTube', ch.nameAr, ...ch.categories].filter(Boolean).join(' · ');
+    sub.textContent = ch.videos ? `${ch.videos.length} مقطع · ${eraLabel()}` : [ch.streams[0]?.type === 'youtube' && '▶ YouTube', ch.nameAr, ...ch.categories].filter(Boolean).join(' · ');
     names.append(name, sub);
     b.append(num, logo, names);
     b.onclick = () => { if (!state.on) powerOn(); setChannel(i); };
@@ -379,6 +520,7 @@ $('guideBtn').onclick = () => toggleGuide();
 $('guideClose').onclick = () => toggleGuide(false);
 $('fsBtn').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : screen.requestFullscreen?.());
 document.querySelectorAll('.eras button').forEach(b => (b.onclick = () => setEra(b.dataset.era)));
+document.querySelectorAll('.modes button').forEach(b => (b.onclick = () => setMode(b.dataset.mode)));
 screen.addEventListener('dblclick', () => $('fsBtn').click());
 
 // wheel over the screen flips channels, like a remote
@@ -406,21 +548,39 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- boot ----------
+function normaliseRetro(data) {
+  const out = {};
+  for (const [decade, countries] of Object.entries(data.decades || {})) {
+    out[decade] = countries.map(c => ({
+      code: c.code,
+      ar: c.ar,
+      channels: c.channels.map(ch => ({ id: ch.id, name: ch.ar, nameAr: '', categories: [], logo: '', videos: ch.videos })),
+    }));
+  }
+  return out;
+}
+
 async function boot() {
-  setEra(state.era);
-  try {
-    const res = await fetch('data/channels.json', { cache: 'no-cache' });
-    state.data = await res.json();
-  } catch (e) {
+  const getJSON = url => fetch(url, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const [live, retro] = await Promise.all([getJSON('data/channels.json'), getJSON('data/retro.json')]);
+  state.live = live;
+  state.retro = retro ? normaliseRetro(retro) : null;
+  if (!state.retro) state.mode = 'live';
+  if (!lineup()) {
     $('offscreen').querySelector('p').textContent = 'تعذّر تحميل قائمة القنوات';
     return;
   }
-  const countries = state.data.countries;
-  $('countrySelect').replaceChildren(...countries.map((c, i) =>
-    Object.assign(document.createElement('option'), { value: String(i), textContent: `${c.ar} (${c.channels.length})` })));
 
-  // restore: URL hash (#MA/3) wins over the last session
-  const [hc, hn] = decodeURIComponent(location.hash.slice(1)).split('/');
+  // restore: URL hash (#80/MA/3 or #live/MA/3) wins over the last session
+  const parts = decodeURIComponent(location.hash.slice(1)).split('/');
+  let hc, hn;
+  if (parts[0] === 'live' && state.live) { state.mode = 'live'; [, hc, hn] = parts; }
+  else if (['70', '80', '90'].includes(parts[0]) && state.retro) { state.mode = 'retro'; state.era = parts[0]; [, hc, hn] = parts; }
+  document.body.className = `era-${state.era}`;
+  document.querySelectorAll('.eras button').forEach(b => b.classList.toggle('active', b.dataset.era === state.era));
+  document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
+
+  const countries = lineup();
   const ci = countries.findIndex(c => c.code === (hc || saved.country));
   if (ci >= 0) {
     state.country = ci;
@@ -429,10 +589,10 @@ async function boot() {
     const byId = chans.findIndex(ch => ch.id === saved.channel);
     state.channel = hc && byNum >= 0 && byNum < chans.length ? byNum : Math.max(0, byId);
   }
-  $('countrySelect').value = String(state.country);
+  fillCountries();
   renderGuide();
 
-  const d = new Date(state.data.generated);
+  const d = new Date((state.mode === 'live' ? live : retro || live).generated);
   $('updated').textContent = `آخر تحديث: ${d.toLocaleDateString('ar', { day: 'numeric', month: 'long', year: 'numeric' })}`;
 }
 

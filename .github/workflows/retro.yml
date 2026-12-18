@@ -1,16 +1,18 @@
 name: Refresh retro video list
 
+# A small, slow batch of YouTube searches each run; the list fills in over a few runs
+# and then keeps refreshing its oldest parts.
 on:
   schedule:
-    - cron: '40 2 * * 1' # every Monday, 02:40 UTC
+    - cron: '20 */2 * * *' # every 2 hours
   workflow_dispatch:
-    inputs:
-      only:
-        description: Only these countries (e.g. MA,EG); empty for all
-        default: ''
 
 permissions:
   contents: write
+
+concurrency:
+  group: retro
+  cancel-in-progress: false
 
 jobs:
   search:
@@ -21,11 +23,10 @@ jobs:
         with:
           node-version: 22
       - name: Search YouTube for old Arabic TV
-        run: node scripts/retro-search.mjs ${{ inputs.only && format('--only {0} --out /tmp/retro-sample.json', inputs.only) || '' }}
-      - name: Commit the new list
-        if: ${{ !inputs.only }}
+        run: node scripts/retro-search.mjs --batch 20
+      - name: Commit the list
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/data/retro.json
-          git diff --cached --quiet || (git commit -m "Refresh retro video list" && git push)
+          git diff --cached --quiet || (git commit -m "Refresh retro video list" && git pull --rebase && git push)

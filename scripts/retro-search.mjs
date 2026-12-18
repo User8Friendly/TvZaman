@@ -3,13 +3,17 @@
 // 70s, 80s and 90s, found on YouTube by country and decade. No curated list: it runs YouTube searches
 // in Arabic, keeps videos that look old and may be embedded, and ranks them by how well they match.
 //
-// Usage: node scripts/retro-search.mjs [--out public/data/retro.json] [--only MA,EG]
+// YouTube allows only a few searches from one machine in a row, so each run does a small batch of
+// searches, slowly, and stops as soon as YouTube pushes back. It refreshes the oldest parts of the list
+// first and merges into the existing file, so the whole list fills in over a few runs.
+//
+// Usage: node scripts/retro-search.mjs [--out public/data/retro.json] [--batch 12]
 
 import fs from 'node:fs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = arg('out', 'public/data/retro.json');
-const ONLY = arg('only', '')?.split(',').filter(Boolean);
+const BATCH = Number(arg('batch', 12));
 
 // f = feminine adjective (ads, songs), m = masculine (series), tv = the old state broadcaster's popular name
 const COUNTRIES = {
@@ -43,13 +47,13 @@ const DECADES = {
 
 // Each category is a channel on the TV.
 const CATEGORIES = [
-  { id: 'ads', ar: 'إعلانات زمان', queries: (c, d) => [`اعلانات ${c.f} قديمة ${d}`, `اشهارات ${c.f} قديمة ${d}`] },
+  { id: 'ads', ar: 'إعلانات زمان', queries: (c, d) => [`اعلانات ${c.f} قديمة ${d}`] },
   { id: 'series', ar: 'مسلسلات', queries: (c, d) => [`مسلسل ${masc(c.f)} قديم ${d}`] },
   { id: 'songs', ar: 'أغاني زمان', queries: (c, d) => [`اغاني ${c.f} قديمة ${d}`] },
-  { id: 'tv', ar: 'من أرشيف التلفزيون', queries: (c, d) => [`${c.tv} زمان ${d}`, `برنامج ${masc(c.f)} قديم ${d}`] },
+  { id: 'tv', ar: 'من أرشيف التلفزيون', queries: (c, d) => [`${c.tv} زمان ${d}`] },
 ];
 // Cartoons were dubbed once and shown everywhere, so they are one shared pan-Arab channel per decade.
-const CARTOONS = { id: 'cartoons', ar: 'رسوم متحركة', queries: d => [`كرتون زمان ${d} مدبلج`, `رسوم متحركة قديمة ${d}`] };
+const CARTOONS = { id: 'cartoons', ar: 'رسوم متحركة', queries: d => [`كرتون زمان ${d} مدبلج`] };
 
 const HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
@@ -133,58 +137,72 @@ async function embeddable(ids) {
   return ok;
 }
 
+class Throttled extends Error {}
+
 async function collect(queries, decade, country, limit) {
   const pool = new Map();
   for (const q of queries) {
     const { status, videos } = await search(q);
     console.log(`  "${q}" -> HTTP ${status}, ${videos.length} results`);
+    if (status !== 200) throw new Throttled(`HTTP ${status}`);
     for (const v of videos) {
       const s = score(v, decade, country);
       if (s < 1.5) continue;
       const prev = pool.get(v.id);
       if (!prev || prev.s < s) pool.set(v.id, { ...v, s });
     }
-    await sleep(700);
+    await sleep(6000 + Math.random() * 3000);
   }
   return [...pool.values()].sort((a, b) => b.s - a.s).slice(0, limit);
 }
 
-const prev = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
-const result = { generated: new Date().toISOString(), decades: {} };
+// ---------- incremental refresh ----------
+const data = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
+data.raw ||= {};        // key -> videos, key = "MA:80:ads" or "cartoons:80"
+data.refreshed ||= {};  // key -> ISO time of the last successful search
 
+const tasks = [];
 for (const decade of Object.keys(DECADES)) {
-  const words = DECADES[decade].words[0];
-  console.log(`\n== ${decade}s ==`);
-  const cartoons = await collect(CARTOONS.queries(words), decade, null, 30);
-  const countries = [];
+  tasks.push({ key: `cartoons:${decade}`, decade, queries: CARTOONS.queries(DECADES[decade].words[0]), country: null, limit: 30 });
   for (const [code, c] of Object.entries(COUNTRIES)) {
-    if (ONLY.length && !ONLY.includes(code)) continue;
-    console.log(`${code}`);
-    const channels = [];
     for (const cat of CATEGORIES) {
-      const videos = await collect(cat.queries(c, words), decade, c, 25);
-      if (videos.length >= 2) channels.push({ id: cat.id, ar: cat.ar, videos });
+      tasks.push({ key: `${code}:${decade}:${cat.id}`, decade, queries: cat.queries(c, DECADES[decade].words[0]), country: c, limit: 25 });
     }
-    if (channels.length) countries.push({ code, ar: c.ar, channels });
   }
-  // keep only videos that allow embedding
-  const all = [...cartoons, ...countries.flatMap(c => c.channels.flatMap(ch => ch.videos))].map(v => v.id);
-  const ok = await embeddable([...new Set(all)]);
-  const clean = list => list.filter(v => ok.has(v.id)).map(({ id, title, secs, channel }) => ({ id, title, secs, channel }));
-  for (const c of countries) {
-    c.channels = c.channels.map(ch => ({ ...ch, videos: clean(ch.videos) })).filter(ch => ch.videos.length >= 2);
-    c.channels.push({ id: 'cartoons', ar: CARTOONS.ar, videos: clean(cartoons) });
-    c.channels = c.channels.filter(ch => ch.videos.length);
+}
+// never searched first, then the longest ago
+tasks.sort((a, b) => (data.refreshed[a.key] || '').localeCompare(data.refreshed[b.key] || ''));
+
+let done = 0;
+for (const t of tasks.slice(0, BATCH)) {
+  try {
+    const found = await collect(t.queries, t.decade, t.country, t.limit);
+    const ok = await embeddable(found.map(v => v.id));
+    data.raw[t.key] = found.filter(v => ok.has(v.id)).map(({ id, title, secs, channel }) => ({ id, title, secs, channel }));
+    data.refreshed[t.key] = new Date().toISOString();
+    done++;
+    console.log(`  ${t.key}: ${data.raw[t.key].length} videos. ${data.raw[t.key].slice(0, 3).map(v => v.title.slice(0, 45)).join(' | ')}`);
+  } catch (e) {
+    if (e instanceof Throttled) { console.log(`YouTube pushed back (${e.message}); stopping this run.`); break; }
+    throw e;
   }
-  result.decades[decade] = countries.filter(c => c.channels.length);
-  console.log(`${decade}s: ${result.decades[decade].length} countries, ${ok.size}/${new Set(all).size} embeddable`);
 }
 
-const total = Object.values(result.decades).flat().flatMap(c => c.channels).reduce((n, ch) => n + ch.videos.length, 0);
-if (total < 200 && prev) {
-  // YouTube refused most searches this time: keep the last good list rather than ship a thin one
-  console.log(`Only ${total} videos found; keeping the previous list.`);
-  process.exit(0);
+// ---------- assemble the lineup the app reads ----------
+data.decades = {};
+for (const decade of Object.keys(DECADES)) {
+  const toons = data.raw[`cartoons:${decade}`] || [];
+  data.decades[decade] = Object.entries(COUNTRIES).map(([code, c]) => {
+    const channels = CATEGORIES
+      .map(cat => ({ id: cat.id, ar: cat.ar, videos: data.raw[`${code}:${decade}:${cat.id}`] || [] }))
+      .filter(ch => ch.videos.length >= 2);
+    if (!channels.length) return null;
+    if (toons.length) channels.push({ id: 'cartoons', ar: CARTOONS.ar, videos: toons });
+    return { code, ar: c.ar, channels };
+  }).filter(Boolean);
 }
-fs.writeFileSync(OUT, JSON.stringify(result));
-console.log(`\nWrote ${total} videos to ${OUT}`);
+data.generated = new Date().toISOString();
+fs.writeFileSync(OUT, JSON.stringify(data));
+const covered = tasks.filter(t => data.refreshed[t.key]).length;
+console.log(`\n${done} searches this run; ${covered}/${tasks.length} parts of the list filled.`);
+for (const d of Object.keys(DECADES)) console.log(`${d}s: ${data.decades[d].map(c => `${c.code}:${c.channels.length}`).join(' ') || '-'}`);
