@@ -441,7 +441,8 @@ for (const decade of Object.keys(DECADES)) {
 // hand-picked clips (data/manual.json, added through the "Add clips" form) and videos from connected
 // playlists always play first, newest additions first
 const fromPlaylists = playlists.filter(pl => COUNTRIES[pl.country] && DECADES[pl.decade]).flatMap(pl => (pl.videos || []).map(v => ({ ...v, uploader: '', country: pl.country, decade: pl.decade, channel: pl.channel })));
-const plUnknown = fromPlaylists.map(v => v.id).filter(id => !(id in known));
+// your playlists are re-checked every run, so a video deleted or locked since then drops out
+const plUnknown = [...new Set(fromPlaylists.map(v => v.id))];
 if (plUnknown.length) { const ok = await embeddable(plUnknown); for (const id of plUnknown) known[id] = ok.has(id); }
 const manual = [...fromPlaylists.filter(v => known[v.id]).reverse(), ...readJSON('data/manual.json', [])];
 for (const m of manual) {

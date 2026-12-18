@@ -80,6 +80,7 @@
           </div>
 
           <div class="switches">
+            <button id="settingsBtn" title="اختر البلدان والفئات">⚙</button>
             <button id="addBtn" title="أضف مقاطع لهذه القناة">＋</button>
             <button id="guideBtn" title="دليل القنوات (G)">☰</button>
             <button id="fsBtn" title="ملء الشاشة (F)">⛶</button>
@@ -91,6 +92,20 @@
       </div>
       <div class="legs" aria-hidden="true"><i></i><i></i></div>
     </div>
+
+    <aside class="guide settings" id="settings" hidden>
+      <div class="guide-head">
+        <h2>اختر ما تشاهده</h2>
+        <button id="settingsClose" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="set-body">
+        <h3>البلدان <button id="allCountries" class="link">الكل</button></h3>
+        <div class="checks" id="setCountries"></div>
+        <h3>الفئات <button id="allCategories" class="link">الكل</button></h3>
+        <div class="checks" id="setCategories"></div>
+        <p class="hint">أزرار البلد والقناة تمرّ فقط على ما اخترته.</p>
+      </div>
+    </aside>
 
     <aside class="guide" id="guide" hidden>
       <div class="guide-head">

@@ -322,3 +322,13 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
 [hidden] { display: none !important; }
 /* the reusable YouTube player stays laid out while hidden, so it can load in the background */
 #ytRetro[hidden] { display: block !important; visibility: hidden; }
+
+/* settings panel */
+.set-body { padding: 8px 16px 20px; overflow-y: auto; }
+.set-body h3 { font-family: 'Reem Kufi', sans-serif; font-size: 1rem; color: var(--accent); margin: 14px 0 8px; display: flex; justify-content: space-between; align-items: center; }
+.set-body .link { background: none; border: 1px solid rgba(255, 255, 255, .25); color: #ddd; border-radius: 999px; padding: 1px 10px; font-size: .8rem; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.checks label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.checks input { accent-color: var(--accent); width: 18px; height: 18px; }
+.set-body .hint { opacity: .6; font-size: .8rem; margin-top: 16px; }
+.switches { flex-wrap: wrap; justify-content: center; }

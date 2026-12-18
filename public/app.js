@@ -12,6 +12,8 @@ const state = {
   live: null,   // data/channels.json
   retro: null,  // data/retro.json, normalised to { 70: [countries], 80: [...], 90: [...] }
   mode: saved.mode === 'live' ? 'live' : 'retro',
+  offCountries: new Set(saved.offCountries || []),
+  offCategories: new Set(saved.offCategories || []),
   badVideos: new Set(saved.v === 2 ? saved.badVideos || [] : []),
   country: 0,
   channel: 0,
@@ -25,9 +27,21 @@ const state = {
 const toArabicDigits = n => String(n).padStart(2, '0');
 
 // The countries (and their channels) the TV can tune to right now.
-function lineup() {
+function fullLineup() {
   if (state.mode === 'live') return state.live?.countries || null;
   return state.retro?.[state.era] || null;
+}
+
+// The viewer's ticks in the settings panel: unticked countries and categories are skipped by the knobs.
+// Stored as what is switched off, so countries and categories added later show up by default.
+function lineup() {
+  const all = fullLineup();
+  if (!all) return null;
+  const out = all
+    .filter(c => !state.offCountries.has(c.code))
+    .map(c => (c.channels[0]?.videos ? { ...c, channels: c.channels.filter(ch => !state.offCategories.has(ch.id)) } : c))
+    .filter(c => c.channels.length);
+  return out.length ? out : all; // nothing ticked: show everything rather than a dead set
 }
 
 function persist() {
@@ -35,6 +49,8 @@ function persist() {
   localStorage.setItem(STORE, JSON.stringify({
     v: 2,
     mode: state.mode,
+    offCountries: [...state.offCountries],
+    offCategories: [...state.offCategories],
     badVideos: [...state.badVideos].slice(-500),
     era: state.era,
     volume: state.volume,
@@ -243,6 +259,9 @@ function playRetro(ch, token) {
       s.watchdog = setTimeout(() => session === s && next(true), 9000); // stuck loading: skip
     };
     const load = (startSeconds) => {
+      // keep YouTube's own screens (loading, errors, end cards) out of sight: snow until the picture runs
+      $('ytRetro').hidden = true;
+      staticOn();
       nowPlaying = videos[i];
       player.setVolume(Math.round(state.volume * 100));
       state.muted ? player.mute() : player.unMute();
@@ -255,14 +274,13 @@ function playRetro(ch, token) {
         console.warn(`[TvZaman] skipping ${videos[i].id}${code ? ` (YouTube error ${code})` : ' (stuck)'}`);
         // only remember videos that are gone or not embeddable, not passing network trouble
         if ([100, 101, 150].includes(code)) state.badVideos.add(videos[i].id);
-        if (++failures >= 6) {
+        if (++failures >= 15) {
           clearTimeout(s.watchdog);
           if (!started) reject(new Error('videos unavailable')); else $('nosignal').hidden = false;
           return;
         }
       }
-      i = (i + 1) % videos.length;
-      staticOn(); // a short burst of snow between programmes
+      i = (i + 1) % videos.length; // the end of the playlist loops back to the start
       load(0);
     };
     s.onState = st => {
@@ -270,10 +288,10 @@ function playRetro(ch, token) {
       if (st === YT.PlayerState.PLAYING) {
         clearTimeout(s.watchdog);
         failures = 0;
-        $('ytRetro').hidden = false;
         // keep the snow up a moment longer while YouTube's start-of-video title card shows
         setTimeout(() => {
-          if (session !== s) return;
+          if (session !== s || retroPlayer.getPlayerState?.() !== YT.PlayerState.PLAYING) return;
+          $('ytRetro').hidden = false;
           if (!started) { started = true; resolve(); } else { staticOff(); showOSD(); }
         }, 1200);
       } else if (st === YT.PlayerState.ENDED) {
@@ -552,6 +570,37 @@ $('volume').value = state.volume;
 $('volume').oninput = e => setVolume(Number(e.target.value));
 $('guideBtn').onclick = () => toggleGuide();
 
+// ⚙ settings: tick the countries and categories you want
+function renderSettings() {
+  const countries = new Map();
+  const cats = new Map();
+  for (const list of [...Object.values(state.retro || {}), state.live?.countries || []]) {
+    for (const c of list) {
+      countries.set(c.code, c.ar);
+      if (c.channels[0]?.videos) for (const ch of c.channels) cats.set(ch.id, ch.name);
+    }
+  }
+  const box = (set, key, label) => {
+    const l = document.createElement('label');
+    const i = Object.assign(document.createElement('input'), { type: 'checkbox', checked: !set.has(key) });
+    i.onchange = () => {
+      const code = lineup()?.[state.country]?.code;
+      i.checked ? set.delete(key) : set.add(key);
+      persist();
+      relineup(code);
+    };
+    l.append(i, document.createTextNode(label));
+    return l;
+  };
+  $('setCountries').replaceChildren(...[...countries].map(([code, ar]) => box(state.offCountries, code, ar)));
+  $('setCategories').replaceChildren(...[...cats].map(([id, ar]) => box(state.offCategories, id, ar)));
+}
+$('settingsBtn').onclick = () => { renderSettings(); $('settings').hidden = !$('settings').hidden; toggleGuide(false); };
+$('settingsClose').onclick = () => ($('settings').hidden = true);
+for (const [btn, set, which] of [['allCountries', 'offCountries'], ['allCategories', 'offCategories']]) {
+  $(btn).onclick = () => { state[set].clear(); persist(); renderSettings(); relineup(lineup()?.[state.country]?.code); };
+}
+
 // ＋ opens the "Add clips" form on GitHub, already filled in for what is on screen
 const CHANNEL_LABELS = { ads: 'ads إعلانات زمان', series: 'series مسلسلات', songs: 'songs أغاني زمان', tv: 'tv من أرشيف التلفزيون', cartoons: 'cartoons رسوم متحركة', news: 'news أخبار', sports: 'sports رياضة', movies: 'movies أفلام', theater: 'theater مسرح' };
 $('addBtn').onclick = () => {
@@ -614,16 +663,20 @@ async function boot() {
   state.live = live;
   state.retro = retro ? normaliseRetro(retro) : null;
   if (!state.retro) state.mode = 'live';
-  if (!lineup()) {
-    $('offscreen').querySelector('p').textContent = 'تعذّر تحميل قائمة القنوات';
-    return;
-  }
 
   // restore: URL hash (#80/MA/3 or #live/MA/3) wins over the last session
   const parts = decodeURIComponent(location.hash.slice(1)).split('/');
   let hc, hn;
   if (parts[0] === 'live' && state.live) { state.mode = 'live'; [, hc, hn] = parts; }
   else if (['70', '80', '90'].includes(parts[0]) && state.retro) { state.mode = 'retro'; state.era = parts[0]; [, hc, hn] = parts; }
+  // a decade with nothing in it yet: start on one that has something
+  if (state.mode === 'retro' && !state.retro[state.era]?.length) {
+    state.era = ['70', '80', '90'].find(d => state.retro[d]?.length) || state.era;
+  }
+  if (!lineup()) {
+    $('offscreen').querySelector('p').textContent = 'تعذّر تحميل قائمة القنوات';
+    return;
+  }
   document.body.className = `era-${state.era}`;
   document.querySelectorAll('.eras button').forEach(b => b.classList.toggle('active', b.dataset.era === state.era));
   document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
