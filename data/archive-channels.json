@@ -1,3 +1,9 @@
 [
-  {"country": "EG", "handle": "@MasperoZaman", "expect": "ماسبيرو"}
+  {
+    "country": "EG",
+    "handle": "@MasperoZaman",
+    "expect": "ماسبيرو",
+    "channelId": "UColf1L4k9OVGwzuwNkzEOLg",
+    "name": "ماسبيرو زمان"
+  }
 ]
