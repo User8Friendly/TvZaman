@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 22
       - name: Search YouTube for old Arabic TV
-        run: node scripts/retro-search.mjs --batch 20
+        run: node scripts/retro-search.mjs --batch 40
       - name: Commit the list
         run: |
           git config user.name "github-actions[bot]"

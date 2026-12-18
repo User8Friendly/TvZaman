@@ -119,7 +119,13 @@ function score(v, decade, country) {
   else if (years.length) s -= 2;                                   // dated in another decade
   if (d.words.some(w => t.includes(w)) || t.includes(String(decade).slice(0, 1) + '0s')) s += 2;
   if (/قديم|زمان|نادر|الزمن الجميل|ذكريات|نوستالجيا|nostalgia|vintage|retro|old/i.test(t)) s += 2;
-  if (country && (t.includes(country.ar) || t.includes(masc(country.f)) || t.includes(country.f))) s += 1;
+  if (country) {
+    const names = c => [c.ar.replace(/^ال/, ''), masc(c.f)];
+    const mine = names(country).some(n => t.includes(n));
+    const other = Object.values(COUNTRIES).some(c => c !== country && names(c).some(n => t.includes(n)));
+    if (other && !mine) return -1;                                  // about another country
+    if (mine) s += 1;
+  }
   s += Math.min(2, Math.log10(1 + v.views) / 3);
   return s;
 }
