@@ -30,27 +30,36 @@ async function get(url) {
   } finally { clearTimeout(t); }
 }
 
-// One channel's live stream: the /live page of a channel redirects (or canonicalises) to the
-// current live video when there is one.
-async function check(entry) {
-  const base = entry.channelId ? `https://www.youtube.com/channel/${entry.channelId}` : `https://www.youtube.com/${entry.handle}`;
-  const page = await get(`${base}/live`);
-  const html = page.text;
-  const out = { ...entry, found: page.status === 200 };
-  if (!out.found) return { ...out, why: `HTTP ${page.status}` };
+function playerResponse(html) {
+  const m = /var ytInitialPlayerResponse\s*=\s*(\{.+?\});\s*(?:var |<\/script>)/s.exec(html);
+  if (!m) return null;
+  try { return JSON.parse(m[1]); } catch { return null; }
+}
 
-  out.channelId = /"channelId":"(UC[\w-]{22})"/.exec(html)?.[1] || /<meta itemprop="identifier" content="(UC[\w-]{22})"/.exec(html)?.[1] || /"externalId":"(UC[\w-]{22})"/.exec(html)?.[1] || entry.channelId;
-  out.title = decode(/"ownerChannelName":"([^"]+)"/.exec(html)?.[1] || /<meta property="og:title" content="([^"]+)"/.exec(html)?.[1] || /"author":"([^"]+)"/.exec(html)?.[1] || '');
-  const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1] || '';
-  const videoId = /[?&]v=([\w-]{11})/.exec(canonical)?.[1];
-  const isLive = /"isLiveNow":true/.test(html) || /"isLive":true/.test(html);
-  if (!videoId || !isLive) return { ...out, live: false, why: 'not live' };
-  out.videoId = videoId;
-  out.live = true;
-  out.videoTitle = decode(/<meta name="title" content="([^"]+)"/.exec(html)?.[1] || '');
-  out.embeddable = !/"playableInEmbed":false/.test(html);
+// Step 1: the channel page gives the channel's id and name.
+// Step 2: the channel's /live page shows its current live video, if any. The video's owner must be
+// that same channel, so a recommended video from someone else is never picked up.
+async function check(entry) {
+  const out = { ...entry };
+  if (!out.channelId) {
+    const page = await get(`https://www.youtube.com/${entry.handle}`);
+    if (page.status !== 200) return { ...out, why: `HTTP ${page.status}` };
+    out.channelId = /<meta itemprop="identifier" content="(UC[\w-]{22})"/.exec(page.text)?.[1] || /"externalId":"(UC[\w-]{22})"/.exec(page.text)?.[1];
+    out.title = decode(/<meta property="og:title" content="([^"]+)"/.exec(page.text)?.[1] || '');
+    if (!out.channelId) return { ...out, why: 'no channel id' };
+  }
+  const live = await get(`https://www.youtube.com/channel/${out.channelId}/live`);
+  const pr = playerResponse(live.text);
+  const vd = pr?.videoDetails;
+  if (!vd || vd.channelId !== out.channelId) return { ...out, live: false, why: 'not live' };
+  out.title ||= vd.author;
+  out.videoId = vd.videoId;
+  out.videoTitle = vd.title;
+  out.live = Boolean(vd.isLive || pr.playabilityStatus?.liveStreamability);
+  out.embeddable = pr.playabilityStatus?.playableInEmbed !== false;
+  if (!out.live) return { ...out, why: vd.isUpcoming ? 'upcoming only' : 'not live' };
   if (out.embeddable) {
-    const o = await get(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${videoId}`);
+    const o = await get(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${out.videoId}`);
     out.embeddable = o.status === 200;
   }
   if (!out.embeddable) out.why = 'embedding disabled';

@@ -118,7 +118,7 @@ function stopPlayback() {
 // Resolves when the stream starts playing, rejects if it fails or stalls.
 function playStream(url, token) {
   return new Promise((resolve, reject) => {
-    const timeout = setTimeout(() => reject(new Error('timeout')), 12000);
+    const timeout = setTimeout(() => reject(new Error('timeout')), 8000);
     const done = fn => arg => { clearTimeout(timeout); video.onplaying = null; video.onerror = null; fn(arg); };
     const ok = done(resolve), fail = done(reject);
     video.onplaying = () => token === tuneToken && ok();
