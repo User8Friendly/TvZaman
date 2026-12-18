@@ -133,8 +133,7 @@ function loadYouTubeAPI() {
   return ytReady;
 }
 
-// Plays a broadcaster's YouTube live stream: the video id found by the daily build, or
-// failing that, whatever the channel is streaming live right now.
+// Plays a broadcaster's YouTube live stream, by the video id the daily build found.
 function playYouTube(stream, token, useChannel) {
   return loadYouTubeAPI().then(YT => new Promise((resolve, reject) => {
     if (token !== tuneToken) return reject(new Error('stale'));
@@ -218,12 +217,7 @@ async function tune() {
   for (const s of streams) {
     try {
       if (s.type === 'youtube') {
-        if (s.videoId) {
-          try { await playYouTube(s, token, false); }
-          catch (e) { if (token !== tuneToken || !s.channelId) throw e; stopPlayback(); await playYouTube(s, token, true); }
-        } else {
-          await playYouTube(s, token, true);
-        }
+        await playYouTube(s, token, false);
       } else {
         await playStream(s.url, token);
       }

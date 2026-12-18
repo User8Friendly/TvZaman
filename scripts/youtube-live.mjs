@@ -52,9 +52,20 @@ async function check(entry) {
   const pr = playerResponse(live.text);
   const vd = pr?.videoDetails;
   if (!vd || vd.channelId !== out.channelId) {
+    // YouTube often asks datacenter visitors to sign in and hides the player data. The /live page
+    // still redirects to the live video, so take its id from the canonical link and confirm
+    // through oEmbed that the video belongs to this channel and may be embedded.
+    const vid = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(live.text)?.[1];
+    if (vid && entry.handle) {
+      const o = await get(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${vid}`);
+      let meta = null;
+      try { meta = JSON.parse(o.text); } catch {}
+      if (o.status === 200 && meta?.author_url?.toLowerCase().endsWith(`/${entry.handle.toLowerCase()}`)) {
+        return { ...out, title: out.title || meta.author_name, videoId: vid, videoTitle: meta.title, live: true, embeddable: true };
+      }
+    }
     const status = pr?.playabilityStatus?.status;
-    const t = /<title>([^<]*)<\/title>/.exec(live.text)?.[1];
-    return { ...out, live: false, why: `not live (HTTP ${live.status}, ${live.url.replace('https://www.youtube.com', '')}, player=${pr ? 'yes' : 'no'}, status=${status}, owner=${vd?.channelId}, title=${t}, len=${live.text.length})` };
+    return { ...out, live: false, why: `not live (HTTP ${live.status}, ${live.url.replace('https://www.youtube.com', '')}, status=${status}, canonical=${vid || '-'})` };
   }
   out.title ||= vd.author;
   out.videoId = vd.videoId;
