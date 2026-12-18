@@ -1,0 +1,15 @@
+name: Debug YouTube playlist page
+on:
+  workflow_dispatch:
+    inputs:
+      list:
+        default: UUolf1L4k9OVGwzuwNkzEOLg
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tests/playlist-debug.mjs ${{ inputs.list }}
