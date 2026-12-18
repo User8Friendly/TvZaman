@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>TvZaman YouTube check</title>
+<style>body{font:14px system-ui;background:#111;color:#eee;padding:16px}td,th{padding:4px 10px;border-bottom:1px solid #333}#p{width:320px;height:180px}</style></head>
+<body>
+<h3>YouTube embed check</h3>
+<p>Tries each video muted for a few seconds and reports whether it plays.</p>
+<div id="p"></div>
+<table><thead><tr><th>video</th><th>host</th><th>result</th></tr></thead><tbody id="out"></tbody></table>
+<p id="done"></p>
+<script>
+const ids = new URLSearchParams(location.search).get('ids')?.split(',') ||
+  ['jNQXAC9IVRw', 'dQw4w9WgXcQ', 'sMmWr8mcsL8', 'gw431yQQzfY', 'ngnes2zjrvo', 'wYmSI0KRch0', '8waebOFq0Lo', 'KA5KzkWmO5o'];
+const hosts = ['https://www.youtube.com', 'https://www.youtube-nocookie.com'];
+const runs = hosts.flatMap(h => ids.map(id => ({ id, h })));
+function row(r, text) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><a style="color:#8cf" href="https://youtu.be/${r.id}">${r.id}</a></td><td>${r.h.replace('https://www.', '')}</td><td>${text}</td>`;
+  document.getElementById('out').append(tr);
+}
+window.onYouTubeIframeAPIReady = async () => {
+  for (const r of runs) {
+    const res = await new Promise(resolve => {
+      document.getElementById('p').innerHTML = '<div id="pp"></div>';
+      const t = setTimeout(() => resolve('TIMEOUT'), 9000);
+      new YT.Player('pp', {
+        host: r.h, videoId: r.id, width: 320, height: 180,
+        playerVars: { autoplay: 1, mute: 1, playsinline: 1, controls: 0 },
+        events: {
+          onReady: e => { e.target.mute(); e.target.playVideo(); },
+          onStateChange: e => { if (e.data === 1) { clearTimeout(t); resolve('PLAYS'); } },
+          onError: e => { clearTimeout(t); resolve('ERROR ' + e.data); },
+        },
+      });
+    });
+    row(r, res);
+    console.log(`[yt-test] ${r.id} ${r.h} ${res}`);
+  }
+  document.getElementById('done').textContent = 'Done.';
+};
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body></html>
