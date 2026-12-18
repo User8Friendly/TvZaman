@@ -165,15 +165,47 @@ async function search(q) {
   return out;
 }
 
+// Videos on a playlist page. YouTube has used two layouts: playlistVideoRenderer and, newer, lockupViewModel.
+function playlistVideos(data) {
+  const out = [];
+  const seen = new Set();
+  const firstOf = (o, test) => {
+    if (!o || typeof o !== 'object') return undefined;
+    const hit = test(o);
+    if (hit !== undefined) return hit;
+    for (const v of Object.values(o)) { const r = firstOf(v, test); if (r !== undefined) return r; }
+    return undefined;
+  };
+  const walk = o => {
+    if (!o || typeof o !== 'object') return;
+    if (o.playlistVideoRenderer) {
+      const v = o.playlistVideoRenderer;
+      if (v.videoId && v.lengthSeconds && !seen.has(v.videoId)) {
+        seen.add(v.videoId);
+        out.push({ id: v.videoId, title: (v.title?.runs || []).map(x => x.text).join('') || v.title?.simpleText || '', secs: Number(v.lengthSeconds) || 0 });
+      }
+      return;
+    }
+    if (o.lockupViewModel) {
+      const l = o.lockupViewModel;
+      const id = l.contentId || firstOf(l, x => x.watchEndpoint?.videoId);
+      const title = l.metadata?.lockupMetadataViewModel?.title?.content || '';
+      const len = firstOf(l.contentImage, x => (typeof x.text === 'string' && /^\d+(:\d\d){1,2}$/.test(x.text) ? x.text : undefined));
+      if (id && len && !seen.has(id)) { // no length: live, upcoming or a deleted video
+        seen.add(id);
+        out.push({ id, title, secs: len.split(':').map(Number).reduce((a, b) => a * 60 + b, 0) });
+      }
+      return;
+    }
+    for (const v of Object.values(o)) walk(v);
+  };
+  walk(data);
+  return out;
+}
+
 // A channel's uploads, newest first (first page, up to ~100 videos).
 async function uploads(channelId) {
-  const data = await page(`https://www.youtube.com/playlist?list=UU${channelId.slice(2)}`);
-  const out = [];
-  for (const v of find(data, 'playlistVideoRenderer')) {
-    if (!v.videoId || !v.lengthSeconds) continue;
-    out.push({ id: v.videoId, title: text(v.title), secs: Number(v.lengthSeconds) || 0 });
-  }
-  return out;
+  return playlistVideos(await page(`https://www.youtube.com/playlist?list=UU${channelId.slice(2)}`));
 }
 
 async function resolveHandle(handle) {
@@ -242,8 +274,7 @@ const playlists = readJSON('data/playlists.json', []);
 for (const pl of playlists) {
   try {
     const d = await page(`https://www.youtube.com/playlist?list=${pl.id}`);
-    const vids = [];
-    for (const v of find(d, 'playlistVideoRenderer')) if (v.videoId && v.lengthSeconds) vids.push({ id: v.videoId, title: text(v.title), secs: Number(v.lengthSeconds) || 0 });
+    const vids = playlistVideos(d);
     if (d) { pl.videos = vids; pl.title = d?.metadata?.playlistMetadataRenderer?.title || pl.title; }
     console.log(`  playlist ${pl.title}: ${pl.videos?.length || 0} videos`);
   } catch (e) {

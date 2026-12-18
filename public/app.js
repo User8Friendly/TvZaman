@@ -271,7 +271,11 @@ function playRetro(ch, token) {
         clearTimeout(s.watchdog);
         failures = 0;
         $('ytRetro').hidden = false;
-        if (!started) { started = true; resolve(); } else { staticOff(); showOSD(); }
+        // keep the snow up a moment longer while YouTube's start-of-video title card shows
+        setTimeout(() => {
+          if (session !== s) return;
+          if (!started) { started = true; resolve(); } else { staticOff(); showOSD(); }
+        }, 1200);
       } else if (st === YT.PlayerState.ENDED) {
         next(false);
       }

@@ -57,15 +57,51 @@ for (const id of [...new Set(ids)]) {
 fs.writeFileSync(file, JSON.stringify(list, null, 1) + '\n');
 
 // ---------- playlists ----------
+// Videos on a playlist page. YouTube has used two layouts: playlistVideoRenderer and, newer, lockupViewModel.
+function playlistVideos(data) {
+  const out = [];
+  const seen = new Set();
+  const firstOf = (o, test) => {
+    if (!o || typeof o !== 'object') return undefined;
+    const hit = test(o);
+    if (hit !== undefined) return hit;
+    for (const v of Object.values(o)) { const r = firstOf(v, test); if (r !== undefined) return r; }
+    return undefined;
+  };
+  const walk = o => {
+    if (!o || typeof o !== 'object') return;
+    if (o.playlistVideoRenderer) {
+      const v = o.playlistVideoRenderer;
+      if (v.videoId && v.lengthSeconds && !seen.has(v.videoId)) {
+        seen.add(v.videoId);
+        out.push({ id: v.videoId, title: (v.title?.runs || []).map(x => x.text).join('') || v.title?.simpleText || '', secs: Number(v.lengthSeconds) || 0 });
+      }
+      return;
+    }
+    if (o.lockupViewModel) {
+      const l = o.lockupViewModel;
+      const id = l.contentId || firstOf(l, x => x.watchEndpoint?.videoId);
+      const title = l.metadata?.lockupMetadataViewModel?.title?.content || '';
+      const len = firstOf(l.contentImage, x => (typeof x.text === 'string' && /^\d+(:\d\d){1,2}$/.test(x.text) ? x.text : undefined));
+      if (id && len && !seen.has(id)) { // no length: live, upcoming or a deleted video
+        seen.add(id);
+        out.push({ id, title, secs: len.split(':').map(Number).reduce((a, b) => a * 60 + b, 0) });
+      }
+      return;
+    }
+    for (const v of Object.values(o)) walk(v);
+  };
+  walk(data);
+  return out;
+}
+
 async function playlist(id) {
   const r = await fetch(`https://www.youtube.com/playlist?list=${id}`, { headers: { 'Accept-Language': 'ar,en', Cookie: 'CONSENT=YES+cb; SOCS=CAI' } }).catch(() => null);
   if (!r?.ok) return null;
   const html = await r.text();
   const m = /var ytInitialData\s*=\s*(\{.+?\});\s*<\/script>/s.exec(html);
   let data; try { data = JSON.parse(m[1]); } catch { return null; }
-  const out = [];
-  const walk = o => { if (!o || typeof o !== 'object') return; if (o.playlistVideoRenderer) { const v = o.playlistVideoRenderer; if (v.videoId && v.lengthSeconds) out.push({ id: v.videoId, title: (v.title?.runs || []).map(x => x.text).join(''), secs: Number(v.lengthSeconds) || 0 }); } for (const x of Object.values(o)) walk(x); };
-  walk(data);
+  const out = playlistVideos(data);
   const title = data?.metadata?.playlistMetadataRenderer?.title || id;
   return { title, videos: out };
 }
