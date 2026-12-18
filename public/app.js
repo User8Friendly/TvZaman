@@ -111,8 +111,61 @@ let nosignalTimer;
 
 function stopPlayback() {
   if (hls) { hls.destroy(); hls = null; }
+  if (yt) { try { yt.destroy(); } catch {} yt = null; }
+  $('yt').hidden = true;
   video.removeAttribute('src');
   video.load();
+}
+
+// ---------- YouTube live streams ----------
+let yt = null;
+let ytReady = null;
+function loadYouTubeAPI() {
+  if (!ytReady) {
+    ytReady = new Promise((resolve, reject) => {
+      window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.onerror = () => { ytReady = null; reject(new Error('YouTube blocked')); };
+      document.head.append(tag);
+    });
+  }
+  return ytReady;
+}
+
+// Plays a broadcaster's YouTube live stream: the video id found by the daily build, or
+// failing that, whatever the channel is streaming live right now.
+function playYouTube(stream, token, useChannel) {
+  return loadYouTubeAPI().then(YT => new Promise((resolve, reject) => {
+    if (token !== tuneToken) return reject(new Error('stale'));
+    const host = $('yt');
+    host.hidden = false;
+    host.replaceChildren(Object.assign(document.createElement('div'), { id: 'ytPlayer' }));
+    let started = false;
+    const timeout = setTimeout(() => reject(new Error('timeout')), 10000);
+    const playerVars = { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, modestbranding: 1 };
+    if (useChannel) playerVars.channel = stream.channelId;
+    yt = new YT.Player('ytPlayer', {
+      width: '100%', height: '100%',
+      videoId: useChannel ? 'live_stream' : stream.videoId,
+      playerVars,
+      events: {
+        onReady: e => {
+          e.target.setVolume(Math.round(state.volume * 100));
+          if (state.muted) e.target.mute();
+          e.target.playVideo();
+          // autoplay with sound refused: start muted so the picture still comes up
+          setTimeout(() => { if (!started && token === tuneToken && yt === e.target) { e.target.mute(); e.target.playVideo(); } }, 2500);
+        },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING && !started && token === tuneToken) {
+            started = true; clearTimeout(timeout); resolve();
+          }
+        },
+        onError: e => { clearTimeout(timeout); reject(new Error(`YouTube error ${e.data}`)); },
+      },
+    });
+  }));
 }
 
 // Resolves when the stream starts playing, rejects if it fails or stalls.
@@ -164,9 +217,14 @@ async function tune() {
   const minStatic = new Promise(r => setTimeout(r, 450)); // a moment of snow, for the feel
   for (const s of streams) {
     try {
-      await playStream(s.url, token);
+      if (s.type === 'youtube') {
+        try { await playYouTube(s, token, false); }
+        catch (e) { if (token !== tuneToken || !s.channelId) throw e; stopPlayback(); await playYouTube(s, token, true); }
+      } else {
+        await playStream(s.url, token);
+      }
       if (token !== tuneToken) return;
-      state.bad.delete(s.url);
+      if (s.url) state.bad.delete(s.url);
       await minStatic;
       if (token !== tuneToken) return;
       staticOff();
@@ -175,8 +233,8 @@ async function tune() {
       return;
     } catch (e) {
       if (token !== tuneToken) return;
-      console.warn(`[TvZaman] ${ch.name}: ${s.url} failed (${e.message})`);
-      state.bad.add(s.url);
+      console.warn(`[TvZaman] ${ch.name}: ${s.url || 'YouTube ' + s.videoId} failed (${e.message})`);
+      if (s.url) state.bad.add(s.url);
       stopPlayback();
     }
   }
@@ -259,12 +317,14 @@ function setEra(era) {
 function setVolume(v) {
   state.volume = v;
   video.volume = v;
+  yt?.setVolume?.(Math.round(v * 100));
   persist();
 }
 
 function toggleMute() {
   state.muted = !state.muted;
   video.muted = state.muted;
+  if (yt?.mute) state.muted ? yt.mute() : yt.unMute();
   if (state.muted) noise.stop();
 }
 
@@ -282,7 +342,7 @@ function renderGuide() {
   ol.replaceChildren(...c.channels.map((ch, i) => {
     const li = document.createElement('li');
     if (i === state.channel) li.className = 'current';
-    if (ch.streams.every(s => state.bad.has(s.url))) li.classList.add('bad');
+    if (ch.streams.every(s => s.url && state.bad.has(s.url))) li.classList.add('bad');
     const b = document.createElement('button');
     const num = document.createElement('span');
     num.className = 'num'; num.textContent = toArabicDigits(i + 1);
@@ -298,7 +358,7 @@ function renderGuide() {
     names.className = 'names';
     const name = document.createElement('b'); name.textContent = ch.name;
     const sub = document.createElement('small');
-    sub.textContent = [ch.nameAr, ...ch.categories].filter(Boolean).join(' · ');
+    sub.textContent = [ch.streams[0]?.type === 'youtube' && '▶ YouTube', ch.nameAr, ...ch.categories].filter(Boolean).join(' · ');
     names.append(name, sub);
     b.append(num, logo, names);
     b.onclick = () => { if (!state.on) powerOn(); setChannel(i); };

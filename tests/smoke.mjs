@@ -20,9 +20,6 @@ await page.click('#powerBig');
 let ok = 0, total = 0;
 for (let c = 0; c < countries.length; c++) {
   for (let n = 1; n <= perCountry; n++) {
-    const code = await page.evaluate(i => document.getElementById('countrySelect').selectedIndex !== i && (document.getElementById('countrySelect').value = String(i)), c);
-    const hashCode = await page.evaluate(() => location.hash);
-    await page.evaluate(([c, n]) => { location.hash = ''; }, [c, n]);
     // tune by setting the select and stepping the channel
     await page.selectOption('#countrySelect', String(c));
     for (let k = 1; k < n; k++) await page.click('#chUp');
@@ -31,11 +28,12 @@ for (let c = 0; c < countries.length; c++) {
       const v = document.getElementById('video');
       const ns = !document.getElementById('nosignal').hidden;
       if (v.currentTime > 0.5 && !v.paused) return 'PLAY';
+      if (!document.getElementById('yt').hidden && !document.getElementById('screen').classList.contains('tuning')) return 'PLAY (YouTube)';
       if (ns) return 'NOSIGNAL';
       return false;
     }, null, { timeout: 60000, polling: 250 }).then(h => h.jsonValue()).catch(() => 'STUCK');
     const name = await page.evaluate(() => document.getElementById('osdName').textContent);
-    total++; if (res === 'PLAY') ok++;
+    total++; if (res.startsWith('PLAY')) ok++;
     console.log(`${countries[c]} #${n} ${name}: ${res} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   }
 }

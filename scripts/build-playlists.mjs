@@ -228,13 +228,41 @@ async function main() {
     c.streams = c.streams.slice(0, 4);
   }
 
+  // Broadcasters' own YouTube live streams (from scripts/youtube-live.mjs) go first: they play
+  // in every browser. They join the matching channel, or become a channel of their own.
+  const ytFile = args.youtube || 'public/data/youtube.json';
+  if (fs.existsSync(ytFile)) {
+    const yt = JSON.parse(fs.readFileSync(ytFile, 'utf8')).channels || [];
+    const norm = x => x.toLowerCase().replace(/^@/, '').replace(/\b(tv|channel|official|news|hd)\b/g, '').replace(/[^a-z0-9\u0600-\u06ff]/g, '');
+    let joined = 0;
+    for (const y of yt) {
+      const stream = { type: 'youtube', videoId: y.videoId, channelId: y.channelId, notes: [] };
+      const keys = [norm(y.handle), norm(y.title || ''), norm(y.name || '')].filter(k => k.length >= 3);
+      const match = list.find(c => c.country === y.country && keys.some(k => { const n = norm(c.name); return n.length >= 3 && (n === k || (k.length >= 5 && (n.includes(k) || k.includes(n)))); }));
+      if (match) { match.streams.unshift(stream); joined++; }
+      else {
+        list.push({
+          id: `yt-${y.channelId}`,
+          name: y.name || y.title || y.handle.slice(1),
+          nameAr: y.nameAr || '',
+          country: y.country,
+          categories: [],
+          logo: '',
+          website: `https://www.youtube.com/channel/${y.channelId}`,
+          streams: [stream],
+        });
+      }
+    }
+    console.log(`YouTube: ${yt.length} live channels, ${joined} joined existing channels`);
+  }
+
   const order = [...Object.keys(COUNTRIES), INTL.code];
   const countries = order
     .map(code => {
       const meta = code === INTL.code ? INTL : COUNTRIES[code];
       const chans = list
         .filter(c => c.country === code)
-        .sort((a, b) => (a.streams[0].notes.length - b.streams[0].notes.length) || a.name.localeCompare(b.name));
+        .sort((a, b) => ((b.streams[0].type === 'youtube') - (a.streams[0].type === 'youtube')) || (a.streams[0].notes.length - b.streams[0].notes.length) || a.name.localeCompare(b.name));
       return { code, ar: meta.ar, en: meta.en, channels: chans.map(({ country, ...c }) => c) };
     })
     .filter(c => c.channels.length);
