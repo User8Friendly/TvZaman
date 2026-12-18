@@ -349,6 +349,27 @@ for (const decade of Object.keys(DECADES)) {
     return { code, ar: c.ar, channels };
   }).filter(Boolean);
 }
+// hand-picked clips (data/manual.json, added through the "Add clips" form) always play first
+const manual = readJSON('data/manual.json', []);
+for (const m of manual) {
+  if (blockedVideos.has(m.id)) continue;
+  const list = data.decades[m.decade] ||= [];
+  let c = list.find(x => x.code === m.country);
+  if (!c) {
+    c = { code: m.country, ar: COUNTRIES[m.country]?.ar || m.country, channels: [] };
+    list.push(c);
+    list.sort((a, b) => Object.keys(COUNTRIES).indexOf(a.code) - Object.keys(COUNTRIES).indexOf(b.code));
+  }
+  let ch = c.channels.find(x => x.id === m.channel);
+  if (!ch) {
+    const meta = [...CATEGORIES, CARTOONS].find(x => x.id === m.channel);
+    ch = { id: m.channel, ar: meta?.ar || m.channel, videos: [] };
+    c.channels.push(ch);
+    c.channels.sort((a, b) => [...CATEGORIES, CARTOONS].findIndex(x => x.id === a.id) - [...CATEGORIES, CARTOONS].findIndex(x => x.id === b.id));
+  }
+  ch.videos = [{ id: m.id, title: m.title, secs: m.secs || 0, channel: m.uploader || '', pick: true }, ...ch.videos.filter(v => v.id !== m.id)];
+}
+
 data.generated = new Date().toISOString();
 fs.writeFileSync(STATE, JSON.stringify(data));
 fs.writeFileSync(OUT, JSON.stringify({ generated: data.generated, decades: data.decades }));

@@ -1,0 +1,54 @@
+name: Add clips
+
+# Runs when the repository owner opens an "Add clips" issue: adds the links to data/manual.json,
+# rebuilds the Zaman lineup, answers on the issue and closes it. The site redeploys after this.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: retro
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'add-clips') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Add the clips
+        id: add
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          node scripts/add-clips.mjs > summary.txt
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat summary.txt
+      - name: Rebuild the lineup and commit
+        if: steps.add.outputs.status == '0'
+        run: |
+          node scripts/retro-search.mjs --batch 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/manual.json public/data/retro.json data/retro-state.json
+          git diff --cached --quiet || (git commit -m "Add clips from #${{ github.event.issue.number }}" && git pull --rebase && git push)
+      - name: Reply and close
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.add.outputs.status }}" = "0" ]; then
+            printf '%s\n\nThe site updates in about 2 minutes.' "$(cat summary.txt)" > reply.txt
+          else
+            printf '%s' "$(cat summary.txt)" > reply.txt
+          fi
+          gh issue comment ${{ github.event.issue.number }} --body-file reply.txt
+          gh issue close ${{ github.event.issue.number }}

@@ -1,0 +1,61 @@
+name: أضف مقاطع · Add clips
+description: Add YouTube links to a channel in Zaman mode
+title: "Add clips"
+labels: [add-clips]
+body:
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: One or more YouTube links, one per line
+      placeholder: https://youtu.be/...
+    validations:
+      required: true
+  - type: dropdown
+    id: country
+    attributes:
+      label: Country
+      options:
+        - MA المغرب
+        - DZ الجزائر
+        - TN تونس
+        - LY ليبيا
+        - EG مصر
+        - SD السودان
+        - MR موريتانيا
+        - SA السعودية
+        - AE الإمارات
+        - QA قطر
+        - KW الكويت
+        - BH البحرين
+        - OM عُمان
+        - YE اليمن
+        - IQ العراق
+        - SY سوريا
+        - LB لبنان
+        - JO الأردن
+        - PS فلسطين
+    validations:
+      required: true
+  - type: dropdown
+    id: decade
+    attributes:
+      label: Decade
+      options:
+        - "70"
+        - "80"
+        - "90"
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Channel
+      options:
+        - ads إعلانات زمان
+        - series مسلسلات
+        - songs أغاني زمان
+        - tv من أرشيف التلفزيون
+        - cartoons رسوم متحركة
+    validations:
+      required: true
