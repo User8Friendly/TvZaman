@@ -7,7 +7,7 @@ body:
     id: links
     attributes:
       label: Links
-      description: One or more YouTube links, one per line
+      description: "One or more YouTube video links, one per line. Or a YouTube playlist link: it stays connected, and anything you later Save to that playlist on YouTube shows up on the TV."
       placeholder: https://youtu.be/...
     validations:
       required: true

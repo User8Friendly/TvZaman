@@ -38,7 +38,7 @@ jobs:
           node scripts/retro-search.mjs --batch 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/manual.json public/data/retro.json data/retro-state.json
+          git add data/manual.json data/playlists.json public/data/retro.json data/retro-state.json
           git diff --cached --quiet || (git commit -m "Add clips from #${{ github.event.issue.number }}" && git pull --rebase && git push)
       - name: Reply and close
         if: always()

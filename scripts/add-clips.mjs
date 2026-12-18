@@ -2,6 +2,9 @@
 // Adds hand-picked YouTube clips to data/manual.json from the body of an "Add clips" issue
 // (see .github/ISSUE_TEMPLATE/add-clips.yml). Hand-picked clips always play first on their channel.
 //
+// A YouTube playlist link connects that playlist to the channel instead (data/playlists.json):
+// everything saved to it on YouTube is picked up by the hourly refresh.
+//
 // Usage: ISSUE_BODY="..." node scripts/add-clips.mjs   -> prints a short summary for the issue comment
 
 import fs from 'node:fs';
@@ -14,13 +17,16 @@ const field = name => {
 const country = field('Country').split(/\s+/)[0];
 const decade = field('Decade').replace(/\D/g, '');
 const channel = field('Channel').split(/\s+/)[0];
-const ids = [...field('Links').matchAll(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/g)].map(m => m[1]);
+const links = field('Links').split(/\s+/).filter(Boolean);
+const playlistIds = [...new Set(links.map(l => /[?&]list=([\w-]{10,})/.exec(l)?.[1]).filter(Boolean))];
+// a link inside a playlist (watch?v=..&list=..) counts as the playlist
+const ids = links.filter(l => !/[?&]list=/.test(l)).map(l => /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/.exec(l)?.[1]).filter(Boolean);
 
 const fail = msg => { console.log(`❌ ${msg}`); process.exit(1); };
 if (!/^[A-Z]{2}$/.test(country)) fail('Pick a country.');
 if (!['70', '80', '90'].includes(decade)) fail('Pick a decade.');
 if (!['ads', 'series', 'songs', 'tv', 'cartoons'].includes(channel)) fail('Pick a channel.');
-if (!ids.length) fail('No YouTube links found.');
+if (!ids.length && !playlistIds.length) fail('No YouTube links found.');
 
 async function info(id) {
   // oEmbed says whether the video exists and may be embedded, and gives its title
@@ -49,4 +55,29 @@ for (const id of [...new Set(ids)]) {
   lines.push(`• ${i.title}: ✅ added`);
 }
 fs.writeFileSync(file, JSON.stringify(list, null, 1) + '\n');
+
+// ---------- playlists ----------
+async function playlist(id) {
+  const r = await fetch(`https://www.youtube.com/playlist?list=${id}`, { headers: { 'Accept-Language': 'ar,en', Cookie: 'CONSENT=YES+cb; SOCS=CAI' } }).catch(() => null);
+  if (!r?.ok) return null;
+  const html = await r.text();
+  const m = /var ytInitialData\s*=\s*(\{.+?\});\s*<\/script>/s.exec(html);
+  let data; try { data = JSON.parse(m[1]); } catch { return null; }
+  const out = [];
+  const walk = o => { if (!o || typeof o !== 'object') return; if (o.playlistVideoRenderer) { const v = o.playlistVideoRenderer; if (v.videoId && v.lengthSeconds) out.push({ id: v.videoId, title: (v.title?.runs || []).map(x => x.text).join(''), secs: Number(v.lengthSeconds) || 0 }); } for (const x of Object.values(o)) walk(x); };
+  walk(data);
+  const title = data?.metadata?.playlistMetadataRenderer?.title || id;
+  return { title, videos: out };
+}
+const pfile = 'data/playlists.json';
+const pls = fs.existsSync(pfile) ? JSON.parse(fs.readFileSync(pfile, 'utf8')) : [];
+for (const id of playlistIds) {
+  const p = await playlist(id);
+  if (!p) { lines.push(`• playlist ${id}: ⚠️ couldn't read it. Make sure it is Public or Unlisted, not Private.`); continue; }
+  const existing = pls.find(x => x.id === id);
+  if (existing) Object.assign(existing, { country, decade, channel, title: p.title, videos: p.videos });
+  else pls.push({ id, title: p.title, country, decade, channel, videos: p.videos, added: new Date().toISOString().slice(0, 10) });
+  lines.push(`• playlist "${p.title}": ✅ connected, ${p.videos.length} videos. Anything you save to it on YouTube appears on the TV within about an hour.`);
+}
+fs.writeFileSync(pfile, JSON.stringify(pls, null, 1) + '\n');
 console.log(`${country} · ${decade}s · ${channel}\n${lines.join('\n')}`);

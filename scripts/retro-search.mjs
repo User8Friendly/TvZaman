@@ -237,6 +237,22 @@ function tasks() {
     (a.kind === 'seed' ? -1 : 0) - (b.kind === 'seed' ? -1 : 0) || (data.refreshed[a.key] || '').localeCompare(data.refreshed[b.key] || ''));
 }
 
+// ---------- connected YouTube playlists (data/playlists.json): re-read every run ----------
+const playlists = readJSON('data/playlists.json', []);
+for (const pl of playlists) {
+  try {
+    const d = await page(`https://www.youtube.com/playlist?list=${pl.id}`);
+    const vids = [];
+    for (const v of find(d, 'playlistVideoRenderer')) if (v.videoId && v.lengthSeconds) vids.push({ id: v.videoId, title: text(v.title), secs: Number(v.lengthSeconds) || 0 });
+    if (d) { pl.videos = vids; pl.title = d?.metadata?.playlistMetadataRenderer?.title || pl.title; }
+    console.log(`  playlist ${pl.title}: ${pl.videos?.length || 0} videos`);
+  } catch (e) {
+    if (e instanceof Throttled) { console.log(`YouTube pushed back on playlists (${e.message}).`); break; }
+    throw e;
+  }
+}
+if (playlists.length) fs.writeFileSync('data/playlists.json', JSON.stringify(playlists, null, 1) + '\n');
+
 // ---------- run a batch ----------
 let done = 0;
 const todo = tasks();
@@ -349,8 +365,12 @@ for (const decade of Object.keys(DECADES)) {
     return { code, ar: c.ar, channels };
   }).filter(Boolean);
 }
-// hand-picked clips (data/manual.json, added through the "Add clips" form) always play first
-const manual = readJSON('data/manual.json', []);
+// hand-picked clips (data/manual.json, added through the "Add clips" form) and videos from connected
+// playlists always play first, newest additions first
+const fromPlaylists = playlists.flatMap(pl => (pl.videos || []).map(v => ({ ...v, uploader: '', country: pl.country, decade: pl.decade, channel: pl.channel })));
+const plUnknown = fromPlaylists.map(v => v.id).filter(id => !(id in known));
+if (plUnknown.length) { const ok = await embeddable(plUnknown); for (const id of plUnknown) known[id] = ok.has(id); }
+const manual = [...fromPlaylists.filter(v => known[v.id]).reverse(), ...readJSON('data/manual.json', [])];
 for (const m of manual) {
   if (blockedVideos.has(m.id)) continue;
   const list = data.decades[m.decade] ||= [];
