@@ -12,7 +12,7 @@ const state = {
   live: null,   // data/channels.json
   retro: null,  // data/retro.json, normalised to { 70: [countries], 80: [...], 90: [...] }
   mode: saved.mode === 'live' ? 'live' : 'retro',
-  badVideos: new Set(saved.badVideos || []),
+  badVideos: new Set(saved.v === 2 ? saved.badVideos || [] : []),
   country: 0,
   channel: 0,
   on: false,
@@ -33,6 +33,7 @@ function lineup() {
 function persist() {
   const c = lineup()?.[state.country];
   localStorage.setItem(STORE, JSON.stringify({
+    v: 2,
     mode: state.mode,
     badVideos: [...state.badVideos].slice(-500),
     era: state.era,
@@ -155,7 +156,7 @@ function playYouTube(stream, token, useChannel) {
     host.replaceChildren(Object.assign(document.createElement('div'), { id: 'ytPlayer' }));
     let started = false;
     const timeout = setTimeout(() => reject(new Error('timeout')), 10000);
-    const playerVars = { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, modestbranding: 1 };
+    const playerVars = { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, modestbranding: 1, origin: location.origin };
     if (useChannel) playerVars.channel = stream.channelId;
     yt = new YT.Player('ytPlayer', {
       width: '100%', height: '100%',
@@ -212,10 +213,12 @@ function playRetro(ch, token) {
       clearTimeout(watchdog);
       watchdog = setTimeout(() => token === tuneToken && next(true), 9000); // stuck loading: skip
     };
-    const next = failed => {
+    const next = (failed, code) => {
       if (token !== tuneToken) return;
       if (failed) {
-        state.badVideos.add(videos[i].id);
+        console.warn(`[TvZaman] skipping ${videos[i].id}${code ? ` (YouTube error ${code})` : ' (stuck)'}`);
+        // only remember videos that are gone or not embeddable, not passing network trouble
+        if ([100, 101, 150].includes(code)) state.badVideos.add(videos[i].id);
         if (++failures >= 6) { clearTimeout(watchdog); if (!started) reject(new Error('videos unavailable')); else { $('nosignal').hidden = false; } return; }
       }
       i = (i + 1) % videos.length;
@@ -230,7 +233,7 @@ function playRetro(ch, token) {
     yt = new YT.Player('ytPlayer', {
       width: '100%', height: '100%',
       videoId: videos[i].id,
-      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, modestbranding: 1, start: offset },
+      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, modestbranding: 1, start: offset, origin: location.origin },
       events: {
         onReady: e => {
           e.target.setVolume(Math.round(state.volume * 100));
@@ -250,7 +253,7 @@ function playRetro(ch, token) {
             next(false);
           }
         },
-        onError: () => next(true), // removed, private or not embeddable: move on
+        onError: e => next(true, e.data), // removed, private or not embeddable: move on
       },
     });
   }));
