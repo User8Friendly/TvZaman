@@ -66,6 +66,14 @@ const CATEGORIES = [
   { id: 'tv', ar: 'من أرشيف التلفزيون', re: null,
     queries: (c, d) => [`${c.tv} زمان ${d.words[0]}`, `${c.tv} ${d.mid}`] },
 ];
+// Arabic names for categories used in playlist names; any other category shows under its own name.
+const CATEGORY_NAMES = {
+  tv: 'من أرشيف التلفزيون', ads: 'إعلانات زمان', series: 'مسلسلات', songs: 'أغاني زمان', cartoons: 'رسوم متحركة',
+  sports: 'رياضة', movies: 'أفلام', theater: 'مسرح', theatre: 'مسرح', news: 'أخبار', kids: 'برامج الأطفال',
+  comedy: 'كوميديا', documentary: 'وثائقي', religious: 'برامج دينية', music: 'موسيقى', quiz: 'مسابقات',
+};
+const CATEGORY_ORDER = ['tv', 'news', 'ads', 'series', 'movies', 'theater', 'theatre', 'songs', 'music', 'sports', 'kids', 'cartoons'];
+
 const CARTOONS = { id: 'cartoons', ar: 'رسوم متحركة', re: /كرتون|كارتون|رسوم متحركة|انمي|أنمي|cartoon|anime/i,
   queries: d => [`كرتون زمان ${d.words[0]} مدبلج`, `شارة كرتون ${d.mid}`] };
 
@@ -269,8 +277,41 @@ function tasks() {
     (a.kind === 'seed' ? -1 : 0) - (b.kind === 'seed' ? -1 : 0) || (data.refreshed[a.key] || '').localeCompare(data.refreshed[b.key] || ''));
 }
 
-// ---------- connected YouTube playlists (data/playlists.json): re-read every run ----------
-const playlists = readJSON('data/playlists.json', []);
+// ---------- your YouTube playlists: re-read every run ----------
+// Playlists on the channel in data/youtube-source.json named "TvZaman | MA | 80s | ads" are found
+// automatically; data/playlists.json holds any connected by hand through the Add clips form.
+const NAME = /^\s*TvZaman\s*[|｜]\s*([A-Za-z]{2})\s*[|｜]\s*(?:19)?(70|80|90)'?s?\s*[|｜]\s*(.+?)\s*$/i;
+const source = readJSON('data/youtube-source.json', {});
+const discovered = [];
+if (source.channel) {
+  try {
+    const base = source.channel.startsWith('UC') ? `channel/${source.channel}` : source.channel.replace(/^https?:\/\/(www\.)?youtube\.com\//, '');
+    const d = await page(`https://www.youtube.com/${base.startsWith('@') || base.startsWith('channel/') ? base : '@' + base}/playlists`);
+    const lists = new Map();
+    const walk = o => {
+      if (!o || typeof o !== 'object') return;
+      const l = o.lockupViewModel;
+      if (l && /PLAYLIST/.test(l.contentType || '') && l.contentId) lists.set(l.contentId, l.metadata?.lockupMetadataViewModel?.title?.content || '');
+      const g = o.gridPlaylistRenderer || o.playlistRenderer;
+      if (g?.playlistId) lists.set(g.playlistId, text(g.title));
+      for (const v of Object.values(o)) walk(v);
+    };
+    walk(d);
+    for (const [id, title] of lists) {
+      const m = NAME.exec(title);
+      if (!m) continue;
+      const category = m[3].toLowerCase().trim().replace(/\s+/g, '-');
+      discovered.push({ id, title, country: m[1].toUpperCase(), decade: m[2], channel: category, auto: true });
+    }
+    console.log(`Your channel ${source.channel}: ${lists.size} playlists, ${discovered.length} named for TvZaman`);
+  } catch (e) {
+    if (!(e instanceof Throttled)) throw e;
+    console.log(`YouTube pushed back on your channel's playlists (${e.message}).`);
+  }
+}
+const manualPlaylists = readJSON('data/playlists.json', []);
+const playlists = [...discovered, ...manualPlaylists.filter(p => !discovered.some(d => d.id === p.id))];
+for (const p of playlists) p.videos ||= data.playlistVideos?.[p.id] || [];
 for (const pl of playlists) {
   try {
     const d = await page(`https://www.youtube.com/playlist?list=${pl.id}`);
@@ -282,7 +323,8 @@ for (const pl of playlists) {
     throw e;
   }
 }
-if (playlists.length) fs.writeFileSync('data/playlists.json', JSON.stringify(playlists, null, 1) + '\n');
+data.playlistVideos = Object.fromEntries(playlists.map(p => [p.id, p.videos]));
+if (manualPlaylists.length) fs.writeFileSync('data/playlists.json', JSON.stringify(manualPlaylists, null, 1) + '\n');
 
 // ---------- run a batch ----------
 let done = 0;
@@ -398,7 +440,7 @@ for (const decade of Object.keys(DECADES)) {
 }
 // hand-picked clips (data/manual.json, added through the "Add clips" form) and videos from connected
 // playlists always play first, newest additions first
-const fromPlaylists = playlists.flatMap(pl => (pl.videos || []).map(v => ({ ...v, uploader: '', country: pl.country, decade: pl.decade, channel: pl.channel })));
+const fromPlaylists = playlists.filter(pl => COUNTRIES[pl.country] && DECADES[pl.decade]).flatMap(pl => (pl.videos || []).map(v => ({ ...v, uploader: '', country: pl.country, decade: pl.decade, channel: pl.channel })));
 const plUnknown = fromPlaylists.map(v => v.id).filter(id => !(id in known));
 if (plUnknown.length) { const ok = await embeddable(plUnknown); for (const id of plUnknown) known[id] = ok.has(id); }
 const manual = [...fromPlaylists.filter(v => known[v.id]).reverse(), ...readJSON('data/manual.json', [])];
@@ -413,10 +455,10 @@ for (const m of manual) {
   }
   let ch = c.channels.find(x => x.id === m.channel);
   if (!ch) {
-    const meta = [...CATEGORIES, CARTOONS].find(x => x.id === m.channel);
-    ch = { id: m.channel, ar: meta?.ar || m.channel, videos: [] };
+    ch = { id: m.channel, ar: CATEGORY_NAMES[m.channel] || m.channel.replace(/-/g, ' '), videos: [] };
     c.channels.push(ch);
-    c.channels.sort((a, b) => [...CATEGORIES, CARTOONS].findIndex(x => x.id === a.id) - [...CATEGORIES, CARTOONS].findIndex(x => x.id === b.id));
+    const rank = id => { const i = CATEGORY_ORDER.indexOf(id); return i < 0 ? 50 : i; };
+    c.channels.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
   }
   ch.videos = [{ id: m.id, title: m.title, secs: m.secs || 0, channel: m.uploader || '', pick: true }, ...ch.videos.filter(v => v.id !== m.id)];
 }

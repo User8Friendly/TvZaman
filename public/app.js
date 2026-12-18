@@ -553,7 +553,7 @@ $('volume').oninput = e => setVolume(Number(e.target.value));
 $('guideBtn').onclick = () => toggleGuide();
 
 // ＋ opens the "Add clips" form on GitHub, already filled in for what is on screen
-const CHANNEL_LABELS = { ads: 'ads إعلانات زمان', series: 'series مسلسلات', songs: 'songs أغاني زمان', tv: 'tv من أرشيف التلفزيون', cartoons: 'cartoons رسوم متحركة' };
+const CHANNEL_LABELS = { ads: 'ads إعلانات زمان', series: 'series مسلسلات', songs: 'songs أغاني زمان', tv: 'tv من أرشيف التلفزيون', cartoons: 'cartoons رسوم متحركة', news: 'news أخبار', sports: 'sports رياضة', movies: 'movies أفلام', theater: 'theater مسرح' };
 $('addBtn').onclick = () => {
   const q = new URLSearchParams({ template: 'add-clips.yml' });
   const c = state.mode === 'retro' ? lineup()?.[state.country] : null;

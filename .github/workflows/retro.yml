@@ -6,6 +6,10 @@ on:
   schedule:
     - cron: '20 * * * *' # every hour until the list is full, then each part is only refreshed weekly
   workflow_dispatch:
+    inputs:
+      batch:
+        description: Searches to run (0 = only sync your playlists)
+        default: '40'
 
 permissions:
   contents: write
@@ -23,7 +27,7 @@ jobs:
         with:
           node-version: 22
       - name: Search YouTube for old Arabic TV
-        run: node scripts/retro-search.mjs --batch 40
+        run: node scripts/retro-search.mjs --batch ${{ inputs.batch || '40' }}
       - name: Commit the list
         run: |
           git config user.name "github-actions[bot]"

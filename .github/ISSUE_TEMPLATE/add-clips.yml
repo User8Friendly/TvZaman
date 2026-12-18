@@ -57,5 +57,9 @@ body:
         - songs أغاني زمان
         - tv من أرشيف التلفزيون
         - cartoons رسوم متحركة
+        - news أخبار
+        - sports رياضة
+        - movies أفلام
+        - theater مسرح
     validations:
       required: true

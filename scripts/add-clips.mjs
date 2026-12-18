@@ -25,7 +25,7 @@ const ids = links.filter(l => !/[?&]list=/.test(l)).map(l => /(?:youtu\.be\/|[?&
 const fail = msg => { console.log(`❌ ${msg}`); process.exit(1); };
 if (!/^[A-Z]{2}$/.test(country)) fail('Pick a country.');
 if (!['70', '80', '90'].includes(decade)) fail('Pick a decade.');
-if (!['ads', 'series', 'songs', 'tv', 'cartoons'].includes(channel)) fail('Pick a channel.');
+if (!/^[a-z-]{2,30}$/.test(channel)) fail('Pick a channel.');
 if (!ids.length && !playlistIds.length) fail('No YouTube links found.');
 
 async function info(id) {
