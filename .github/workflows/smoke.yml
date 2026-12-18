@@ -6,6 +6,9 @@ on:
       per_country:
         description: Channels to try per country
         default: '2'
+      route:
+        description: "70, 80, 90 (Zaman mode) or live"
+        default: '70'
 
 jobs:
   smoke:
@@ -16,4 +19,4 @@ jobs:
         with:
           node-version: 22
       - run: npm i --no-save playwright
-      - run: node tests/smoke.mjs https://user8friendly.github.io/TvZaman/ ${{ inputs.per_country }}
+      - run: node tests/smoke.mjs https://user8friendly.github.io/TvZaman/ ${{ inputs.per_country }} ${{ inputs.route }}

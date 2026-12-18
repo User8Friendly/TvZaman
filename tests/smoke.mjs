@@ -2,7 +2,9 @@
 // and reports which ones actually play. Run in CI: node tests/smoke.mjs <site-url>
 import { chromium } from 'playwright';
 
-const site = process.argv[2] || 'https://user8friendly.github.io/TvZaman/';
+const base = process.argv[2] || 'https://user8friendly.github.io/TvZaman/';
+const route = process.argv[4] || '70';        // '70', '80', '90' for Zaman mode, or 'live'
+const site = `${base}#${route}/`;
 const perCountry = Number(process.argv[3] || 3);
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage();
@@ -12,6 +14,7 @@ page.on('pageerror', e => log.push(`PAGEERROR ${e.message}`));
 page.on('requestfailed', r => log.push(`REQFAIL ${r.failure()?.errorText} ${r.url().slice(0, 120)}`));
 
 await page.goto(site);
+await page.reload();
 await page.waitForFunction(() => document.getElementById('countrySelect').options.length > 0);
 const countries = await page.evaluate(() => [...document.getElementById('countrySelect').options].map(o => o.textContent));
 console.log('Countries:', countries.length, 'Hls supported:', await page.evaluate(() => !!(window.Hls && Hls.isSupported())));
