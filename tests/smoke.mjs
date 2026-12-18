@@ -31,7 +31,7 @@ for (let c = 0; c < countries.length; c++) {
       const v = document.getElementById('video');
       const ns = !document.getElementById('nosignal').hidden;
       if (v.currentTime > 0.5 && !v.paused) return 'PLAY';
-      if (!document.getElementById('yt').hidden && !document.getElementById('screen').classList.contains('tuning')) return 'PLAY (YouTube)';
+      if ((!document.getElementById('yt').hidden || getComputedStyle(document.getElementById('ytRetro')).visibility === 'visible' && !document.getElementById('ytRetro').hidden) && !document.getElementById('screen').classList.contains('tuning')) return 'PLAY (YouTube)';
       if (ns) return 'NOSIGNAL';
       return false;
     }, null, { timeout: 60000, polling: 250 }).then(h => h.jsonValue()).catch(() => 'STUCK');

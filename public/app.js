@@ -127,6 +127,7 @@ function stopPlayback() {
   if (hls) { hls.destroy(); hls = null; }
   if (yt) { try { yt.destroy(); } catch {} yt = null; }
   $('yt').hidden = true;
+  stopRetro();
   video.removeAttribute('src');
   video.load();
 }
@@ -196,66 +197,91 @@ function scheduleAt(videos, when = Date.now()) {
   return { i, offset: Math.max(0, t - 2) };
 }
 
+// One YouTube player is created at page load and reused for every channel switch:
+// loading a new video into a ready player is much faster than building a new player each time.
+let retroPlayer = null;
+let retroReady = null;
+let session = null; // the channel currently tuned in Zaman mode
+
+function ensureRetroPlayer() {
+  if (!retroReady) {
+    retroReady = loadYouTubeAPI().then(YT => new Promise(resolve => {
+      const host = $('ytRetro');
+      host.replaceChildren(Object.assign(document.createElement('div'), { id: 'ytRetroPlayer' }));
+      retroPlayer = new YT.Player('ytRetroPlayer', {
+        width: '100%', height: '100%',
+        playerVars: { autoplay: 0, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, modestbranding: 1, origin: location.origin },
+        events: {
+          onReady: () => resolve(retroPlayer),
+          onStateChange: e => session?.onState(e.data),
+          onError: e => session?.onError(e.data),
+        },
+      });
+    })).catch(e => { retroReady = null; throw e; });
+  }
+  return retroReady;
+}
+
+function stopRetro() {
+  if (session) { clearTimeout(session.watchdog); session = null; }
+  $('ytRetro').hidden = true;
+  try { retroPlayer?.stopVideo(); } catch {}
+}
+
 function playRetro(ch, token) {
   const videos = ch.videos.filter(v => !state.badVideos.has(v.id));
   if (!videos.length) return Promise.reject(new Error('no playable videos'));
   let { i, offset } = scheduleAt(videos);
-  let failures = 0;
 
-  return loadYouTubeAPI().then(YT => new Promise((resolve, reject) => {
+  return ensureRetroPlayer().then(player => new Promise((resolve, reject) => {
     if (token !== tuneToken) return reject(new Error('stale'));
-    const host = $('yt');
-    host.hidden = false;
-    host.replaceChildren(Object.assign(document.createElement('div'), { id: 'ytPlayer' }));
     let started = false;
-    let watchdog;
+    let failures = 0;
+    const s = session = { watchdog: 0 };
     const arm = () => {
-      clearTimeout(watchdog);
-      watchdog = setTimeout(() => token === tuneToken && next(true), 9000); // stuck loading: skip
+      clearTimeout(s.watchdog);
+      s.watchdog = setTimeout(() => session === s && next(true), 9000); // stuck loading: skip
+    };
+    const load = (startSeconds) => {
+      nowPlaying = videos[i];
+      player.setVolume(Math.round(state.volume * 100));
+      state.muted ? player.mute() : player.unMute();
+      player.loadVideoById({ videoId: videos[i].id, startSeconds });
+      arm();
     };
     const next = (failed, code) => {
-      if (token !== tuneToken) return;
+      if (session !== s) return;
       if (failed) {
         console.warn(`[TvZaman] skipping ${videos[i].id}${code ? ` (YouTube error ${code})` : ' (stuck)'}`);
         // only remember videos that are gone or not embeddable, not passing network trouble
         if ([100, 101, 150].includes(code)) state.badVideos.add(videos[i].id);
-        if (++failures >= 6) { clearTimeout(watchdog); if (!started) reject(new Error('videos unavailable')); else { $('nosignal').hidden = false; } return; }
+        if (++failures >= 6) {
+          clearTimeout(s.watchdog);
+          if (!started) reject(new Error('videos unavailable')); else $('nosignal').hidden = false;
+          return;
+        }
       }
       i = (i + 1) % videos.length;
-      offset = 0;
-      // a short burst of snow between programmes
-      staticOn();
-      nowPlaying = videos[i];
-      yt.loadVideoById({ videoId: videos[i].id, startSeconds: 0 });
-      arm();
+      staticOn(); // a short burst of snow between programmes
+      load(0);
     };
-    nowPlaying = videos[i];
-    yt = new YT.Player('ytPlayer', {
-      width: '100%', height: '100%',
-      videoId: videos[i].id,
-      playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3, rel: 0, playsinline: 1, modestbranding: 1, start: offset, origin: location.origin },
-      events: {
-        onReady: e => {
-          e.target.setVolume(Math.round(state.volume * 100));
-          if (state.muted) e.target.mute();
-          e.target.playVideo();
-          setTimeout(() => { if (!started && token === tuneToken && yt === e.target) { e.target.mute(); e.target.playVideo(); } }, 2500);
-          arm();
-        },
-        onStateChange: e => {
-          if (token !== tuneToken) return;
-          if (e.data === YT.PlayerState.PLAYING) {
-            clearTimeout(watchdog);
-            failures = 0;
-            if (!started) { started = true; resolve(); }
-            else { staticOff(); showOSD(); }
-          } else if (e.data === YT.PlayerState.ENDED) {
-            next(false);
-          }
-        },
-        onError: e => next(true, e.data), // removed, private or not embeddable: move on
-      },
-    });
+    s.onState = st => {
+      if (session !== s) return;
+      if (st === YT.PlayerState.PLAYING) {
+        clearTimeout(s.watchdog);
+        failures = 0;
+        $('ytRetro').hidden = false;
+        if (!started) { started = true; resolve(); } else { staticOff(); showOSD(); }
+      } else if (st === YT.PlayerState.ENDED) {
+        next(false);
+      }
+    };
+    s.onError = code => next(true, code);
+    load(offset);
+    // autoplay with sound refused: start muted so the picture still comes up
+    setTimeout(() => {
+      if (session === s && !started && player.getPlayerState?.() !== YT.PlayerState.PLAYING) { player.mute(); player.playVideo(); }
+    }, 2500);
   }));
 }
 
@@ -460,13 +486,14 @@ function setVolume(v) {
   state.volume = v;
   video.volume = v;
   yt?.setVolume?.(Math.round(v * 100));
+  retroPlayer?.setVolume?.(Math.round(v * 100));
   persist();
 }
 
 function toggleMute() {
   state.muted = !state.muted;
   video.muted = state.muted;
-  if (yt?.mute) state.muted ? yt.mute() : yt.unMute();
+  for (const p of [yt, retroPlayer]) if (p?.mute) state.muted ? p.mute() : p.unMute();
   if (state.muted) noise.stop();
 }
 
@@ -594,6 +621,8 @@ async function boot() {
   }
   fillCountries();
   renderGuide();
+  // get YouTube ready before the first channel is tuned
+  if (state.retro) ensureRetroPlayer().catch(() => {});
 
   const d = new Date((state.mode === 'live' ? live : retro || live).generated);
   $('updated').textContent = `آخر تحديث: ${d.toLocaleDateString('ar', { day: 'numeric', month: 'long', year: 'numeric' })}`;

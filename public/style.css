@@ -320,3 +320,5 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
 
 /* keep the hidden attribute working on elements that set their own display */
 [hidden] { display: none !important; }
+/* the reusable YouTube player stays laid out while hidden, so it can load in the background */
+#ytRetro[hidden] { display: block !important; visibility: hidden; }
