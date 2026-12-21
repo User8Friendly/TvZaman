@@ -1,0 +1,52 @@
+name: Flag clip
+
+# Runs when someone presses ⚑ on the TV, which opens a "Flag clip" issue: saves the flag to
+# data/reviews.json so the clip goes back to the top of the review panel, rebuilds the lineup,
+# answers on the issue and closes it. Anyone with a GitHub account can flag; a clip the repository
+# owner flags also stops airing until it is reviewed again. The site redeploys after this.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: retro
+  cancel-in-progress: false
+
+jobs:
+  flag:
+    if: startsWith(github.event.issue.title, 'Flag clip')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Save the flag
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          IS_OWNER: ${{ github.event.issue.user.login == github.repository_owner }}
+        run: |
+          set +e
+          node scripts/apply-flags.mjs > summary.txt
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat summary.txt
+      - name: Rebuild the lineup and commit
+        if: steps.apply.outputs.status == '0'
+        run: |
+          node scripts/retro-search.mjs --batch 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reviews.json public/data/review.json public/data/retro.json data/retro-state.json data/playlists.json
+          git diff --cached --quiet || (git commit -m "Flag a clip from #${{ github.event.issue.number }}" && git pull --rebase && git push)
+      - name: Reply and close
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --body-file summary.txt
+          gh issue close ${{ github.event.issue.number }}

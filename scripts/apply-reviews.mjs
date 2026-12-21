@@ -65,6 +65,7 @@ for (const line of body.split('\n').map(l => l.trim())) {
         ...(languages ? { languages } : {}), ...(at !== undefined ? { start: Number(at) } : {}), at: reviews.kept[id]?.at || today,
       };
       delete reviews.skipped[id];
+      if (reviews.flagged) delete reviews.flagged[id]; // reviewed again: the flag is settled
       keptN++;
     }
   } else if ((m = /^skip:\s*(.*)$/i.exec(line))) {
@@ -72,6 +73,7 @@ for (const line of body.split('\n').map(l => l.trim())) {
       if (!ID.test(id)) { bad++; continue; }
       reviews.skipped[id] = today;
       delete reviews.kept[id];
+      if (reviews.flagged) delete reviews.flagged[id];
       skippedN++;
     }
   }

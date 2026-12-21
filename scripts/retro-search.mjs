@@ -168,10 +168,12 @@ async function get(url) {
   } finally { clearTimeout(t); }
 }
 
+let clientVersion = '';
 async function page(url) {
   const r = await get(url);
   if (r.status !== 200) throw new Throttled(`HTTP ${r.status}`);
   await sleep(6000 + Math.random() * 3000);
+  clientVersion = /"INNERTUBE_CLIENT_VERSION":"([\d.]+)"/.exec(r.text)?.[1] || clientVersion;
   const m = /var ytInitialData\s*=\s*(\{.+?\});\s*<\/script>/s.exec(r.text);
   try { return m ? JSON.parse(m[1]) : null; } catch { return null; }
 }
@@ -280,10 +282,45 @@ function playlistVideos(data) {
   return out;
 }
 
-// A channel's uploads, newest first (first page, up to ~100 videos).
-async function uploads(channelId) {
+// The next part of a long list (a playlist past its first ~100 videos), as the YouTube page itself asks for it.
+const nextToken = data => {
+  for (const r of find(data, 'continuationItemRenderer')) for (const c of find(r, 'continuationCommand')) if (c.token) return c.token;
+  return '';
+};
+async function more(token) {
+  if (!token || !clientVersion) return null;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 20000);
+  try {
+    const res = await fetch('https://www.youtube.com/youtubei/v1/browse?prettyPrint=false', {
+      method: 'POST', signal: ctrl.signal,
+      headers: { ...HEADERS, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ context: { client: { clientName: 'WEB', clientVersion, hl: 'ar' } }, continuation: token }),
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(t);
+    await sleep(6000 + Math.random() * 3000);
+  }
+}
+
+// A channel's uploads, newest first: up to UPLOAD_PAGES pages of ~100 videos for channels of the focus
+// countries, so long archives are read past their newest videos (one slow request per page).
+const UPLOAD_PAGES = Number(arg('upload-pages', '6'));
+async function uploads(channelId, deep) {
   if (API_KEY) return apiUploads(channelId);
-  return playlistVideos(await page(`https://www.youtube.com/playlist?list=UU${channelId.slice(2)}`));
+  let data = await page(`https://www.youtube.com/playlist?list=UU${channelId.slice(2)}`);
+  const out = playlistVideos(data);
+  for (let i = 1; deep && i < UPLOAD_PAGES; i++) {
+    data = await more(nextToken(data));
+    const vids = data ? playlistVideos(data).filter(v => !out.some(o => o.id === v.id)) : [];
+    if (!vids.length) break;
+    out.push(...vids);
+  }
+  return out;
 }
 
 async function resolveHandle(handle) {
@@ -330,6 +367,10 @@ const reviews = readJSON(REVIEWS, {});
 const kept = reviews.kept || {};       // id -> { title, secs, uploader, countries, decades, channels, languages, start, at }
 const intros = reviews.intros || {};   // uploader -> seconds of channel intro to skip at the start of each clip
 const skipped = reviews.skipped || {}; // id -> date
+// id -> { count, reasons, owner, title, uploader, country, decade, channel, at }: clips flagged on the TV
+// go back to the top of the review queue; one the owner flagged stays off the air until reviewed again
+const flagged = reviews.flagged || {};
+const offAir = id => !!flagged[id]?.owner;
 
 const due = key => !data.refreshed[key] || Date.now() - Date.parse(data.refreshed[key]) > WEEK;
 
@@ -349,7 +390,7 @@ function tasks() {
   const t = [];
   for (const s of seeds) if (!s.channelId && s.handle) t.push({ key: `seed:${s.handle}`, kind: 'seed', seed: s });
   for (const term of terms) t.push({ key: `term:${term.q}`, kind: 'term', term });
-  for (const a of archiveChannels()) t.push({ key: `uploads:${a.channelId}`, kind: 'uploads', archive: a });
+  for (const a of archiveChannels()) t.push({ key: `${FOCUS.has(a.country) ? 'uploads-deep' : 'uploads'}:${a.channelId}`, kind: 'uploads', archive: a });
   for (const [decade, d] of Object.entries(DECADES)) {
     CARTOONS.queries(d).forEach((q, n) => t.push({ key: `cartoons:${decade}:${n}`, kind: 'search', q, country: null }));
     for (const [code, c] of Object.entries(COUNTRIES)) {
@@ -424,7 +465,7 @@ for (const t of todo.slice(0, BATCH)) {
       console.log(`  seed ${t.seed.handle} -> ${r.name || '?'} ${ok ? r.channelId : '(not accepted)'}`);
       if (ok) { t.seed.channelId = r.channelId; t.seed.name ||= r.name; }
     } else if (t.kind === 'uploads') {
-      const vids = await uploads(t.archive.channelId);
+      const vids = await uploads(t.archive.channelId, FOCUS.has(t.archive.country));
       data.archives[t.archive.channelId] = { ...t.archive, videos: vids };
       console.log(`  uploads ${t.archive.name}: ${vids.length} videos`);
     } else if (t.kind === 'term') {
@@ -462,7 +503,7 @@ const addRaw = (decade, country, cat, v, rank) => {
   const key = cat === 'cartoons' ? 'XX' : country;
   const m = (((pool[decade] ||= {})[key] ||= {})[cat] ||= new Map());
   const prev = m.get(v.id);
-  if (!prev || prev.rank < rank) m.set(v.id, { id: v.id, title: v.title, secs: v.secs, channel: v.channel || '', rank, via: v.via || prev?.via, hide: !!v.hide });
+  if (!prev || prev.rank < rank) m.set(v.id, { id: v.id, title: v.title, secs: v.secs, channel: v.channel || '', rank, via: v.via || prev?.via, hide: !!v.hide || offAir(v.id) });
 };
 // With research on a clip, it goes where the research says; "skip" (high confidence) keeps it off the air.
 const add = (decade, country, cat, v, rank) => {
@@ -536,9 +577,23 @@ if (unknown.length) {
 }
 data.embeddable = known;
 
-// the review queue: the best suggestions not yet kept or skipped, best first
+// the review queue: the best suggestions not yet kept or skipped, best first. Only the best 40 of each
+// channel air, but for the focus countries every clip found goes to the queue.
+const forQueue = {};
+for (const [d, byCountry] of Object.entries(pool)) {
+  for (const [c, byCat] of Object.entries(byCountry)) {
+    for (const [cat, m] of Object.entries(byCat)) {
+      ((forQueue[d] ||= {})[c] ||= {})[cat] = FOCUS.has(c) ? [...m.values()] : chosen[d][c][cat];
+    }
+  }
+}
+const deeper = [...new Set(Object.values(forQueue).flatMap(x => Object.values(x).flatMap(y => Object.values(y).flat())).map(v => v.id))].filter(id => !(id in known));
+if (deeper.length) {
+  const ok = await embeddable(deeper);
+  for (const id of deeper) known[id] = ok.has(id);
+}
 const queue = new Map();
-for (const [d, byCountry] of Object.entries(chosen)) {
+for (const [d, byCountry] of Object.entries(forQueue)) {
   for (const [c, byCat] of Object.entries(byCountry)) {
     for (const [cat, vids] of Object.entries(byCat)) {
       for (const v of vids) {
@@ -554,6 +609,22 @@ for (const [d, byCountry] of Object.entries(chosen)) {
       }
     }
   }
+}
+
+// flagged clips go first, kept ones included, with what you chose before
+for (const [id, f] of Object.entries(flagged)) {
+  if (skipped[id] && !kept[id]) continue;
+  const k = kept[id];
+  const q = queue.get(id) || {
+    id, title: k?.title || f.title || '', secs: k?.secs || 0, uploader: k?.uploader || f.uploader || '',
+    country: k?.countries?.[0] || f.country || 'MA', decade: k?.decades?.[0] || f.decade || '80', channel: k?.channels?.[0] || f.channel || 'tv',
+    lang: langOf(id, k?.title || f.title || ''),
+    ...(ai[id] ? { ai: { c: ai[id].c || [], d: ai[id].d || [], k: ai[id].k || [], conf: ai[id].conf || 'low', why: ai[id].why || '', skip: !!ai[id].skip } } : {}),
+  };
+  if (k) q.was = { countries: k.countries, decades: k.decades, channels: k.channels, languages: k.languages, start: k.start };
+  q.flag = { count: f.count || 1, reasons: f.reasons || [], owner: !!f.owner, at: f.at };
+  q.rank = 1000 + (f.owner ? 1 : 0);
+  queue.set(id, q);
 }
 
 data.decades = {};
@@ -594,12 +665,12 @@ for (const decade of Object.keys(DECADES)) {
   }
 }
 const manual = [
-  ...keptList.filter(k => known[k.id] && COUNTRIES[k.country]),
+  ...keptList.filter(k => known[k.id] && COUNTRIES[k.country] && !offAir(k.id)),
   ...fromPlaylists.filter(v => known[v.id]).reverse(),
   ...readJSON('data/manual.json', []),
 ];
 for (const m of manual) {
-  if (blockedVideos.has(m.id) || (skipped[m.id] && !m.review)) continue;
+  if (blockedVideos.has(m.id) || offAir(m.id) || (skipped[m.id] && !m.review)) continue;
   const list = data.decades[m.decade] ||= [];
   let c = list.find(x => x.code === m.country);
   if (!c) {
@@ -645,6 +716,7 @@ fs.writeFileSync(REVIEW, JSON.stringify({
   intros,
   categories: Object.fromEntries(categories),
   skipped: Object.keys(skipped).length,
+  flagged: Object.keys(flagged).length,
   waiting: queue.size,
   researched: [...queue.values()].filter(q => q.ai).length,
   queue: [...queue.values()].sort((a, b) => b.rank - a.rank),
