@@ -92,7 +92,8 @@ function stats() {
   $('stats').textContent = `${waiting} to review · ${keptN} kept · ${st.data.skipped + p.filter(x => !x.keep).length} skipped`;
   const n = p.length + (st.air !== null ? 1 : 0);
   $('save').disabled = !n;
-  $('save').textContent = n ? `Save ${p.length} decision${p.length === 1 ? '' : 's'} to GitHub` : 'Save to GitHub';
+  $('save').textContent = n ? `Save ${p.length || ''}`.trim() : 'Save';
+  $('save').title = 'Opens a filled-in issue on GitHub: press Create there';
   $('air').checked = st.air ?? st.data.airUnreviewed;
 }
 
@@ -161,7 +162,14 @@ function renderChoice() {
     b.classList.toggle('on', c.channels.has(id));
     b.onclick = () => { toggle(c.channels, id); renderChoice(); };
     return b;
+  }), Object.assign(document.createElement('button'), {
+    textContent: '＋ New', className: 'add', onclick: () => { $('newCatRow').hidden = !$('newCatRow').hidden; if (!$('newCatRow').hidden) $('newCat').focus(); },
   }));
+  // on a phone the rows scroll sideways: bring the first ticked chip into view
+  for (const row of [$('countries'), $('cats')]) {
+    const on = row.querySelector('.on');
+    if (on && row.scrollWidth > row.clientWidth) row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - 8;
+  }
 }
 
 function renderStrip() {
@@ -268,6 +276,7 @@ $('addCat').onclick = () => {
   persist();
   st.choice.channels.add(id);
   $('newCat').value = '';
+  $('newCatRow').hidden = true;
   fillCategoryFilter();
   renderChoice();
 };
