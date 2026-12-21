@@ -166,7 +166,7 @@ function showResearch(v) {
   });
   if (!a) {
     el.classList.add('none');
-    el.append('No research on this one yet · ', search);
+    el.append('Not researched yet: the country is only a guess from the search that found it · ', search);
     return;
   }
   el.classList.add(`conf-${a.conf}`, ...(a.skip ? ['skip'] : []));
