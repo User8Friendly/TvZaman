@@ -1,6 +1,23 @@
 {
  "about": "Your decisions from the review page (admin.html). kept: clips that air, with their countries, decades and categories (the clip airs in every combination). skipped: clips that never air. airUnreviewed: true also airs suggestions you have not reviewed yet; false airs only what you kept, your playlists and hand-picked clips.",
  "airUnreviewed": true,
- "kept": {},
+ "kept": {
+  "sg26xeN85_s": {
+   "title": "Pub Maroc 1970 _ 1980 إشهارات مغربية",
+   "secs": 409,
+   "uploader": "mostapha oukarib",
+   "countries": [
+    "MA"
+   ],
+   "decades": [
+    "70",
+    "80"
+   ],
+   "channels": [
+    "ads"
+   ],
+   "at": "2026-12-21"
+  }
+ },
  "skipped": {}
 }
