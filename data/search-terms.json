@@ -1,5 +1,8 @@
 {
- "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. Add, edit or remove lines freely: each is searched about once a week.",
+ "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
+ "focus": [
+  "MA"
+ ],
  "terms": [
   {
    "q": "عبد الحليم حافظ حفلة",
@@ -674,6 +677,159 @@
    "channel": "cartoons",
    "match": [
     "ليدي"
+   ]
+  },
+  {
+   "q": "محمد فويتح",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "فويتح"
+   ]
+  },
+  {
+   "q": "اسماعيل أحمد مطرب",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "اسماعيل"
+   ]
+  },
+  {
+   "q": "المعطي بنقاسم",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "بنقاسم"
+   ]
+  },
+  {
+   "q": "الحاجة الحمداوية",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "الحمداوية"
+   ]
+  },
+  {
+   "q": "سميرة سعيد قديم",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "سميرة"
+   ]
+  },
+  {
+   "q": "فاطنة بنت الحسين",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "فاطنة"
+   ]
+  },
+  {
+   "q": "لطيفة رأفت قديم",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "رأفت"
+   ]
+  },
+  {
+   "q": "نجاة اعتابو",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "اعتابو"
+   ]
+  },
+  {
+   "q": "عبد العزيز الستاتي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "ستاتي"
+   ]
+  },
+  {
+   "q": "مسرح الطيب الصديقي",
+   "country": "MA",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "الصديقي"
+   ]
+  },
+  {
+   "q": "مسرحية الحراز",
+   "country": "MA",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "الحراز"
+   ]
+  },
+  {
+   "q": "ثريا جبران مسرحية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "جبران"
+   ]
+  },
+  {
+   "q": "عبد القادر البدوي مسرحية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "البدوي"
+   ]
+  },
+  {
+   "q": "عبد الجبار الوزير",
+   "country": "MA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "الوزير"
+   ]
+  },
+  {
+   "q": "محمد الجم فكاهة",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "الجم"
+   ]
+  },
+  {
+   "q": "المنتخب المغربي كأس العالم 1986",
+   "country": "MA",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "مغرب"
+   ]
+  },
+  {
+   "q": "بادو الزاكي",
+   "country": "MA",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "الزاكي"
    ]
   }
  ]

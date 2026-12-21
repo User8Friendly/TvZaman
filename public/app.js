@@ -682,7 +682,7 @@ async function boot() {
   document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
 
   const countries = lineup();
-  const ci = countries.findIndex(c => c.code === (hc || saved.country));
+  const ci = countries.findIndex(c => c.code === (hc || saved.country || 'MA')); // Morocco for a first visit
   if (ci >= 0) {
     state.country = ci;
     const chans = countries[ci].channels;

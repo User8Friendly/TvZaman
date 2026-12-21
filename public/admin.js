@@ -13,6 +13,7 @@ const st = {
   sent: saved.sent || {},       // same, plus at: when the issue was opened; dropped once the site has it
   air: saved.air ?? null,       // a change to "air unreviewed" not saved yet
   extraCats: saved.extraCats || {},
+  filters: saved.filters || { fCountry: 'MA' }, // Morocco first
   tab: 'queue',
   list: [],
   index: 0,
@@ -20,7 +21,8 @@ const st = {
   choice: null,     // { country, decade, channel } shown on the card
   history: [],      // ids decided in this session, for undo
 };
-const persist = () => localStorage.setItem(STORE, JSON.stringify({ pending: st.pending, sent: st.sent, air: st.air, extraCats: st.extraCats }));
+const persist = () => localStorage.setItem(STORE, JSON.stringify({ pending: st.pending, sent: st.sent, air: st.air, extraCats: st.extraCats, filters: st.filters }));
+const FILTERS = ['fCountry', 'fDecade', 'fCategory'];
 
 const fmt = s => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
 const catName = id => st.data.categories[id] || st.extraCats[id] || id.replace(/-/g, ' ');
@@ -48,6 +50,7 @@ async function load() {
   $('fCountry').append(...[['XX', 'All countries (cartoons…)'], ...cs].map(([k, v]) => new Option(`${k} ${v}`, k)));
   $('country').append(...[['XX', 'All countries'], ...cs].map(([k, v]) => new Option(`${k} ${v}`, k)));
   fillCategoryFilter();
+  for (const id of FILTERS) if (st.filters[id] != null) $(id).value = st.filters[id];
   refresh();
 }
 
@@ -238,7 +241,7 @@ $('addCat').onclick = () => {
   renderChoice();
 };
 $('newCat').onkeydown = e => { if (e.key === 'Enter') $('addCat').click(); };
-for (const id of ['fCountry', 'fDecade', 'fCategory']) $(id).onchange = () => refresh();
+for (const id of FILTERS) $(id).onchange = () => { st.filters[id] = $(id).value; persist(); refresh(); };
 $('fText').oninput = () => refresh();
 document.querySelectorAll('.tabs button').forEach(b => (b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));

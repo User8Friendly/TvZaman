@@ -303,7 +303,11 @@ const seeds = readJSON('data/archive-channels.json', []);
 const block = readJSON('data/blocklist.json', { videos: [], channels: [] });
 const blockedVideos = new Set(block.videos || []);
 const blockedChannels = new Set(block.channels || []);
-const terms = readJSON('data/search-terms.json', { terms: [] }).terms || [];
+const termsFile = readJSON('data/search-terms.json', { terms: [] });
+const terms = termsFile.terms || [];
+// "focus" in data/search-terms.json: search only these countries for now (cartoons, shared by all, still run)
+const FOCUS = new Set(termsFile.focus || []);
+const inFocus = c => !FOCUS.size || !c || c === 'XX' || FOCUS.has(c);
 data.termHits ||= {};
 const reviews = readJSON(REVIEWS, {});
 const kept = reviews.kept || {};       // id -> { title, secs, uploader, country, decade, channel, at }
@@ -334,7 +338,8 @@ function tasks() {
     }
   }
   // seeds first, then never-done, then the oldest
-  return t.filter(x => due(x.key)).sort((a, b) =>
+  const country = x => x.term?.country || x.archive?.country || x.seed?.country || x.country;
+  return t.filter(x => due(x.key) && inFocus(country(x))).sort((a, b) =>
     (a.kind === 'seed' ? -1 : 0) - (b.kind === 'seed' ? -1 : 0) || (data.refreshed[a.key] || '').localeCompare(data.refreshed[b.key] || ''));
 }
 
