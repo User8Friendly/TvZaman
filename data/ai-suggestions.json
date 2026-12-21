@@ -16650,9 +16650,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "1WLbyHyik9I": {
    "c": [
@@ -16666,9 +16667,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "uv5zxTRg5FE": {
    "c": [
@@ -16682,9 +16684,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "OJEJ5UEU818": {
    "c": [
@@ -16714,9 +16717,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "z-W8CahURW0": {
    "c": [
@@ -16730,9 +16734,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "jhW16L8ATf0": {
    "c": [
@@ -21130,9 +21135,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "EJkkhvPRvvQ": {
    "c": [
@@ -21594,9 +21600,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan film: فيلم حلاق درب الفقراء",
+   "why": "Moroccan film: فيلم حلاق درب الفقراء (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "H1RwtZs6dNQ": {
    "c": [
@@ -21882,9 +21889,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan song: رجاء بلمليح قديم",
+   "why": "Moroccan song: رجاء بلمليح قديم (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "FZhj8_uA9Ew": {
    "c": [
@@ -21914,9 +21922,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "N6MyqSQDohE": {
    "c": [
@@ -21930,9 +21939,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "FowF01Hi33M": {
    "c": [
@@ -21946,9 +21956,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "LZCRRAr_Q7g": {
    "c": [
@@ -21962,9 +21973,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "IVDClRa5P3M": {
    "c": [
@@ -21978,9 +21990,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "-sidtbpYk0U": {
    "c": [
@@ -22026,9 +22039,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "o3F4vxqM534": {
    "c": [
@@ -22058,9 +22072,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "wmnrojLyXSE": {
    "c": [
@@ -22074,9 +22089,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "n4ARHTC0z8w": {
    "c": [
@@ -22090,9 +22106,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "MDj6BpsWMZY": {
    "c": [
@@ -22106,9 +22123,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Sya0h5I7KPs": {
    "c": [
@@ -22138,9 +22156,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: الحسين بنياز باز",
+   "why": "Moroccan comedy sketch: الحسين بنياز باز (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "H13iVuK9H8A": {
    "c": [
@@ -22154,9 +22173,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: محمد بلقاس فكاهة",
+   "why": "Moroccan comedy sketch: محمد بلقاس فكاهة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Krt1WTop9Xo": {
    "c": [
@@ -22170,9 +22190,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan comedy sketch: محمد بلقاس فكاهة",
+   "why": "Moroccan comedy sketch: محمد بلقاس فكاهة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "3YnYQrrXSjw": {
    "c": [
@@ -22314,9 +22335,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan song: سهرة التلفزة المغربية",
+   "why": "Moroccan song: سهرة التلفزة المغربية (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "7X3os5CIEMc": {
    "c": [
@@ -22330,9 +22352,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "souhtB0QZIE": {
    "c": [
@@ -22346,9 +22369,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "_o1zgZnKHM8": {
    "c": [
@@ -22362,9 +22386,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "IoR39mUbC5E": {
    "c": [
@@ -22378,9 +22403,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "TjI4jS1tGcs": {
    "c": [
@@ -22410,25 +22436,25 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "feyYRuifz8A": {
    "c": [
     "MA"
    ],
-   "d": [
-    "70"
-   ],
+   "d": [],
    "k": [
     "songs"
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan song: عبد الوهاب أكومي",
+   "why": "Moroccan song: عبد الوهاب أكومي (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "VUVsrUYyHAQ": {
    "c": [
@@ -22442,9 +22468,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "lFIhKGukdY0": {
    "c": [
@@ -22458,9 +22485,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "TtYJqyrQoWA": {
    "c": [
@@ -22474,9 +22502,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: الحسين بنياز باز",
+   "why": "Moroccan comedy sketch: الحسين بنياز باز (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "U0KnAO2a0qM": {
    "c": [
@@ -22490,9 +22519,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: محمد بلقاس فكاهة",
+   "why": "Moroccan comedy sketch: محمد بلقاس فكاهة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "mEjYHmA-nws": {
    "c": [
@@ -22506,9 +22536,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: محمد بلقاس فكاهة",
+   "why": "Moroccan comedy sketch: محمد بلقاس فكاهة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "u11602Z7qks": {
    "c": [
@@ -22618,9 +22649,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "rwDaS_UJFFo": {
    "c": [
@@ -22634,25 +22666,25 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "YcFXKo55Pm8": {
    "c": [
     "MA"
    ],
-   "d": [
-    "70"
-   ],
+   "d": [],
    "k": [
     "songs"
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan song: أحمد البيضاوي",
+   "why": "Moroccan song: أحمد البيضاوي (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "s0lTVorpbB0": {
    "c": [
@@ -22698,9 +22730,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "FM9HnPdw-ts": {
    "c": [
@@ -22714,9 +22747,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "FnjxmbJR9Ik": {
    "c": [
@@ -22730,9 +22764,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: الحسين بنياز باز",
+   "why": "Moroccan comedy sketch: الحسين بنياز باز (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "SheAN38p8fA": {
    "c": [
@@ -22810,9 +22845,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "f_fqEtGlauA": {
    "c": [
@@ -22826,9 +22862,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ek34RP-qnGg": {
    "c": [
@@ -22842,9 +22879,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "l_0-g4kB7Ag": {
    "c": [
@@ -22858,9 +22896,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "HdaNRBVr_HU": {
    "c": [
@@ -22874,9 +22913,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "-63sIWXeE5s": {
    "c": [
@@ -22890,9 +22930,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "_6QU4S9j9jg": {
    "c": [
@@ -22906,9 +22947,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: الحسين بنياز باز",
+   "why": "Moroccan comedy sketch: الحسين بنياز باز (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "NQ7s3wGEpyE": {
    "c": [
@@ -22922,9 +22964,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: عبد الرحيم التونسي عبد الرؤوف سكيتش",
+   "why": "Moroccan comedy sketch: عبد الرحيم التونسي عبد الرؤوف سكيتش (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "jgvXfzW-OTE": {
    "c": [
@@ -23002,9 +23045,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "wI75h9Nb8mI": {
    "c": [
@@ -23018,9 +23062,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "IqmA9wjcvc8": {
    "c": [
@@ -23034,9 +23079,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "WooYAmj8kNk": {
    "c": [
@@ -23050,9 +23096,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "4Oxdl5h-Swo": {
    "c": [
@@ -23066,9 +23113,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Fps-xS37zoI": {
    "c": [
@@ -23130,9 +23178,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "vOr7XFvRwGQ": {
    "c": [
@@ -23146,9 +23195,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "P7iK_avWEjU": {
    "c": [
@@ -23162,9 +23212,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "6lFpFiXJCfw": {
    "c": [
@@ -23210,9 +23261,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "FDIUb6VFt90": {
    "c": [
@@ -23226,9 +23278,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ud-Q15Fm-fM": {
    "c": [
@@ -23258,9 +23311,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: حسن الفد",
+   "why": "Moroccan comedy sketch: حسن الفد (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "OpHqwgHZt9s": {
    "c": [
@@ -23274,9 +23328,10 @@
    ],
    "conf": "low",
    "skip": false,
-   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look",
+   "why": "Classic Moroccan song upload. You kept about half of these and skipped the rest (the ones with no TV footage), so give it a quick look (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "sIKrRJwbvs4": {
    "c": [
@@ -23306,9 +23361,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: حسن الفد",
+   "why": "Moroccan comedy sketch: حسن الفد (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "dJ5fFO04ghY": {
    "c": [
@@ -23322,9 +23378,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan song: عزيزة جلال المغرب",
+   "why": "Moroccan song: عزيزة جلال المغرب (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "v5wQDo1am04": {
    "c": [
@@ -23354,9 +23411,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan film: فيلم حلاق درب الفقراء",
+   "why": "Moroccan film: فيلم حلاق درب الفقراء (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ynpCbJu8nok": {
    "c": [
@@ -23370,9 +23428,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan comedy sketch: حسن الفد",
+   "why": "Moroccan comedy sketch: حسن الفد (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Vz_vvu2W1gA": {
    "c": [
@@ -23674,9 +23733,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan news: خطاب الحسن الثاني",
+   "why": "Moroccan news: خطاب الحسن الثاني (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "hCv-LUlt_-4": {
    "c": [
@@ -23946,9 +24006,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج فواصل التلفزة المغربية",
+   "why": "Moroccan TV: برنامج فواصل التلفزة المغربية (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "xZN5V-13phA": {
    "c": [
@@ -23962,9 +24023,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1970",
+   "why": "Moroccan TV: التلفزة المغربية 1970 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "S2zAhl4auZY": {
    "c": [
@@ -23978,9 +24040,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1971",
+   "why": "Moroccan TV: التلفزة المغربية 1971 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "x6Lu_yiupqs": {
    "c": [
@@ -23994,9 +24057,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1971",
+   "why": "Moroccan TV: التلفزة المغربية 1971 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "AGqxslBMmb8": {
    "c": [
@@ -24010,9 +24074,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1971",
+   "why": "Moroccan TV: التلفزة المغربية 1971 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "60aIPyAN-G0": {
    "c": [
@@ -24026,9 +24091,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1972",
+   "why": "Moroccan TV: التلفزة المغربية 1972 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "8ORDKY-irRY": {
    "c": [
@@ -24042,9 +24108,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1972",
+   "why": "Moroccan TV: التلفزة المغربية 1972 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "Xn3jZY0gR10": {
    "c": [
@@ -24058,9 +24125,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1972",
+   "why": "Moroccan TV: التلفزة المغربية 1972 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "KM3tp5NGMr8": {
    "c": [
@@ -24074,9 +24142,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1972",
+   "why": "Moroccan TV: التلفزة المغربية 1972 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "AIPXgqnYVQ8": {
    "c": [
@@ -24090,9 +24159,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1973",
+   "why": "Moroccan TV: التلفزة المغربية 1973 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "EkL4uU04czk": {
    "c": [
@@ -24106,9 +24176,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1973",
+   "why": "Moroccan TV: التلفزة المغربية 1973 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "YAz0kyuaK7c": {
    "c": [
@@ -24122,9 +24193,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1974",
+   "why": "Moroccan TV: التلفزة المغربية 1974 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "AUsLnvhvTWo": {
    "c": [
@@ -24138,9 +24210,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1974",
+   "why": "Moroccan TV: التلفزة المغربية 1974 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "dHLJFWGxHCw": {
    "c": [
@@ -24154,9 +24227,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1974",
+   "why": "Moroccan TV: التلفزة المغربية 1974 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "okoqMYIYbK0": {
    "c": [
@@ -24170,9 +24244,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1974",
+   "why": "Moroccan TV: التلفزة المغربية 1974 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "zJv03D_0qbY": {
    "c": [
@@ -24186,9 +24261,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ouPBYdHHr28": {
    "c": [
@@ -24202,9 +24278,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Cz8uKJhYNAo": {
    "c": [
@@ -24218,9 +24295,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "oHYltyI20ts": {
    "c": [
@@ -24234,9 +24312,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "h7H_ejTuW4w": {
    "c": [
@@ -24250,9 +24329,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "JvTIs-hsefQ": {
    "c": [
@@ -24266,9 +24346,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "wlP1wdyEQOQ": {
    "c": [
@@ -24282,9 +24363,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "wacHGXeKoZc": {
    "c": [
@@ -24298,9 +24380,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "VsvcM5eGV3A": {
    "c": [
@@ -24362,9 +24445,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1976",
+   "why": "Moroccan TV: التلفزة المغربية 1976 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "PnKLQ04WOH8": {
    "c": [
@@ -24378,9 +24462,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1976",
+   "why": "Moroccan TV: التلفزة المغربية 1976 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "W6uSvLnYHsE": {
    "c": [
@@ -24394,9 +24479,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1976",
+   "why": "Moroccan TV: التلفزة المغربية 1976 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "28nT29GCwhQ": {
    "c": [
@@ -24426,9 +24512,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1976",
+   "why": "Moroccan TV: التلفزة المغربية 1976 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "HmLmrWkBhcM": {
    "c": [
@@ -24442,9 +24529,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1979",
+   "why": "Moroccan TV: التلفزة المغربية 1979 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "QHjCbtSqXTI": {
    "c": [
@@ -24458,9 +24546,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1979",
+   "why": "Moroccan TV: التلفزة المغربية 1979 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "KTHSxgnShZg": {
    "c": [
@@ -24474,9 +24563,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1979",
+   "why": "Moroccan TV: التلفزة المغربية 1979 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "w5-52Zdl-qM": {
    "c": [
@@ -24506,25 +24596,25 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "CwC4DXM56Co": {
    "c": [
     "MA"
    ],
-   "d": [
-    "70"
-   ],
+   "d": [],
    "k": [
     "news"
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "h_vxDOunE3c": {
    "c": [
@@ -24538,9 +24628,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "yN07v_1c99g": {
    "c": [
@@ -24554,9 +24645,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "XHfz6RjEVmI": {
    "c": [
@@ -24570,9 +24662,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "22rN9_4YCgI": {
    "c": [
@@ -24586,9 +24679,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "cIUARkibfA8": {
    "c": [
@@ -24602,9 +24696,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "EpRA1Aj1t90": {
    "c": [
@@ -24618,9 +24713,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "oqJkZubab-c": {
    "c": [
@@ -24634,9 +24730,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "0vMO-tyfQuo": {
    "c": [
@@ -24650,9 +24747,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ajURL4KA2kY": {
    "c": [
@@ -24682,9 +24780,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "jnoBVneKqGM": {
    "c": [
@@ -24698,9 +24797,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "D5H-DMo6gcA": {
    "c": [
@@ -24714,9 +24814,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "V9GKcwnh-pQ": {
    "c": [
@@ -24730,9 +24831,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Zvzyb0zsv0w": {
    "c": [
@@ -24746,9 +24848,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "9cmXjdPqnl4": {
    "c": [
@@ -24778,9 +24881,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "clMnROP-g5w": {
    "c": [
@@ -24794,9 +24898,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "REOhRTxGF_A": {
    "c": [
@@ -24810,9 +24915,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "mvao3f0MoiI": {
    "c": [
@@ -24826,9 +24932,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "jhBhFfn1OmU": {
    "c": [
@@ -24842,9 +24949,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "LGbbdUYC0oM": {
    "c": [
@@ -24858,9 +24966,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "hpJkLsTxQg4": {
    "c": [
@@ -24890,9 +24999,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "TOhiF5KJAJ4": {
    "c": [
@@ -24906,9 +25016,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "lwMS0oIFj7k": {
    "c": [
@@ -24938,9 +25049,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "kdgTYgJf7O8": {
    "c": [
@@ -24954,9 +25066,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "0d-nskTfoRI": {
    "c": [
@@ -24970,9 +25083,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "9f1jmNyq5ik": {
    "c": [
@@ -24986,9 +25100,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1970",
+   "why": "Moroccan ad: اشهار مغربي 1970 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Ej6AtykUXjs": {
    "c": [
@@ -25002,9 +25117,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1971",
+   "why": "Moroccan ad: اشهار مغربي 1971 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "OfwkiopkXMc": {
    "c": [
@@ -25018,9 +25134,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1971",
+   "why": "Moroccan ad: اشهار مغربي 1971 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "rdjR0_6HQAU": {
    "c": [
@@ -25034,9 +25151,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1973",
+   "why": "Moroccan ad: اشهار مغربي 1973 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "sn0sxY7wzFI": {
    "c": [
@@ -25050,9 +25168,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1974",
+   "why": "Moroccan ad: اشهار مغربي 1974 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "TYAjLY2S4Vc": {
    "c": [
@@ -25066,9 +25185,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1974",
+   "why": "Moroccan ad: اشهار مغربي 1974 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "4SC2G7DhyjA": {
    "c": [
@@ -25082,9 +25202,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1974",
+   "why": "Moroccan ad: اشهار مغربي 1974 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ZwYe8R9DBFM": {
    "c": [
@@ -25098,9 +25219,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1975",
+   "why": "Moroccan ad: اشهار مغربي 1975 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "pTVYr4s_KDI": {
    "c": [
@@ -25114,9 +25236,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1975",
+   "why": "Moroccan ad: اشهار مغربي 1975 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "jSnlEmD7H7A": {
    "c": [
@@ -25130,9 +25253,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1976",
+   "why": "Moroccan ad: اشهار مغربي 1976 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Fj7AdEmlfKw": {
    "c": [
@@ -25146,9 +25270,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1976",
+   "why": "Moroccan ad: اشهار مغربي 1976 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "tQKqw3p73iw": {
    "c": [
@@ -25162,9 +25287,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1977",
+   "why": "Moroccan ad: اشهار مغربي 1977 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "6zLJtgPgvMY": {
    "c": [
@@ -25178,9 +25304,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1977",
+   "why": "Moroccan ad: اشهار مغربي 1977 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "K7I2LVHChcI": {
    "c": [
@@ -25194,9 +25321,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1979",
+   "why": "Moroccan ad: اشهار مغربي 1979 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "TXufLIfQDXo": {
    "c": [
@@ -25208,11 +25336,12 @@
    "k": [
     "ads"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "sn2D1qC_h6Q": {
    "c": [
@@ -25224,11 +25353,12 @@
    "k": [
     "ads"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "w448JPnBxng": {
    "c": [
@@ -25242,9 +25372,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "AGkzUcvxaFM": {
    "c": [
@@ -25258,9 +25389,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "z-hdvIOmGmQ": {
    "c": [
@@ -25274,9 +25406,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "C37P6P96blQ": {
    "c": [
@@ -25304,11 +25437,12 @@
    "k": [
     "ads"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "zSiDXoLEbQI": {
    "c": [
@@ -25320,27 +25454,29 @@
    "k": [
     "ads"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "PiUUIydFS3I": {
    "c": [
     "MA"
    ],
    "d": [
-    "80"
+    "70"
    ],
    "k": [
     "ads"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "DH1DlaIWpcA": {
    "c": [
@@ -25352,11 +25488,12 @@
    "k": [
     "ads"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "4Kbaj75uP1Y": {
    "c": [
@@ -25370,9 +25507,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "8YHZ-9oToVQ": {
    "c": [
@@ -25386,9 +25524,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "83dBFhr71DE": {
    "c": [
@@ -25402,9 +25541,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1980",
+   "why": "Moroccan ad: اشهار مغربي 1980 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "KHWQjnhJk0c": {
    "c": [
@@ -25418,9 +25558,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1980",
+   "why": "Moroccan ad: اشهار مغربي 1980 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "ht0C7rNRPcM": {
    "c": [
@@ -25434,9 +25575,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1980",
+   "why": "Moroccan ad: اشهار مغربي 1980 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "yYXNGIikukI": {
    "c": [
@@ -25482,9 +25624,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم",
+   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "X5m8VtOTXwk": {
    "c": [
@@ -25498,9 +25641,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم",
+   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "BXZgf1BL_hQ": {
    "c": [
@@ -25530,9 +25674,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم",
+   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "4980HviGMMw": {
    "c": [
@@ -25546,9 +25691,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم",
+   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "QwCG38uyLQM": {
    "c": [
@@ -25578,9 +25724,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "jZfAlLIcA7k": {
    "c": [
@@ -25594,9 +25741,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "OMydkl0lzyM": {
    "c": [
@@ -25610,9 +25758,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "4wCpg-G1riE": {
    "c": [
@@ -25642,9 +25791,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "PvgO1WwFkAY": {
    "c": [
@@ -25690,9 +25840,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ERksO8Ty7D8": {
    "c": [
@@ -25722,9 +25873,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "7m7FXb3sYok": {
    "c": [
@@ -25754,9 +25906,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "b5S-4kQURFM": {
    "c": [
@@ -25786,9 +25939,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "FI0ww9wBafA": {
    "c": [
@@ -25802,9 +25956,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "GZspbStIa08": {
    "c": [
@@ -25882,9 +26037,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: نوال المتوكل 1984",
+   "why": "Moroccan football archive: نوال المتوكل 1984 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ZE7xk0aZJNc": {
    "c": [
@@ -25898,9 +26054,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: نوال المتوكل 1984",
+   "why": "Moroccan football archive: نوال المتوكل 1984 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "r1ykQpihVHo": {
    "c": [
@@ -25914,9 +26071,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: نوال المتوكل 1984",
+   "why": "Moroccan football archive: نوال المتوكل 1984 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "buURpBJWiIw": {
    "c": [
@@ -25930,9 +26088,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: نوال المتوكل 1984",
+   "why": "Moroccan football archive: نوال المتوكل 1984 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "tLv-c0RnnxM": {
    "c": [
@@ -25946,9 +26105,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: نوال المتوكل 1984",
+   "why": "Moroccan football archive: نوال المتوكل 1984 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "P1WuJFUhr7o": {
    "c": [
@@ -25962,9 +26122,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: نوال المتوكل 1984",
+   "why": "Moroccan football archive: نوال المتوكل 1984 (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "R0RbfmOrngs": {
    "c": [
@@ -25994,9 +26155,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: محمد التيمومي",
+   "why": "Moroccan football archive: محمد التيمومي (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "_32JjXkP91U": {
    "c": [
@@ -26010,9 +26172,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: محمد التيمومي",
+   "why": "Moroccan football archive: محمد التيمومي (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "t9N1uGE4VJk": {
    "c": [
@@ -26026,9 +26189,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: محمد التيمومي",
+   "why": "Moroccan football archive: محمد التيمومي (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "IG1eGyQ0mto": {
    "c": [
@@ -26074,9 +26238,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: محمد التيمومي",
+   "why": "Moroccan football archive: محمد التيمومي (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ISK381gm7E8": {
    "c": [
@@ -26091,9 +26256,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Morocco v Egypt, 1986 World Cup qualifier",
+   "why": "Morocco v Egypt, 1986 World Cup qualifier (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "BhhdltjElT4": {
    "c": [
@@ -26171,9 +26337,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: عزيز بودربالة",
+   "why": "Moroccan football archive: عزيز بودربالة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "sbkEFpJq-yk": {
    "c": [
@@ -26204,9 +26371,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Morocco v Egypt, 1986 World Cup qualifier",
+   "why": "Morocco v Egypt, 1986 World Cup qualifier (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "DcsDN44hhAM": {
    "c": [
@@ -26220,9 +26388,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: عزيز بودربالة",
+   "why": "Moroccan football archive: عزيز بودربالة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "5zCZuXSVZcU": {
    "c": [
@@ -26236,9 +26405,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: عزيز بودربالة",
+   "why": "Moroccan football archive: عزيز بودربالة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "tPCxknVe344": {
    "c": [
@@ -26252,9 +26422,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: عزيز بودربالة",
+   "why": "Moroccan football archive: عزيز بودربالة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "7UyDtLBl8lI": {
    "c": [
@@ -26284,9 +26455,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Nw4KvaA4_GE": {
    "c": [
@@ -26300,9 +26472,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Op_vg5JwocY": {
    "c": [
@@ -26316,9 +26489,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "nxQoxUI1Vg4": {
    "c": [
@@ -26332,9 +26506,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "H2j_I_3oy38": {
    "c": [
@@ -26364,9 +26539,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "e2nfyJpZBe8": {
    "c": [
@@ -26380,9 +26556,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "cjHdrT6agWI": {
    "c": [
@@ -26396,9 +26573,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "-oH_R_QXJWI": {
    "c": [
@@ -26412,9 +26590,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "70cYviaZW8M": {
    "c": [
@@ -26428,9 +26607,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "e4_i0vBliLQ": {
    "c": [
@@ -26476,9 +26656,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج نجوم ومواهب",
+   "why": "Moroccan TV: برنامج نجوم ومواهب (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "0MfgbxLDjAg": {
    "c": [
@@ -26524,9 +26705,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج نجوم ومواهب",
+   "why": "Moroccan TV: برنامج نجوم ومواهب (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "3_ed7GUKcfw": {
    "c": [
@@ -26556,9 +26738,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: عيد العرش التلفزة المغربية",
+   "why": "Moroccan news: عيد العرش التلفزة المغربية (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "iedHB6g5scs": {
    "c": [
@@ -26604,9 +26787,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: عيد العرش التلفزة المغربية",
+   "why": "Moroccan news: عيد العرش التلفزة المغربية (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "WXWFD2f6Tcs": {
    "c": [
@@ -26620,9 +26804,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan news: عيد العرش التلفزة المغربية",
+   "why": "Moroccan news: عيد العرش التلفزة المغربية (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "rdaU9wBQwo4": {
    "c": [
@@ -26652,9 +26837,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية",
+   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "_yq8fEugK6U": {
    "c": [
@@ -26668,9 +26854,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية",
+   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "7RCltdCqdds": {
    "c": [
@@ -26684,9 +26871,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية",
+   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "bwaRs3pRfLE": {
    "c": [
@@ -26716,9 +26904,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "hDtoqM664Uk": {
    "c": [
@@ -26732,9 +26921,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "deV5sKpNTFA": {
    "c": [
@@ -26748,9 +26938,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (not sure: title has a year after 2000)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "uejvXUl6wpQ": {
    "c": [
@@ -26764,9 +26955,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "kdfKKtJpUT4": {
    "c": [
@@ -26780,9 +26972,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "KUgfddScD88": {
    "c": [
@@ -26796,9 +26989,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "uQgNyUkD0Yo": {
    "c": [
@@ -26812,9 +27006,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "P3C10zNhOTk": {
    "c": [
@@ -26828,9 +27023,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "IcbRbiUVk1c": {
    "c": [
@@ -26844,9 +27040,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "tS6VaqgveQ0": {
    "c": [
@@ -26860,9 +27057,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "eJ2550BahXY": {
    "c": [
@@ -26876,9 +27074,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "-pmROw40ffY": {
    "c": [
@@ -26892,9 +27091,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "yiqzClwbskY": {
    "c": [
@@ -26908,9 +27108,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "mSQ1w9TDLXY": {
    "c": [
@@ -26924,9 +27125,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "pZsmtRU7IFs": {
    "c": [
@@ -26940,9 +27142,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "0vBhIi-9gvw": {
    "c": [
@@ -26956,9 +27159,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "831pxEZsIXw": {
    "c": [
@@ -26972,9 +27176,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "CDA1NnwEKqs": {
    "c": [
@@ -26988,9 +27193,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: pub marocaine ancienne",
+   "why": "Moroccan ad: pub marocaine ancienne (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "l1IjFCzLlIM": {
    "c": [
@@ -27004,9 +27210,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: pub marocaine ancienne",
+   "why": "Moroccan ad: pub marocaine ancienne (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Y1yoOdmbyEA": {
    "c": [
@@ -27036,9 +27243,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: pub marocaine ancienne",
+   "why": "Moroccan ad: pub marocaine ancienne (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "fafEdLFfGK8": {
    "c": [
@@ -27052,9 +27260,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: pub marocaine ancienne",
+   "why": "Moroccan ad: pub marocaine ancienne (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "bA8bjIx7VTY": {
    "c": [
@@ -27068,9 +27277,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: pub marocaine ancienne",
+   "why": "Moroccan ad: pub marocaine ancienne (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "EXACVvOpGJc": {
    "c": [
@@ -27084,9 +27294,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: pub marocaine ancienne",
+   "why": "Moroccan ad: pub marocaine ancienne (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "x8s6WD2NHag": {
    "c": [
@@ -27100,9 +27311,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: RTM Maroc archive",
+   "why": "Moroccan TV: RTM Maroc archive (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "GQ7u9WgiXnA": {
    "c": [
@@ -27116,9 +27328,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: RTM Maroc archive",
+   "why": "Moroccan TV: RTM Maroc archive (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "FEj4dmjDoYc": {
    "c": [
@@ -27132,9 +27345,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "bf_N8AQG1Es": {
    "c": [
@@ -27148,25 +27362,27 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: جنريك التلفزة المغربية",
+   "why": "Moroccan TV: جنريك التلفزة المغربية (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "uWxn87FWm54": {
    "c": [
     "MA"
    ],
    "d": [
-    "80"
+    "90"
    ],
    "k": [
     "tv"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: جنريك التلفزة المغربية",
+   "why": "Moroccan TV: جنريك التلفزة المغربية (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "vNoLktNe4Oo": {
    "c": [
@@ -27180,9 +27396,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: RTM Maroc archive",
+   "why": "Moroccan TV: RTM Maroc archive (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "3MNF0aKjEwI": {
    "c": [
@@ -27210,11 +27427,12 @@
    "k": [
     "news"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan news: نشرة الأخبار التلفزة المغربية قديمة",
+   "why": "Moroccan news: نشرة الأخبار التلفزة المغربية قديمة (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "bytMpbWKRe0": {
    "c": [
@@ -27228,9 +27446,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1970",
+   "why": "Moroccan TV: التلفزة المغربية 1970 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "e-srMXVYnjs": {
    "c": [
@@ -27244,9 +27463,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1971",
+   "why": "Moroccan TV: التلفزة المغربية 1971 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "3SnGDAKNyQI": {
    "c": [
@@ -27260,9 +27480,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "qAPpQWTcf1I": {
    "c": [
@@ -27284,17 +27505,16 @@
    "c": [
     "MA"
    ],
-   "d": [
-    "70"
-   ],
+   "d": [],
    "k": [
     "news"
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan news: محمد الخامس خطاب",
+   "why": "Moroccan news: محمد الخامس خطاب (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "yWfI-Pb86_8": {
    "c": [
@@ -27308,9 +27528,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا",
+   "why": "Moroccan football archive: المنتخب المغربي 1976 كأس افريقيا (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "p5bP7hM7X6A": {
    "c": [
@@ -27324,9 +27545,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1973",
+   "why": "Moroccan ad: اشهار مغربي 1973 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "Hr6lid8WuJs": {
    "c": [
@@ -27338,11 +27560,12 @@
    "k": [
     "ads"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "4_zHrTTartY": {
    "c": [
@@ -27356,9 +27579,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ceX59pXFElo": {
    "c": [
@@ -27372,9 +27596,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1980",
+   "why": "Moroccan ad: اشهار مغربي 1980 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "VE3B9s7fhsc": {
    "c": [
@@ -27420,9 +27645,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة",
+   "why": "Moroccan football archive: سعيد عويطة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "s9IpyKFf-Rs": {
    "c": [
@@ -27468,9 +27694,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: نوال المتوكل 1984",
+   "why": "Moroccan football archive: نوال المتوكل 1984 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "-_cz7LAkFO0": {
    "c": [
@@ -27500,9 +27727,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: نوال المتوكل 1984",
+   "why": "Moroccan football archive: نوال المتوكل 1984 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "OZlxgM7-NkM": {
    "c": [
@@ -27516,9 +27744,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: محمد التيمومي",
+   "why": "Moroccan football archive: محمد التيمومي (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "ghFEW4D5jxA": {
    "c": [
@@ -27548,9 +27777,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan football archive: عزيز بودربالة",
+   "why": "Moroccan football archive: عزيز بودربالة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "-mzQDyc7b4o": {
    "c": [
@@ -27580,9 +27810,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج لكل جيل",
+   "why": "Moroccan TV: برنامج لكل جيل (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "oxHbguTS41E": {
    "c": [
@@ -27660,9 +27891,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan news: عيد العرش التلفزة المغربية",
+   "why": "Moroccan news: عيد العرش التلفزة المغربية (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "aQ3dEks1W9s": {
    "c": [
@@ -27692,9 +27924,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "yF1RiHH8VYU": {
    "c": [
@@ -27708,9 +27941,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "6SzUvnPLi0w": {
    "c": [
@@ -27724,9 +27958,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "NP4G1fkC7FU": {
    "c": [
@@ -27740,9 +27975,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "3CqTKG-TvuA": {
    "c": [
@@ -27756,9 +27992,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "_XPNTF-fce8": {
    "c": [
@@ -27772,9 +28009,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "yc0DAn8hlV8": {
    "c": [
@@ -27788,9 +28026,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "tLdPttd--xg": {
    "c": [
@@ -27804,9 +28043,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "pjk3G3K9UUc": {
    "c": [
@@ -27820,9 +28060,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: pub marocaine ancienne",
+   "why": "Moroccan ad: pub marocaine ancienne (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Ig7x937nwp8": {
    "c": [
@@ -27836,9 +28077,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم",
+   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "MbwTh0-bgfk": {
    "c": [
@@ -27868,9 +28110,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: جنريك التلفزة المغربية",
+   "why": "Moroccan TV: جنريك التلفزة المغربية (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "jCczV4cCyQ4": {
    "c": [
@@ -27884,9 +28127,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية",
+   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "EIjydmVq3GY": {
    "c": [
@@ -27900,9 +28144,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "e6Y5AEpN_w0": {
    "c": [
@@ -27996,9 +28241,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: جنريك التلفزة المغربية",
+   "why": "Moroccan TV: جنريك التلفزة المغربية (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "bxYpxKSRnoQ": {
    "c": [
@@ -28060,9 +28306,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "YETiC0qXAQE": {
    "c": [
@@ -28076,9 +28323,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "NRc7lnaELes": {
    "c": [
@@ -28092,9 +28340,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "tnjUpm_Lm1A": {
    "c": [
@@ -28108,9 +28357,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "4zis-oN1lDE": {
    "c": [
@@ -28124,9 +28374,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: جنريك التلفزة المغربية",
+   "why": "Moroccan TV: جنريك التلفزة المغربية (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "wU9_Wk9woME": {
    "c": [
@@ -28140,9 +28391,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "W5DAKq-DIpg": {
    "c": [
@@ -28204,9 +28456,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "H-uAKj9YzgY": {
    "c": [
@@ -28220,9 +28473,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "00RxY-tw6A8": {
    "c": [
@@ -28252,9 +28506,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan ad: Publicité Maroc années 80",
+   "why": "Moroccan ad: Publicité Maroc années 80 (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "eyBtAI3ES2Q": {
    "c": [
@@ -28300,9 +28555,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "xHFXZxZ4M9s": {
    "c": [
@@ -28316,9 +28572,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: برنامج مداولة",
+   "why": "Moroccan TV: برنامج مداولة (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "WxlNLMvUe3I": {
    "c": [
@@ -28364,9 +28621,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan TV: 2M Maroc 1990",
+   "why": "Moroccan TV: 2M Maroc 1990 (not sure: the title gives no year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "EZfyS5Ls2Js": {
    "c": [
@@ -28380,9 +28638,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: برنامج فواصل التلفزة المغربية",
+   "why": "Moroccan TV: برنامج فواصل التلفزة المغربية (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "GNen09_Y9iY": {
    "c": [
@@ -28396,9 +28655,10 @@
    ],
    "conf": "medium",
    "skip": false,
-   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية",
+   "why": "Moroccan kids programme: برامج الأطفال التلفزة المغربية (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "8kB31V4w-bQ": {
    "c": [
@@ -28426,11 +28686,12 @@
    "k": [
     "ads"
    ],
-   "conf": "medium",
+   "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: pub marocaine ancienne",
+   "why": "Moroccan ad: pub marocaine ancienne (sure: the title gives the year)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": true
   },
   "4Q64s0_UV9w": {
    "c": [
@@ -28460,9 +28721,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1970",
+   "why": "Moroccan TV: التلفزة المغربية 1970 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "d2bXAz6o6DM": {
    "c": [
@@ -28476,9 +28738,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1974",
+   "why": "Moroccan TV: التلفزة المغربية 1974 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "Vo4WdDok0Fk": {
    "c": [
@@ -28492,9 +28755,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: التلفزة المغربية 1975",
+   "why": "Moroccan TV: التلفزة المغربية 1975 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "CkrP3JewGRk": {
    "c": [
@@ -28508,9 +28772,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan ad: اشهار مغربي 1976",
+   "why": "Moroccan ad: اشهار مغربي 1976 (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   },
   "_AlAAHhzWes": {
    "c": [
@@ -28604,9 +28869,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan TV: برنامج فواصل التلفزة المغربية",
+   "why": "Moroccan TV: برنامج فواصل التلفزة المغربية (not sure: looks like a later story, edit, interview or another country's footage)",
    "by": "claude",
-   "at": "2026-12-21"
+   "at": "2026-12-21",
+   "sure": false
   }
  }
 }
