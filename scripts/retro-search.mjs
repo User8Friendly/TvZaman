@@ -334,9 +334,10 @@ const skipped = reviews.skipped || {}; // id -> date
 const due = key => !data.refreshed[key] || Date.now() - Date.parse(data.refreshed[key]) > WEEK;
 
 // Archive channels: official seeds plus channels whose search hits are mostly dated old clips.
+// A seed with "official": false only fixes the country of a channel that searches found under the wrong one.
 function archiveChannels() {
   const list = [];
-  for (const s of seeds) if (s.channelId) list.push({ channelId: s.channelId, country: s.country, official: true, name: s.name });
+  for (const s of seeds) if (s.channelId) list.push({ channelId: s.channelId, country: s.country, official: s.official !== false, name: s.name });
   for (const [id, c] of Object.entries(data.channels)) {
     if (list.some(x => x.channelId === id) || blockedChannels.has(id)) continue;
     if (c.dated >= 3 && c.dated / c.hits >= 0.4) list.push({ channelId: id, country: c.country, official: false, name: c.name });

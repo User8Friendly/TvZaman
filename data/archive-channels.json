@@ -5,5 +5,40 @@
     "expect": "ماسبيرو",
     "channelId": "UColf1L4k9OVGwzuwNkzEOLg",
     "name": "ماسبيرو زمان"
+  },
+  {
+    "country": "EG",
+    "channelId": "UCI0HWpa9-1rqx4CbnugDYbg",
+    "name": "Mahmoud Mandour (New Channel)",
+    "official": false,
+    "note": "Found by Moroccan searches but its content is from EG"
+  },
+  {
+    "country": "EG",
+    "channelId": "UCTCTToV5woUMGWIjjT2Biyg",
+    "name": "Marwa & ذكريات من عمر فات",
+    "official": false,
+    "note": "Found by Moroccan searches but its content is from EG"
+  },
+  {
+    "country": "DZ",
+    "channelId": "UCgg04de2IT_q8NChqDr6YxA",
+    "name": "l'ère Houari Boumediene - زمن هواري بومدين",
+    "official": false,
+    "note": "Found by Moroccan searches but its content is from DZ"
+  },
+  {
+    "country": "DZ",
+    "channelId": "UCB9WWeDWuJ0L_Y3zdPABVFA",
+    "name": "Rabnass Archives d'Algérie2.0",
+    "official": false,
+    "note": "Found by Moroccan searches but its content is from DZ"
+  },
+  {
+    "country": "LB",
+    "channelId": "UCynkrDGY6gNO4OxiVWXFqkw",
+    "name": "فهد زمان",
+    "official": false,
+    "note": "Found by Moroccan searches but its content is from LB"
   }
 ]
