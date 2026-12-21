@@ -541,8 +541,12 @@ const fromPlaylists = playlists.filter(pl => COUNTRIES[pl.country] && DECADES[pl
 const plUnknown = [...new Set(fromPlaylists.map(v => v.id))];
 if (plUnknown.length) { const ok = await embeddable(plUnknown); for (const id of plUnknown) known[id] = ok.has(id); }
 // clips kept on the review page air too, after the hand-picked ones
-const keptList = Object.entries(kept).map(([id, k]) => ({ id, ...k, review: true })).sort((a, b) => (a.at || '').localeCompare(b.at || ''));
-const keptUnknown = keptList.map(k => k.id).filter(id => !(id in known));
+// a kept clip airs in every combination of its countries, decades and categories
+const many = (k, list, one) => k[list] || (k[one] ? [k[one]] : []);
+const keptList = Object.entries(kept).sort((a, b) => (a[1].at || '').localeCompare(b[1].at || '')).flatMap(([id, k]) =>
+  many(k, 'countries', 'country').flatMap(country => many(k, 'decades', 'decade').flatMap(decade => many(k, 'channels', 'channel').map(channel =>
+    ({ id, title: k.title, secs: k.secs, uploader: k.uploader, country, decade, channel, review: true })))));
+const keptUnknown = [...new Set(keptList.map(k => k.id))].filter(id => !(id in known));
 if (keptUnknown.length) { const ok = await embeddable(keptUnknown); for (const id of keptUnknown) known[id] = ok.has(id); }
 // a kept clip with country XX (e.g. a dubbed cartoon) airs in every country of its decade
 for (const decade of Object.keys(DECADES)) {
@@ -581,7 +585,9 @@ fs.writeFileSync(STATE, JSON.stringify(data));
 fs.writeFileSync(OUT, JSON.stringify({ generated: data.generated, decades: data.decades }));
 
 const categories = new Map(Object.entries(CATEGORY_NAMES).filter(([id]) => id !== 'theatre')); // same as theater
-for (const c of [...playlists, ...Object.values(kept)]) if (c.channel && !categories.has(c.channel)) categories.set(c.channel, c.channel.replace(/-/g, ' '));
+for (const ch of [...playlists.map(p => p.channel), ...Object.values(kept).flatMap(k => many(k, 'channels', 'channel'))]) {
+  if (ch && !categories.has(ch)) categories.set(ch, ch.replace(/-/g, ' '));
+}
 fs.writeFileSync(REVIEW, JSON.stringify({
   generated: data.generated,
   airUnreviewed: !!reviews.airUnreviewed,

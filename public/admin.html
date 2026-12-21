@@ -35,12 +35,13 @@
       <div class="info">
         <h2 id="title" dir="auto"></h2>
         <p class="meta" id="meta" dir="auto"></p>
-        <div class="assign">
-          <label>Country <select id="country"></select></label>
-          <div class="decades" id="decades">
-            <button data-d="70">70s</button><button data-d="80">80s</button><button data-d="90">90s</button>
-          </div>
+        <p class="label">Decades <small>(tick one or more)</small></p>
+        <div class="decades" id="decades">
+          <button data-d="70">70s</button><button data-d="80">80s</button><button data-d="90">90s</button>
         </div>
+        <p class="label">Countries</p>
+        <div class="countries" id="countries"></div>
+        <p class="label">Categories</p>
         <div class="cats" id="cats"></div>
         <div class="newcat">
           <input id="newCat" placeholder="New category, e.g. ramadan or رمضان" maxlength="30">
@@ -63,7 +64,7 @@
     <p><b>How saving works:</b> your decisions stay in this browser until you press <i>Save to GitHub</i>. That opens a
     “Review clips” issue already filled in; press <i>Create</i> on GitHub and, about two minutes later, the TV and this
     page are updated. Only issues opened by the repository owner are applied, so nobody else can change the TV from here.</p>
-    <p>Keys: <kbd>K</kbd> keep · <kbd>S</kbd> skip · <kbd>→</kbd> later · <kbd>Z</kbd> undo · <kbd>1</kbd>–<kbd>9</kbd> category · <kbd>7</kbd><kbd>8</kbd><kbd>9</kbd> with Alt: decade · <kbd>Space</kbd> play</p>
+    <p>Keys: <kbd>K</kbd> keep · <kbd>S</kbd> skip · <kbd>→</kbd> later · <kbd>Z</kbd> undo · <kbd>1</kbd>–<kbd>9</kbd> tick a category · <kbd>Alt</kbd>+<kbd>7</kbd>/<kbd>8</kbd>/<kbd>9</kbd> tick a decade · <kbd>Space</kbd> play</p>
   </footer>
 
   <div class="toast" id="toast" hidden></div>

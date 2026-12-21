@@ -1,5 +1,6 @@
 // TvZaman admin panel: review the clips the hourly search suggests. Keep or skip each one and put it in
-// a category (each category is a channel on the TV). Decisions are kept in this browser until saved; saving
+// categories (each category is a channel on the TV). A clip can go to several countries, decades and
+// categories at once: it airs in every combination. Decisions are kept in this browser until saved; saving
 // opens a filled-in "Review clips" issue on GitHub, which .github/workflows/review-clips.yml applies.
 const REPO = 'User8Friendly/TvZaman';
 const STORE = 'tvzaman:review:v1';
@@ -9,7 +10,7 @@ const $ = id => document.getElementById(id);
 const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
 const st = {
   data: null,
-  pending: saved.pending || {}, // id -> { keep: true, country, decade, channel } | { keep: false }
+  pending: saved.pending || {}, // id -> { keep: true, countries, decades, channels } | { keep: false }
   sent: saved.sent || {},       // same, plus at: when the issue was opened; dropped once the site has it
   air: saved.air ?? null,       // a change to "air unreviewed" not saved yet
   extraCats: saved.extraCats || {},
@@ -18,7 +19,7 @@ const st = {
   list: [],
   index: 0,
   cur: null,        // the clip on the card
-  choice: null,     // { country, decade, channel } shown on the card
+  choice: null,     // { countries, decades, channels }: Sets of what is ticked on the card
   history: [],      // ids decided in this session, for undo
 };
 const persist = () => localStorage.setItem(STORE, JSON.stringify({ pending: st.pending, sent: st.sent, air: st.air, extraCats: st.extraCats, filters: st.filters }));
@@ -27,6 +28,13 @@ const FILTERS = ['fCountry', 'fDecade', 'fCategory'];
 const fmt = s => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
 const catName = id => st.data.categories[id] || st.extraCats[id] || id.replace(/-/g, ' ');
 const countryName = c => (c === 'XX' ? 'All countries' : st.data.countries[c] || c);
+// a queue suggestion has one guess of each; a kept clip has lists (older ones may have single values)
+const lists = v => ({
+  countries: v.countries || (v.country ? [v.country] : []),
+  decades: v.decades || (v.decade ? [v.decade] : []),
+  channels: v.channels || (v.channel ? [v.channel] : []),
+});
+const describe = l => `${l.countries.join(', ')} · ${l.decades.map(d => `${d}s`).join(', ')} · ${l.channels.map(catName).join(', ')}`;
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 3500); };
 const decided = id => st.pending[id] || st.sent[id];
 
@@ -35,7 +43,7 @@ function learned(uploader) {
   if (!uploader) return null;
   const counts = {};
   const all = [...Object.values(st.sent), ...Object.values(st.pending), ...(st.data.kept || [])];
-  for (const d of all) if (d.keep !== false && d.uploader === uploader && d.channel) counts[d.channel] = (counts[d.channel] || 0) + 1;
+  for (const d of all) if (d.keep !== false && d.uploader === uploader) for (const ch of lists(d).channels) counts[ch] = (counts[ch] || 0) + 1;
   const best = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
   return best?.[0] || null;
 }
@@ -48,7 +56,6 @@ async function load() {
   persist();
   const cs = Object.entries(st.data.countries);
   $('fCountry').append(...[['XX', 'All countries (cartoons…)'], ...cs].map(([k, v]) => new Option(`${k} ${v}`, k)));
-  $('country').append(...[['XX', 'All countries'], ...cs].map(([k, v]) => new Option(`${k} ${v}`, k)));
   fillCategoryFilter();
   for (const id of FILTERS) if (st.filters[id] != null) $(id).value = st.filters[id];
   refresh();
@@ -71,8 +78,11 @@ function filtered() {
       ...Object.entries(st.pending).filter(([, p]) => p.keep).map(([id, p]) => ({ id, ...p })),
       ...st.data.kept.filter(v => !st.pending[v.id]),
     ];
-  return src.filter(v => (!c || v.country === c) && (!d || v.decade === d) && (!cat || v.channel === cat) &&
-    (!q || `${v.title} ${v.uploader} ${v.via || ''}`.toLowerCase().includes(q)));
+  return src.filter(v => {
+    const l = lists(v);
+    return (!c || l.countries.includes(c)) && (!d || l.decades.includes(d)) && (!cat || l.channels.includes(cat)) &&
+      (!q || `${v.title} ${v.uploader} ${v.via || ''}`.toLowerCase().includes(q));
+  });
 }
 
 function stats() {
@@ -101,8 +111,9 @@ function show(v) {
   $('nextTitle').textContent = st.tab === 'queue' ? 'Up next' : 'Kept clips';
   renderStrip();
   if (!v) return;
-  const suggested = st.tab === 'queue' ? (learned(v.uploader) || v.channel) : v.channel;
-  st.choice = { country: v.country, decade: v.decade, channel: suggested };
+  const l = lists(v);
+  if (st.tab === 'queue') l.channels = [learned(v.uploader) || v.channel];
+  st.choice = { countries: new Set(l.countries), decades: new Set(l.decades), channels: new Set(l.channels) };
   const p = $('player');
   p.replaceChildren();
   p.style.backgroundImage = `url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)`;
@@ -122,18 +133,33 @@ function show(v) {
 
 function renderChoice() {
   const c = st.choice;
-  $('country').value = c.country;
-  for (const b of $('decades').children) b.classList.toggle('on', b.dataset.d === c.decade);
+  const toggle = (set, x) => (set.has(x) ? set.delete(x) : set.add(x));
+  $('countries').replaceChildren(...[['XX', 'All countries'], ...Object.entries(st.data.countries)].map(([code, ar]) => {
+    const b = document.createElement('button');
+    b.textContent = code === 'XX' ? 'All countries' : `${code} ${ar}`;
+    b.classList.toggle('on', c.countries.has(code));
+    b.onclick = () => {
+      toggle(c.countries, code);
+      // "all countries" and single countries don't mix
+      if (code === 'XX' && c.countries.has('XX')) { c.countries.clear(); c.countries.add('XX'); } else if (code !== 'XX') c.countries.delete('XX');
+      renderChoice();
+    };
+    return b;
+  }));
+  for (const b of $('decades').children) {
+    b.classList.toggle('on', c.decades.has(b.dataset.d));
+    b.onclick = () => { toggle(c.decades, b.dataset.d); renderChoice(); };
+  }
   const cats = allCategories();
-  if (c.channel && !(c.channel in cats)) cats[c.channel] = catName(c.channel);
+  for (const ch of c.channels) if (!(ch in cats)) cats[ch] = catName(ch);
   $('cats').replaceChildren(...Object.keys(cats).map((id, i) => {
     const b = document.createElement('button');
     if (i < 9) b.append(Object.assign(document.createElement('small'), { textContent: i + 1 }));
     b.append(`${catName(id)}`);
     b.title = id;
     b.dataset.id = id;
-    b.classList.toggle('on', id === c.channel);
-    b.onclick = () => { c.channel = id; renderChoice(); };
+    b.classList.toggle('on', c.channels.has(id));
+    b.onclick = () => { toggle(c.channels, id); renderChoice(); };
     return b;
   }));
 }
@@ -145,7 +171,7 @@ function renderStrip() {
     el.className = 'item';
     const img = Object.assign(document.createElement('img'), { src: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, loading: 'lazy', alt: '' });
     const t = Object.assign(document.createElement('div'), { textContent: v.title, dir: 'auto' });
-    const tag = Object.assign(document.createElement('div'), { className: 'tag', textContent: `${v.country} · ${v.decade}s · ${catName(v.channel)}` });
+    const tag = Object.assign(document.createElement('div'), { className: 'tag', textContent: describe(lists(v)) });
     el.append(img, t, tag);
     el.onclick = () => { st.index = st.list.indexOf(v); show(v); scrollTo({ top: 0, behavior: 'smooth' }); };
     return el;
@@ -165,14 +191,20 @@ function decide(keep) {
   const v = st.cur;
   if (!v) return;
   const c = st.choice;
-  if (keep && (!c.channel || !c.decade || !c.country)) return toast('Pick a country, decade and category first');
+  const order = (set, all) => [...set].sort((a, b) => all.indexOf(a) - all.indexOf(b));
+  const l = {
+    countries: order(c.countries, ['XX', ...Object.keys(st.data.countries)]),
+    decades: order(c.decades, ['70', '80', '90']),
+    channels: order(c.channels, Object.keys(allCategories())),
+  };
+  if (keep && (!l.countries.length || !l.decades.length || !l.channels.length)) return toast('Tick at least one country, decade and category');
   st.pending[v.id] = keep
-    ? { keep: true, country: c.country, decade: c.decade, channel: c.channel, title: v.title, secs: v.secs, uploader: v.uploader }
+    ? { keep: true, ...l, title: v.title, secs: v.secs, uploader: v.uploader }
     : { keep: false };
   st.history.push(v.id);
   persist();
   if (st.tab === 'queue') refresh(true); else refresh(true);
-  toast(keep ? `Kept in ${catName(c.channel)} · ${c.country} · ${c.decade}s` : 'Skipped');
+  toast(keep ? `Kept: ${describe(l)}` : 'Skipped');
 }
 
 function undo() {
@@ -192,7 +224,8 @@ function save() {
   if (st.air !== null) lines.push(`air-unreviewed: ${st.air ? 'on' : 'off'}`);
   const groups = new Map();
   for (const [id, p] of entries) {
-    const key = p.keep ? `keep ${p.country} ${p.decade} ${p.channel}` : 'skip';
+    const l = lists(p);
+    const key = p.keep ? `keep ${l.countries.join(',')} ${l.decades.join(',')} ${l.channels.join(',')}` : 'skip';
     (groups.get(key) || groups.set(key, []).get(key)).push(id);
   }
   const head = 'Saved from the TvZaman admin panel. Press Create to apply these decisions; nothing else is needed.\n\n';
@@ -226,8 +259,6 @@ $('later').onclick = () => { if (st.index < st.list.length - 1) { st.index++; sh
 $('undo').onclick = undo;
 $('save').onclick = save;
 $('player').onclick = play;
-$('country').onchange = e => { st.choice.country = e.target.value; };
-for (const b of $('decades').children) b.onclick = () => { st.choice.decade = b.dataset.d; renderChoice(); };
 $('air').onchange = e => { st.air = e.target.checked === st.data.airUnreviewed ? null : e.target.checked; persist(); stats(); };
 $('addCat').onclick = () => {
   const name = $('newCat').value.trim();
@@ -235,7 +266,7 @@ $('addCat').onclick = () => {
   if (id.length < 2) return toast('Category names need at least 2 letters');
   if (!(id in allCategories())) st.extraCats[id] = name;
   persist();
-  st.choice.channel = id;
+  st.choice.channels.add(id);
   $('newCat').value = '';
   fillCategoryFilter();
   renderChoice();
@@ -251,7 +282,7 @@ document.querySelectorAll('.tabs button').forEach(b => (b.onclick = () => {
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, select, textarea') || e.ctrlKey || e.metaKey || !st.cur) return;
   const k = e.key.toLowerCase();
-  if (e.altKey && ['7', '8', '9'].includes(k)) { st.choice.decade = `${k}0`; renderChoice(); e.preventDefault(); return; }
+  if (e.altKey && ['7', '8', '9'].includes(k)) { $('decades').children[Number(k) - 7].click(); e.preventDefault(); return; }
   if (e.altKey) return;
   if (k === 'k' || k === 'enter') decide(true);
   else if (k === 's' || k === 'x') decide(false);

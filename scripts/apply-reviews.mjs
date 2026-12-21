@@ -3,7 +3,8 @@
 // The page opens a "Review clips" issue whose body has one decision per line:
 //
 //   keep MA 80 ads: id1 id2 ...      keep these clips on that country's 80s "ads" channel
-//   keep XX 80 cartoons: id3         XX = every country (dubbed cartoons and the like)
+//   keep MA,DZ 70,80 ads,songs: id3  several countries, decades or categories: the clip airs in each
+//   keep XX 80 cartoons: id4         XX = every country (dubbed cartoons and the like)
 //   skip: id4 id5                    never air these
 //   air-unreviewed: on | off         also air suggestions not reviewed yet, or only what was kept
 //
@@ -40,14 +41,16 @@ for (const line of body.split('\n').map(l => l.trim())) {
   if ((m = /^air-unreviewed:\s*(on|off)$/i.exec(line))) {
     reviews.airUnreviewed = m[1].toLowerCase() === 'on';
     notes.push(reviews.airUnreviewed ? 'Clips you have not reviewed yet air too.' : 'Only clips you kept, your playlists and hand-picked clips air now.');
-  } else if ((m = /^keep\s+([A-Z]{2})\s+(70|80|90)\s+([\p{L}\p{N}-]{2,30}):\s*(.*)$/u.exec(line))) {
-    const [, country, decade, channel, ids] = m;
-    if (!COUNTRIES.has(country)) { notes.push(`⚠️ unknown country ${country}`); continue; }
+  } else if ((m = /^keep\s+([A-Z]{2}(?:,[A-Z]{2})*)\s+((?:70|80|90)(?:,(?:70|80|90))*)\s+([\p{L}\p{N}-]{2,30}(?:,[\p{L}\p{N}-]{2,30})*):\s*(.*)$/u.exec(line))) {
+    const [countries, decades, channels] = m.slice(1, 4).map(x => [...new Set(x.split(','))]);
+    const ids = m[4];
+    const unknown = countries.filter(c => !COUNTRIES.has(c));
+    if (unknown.length) { notes.push(`⚠️ unknown country ${unknown.join(', ')}`); continue; }
     for (const id of ids.split(/\s+/).filter(Boolean)) {
       if (!ID.test(id)) { bad++; continue; }
       const v = known.get(id) || await oembed(id);
       if (!v) { bad++; notes.push(`⚠️ ${id}: not found on YouTube`); continue; }
-      reviews.kept[id] = { title: v.title, secs: v.secs || 0, uploader: v.uploader || '', country, decade, channel, at: reviews.kept[id]?.at || today };
+      reviews.kept[id] = { title: v.title, secs: v.secs || 0, uploader: v.uploader || '', countries, decades, channels, at: reviews.kept[id]?.at || today };
       delete reviews.skipped[id];
       keptN++;
     }
