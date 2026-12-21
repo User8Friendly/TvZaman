@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+// Saves keep / skip decisions from the review page (public/admin.html) into data/reviews.json.
+// The page opens a "Review clips" issue whose body has one decision per line:
+//
+//   keep MA 80 ads: id1 id2 ...      keep these clips on that country's 80s "ads" channel
+//   keep XX 80 cartoons: id3         XX = every country (dubbed cartoons and the like)
+//   skip: id4 id5                    never air these
+//   air-unreviewed: on | off         also air suggestions not reviewed yet, or only what was kept
+//
+// A later decision on the same clip replaces the earlier one, so a kept clip can be moved or skipped.
+// Usage: ISSUE_BODY="..." node scripts/apply-reviews.mjs   -> prints a short summary for the issue comment
+
+import fs from 'node:fs';
+
+const FILE = 'data/reviews.json';
+const body = (process.env.ISSUE_BODY || '').replace(/\r/g, '');
+const reviews = JSON.parse(fs.readFileSync(FILE, 'utf8'));
+reviews.kept ||= {};
+reviews.skipped ||= {};
+
+// titles and lengths come from the review queue the page showed
+const page = fs.existsSync('public/data/review.json') ? JSON.parse(fs.readFileSync('public/data/review.json', 'utf8')) : {};
+const known = new Map([...(page.queue || []), ...(page.kept || [])].map(v => [v.id, v]));
+const COUNTRIES = new Set([...Object.keys(page.countries || {}), 'XX']);
+
+const ID = /^[\w-]{11}$/;
+const today = new Date().toISOString().slice(0, 10);
+let keptN = 0, skippedN = 0, bad = 0;
+const notes = [];
+
+async function oembed(id) {
+  const r = await fetch(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${id}`).catch(() => null);
+  if (!r?.ok) return null;
+  const j = await r.json().catch(() => null);
+  return j && { title: j.title || '', uploader: j.author_name || '', secs: 0 };
+}
+
+for (const line of body.split('\n').map(l => l.trim())) {
+  let m;
+  if ((m = /^air-unreviewed:\s*(on|off)$/i.exec(line))) {
+    reviews.airUnreviewed = m[1].toLowerCase() === 'on';
+    notes.push(reviews.airUnreviewed ? 'Clips you have not reviewed yet air too.' : 'Only clips you kept, your playlists and hand-picked clips air now.');
+  } else if ((m = /^keep\s+([A-Z]{2})\s+(70|80|90)\s+([\p{L}\p{N}-]{2,30}):\s*(.*)$/u.exec(line))) {
+    const [, country, decade, channel, ids] = m;
+    if (!COUNTRIES.has(country)) { notes.push(`⚠️ unknown country ${country}`); continue; }
+    for (const id of ids.split(/\s+/).filter(Boolean)) {
+      if (!ID.test(id)) { bad++; continue; }
+      const v = known.get(id) || await oembed(id);
+      if (!v) { bad++; notes.push(`⚠️ ${id}: not found on YouTube`); continue; }
+      reviews.kept[id] = { title: v.title, secs: v.secs || 0, uploader: v.uploader || '', country, decade, channel, at: reviews.kept[id]?.at || today };
+      delete reviews.skipped[id];
+      keptN++;
+    }
+  } else if ((m = /^skip:\s*(.*)$/i.exec(line))) {
+    for (const id of m[1].split(/\s+/).filter(Boolean)) {
+      if (!ID.test(id)) { bad++; continue; }
+      reviews.skipped[id] = today;
+      delete reviews.kept[id];
+      skippedN++;
+    }
+  }
+}
+
+if (!keptN && !skippedN && !notes.length) { console.log('❌ No decisions found in this issue. Open it from the review page.'); process.exit(1); }
+fs.writeFileSync(FILE, JSON.stringify(reviews, null, 1) + '\n');
+console.log([
+  `✅ Saved: ${keptN} kept, ${skippedN} skipped${bad ? `, ${bad} not understood` : ''}.`,
+  ...notes,
+  `In total: ${Object.keys(reviews.kept).length} kept, ${Object.keys(reviews.skipped).length} skipped.`,
+].join('\n'));

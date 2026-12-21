@@ -65,3 +65,34 @@ Pages is free for public repositories; a private repository needs a paid GitHub 
   country, and some are not on air 24/7.
 - To hide a channel or add one that is missing, contribute to [iptv-org](https://github.com/iptv-org/iptv),
   and it will reach TvZaman with the next daily build.
+
+## Admin panel: review clips before they air
+
+`admin.html` (also linked at the bottom of the ⚙ panel) is where the owner judges what the hourly search found.
+Each suggestion shows with its guessed country, decade and category: press **Keep** (K) or **Skip** (S), change the
+category with 1–9 or type a new one (a new category becomes a new TV channel). The **Kept** tab lets you move or
+remove clips you kept earlier.
+
+The site is static, so the panel saves through GitHub: **Save to GitHub** opens a filled-in “Review clips” issue,
+and `.github/workflows/review-clips.yml` applies it (only for issues opened by the repository owner), writes
+`data/reviews.json` and rebuilds the TV within a couple of minutes.
+
+Untick **Air clips I haven't reviewed yet** to put only kept clips, your YouTube playlists and hand-picked clips on
+the TV. Skipped clips never air either way.
+
+### How clips are found
+
+`scripts/retro-search.mjs` runs hourly on one runner, slowly, in small batches:
+
+- searches by country, decade and category (`اعلانات مغربية قديمة الثمانينات`, `اعلان مغربي 1985`, ...);
+- searches by name from `data/search-terms.json`: singers, series, plays, films, shows and dubbed cartoons, each with
+  its country, decade and category. Edit that file freely to add names;
+- the uploads of archive channels (official ones in `data/archive-channels.json`, plus channels the searches keep
+  finding with dated old clips).
+
+Commentary, reactions and top-10 videos are dropped by title before they reach the queue, and the panel learns
+your category for an uploader from what you kept before.
+
+**Optional upgrade:** add a YouTube Data API key as the repository secret `YT_API_KEY`
+(Google Cloud console → APIs & Services → enable *YouTube Data API v3* → Credentials → API key). Searches then
+use the official API, with 50 results each and no blocking, a few per run to stay inside the free daily quota.

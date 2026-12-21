@@ -1,0 +1,680 @@
+{
+ "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. Add, edit or remove lines freely: each is searched about once a week.",
+ "terms": [
+  {
+   "q": "عبد الحليم حافظ حفلة",
+   "country": "EG",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "عبد الحليم"
+   ]
+  },
+  {
+   "q": "أم كلثوم حفلة",
+   "country": "EG",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "كلثوم"
+   ]
+  },
+  {
+   "q": "محمد عبد الوهاب",
+   "country": "EG",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "عبد الوهاب"
+   ]
+  },
+  {
+   "q": "شادية اغنية",
+   "country": "EG",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "شادية"
+   ]
+  },
+  {
+   "q": "فايزة أحمد",
+   "country": "EG",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "فايزة"
+   ]
+  },
+  {
+   "q": "وردة الجزائرية حفلة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "وردة"
+   ]
+  },
+  {
+   "q": "محمد منير",
+   "country": "EG",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "منير"
+   ]
+  },
+  {
+   "q": "هاني شاكر",
+   "country": "EG",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "هاني شاكر"
+   ]
+  },
+  {
+   "q": "عمرو دياب قديم",
+   "country": "EG",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "عمرو دياب"
+   ]
+  },
+  {
+   "q": "مسلسل ليالي الحلمية",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "ليالي الحلمية"
+   ]
+  },
+  {
+   "q": "مسلسل رأفت الهجان",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "الهجان"
+   ]
+  },
+  {
+   "q": "مسلسل الشهد والدموع",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "الشهد والدموع"
+   ]
+  },
+  {
+   "q": "مسلسل أرابيسك",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "رابيسك"
+   ]
+  },
+  {
+   "q": "مسلسل المال والبنون",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "المال والبنون"
+   ]
+  },
+  {
+   "q": "يوميات ونيس",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "ونيس"
+   ]
+  },
+  {
+   "q": "مسلسل ذئاب الجبل",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "ذئاب الجبل"
+   ]
+  },
+  {
+   "q": "مسلسل بوابة الحلواني",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "بوابة الحلواني"
+   ]
+  },
+  {
+   "q": "فوازير نيللي",
+   "country": "EG",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "نيللي"
+   ]
+  },
+  {
+   "q": "فوازير شريهان",
+   "country": "EG",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "شريهان"
+   ]
+  },
+  {
+   "q": "بوجي وطمطم",
+   "country": "EG",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "بوجي"
+   ]
+  },
+  {
+   "q": "بكار كرتون",
+   "country": "EG",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "بكار"
+   ]
+  },
+  {
+   "q": "مسرحية مدرسة المشاغبين",
+   "country": "EG",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "المشاغبين"
+   ]
+  },
+  {
+   "q": "مسرحية العيال كبرت",
+   "country": "EG",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "العيال كبرت"
+   ]
+  },
+  {
+   "q": "مسرحية شاهد ماشافش حاجة",
+   "country": "EG",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "شاف"
+   ]
+  },
+  {
+   "q": "مسرحية الواد سيد الشغال",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "سيد الشغال"
+   ]
+  },
+  {
+   "q": "ناس الغيوان",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "الغيوان"
+   ]
+  },
+  {
+   "q": "جيل جيلالة",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "جيلالة"
+   ]
+  },
+  {
+   "q": "عبد الهادي بلخياط",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "بلخياط"
+   ]
+  },
+  {
+   "q": "عبد الوهاب الدكالي",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "الدكالي"
+   ]
+  },
+  {
+   "q": "محمد الحياني",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "الحياني"
+   ]
+  },
+  {
+   "q": "نعيمة سميح",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "سميح"
+   ]
+  },
+  {
+   "q": "لمشاهب",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "مشاهب"
+   ]
+  },
+  {
+   "q": "قشبال وزروال",
+   "country": "MA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "قشبال"
+   ]
+  },
+  {
+   "q": "بزيز وباز",
+   "country": "MA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "بزيز"
+   ]
+  },
+  {
+   "q": "عبد الرؤوف فكاهة",
+   "country": "MA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "عبد الرؤوف"
+   ]
+  },
+  {
+   "q": "دحمان الحراشي",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "الحراشي"
+   ]
+  },
+  {
+   "q": "رابح درياسة",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "درياسة"
+   ]
+  },
+  {
+   "q": "الشاب خالد قديم",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "خالد"
+   ]
+  },
+  {
+   "q": "الشاب حسني",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "حسني"
+   ]
+  },
+  {
+   "q": "أعصاب وأوتار",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "أعصاب وأوتار"
+   ]
+  },
+  {
+   "q": "فيلم عطلة المفتش الطاهر",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "المفتش الطاهر"
+   ]
+  },
+  {
+   "q": "لطفي بوشناق قديم",
+   "country": "TN",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "بوشناق"
+   ]
+  },
+  {
+   "q": "مسلسل الخطاب على الباب",
+   "country": "TN",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الخطاب على الباب"
+   ]
+  },
+  {
+   "q": "فيروز حفلة قديمة",
+   "country": "LB",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "فيروز"
+   ]
+  },
+  {
+   "q": "وديع الصافي",
+   "country": "LB",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "وديع"
+   ]
+  },
+  {
+   "q": "صباح الشحرورة",
+   "country": "LB",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "صباح"
+   ]
+  },
+  {
+   "q": "ستوديو الفن",
+   "country": "LB",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "ستوديو الفن"
+   ]
+  },
+  {
+   "q": "أبو سليم الطبل",
+   "country": "LB",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "أبو سليم"
+   ]
+  },
+  {
+   "q": "مسلسل صح النوم غوار",
+   "country": "SY",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "صح النوم"
+   ]
+  },
+  {
+   "q": "مرايا ياسر العظمة",
+   "country": "SY",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "مرايا"
+   ]
+  },
+  {
+   "q": "مسلسل عيلة خمس نجوم",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "خمس نجوم"
+   ]
+  },
+  {
+   "q": "مسلسل يوميات مدير عام",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "مدير عام"
+   ]
+  },
+  {
+   "q": "مسلسل أيام شامية",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "أيام شامية"
+   ]
+  },
+  {
+   "q": "مسلسل درب الزلق",
+   "country": "KW",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "درب الزلق"
+   ]
+  },
+  {
+   "q": "مسلسل خالتي قماشة",
+   "country": "KW",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "قماشة"
+   ]
+  },
+  {
+   "q": "مسرحية باي باي لندن",
+   "country": "KW",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "باي باي لندن"
+   ]
+  },
+  {
+   "q": "سلامتك برنامج أطفال",
+   "country": "KW",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "سلامتك"
+   ]
+  },
+  {
+   "q": "طاش ما طاش",
+   "country": "SA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "طاش"
+   ]
+  },
+  {
+   "q": "محمد عبده حفلة قديمة",
+   "country": "SA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "محمد عبده"
+   ]
+  },
+  {
+   "q": "طلال مداح",
+   "country": "SA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "طلال"
+   ]
+  },
+  {
+   "q": "افتح يا سمسم",
+   "country": "XX",
+   "decade": "70",
+   "channel": "kids",
+   "match": [
+    "سمسم"
+   ]
+  },
+  {
+   "q": "مسلسل الذئب وعيون المدينة",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "الذئب وعيون المدينة"
+   ]
+  },
+  {
+   "q": "مسلسل النسر وعيون المدينة",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "النسر وعيون المدينة"
+   ]
+  },
+  {
+   "q": "كاظم الساهر قديم",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "كاظم"
+   ]
+  },
+  {
+   "q": "مسلسل وضحة وابن عجلان",
+   "country": "JO",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "وضحة"
+   ]
+  },
+  {
+   "q": "عدنان ولينا",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "عدنان"
+   ]
+  },
+  {
+   "q": "جريندايزر",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "جريندايزر"
+   ]
+  },
+  {
+   "q": "مازنجر",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "مازنجر"
+   ]
+  },
+  {
+   "q": "ساسوكي",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "ساسوكي"
+   ]
+  },
+  {
+   "q": "النمر المقنع",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "النمر المقنع"
+   ]
+  },
+  {
+   "q": "جزيرة الكنز كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "جزيرة الكنز"
+   ]
+  },
+  {
+   "q": "سندباد كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "سندباد"
+   ]
+  },
+  {
+   "q": "الكابتن ماجد",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "ماجد"
+   ]
+  },
+  {
+   "q": "عهد الأصدقاء",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "عهد الأصدقاء"
+   ]
+  },
+  {
+   "q": "ليدي ليدي",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "ليدي"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "about": "Your decisions from the review page (admin.html). kept: clips that air, with their country, decade and category. skipped: clips that never air. airUnreviewed: true also airs suggestions you have not reviewed yet; false airs only what you kept, your playlists and hand-picked clips.",
+ "airUnreviewed": true,
+ "kept": {},
+ "skipped": {}
+}
