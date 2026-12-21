@@ -66,8 +66,14 @@ function learned(uploader) {
 async function load() {
   const r = await fetch(`data/review.json?${Date.now()}`);
   st.data = await r.json();
-  // decisions the site already has are not "sent" any more
-  for (const [id, d] of Object.entries(st.sent)) if (d.at < Date.parse(st.data.generated)) delete st.sent[id];
+  // decisions the site already has are not "sent" any more; one the site still doesn't have after a
+  // rebuild never arrived (the GitHub issue wasn't created), so it goes back to the decisions to save
+  const keptIds = new Set(st.data.kept.map(k => k.id));
+  const skippedIds = st.data.skippedIds ? new Set(st.data.skippedIds) : null;
+  for (const [id, d] of Object.entries(st.sent)) {
+    if (d.keep ? keptIds.has(id) : skippedIds?.has(id)) delete st.sent[id];
+    else if (skippedIds && d.at < Date.parse(st.data.generated)) { const { at, ...p } = d; st.pending[id] ||= p; delete st.sent[id]; }
+  }
   persist();
   const cs = Object.entries(st.data.countries);
   $('fCountry').append(...[['XX', 'All countries (cartoons…)'], ...cs].map(([k, v]) => new Option(`${k} ${v}`, k)));
@@ -85,15 +91,21 @@ function fillCategoryFilter() {
   $('fCategory').value = keep;
 }
 
-function filtered() {
-  const c = $('fCountry').value, d = $('fDecade').value, cat = $('fCategory').value, q = $('fText').value.trim().toLowerCase();
-  const research = $('fAi').value, lang = $('fLang').value;
-  const src = st.tab === 'queue'
+// the clips of the current tab, before filters
+function sourceList() {
+  return st.tab === 'queue'
     ? st.data.queue.filter(v => !decided(v.id))
     : [
       ...Object.entries(st.pending).filter(([, p]) => p.keep).map(([id, p]) => ({ id, ...p })),
       ...st.data.kept.filter(v => !st.pending[v.id]),
     ];
+}
+
+function filtered() {
+  const c = $('fCountry').value, d = $('fDecade').value, cat = $('fCategory').value, q = $('fText').value.trim().toLowerCase();
+  const research = $('fAi').value, lang = $('fLang').value;
+  const src = sourceList();
+  if (st.only) return src.filter(v => uploaderOf(v) === st.only); // one uploader's clips, every filter aside
   return src.filter(v => {
     const l = lists(v);
     const ai = research === 'none' ? !v.ai : research === 'done' ? !!v.ai : research === 'skip' ? v.ai?.skip : research === 'flag' ? !!v.flag : true;
@@ -107,6 +119,12 @@ function stats() {
   const waiting = st.data.queue.filter(v => !decided(v.id)).length;
   const keptN = st.data.kept.length + p.filter(x => x.keep && !st.data.kept.some(k => k.id === x.id)).length;
   $('stats').textContent = `${waiting} to review · ${keptN} kept · ${st.data.skipped + p.filter(x => !x.keep).length} skipped`;
+  const sentN = Object.keys(st.sent).length;
+  if (sentN) {
+    const again = Object.assign(document.createElement('button'), { className: 'resend', textContent: `${sentN} sent, not on the site yet · send again`, title: 'If the GitHub issue was not created, this opens it again' });
+    again.onclick = () => { for (const [id, d] of Object.entries(st.sent)) { const { at, ...p } = d; st.pending[id] ||= p; } st.sent = {}; persist(); save(); };
+    $('stats').append(' · ', again);
+  }
   const n = p.length + (st.air !== null ? 1 : 0) + Object.keys(st.intros).length;
   $('save').disabled = !n;
   $('save').textContent = n ? `Save ${p.length || ''}`.trim() : 'Save';
@@ -116,6 +134,7 @@ function stats() {
 
 function refresh(keepIndex) {
   st.list = filtered();
+  if (st.only && !st.list.length) { st.only = null; st.list = filtered(); } // that uploader is done
   if (!keepIndex) st.index = 0;
   st.index = Math.min(st.index, Math.max(0, st.list.length - 1));
   stats();
@@ -126,7 +145,7 @@ function show(v) {
   st.cur = v || null;
   $('card').hidden = !v;
   $('empty').hidden = !!v;
-  $('nextTitle').textContent = st.tab === 'queue' ? 'Up next' : 'Kept clips';
+  $('nextTitle').textContent = st.only ? `All from ${st.only.slice(0, 30)} (${st.list.length})` : st.tab === 'queue' ? 'Up next' : 'Kept clips';
   renderStrip();
   if (!v) return;
   const l = lists(v);
@@ -148,6 +167,14 @@ function show(v) {
     [v.uploader?.trim(), fmt(v.secs)].filter(Boolean).join(' · '),
     v.via ? ` · found by searching “${v.via}”` : '',
   );
+  // how many clips this uploader has here, and a tap to see only those (to check they share an intro)
+  const who = uploaderOf(v);
+  if (who) {
+    const n = sourceList().filter(x => uploaderOf(x) === who).length;
+    const all = Object.assign(document.createElement('button'), { className: 'link', textContent: st.only === who ? ' · show everyone again' : ` · ${n} clip${n === 1 ? '' : 's'} from this uploader${n > 1 ? ', show them all' : ''}` });
+    all.onclick = () => { st.only = st.only === who ? null : who; refresh(); };
+    if (n > 1 || st.only) meta.append(all);
+  }
   const open = Object.assign(document.createElement('a'), { href: `https://www.youtube.com/watch?v=${v.id}`, target: '_blank', rel: 'noopener', textContent: ' · open on YouTube ↗' });
   meta.append(open);
   $('keep').textContent = st.tab === 'queue' ? 'Keep ' : 'Save changes ';
@@ -301,11 +328,31 @@ function renderBulk() {
   $('actions').classList.toggle('bulk-on', n > 0);
   $('bulk').hidden = !n;
   $('bulkN').textContent = `${n} ticked`;
-  $('bulkKeep').textContent = st.tab === 'queue' ? `Keep ${n}` : `Save ${n}`;
+  $('bulkKeep').textContent = st.tab === 'queue' ? `Keep ${n} as ticked` : `Save ${n} as ticked`;
+  $('bulkAsIs').textContent = `Keep ${n} as suggested`;
+  $('bulkAsIs').hidden = st.tab !== 'queue';
 }
+// keep: true = every clip gets the card's ticks; 'own' = each keeps its own suggestion (research, or
+// what you had kept); false = skip
 function bulk(keep) {
   const ids = [...st.selected];
   const l = ticks();
+  if (keep === 'own') {
+    let n = 0;
+    for (const id of ids) {
+      const v = findClip(id);
+      const o = v && lists(v);
+      if (!o || !o.countries.length || !o.decades.length || !o.channels.length) continue; // nothing to go by: left ticked
+      st.pending[id] = { keep: true, ...o, title: v.title, secs: v.secs, uploader: v.uploader, ...(v.start != null ? { start: v.start } : {}) };
+      st.selected.delete(id);
+      n++;
+    }
+    st.history.push(ids.filter(id => !st.selected.has(id)));
+    persist();
+    refresh(true);
+    renderBulk();
+    return toast(st.selected.size ? `Kept ${n} as suggested; ${st.selected.size} have no suggestion, still ticked` : `Kept ${n}, each as suggested`);
+  }
   if (keep && (!l.countries.length || !l.decades.length || !l.channels.length)) return toast('Tick at least one country, decade and category on the card');
   for (const id of ids) {
     const v = findClip(id);
@@ -395,6 +442,7 @@ $('save').onclick = save;
 $('player').onclick = play;
 $('startNow').onclick = startNow;
 $('bulkKeep').onclick = () => bulk(true);
+$('bulkAsIs').onclick = () => bulk('own');
 $('bulkSkip').onclick = () => bulk(false);
 $('bulkClear').onclick = () => { st.selected.clear(); renderStrip(); renderBulk(); };
 $('selectAll').onclick = () => { for (const v of st.list) st.selected.add(v.id); renderStrip(); renderBulk(); };

@@ -725,6 +725,19 @@ const categories = new Map(Object.entries(CATEGORY_NAMES).filter(([id]) => id !=
 for (const ch of [...playlists.map(p => p.channel), ...Object.values(kept).flatMap(k => many(k, 'channels', 'channel'))]) {
   if (ch && !categories.has(ch)) categories.set(ch, ch.replace(/-/g, ' '));
 }
+// Take turns between uploaders (best clip of each, then the second best of each, ...) so one prolific
+// channel doesn't fill the queue; flagged clips stay first.
+function mixUploaders(list) {
+  const who = v => (v.uploader || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const flagged = list.filter(v => v.flag);
+  const turn = new Map();
+  const rest = list.filter(v => !v.flag).map((v, i) => {
+    const n = turn.get(who(v)) || 0;
+    turn.set(who(v), n + 1);
+    return { v, n, i };
+  });
+  return [...flagged, ...rest.sort((a, b) => a.n - b.n || a.i - b.i).map(x => x.v)];
+}
 fs.writeFileSync(REVIEW, JSON.stringify({
   generated: data.generated,
   airUnreviewed: !!reviews.airUnreviewed,
@@ -732,10 +745,11 @@ fs.writeFileSync(REVIEW, JSON.stringify({
   intros,
   categories: Object.fromEntries(categories),
   skipped: Object.keys(skipped).length,
+  skippedIds: Object.keys(skipped), // so the panel can tell which of its sent decisions arrived
   flagged: Object.keys(flagged).length,
   waiting: queue.size,
   researched: [...queue.values()].filter(q => q.ai).length,
-  queue: [...queue.values()].sort((a, b) => b.rank - a.rank),
+  queue: mixUploaders([...queue.values()].sort((a, b) => b.rank - a.rank)),
   kept: Object.entries(kept).map(([id, k]) => ({ id, ...k })).sort((a, b) => (b.at || '').localeCompare(a.at || '')),
 }));
 
