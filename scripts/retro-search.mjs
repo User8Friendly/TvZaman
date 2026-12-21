@@ -611,6 +611,21 @@ for (const [d, byCountry] of Object.entries(forQueue)) {
   }
 }
 
+// the same clip uploaded twice (same title, about the same length) is shown once, and not at all if
+// you already kept or skipped a copy of it
+const sameTitle = t => (t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const copies = new Map(); // title -> lengths already seen
+const seen = (title, secs) => (copies.get(sameTitle(title)) || []).some(s => !s || !secs || Math.abs(s - secs) <= Math.max(5, secs * 0.05));
+const remember = (title, secs) => copies.set(sameTitle(title), [...(copies.get(sameTitle(title)) || []), secs || 0]);
+for (const k of Object.values(kept)) remember(k.title, k.secs);
+// titles of clips shown for review, so a copy of one you skip later is recognised too
+data.titles = Object.fromEntries(Object.entries(data.titles || {}).filter(([id]) => skipped[id]));
+for (const q of queue.values()) data.titles[q.id] = { title: q.title, secs: q.secs || 0 };
+for (const id of Object.keys(skipped)) { const t = data.titles[id]; if (t) remember(t.title, t.secs); }
+for (const q of [...queue.values()].sort((a, b) => b.rank - a.rank || (b.ai ? 1 : 0) - (a.ai ? 1 : 0))) {
+  if (seen(q.title, q.secs)) queue.delete(q.id); else remember(q.title, q.secs);
+}
+
 // flagged clips go first, kept ones included, with what you chose before
 for (const [id, f] of Object.entries(flagged)) {
   if (skipped[id] && !kept[id]) continue;
