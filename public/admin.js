@@ -2,6 +2,8 @@
 // categories (each category is a channel on the TV). A clip can go to several countries, decades and
 // categories at once: it airs in every combination. Decisions are kept in this browser until saved; saving
 // opens a filled-in "Review clips" issue on GitHub, which .github/workflows/review-clips.yml applies.
+// Several clips can be ticked in the list below the card and kept or skipped together with the card's ticks.
+// A clip can start a few seconds in, past an uploader's intro, and an intro can be skipped for a whole uploader.
 const REPO = 'User8Friendly/TvZaman';
 const STORE = 'tvzaman:review:v1';
 const URL_LIMIT = 7000; // GitHub refuses very long "new issue" links
@@ -14,16 +16,20 @@ const st = {
   sent: saved.sent || {},       // same, plus at: when the issue was opened; dropped once the site has it
   air: saved.air ?? null,       // a change to "air unreviewed" not saved yet
   extraCats: saved.extraCats || {},
+  intros: saved.intros || {},   // uploader -> seconds, not saved yet
+  selected: new Set(),          // clips ticked in the list, for keeping or skipping together
+  yt: null,                     // the preview player
   filters: saved.filters || { fCountry: 'MA' }, // Morocco first
   tab: 'queue',
   list: [],
   index: 0,
   cur: null,        // the clip on the card
   choice: null,     // { countries, decades, channels }: Sets of what is ticked on the card
-  history: [],      // ids decided in this session, for undo
+  history: [],      // lists of ids decided together in this session, for undo
 };
-const persist = () => localStorage.setItem(STORE, JSON.stringify({ pending: st.pending, sent: st.sent, air: st.air, extraCats: st.extraCats, filters: st.filters }));
-const FILTERS = ['fCountry', 'fDecade', 'fCategory', 'fAi'];
+const persist = () => localStorage.setItem(STORE, JSON.stringify({ pending: st.pending, sent: st.sent, air: st.air, extraCats: st.extraCats, filters: st.filters, intros: st.intros }));
+const LANGS = { ar: 'Arabic', fr: 'French', en: 'English' };
+const FILTERS = ['fCountry', 'fDecade', 'fCategory', 'fAi', 'fLang'];
 
 const fmt = s => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
 const catName = id => st.data.categories[id] || st.extraCats[id] || id.replace(/-/g, ' ');
@@ -36,9 +42,13 @@ const lists = v => {
     countries: v.countries || (a.c?.length ? a.c : v.country ? [v.country] : []),
     decades: v.decades || (a.d?.length ? a.d : v.decade ? [v.decade] : []),
     channels: v.channels || (a.k?.length ? a.k : v.channel ? [v.channel] : []),
+    languages: v.languages || [].concat(v.lang || []),
   };
 };
-const describe = l => `${l.countries.join(', ')} · ${l.decades.map(d => `${d}s`).join(', ')} · ${l.channels.map(catName).join(', ')}`;
+const describe = l => [l.countries.join(', '), l.decades.map(d => `${d}s`).join(', '), l.channels.map(catName).join(', '), l.languages.join(', ')].filter(Boolean).join(' · ');
+const uploaderOf = v => (v.uploader || '').replace(/\s+/g, ' ').trim(); // one line: it goes into an issue line
+// seconds to skip at the start: the clip's own, else its uploader's intro
+const startOf = v => v.start ?? st.intros[uploaderOf(v)] ?? st.data.intros?.[uploaderOf(v)] ?? null;
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 3500); };
 const decided = id => st.pending[id] || st.sent[id];
 
@@ -76,7 +86,7 @@ function fillCategoryFilter() {
 
 function filtered() {
   const c = $('fCountry').value, d = $('fDecade').value, cat = $('fCategory').value, q = $('fText').value.trim().toLowerCase();
-  const research = $('fAi').value;
+  const research = $('fAi').value, lang = $('fLang').value;
   const src = st.tab === 'queue'
     ? st.data.queue.filter(v => !decided(v.id))
     : [
@@ -86,7 +96,7 @@ function filtered() {
   return src.filter(v => {
     const l = lists(v);
     const ai = research === 'none' ? !v.ai : research === 'done' ? !!v.ai : research === 'skip' ? v.ai?.skip : true;
-    return ai && (!c || l.countries.includes(c)) && (!d || l.decades.includes(d)) && (!cat || l.channels.includes(cat)) &&
+    return ai && (!lang || l.languages.includes(lang)) && (!c || l.countries.includes(c)) && (!d || l.decades.includes(d)) && (!cat || l.channels.includes(cat)) &&
       (!q || `${v.title} ${v.uploader} ${v.via || ''}`.toLowerCase().includes(q));
   });
 }
@@ -96,7 +106,7 @@ function stats() {
   const waiting = st.data.queue.filter(v => !decided(v.id)).length;
   const keptN = st.data.kept.length + p.filter(x => x.keep && !st.data.kept.some(k => k.id === x.id)).length;
   $('stats').textContent = `${waiting} to review · ${keptN} kept · ${st.data.skipped + p.filter(x => !x.keep).length} skipped`;
-  const n = p.length + (st.air !== null ? 1 : 0);
+  const n = p.length + (st.air !== null ? 1 : 0) + Object.keys(st.intros).length;
   $('save').disabled = !n;
   $('save').textContent = n ? `Save ${p.length || ''}`.trim() : 'Save';
   $('save').title = 'Opens a filled-in issue on GitHub: press Create there';
@@ -121,7 +131,12 @@ function show(v) {
   const l = lists(v);
   if (st.tab === 'queue' && !v.ai) l.channels = [learned(v.uploader) || v.channel];
   showResearch(v);
-  st.choice = { countries: new Set(l.countries), decades: new Set(l.decades), channels: new Set(l.channels) };
+  st.choice = { countries: new Set(l.countries), decades: new Set(l.decades), channels: new Set(l.channels), languages: new Set(l.languages) };
+  $('start').value = startOf(v) ?? '';
+  $('startAll').checked = false;
+  $('startWho').textContent = uploaderOf(v) ? `all from ${uploaderOf(v).slice(0, 24)}` : 'all from this uploader';
+  try { st.yt?.destroy(); } catch {}
+  st.yt = null;
   const p = $('player');
   p.replaceChildren();
   p.style.backgroundImage = `url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)`;
@@ -175,9 +190,13 @@ function renderChoice() {
     };
     return b;
   }));
-  for (const b of $('decades').children) {
+  for (const b of $('decades').querySelectorAll('[data-d]')) {
     b.classList.toggle('on', c.decades.has(b.dataset.d));
     b.onclick = () => { toggle(c.decades, b.dataset.d); renderChoice(); };
+  }
+  for (const b of $('decades').querySelectorAll('[data-l]')) {
+    b.classList.toggle('on', c.languages.has(b.dataset.l));
+    b.onclick = () => { toggle(c.languages, b.dataset.l); renderChoice(); };
   }
   const cats = allCategories();
   for (const ch of c.channels) if (!(ch in cats)) cats[ch] = catName(ch);
@@ -201,10 +220,20 @@ function renderChoice() {
 }
 
 function renderStrip() {
-  const items = st.list.slice(st.tab === 'queue' ? st.index + 1 : 0, (st.tab === 'queue' ? st.index + 1 : 0) + (st.tab === 'queue' ? 18 : 120));
+  const from = st.tab === 'queue' ? st.index + 1 : 0;
+  // the clips ticked for bulk come first, so they stay in sight
+  const rest = st.list.slice(from).filter(v => !st.selected.has(v.id));
+  const picked = st.list.filter(v => st.selected.has(v.id));
+  const items = [...picked, ...rest.slice(0, Math.max(0, (st.tab === 'queue' ? 18 : 120) - picked.length))];
+  $('selectAll').textContent = `Tick all ${st.list.length} shown by the filters`;
+  $('selectAll').hidden = st.list.length < 2;
   $('strip').replaceChildren(...items.map(v => {
     const el = document.createElement('div');
     el.className = 'item';
+    el.classList.toggle('picked', st.selected.has(v.id));
+    const box = Object.assign(document.createElement('button'), { className: 'pick', textContent: st.selected.has(v.id) ? '✓' : '', title: 'Tick to keep or skip several at once' });
+    box.onclick = e => { e.stopPropagation(); st.selected.has(v.id) ? st.selected.delete(v.id) : st.selected.add(v.id); renderStrip(); renderBulk(); };
+    el.append(box);
     const img = Object.assign(document.createElement('img'), { src: `https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`, loading: 'lazy', alt: '' });
     const t = Object.assign(document.createElement('div'), { textContent: v.title, dir: 'auto' });
     const tag = Object.assign(document.createElement('div'), { className: 'tag', textContent: describe(lists(v)) });
@@ -214,42 +243,101 @@ function renderStrip() {
   }));
 }
 
+// The preview uses YouTube's player API, so "⏱ Now" can read where the clip is.
+let ytApi = null;
+const loadYT = () => (ytApi ||= new Promise((resolve, reject) => {
+  if (window.YT?.Player) return resolve(window.YT);
+  window.onYouTubeIframeAPIReady = () => resolve(window.YT);
+  const s = Object.assign(document.createElement('script'), { src: 'https://www.youtube.com/iframe_api' });
+  s.onerror = () => { ytApi = null; reject(new Error('YouTube player API did not load')); };
+  document.head.append(s);
+}));
 function play() {
-  if (!st.cur || $('player').querySelector('iframe')) return;
-  const f = document.createElement('iframe');
-  f.src = `https://www.youtube-nocookie.com/embed/${st.cur.id}?autoplay=1&rel=0`;
-  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  f.allowFullscreen = true;
-  $('player').replaceChildren(f);
+  if (!st.cur || st.yt || $('player').querySelector('iframe')) return;
+  const v = st.cur;
+  const start = Number($('start').value) || 0;
+  const host = document.createElement('div');
+  $('player').replaceChildren(host);
+  loadYT().then(YT => {
+    if (st.cur !== v) return;
+    st.yt = new YT.Player(host, {
+      videoId: v.id, host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
+      playerVars: { autoplay: 1, rel: 0, playsinline: 1, start },
+    });
+  }).catch(() => {
+    // no player API: a plain embed still plays, starting where the clip will start on the TV
+    const f = Object.assign(document.createElement('iframe'), { src: `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&start=${start}`, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true });
+    $('player').replaceChildren(f);
+  });
+}
+function startNow() {
+  const t = st.yt?.getCurrentTime?.();
+  if (t == null) return toast('Play the clip first, then press ⏱ Now where the real programme starts');
+  $('start').value = Math.floor(t);
+}
+
+// What the card's ticks say, in a fixed order.
+function ticks() {
+  const c = st.choice;
+  const order = (set, all) => [...set].sort((a, b) => all.indexOf(a) - all.indexOf(b));
+  return {
+    countries: order(c.countries, ['XX', ...Object.keys(st.data.countries)]),
+    decades: order(c.decades, ['70', '80', '90']),
+    channels: order(c.channels, Object.keys(allCategories())),
+    languages: order(c.languages, Object.keys(LANGS)),
+  };
+}
+const findClip = id => st.data.queue.find(v => v.id === id) || st.data.kept.find(v => v.id === id) || (st.pending[id] && { id, ...st.pending[id] });
+
+function renderBulk() {
+  const n = st.selected.size;
+  $('actions').classList.toggle('bulk-on', n > 0);
+  $('bulk').hidden = !n;
+  $('bulkN').textContent = `${n} ticked`;
+  $('bulkKeep').textContent = st.tab === 'queue' ? `Keep ${n}` : `Save ${n}`;
+}
+function bulk(keep) {
+  const ids = [...st.selected];
+  const l = ticks();
+  if (keep && (!l.countries.length || !l.decades.length || !l.channels.length)) return toast('Tick at least one country, decade and category on the card');
+  for (const id of ids) {
+    const v = findClip(id);
+    if (!v) continue;
+    st.pending[id] = keep ? { keep: true, ...l, title: v.title, secs: v.secs, uploader: v.uploader, ...(v.start != null ? { start: v.start } : {}) } : { keep: false };
+  }
+  st.history.push(ids);
+  st.selected.clear();
+  persist();
+  refresh(true);
+  renderBulk();
+  toast(keep ? `Kept ${ids.length}: ${describe(l)}` : `Skipped ${ids.length}`);
 }
 
 function decide(keep) {
   const v = st.cur;
   if (!v) return;
-  const c = st.choice;
-  const order = (set, all) => [...set].sort((a, b) => all.indexOf(a) - all.indexOf(b));
-  const l = {
-    countries: order(c.countries, ['XX', ...Object.keys(st.data.countries)]),
-    decades: order(c.decades, ['70', '80', '90']),
-    channels: order(c.channels, Object.keys(allCategories())),
-  };
+  const l = ticks();
   if (keep && (!l.countries.length || !l.decades.length || !l.channels.length)) return toast('Tick at least one country, decade and category');
+  const raw = $('start').value.trim();
+  const start = raw === '' ? null : Math.max(0, Math.min(3600, Math.floor(Number(raw)) || 0));
+  if ($('startAll').checked && uploaderOf(v)) st.intros[uploaderOf(v)] = start || 0;
+  const own = start != null && !$('startAll').checked && start !== (st.data.intros?.[uploaderOf(v)] ?? null);
   st.pending[v.id] = keep
-    ? { keep: true, ...l, title: v.title, secs: v.secs, uploader: v.uploader }
+    ? { keep: true, ...l, title: v.title, secs: v.secs, uploader: v.uploader, ...(own ? { start } : {}) }
     : { keep: false };
-  st.history.push(v.id);
+  st.history.push([v.id]);
   persist();
   if (st.tab === 'queue') refresh(true); else refresh(true);
   toast(keep ? `Kept: ${describe(l)}` : 'Skipped');
 }
 
 function undo() {
-  const id = st.history.pop();
-  if (!id) return toast('Nothing to undo');
-  delete st.pending[id];
+  const ids = st.history.pop();
+  if (!ids) return toast('Nothing to undo');
+  for (const id of ids) delete st.pending[id];
   persist();
   refresh(true);
-  const i = st.list.findIndex(v => v.id === id);
+  const i = st.list.findIndex(v => v.id === ids[0]);
   if (i >= 0) { st.index = i; show(st.list[i]); }
 }
 
@@ -258,11 +346,13 @@ function save() {
   const entries = Object.entries(st.pending);
   const lines = [];
   if (st.air !== null) lines.push(`air-unreviewed: ${st.air ? 'on' : 'off'}`);
+  for (const [who, secs] of Object.entries(st.intros)) lines.push(`intro ${secs}: ${who}`);
   const groups = new Map();
   for (const [id, p] of entries) {
     const l = lists(p);
-    const key = p.keep ? `keep ${l.countries.join(',')} ${l.decades.join(',')} ${l.channels.join(',')}` : 'skip';
-    (groups.get(key) || groups.set(key, []).get(key)).push(id);
+    const lang = l.languages.length ? ` lang=${l.languages.join(',')}` : '';
+    const key = p.keep ? `keep ${l.countries.join(',')} ${l.decades.join(',')} ${l.channels.join(',')}${lang}` : 'skip';
+    (groups.get(key) || groups.set(key, []).get(key)).push(p.keep && p.start != null ? `${id}@${p.start}` : id);
   }
   const head = 'Saved from the TvZaman admin panel. Press Create to apply these decisions; nothing else is needed.\n\n';
   const url = body => `https://github.com/${REPO}/issues/new?${new URLSearchParams({ title: `Review clips (${new Date().toISOString().slice(0, 10)})`, body })}`;
@@ -274,7 +364,7 @@ function save() {
       const next = line ? `${line} ${id}` : `${key}: ${id}`;
       if (url(`${body}\n${next}`).length > URL_LIMIT) { if (line) body += `\n${line}`; break outer; }
       line = next;
-      included.push(id);
+      included.push(id.split('@')[0]);
     }
     body += `\n${line}`;
   }
@@ -282,6 +372,7 @@ function save() {
   const at = Date.now();
   for (const id of included) { st.sent[id] = { ...st.pending[id], at }; delete st.pending[id]; }
   st.air = null;
+  st.intros = {};
   persist();
   refresh(true);
   const left = Object.keys(st.pending).length;
@@ -295,6 +386,11 @@ $('later').onclick = () => { if (st.index < st.list.length - 1) { st.index++; sh
 $('undo').onclick = undo;
 $('save').onclick = save;
 $('player').onclick = play;
+$('startNow').onclick = startNow;
+$('bulkKeep').onclick = () => bulk(true);
+$('bulkSkip').onclick = () => bulk(false);
+$('bulkClear').onclick = () => { st.selected.clear(); renderStrip(); renderBulk(); };
+$('selectAll').onclick = () => { for (const v of st.list) st.selected.add(v.id); renderStrip(); renderBulk(); };
 $('air').onchange = e => { st.air = e.target.checked === st.data.airUnreviewed ? null : e.target.checked; persist(); stats(); };
 $('addCat').onclick = () => {
   const name = $('newCat').value.trim();
@@ -314,12 +410,14 @@ $('fText').oninput = () => refresh();
 document.querySelectorAll('.tabs button').forEach(b => (b.onclick = () => {
   document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
   st.tab = b.dataset.tab;
+  st.selected.clear();
+  renderBulk();
   refresh();
 }));
 document.addEventListener('keydown', e => {
   if (e.target.matches('input, select, textarea') || e.ctrlKey || e.metaKey || !st.cur) return;
   const k = e.key.toLowerCase();
-  if (e.altKey && ['7', '8', '9'].includes(k)) { $('decades').children[Number(k) - 7].click(); e.preventDefault(); return; }
+  if (e.altKey && ['7', '8', '9'].includes(k)) { $('decades').querySelector(`[data-d="${k}0"]`).click(); e.preventDefault(); return; }
   if (e.altKey) return;
   if (k === 'k' || k === 'enter') decide(true);
   else if (k === 's' || k === 'x') decide(false);

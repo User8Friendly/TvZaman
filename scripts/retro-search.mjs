@@ -119,6 +119,17 @@ function decadesOf(title) {
   return out;
 }
 
+// The clip's language, from research when there is some, else a guess from the title's script and words:
+// Arabic script -> ar; French words or accents -> fr; other Latin script -> en. The owner corrects it on the panel.
+function langOf(id, title) {
+  const l = ai[id]?.l;
+  if (l?.length) return l.length === 1 ? l[0] : l;
+  if (/[\u0600-\u06FF]/.test(title)) return 'ar';
+  if (/[éèêàçùâôî]|\b(le|la|les|du|des|sur|et|pour|avec|une|au|aux|en|série|chanson)\b/i.test(title)) return 'fr';
+  if (/[a-z]/i.test(title)) return 'en';
+  return 'ar';
+}
+
 function categoryOf(title) {
   if (CARTOONS.re.test(title)) return 'cartoons';
   for (const c of CATEGORIES) if (c.re && c.re.test(title)) return c.id;
@@ -316,7 +327,8 @@ data.termHits ||= {};
 const ai = readJSON('data/ai-suggestions.json', {}).items || {};
 const BASE_CATEGORIES = new Set(['ads', 'series', 'songs', 'tv', 'cartoons']); // the channels unreviewed clips air in
 const reviews = readJSON(REVIEWS, {});
-const kept = reviews.kept || {};       // id -> { title, secs, uploader, country, decade, channel, at }
+const kept = reviews.kept || {};       // id -> { title, secs, uploader, countries, decades, channels, languages, start, at }
+const intros = reviews.intros || {};   // uploader -> seconds of channel intro to skip at the start of each clip
 const skipped = reviews.skipped || {}; // id -> date
 
 const due = key => !data.refreshed[key] || Date.now() - Date.parse(data.refreshed[key]) > WEEK;
@@ -535,6 +547,8 @@ for (const [d, byCountry] of Object.entries(chosen)) {
           id: v.id, title: v.title, secs: v.secs, uploader: v.channel, country: c, decade: d, channel: cat, rank: v.rank,
           ...(v.via ? { via: v.via } : {}),
           ...(a ? { ai: { c: a.c || [], d: a.d || [], k: a.k || [], conf: a.conf || 'low', why: a.why || '', skip: !!a.skip } } : {}),
+          lang: langOf(v.id, v.title),
+          ...(intros[(v.channel || '').replace(/\s+/g, ' ').trim()] ? { start: intros[(v.channel || '').replace(/\s+/g, ' ').trim()] } : {}),
         });
       }
     }
@@ -567,7 +581,8 @@ if (plUnknown.length) { const ok = await embeddable(plUnknown); for (const id of
 const many = (k, list, one) => k[list] || (k[one] ? [k[one]] : []);
 const keptList = Object.entries(kept).sort((a, b) => (a[1].at || '').localeCompare(b[1].at || '')).flatMap(([id, k]) =>
   many(k, 'countries', 'country').flatMap(country => many(k, 'decades', 'decade').flatMap(decade => many(k, 'channels', 'channel').map(channel =>
-    ({ id, title: k.title, secs: k.secs, uploader: k.uploader, country, decade, channel, review: true })))));
+    ({ id, title: k.title, secs: k.secs, uploader: k.uploader, country, decade, channel, review: true,
+      lang: k.languages?.length ? (k.languages.length === 1 ? k.languages[0] : k.languages) : undefined, start: k.start })))));
 const keptUnknown = [...new Set(keptList.map(k => k.id))].filter(id => !(id in known));
 if (keptUnknown.length) { const ok = await embeddable(keptUnknown); for (const id of keptUnknown) known[id] = ok.has(id); }
 // a kept clip with country XX (e.g. a dubbed cartoon) airs in every country of its decade
@@ -598,7 +613,19 @@ for (const m of manual) {
     const rank = id => { const i = CATEGORY_ORDER.indexOf(id); return i < 0 ? 50 : i; };
     c.channels.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
   }
-  ch.videos = [{ id: m.id, title: m.title, secs: m.secs || 0, channel: m.uploader || '', ...(m.review ? {} : { pick: true }) }, ...ch.videos.filter(v => v.id !== m.id)];
+  ch.videos = [{ id: m.id, title: m.title, secs: m.secs || 0, channel: m.uploader || '', ...(m.review ? {} : { pick: true }), ...(m.lang ? { lang: m.lang } : {}), ...(m.start ? { start: m.start } : {}) }, ...ch.videos.filter(v => v.id !== m.id)];
+}
+// every clip gets its language, and skips its uploader's intro unless the owner set its own start
+for (const list of Object.values(data.decades)) {
+  for (const c of list) {
+    for (const ch of c.channels) {
+      for (const v of ch.videos) {
+        v.lang ||= langOf(v.id, v.title);
+        const skip = v.start ?? intros[(v.channel || '').replace(/\s+/g, ' ').trim()];
+        if (skip > 0) v.start = skip; else delete v.start;
+      }
+    }
+  }
 }
 for (const decade of Object.keys(DECADES)) data.decades[decade] ||= [];
 
@@ -614,6 +641,7 @@ fs.writeFileSync(REVIEW, JSON.stringify({
   generated: data.generated,
   airUnreviewed: !!reviews.airUnreviewed,
   countries: Object.fromEntries(Object.entries(COUNTRIES).map(([k, c]) => [k, c.ar])),
+  intros,
   categories: Object.fromEntries(categories),
   skipped: Object.keys(skipped).length,
   waiting: queue.size,

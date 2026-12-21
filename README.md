@@ -81,6 +81,18 @@ and `.github/workflows/review-clips.yml` applies it (only for issues opened by t
 Untick **Air clips I haven't reviewed yet** to put only kept clips, your YouTube playlists and hand-picked clips on
 the TV. Skipped clips never air either way.
 
+### Languages, several clips at once, and intros
+
+- **Language.** Each clip has a language (Arabic, French or English), guessed from its title and fixed on the panel
+  with the عربي / FR / EN chips. The panel can filter by language, and viewers can untick languages under ⚙ on
+  the TV.
+- **Several at once.** Tick clips in the list under the card, or press "Tick all shown by the filters", set the
+  ticks on the card, then Keep or Skip them all together. Undo takes back the whole batch.
+- **Intros.** Many uploaders put their own channel intro at the start of every clip. Play one clip on the panel,
+  press ⏱ Now where the real programme starts and tick "all from …": every clip from that uploader then starts
+  past its intro on the TV, including clips found later. A single clip can have its own start too. Nothing can
+  find intros automatically, because a script can't watch the videos.
+
 ### How clips are found
 
 `scripts/retro-search.mjs` runs hourly on one runner, slowly, in small batches:
