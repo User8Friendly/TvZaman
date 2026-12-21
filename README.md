@@ -137,3 +137,6 @@ it is kept or skipped again on the panel, which settles the flag.
 
 For the focus countries, every clip found goes to the review queue (only the best 40 of each channel air
 unreviewed), and long archive channels are read past their newest 100 videos (`--upload-pages`, default 6).
+
+Clips the research marks "skip" with high confidence (modern news, interviews, covers and the like) are
+left out of the review queue as well as off the air. Lower-confidence skip suggestions still show.

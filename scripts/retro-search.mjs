@@ -599,6 +599,7 @@ for (const [d, byCountry] of Object.entries(forQueue)) {
       for (const v of vids) {
         if (!known[v.id] || (queue.get(v.id)?.rank ?? -1) >= v.rank) continue;
         const a = ai[v.id];
+        if (a?.skip && a.conf === 'high') continue; // research is sure it's not worth airing: not shown, not aired
         queue.set(v.id, {
           id: v.id, title: v.title, secs: v.secs, uploader: v.channel, country: c, decade: d, channel: cat, rank: v.rank,
           ...(v.via ? { via: v.via } : {}),
