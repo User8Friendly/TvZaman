@@ -328,6 +328,8 @@ function renderBulk() {
   $('actions').classList.toggle('bulk-on', n > 0);
   $('bulk').hidden = !n;
   $('bulkN').textContent = `${n} ticked`;
+  for (const b of ['bulkKeep', 'bulkAsIs', 'bulkSkip']) $(b).dataset.armed = '';
+  $('bulkSkip').textContent = `Skip ${n}`;
   $('bulkKeep').textContent = st.tab === 'queue' ? `Keep ${n} as ticked` : `Save ${n} as ticked`;
   $('bulkAsIs').textContent = `Keep ${n} as suggested`;
   $('bulkAsIs').hidden = st.tab !== 'queue';
@@ -441,9 +443,19 @@ $('undo').onclick = undo;
 $('save').onclick = save;
 $('player').onclick = play;
 $('startNow').onclick = startNow;
-$('bulkKeep').onclick = () => bulk(true);
-$('bulkAsIs').onclick = () => bulk('own');
-$('bulkSkip').onclick = () => bulk(false);
+// More than a handful at once takes a second tap, so a stray tap can't file hundreds of clips
+const BULK_CONFIRM = 10;
+function confirmTap(btn, run) {
+  const n = st.selected.size;
+  if (n <= BULK_CONFIRM || btn.dataset.armed === '1') { btn.dataset.armed = ''; return run(); }
+  btn.dataset.armed = '1';
+  const label = btn.textContent;
+  btn.textContent = `Tap again to ${label.toLowerCase()}`;
+  setTimeout(() => { if (btn.dataset.armed === '1') { btn.dataset.armed = ''; renderBulk(); } }, 4000);
+}
+$('bulkKeep').onclick = () => confirmTap($('bulkKeep'), () => bulk(true));
+$('bulkAsIs').onclick = () => confirmTap($('bulkAsIs'), () => bulk('own'));
+$('bulkSkip').onclick = () => confirmTap($('bulkSkip'), () => bulk(false));
 $('bulkClear').onclick = () => { st.selected.clear(); renderStrip(); renderBulk(); };
 $('selectAll').onclick = () => { for (const v of st.list) st.selected.add(v.id); renderStrip(); renderBulk(); };
 $('air').onchange = e => { st.air = e.target.checked === st.data.airUnreviewed ? null : e.target.checked; persist(); stats(); };
