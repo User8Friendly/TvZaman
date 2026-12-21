@@ -14,6 +14,7 @@ const state = {
   mode: saved.mode === 'live' ? 'live' : 'retro',
   offCountries: new Set(saved.offCountries || []),
   offCategories: new Set(saved.offCategories || []),
+  offLanguages: new Set(saved.offLanguages || []), // clip languages switched off: ar, fr, en
   badVideos: new Set(saved.v === 2 ? saved.badVideos || [] : []),
   country: 0,
   channel: 0,
@@ -34,12 +35,21 @@ function fullLineup() {
 
 // The viewer's ticks in the settings panel: unticked countries and categories are skipped by the knobs.
 // Stored as what is switched off, so countries and categories added later show up by default.
+// Zaman channels the viewer ticked, holding only clips in the languages they ticked.
+function retroChannels(channels) {
+  const out = channels.filter(ch => !state.offCategories.has(ch.id));
+  if (!state.offLanguages.size) return out;
+  return out
+    .map(ch => ({ ...ch, videos: ch.videos.filter(v => [].concat(v.lang || 'ar').some(l => !state.offLanguages.has(l))) }))
+    .filter(ch => ch.videos.length);
+}
+
 function lineup() {
   const all = fullLineup();
   if (!all) return null;
   const out = all
     .filter(c => !state.offCountries.has(c.code))
-    .map(c => (c.channels[0]?.videos ? { ...c, channels: c.channels.filter(ch => !state.offCategories.has(ch.id)) } : c))
+    .map(c => (c.channels[0]?.videos ? { ...c, channels: retroChannels(c.channels) } : c))
     .filter(c => c.channels.length);
   return out.length ? out : all; // nothing ticked: show everything rather than a dead set
 }
@@ -51,6 +61,7 @@ function persist() {
     mode: state.mode,
     offCountries: [...state.offCountries],
     offCategories: [...state.offCategories],
+    offLanguages: [...state.offLanguages],
     badVideos: [...state.badVideos].slice(-500),
     era: state.era,
     volume: state.volume,
@@ -204,8 +215,9 @@ function playYouTube(stream, token, useChannel) {
 let nowPlaying = null;
 const eraLabel = () => ({ 70: 'السبعينات', 80: 'الثمانينات', 90: 'التسعينات' })[state.era];
 
+// A clip's start (v.start) skips an uploader's intro: the loop only counts the part after it.
 function scheduleAt(videos, when = Date.now()) {
-  const lens = videos.map(v => v.secs || 300);
+  const lens = videos.map(v => Math.max(10, (v.secs || 300) - (v.start || 0)));
   const total = lens.reduce((a, b) => a + b, 0);
   let t = Math.floor(when / 1000) % total;
   let i = 0;
@@ -281,7 +293,7 @@ function playRetro(ch, token) {
         }
       }
       i = (i + 1) % videos.length; // the end of the playlist loops back to the start
-      load(0);
+      load(videos[i].start || 0);
     };
     s.onState = st => {
       if (session !== s) return;
@@ -299,7 +311,7 @@ function playRetro(ch, token) {
       }
     };
     s.onError = code => next(true, code);
-    load(offset);
+    load(offset + (videos[i].start || 0));
     // autoplay with sound refused: start muted so the picture still comes up
     setTimeout(() => {
       if (session === s && !started && player.getPlayerState?.() !== YT.PlayerState.PLAYING) { player.mute(); player.playVideo(); }
@@ -594,10 +606,12 @@ function renderSettings() {
   };
   $('setCountries').replaceChildren(...[...countries].map(([code, ar]) => box(state.offCountries, code, ar)));
   $('setCategories').replaceChildren(...[...cats].map(([id, ar]) => box(state.offCategories, id, ar)));
+  $('setLanguages').replaceChildren(...Object.entries(LANGUAGES).map(([id, name]) => box(state.offLanguages, id, name)));
 }
+const LANGUAGES = { ar: 'العربية', fr: 'Français', en: 'English' };
 $('settingsBtn').onclick = () => { renderSettings(); $('settings').hidden = !$('settings').hidden; toggleGuide(false); };
 $('settingsClose').onclick = () => ($('settings').hidden = true);
-for (const [btn, set, which] of [['allCountries', 'offCountries'], ['allCategories', 'offCategories']]) {
+for (const [btn, set, which] of [['allCountries', 'offCountries'], ['allCategories', 'offCategories'], ['allLanguages', 'offLanguages']]) {
   $(btn).onclick = () => { state[set].clear(); persist(); renderSettings(); relineup(lineup()?.[state.country]?.code); };
 }
 

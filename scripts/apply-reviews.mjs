@@ -5,6 +5,9 @@
 //   keep MA 80 ads: id1 id2 ...      keep these clips on that country's 80s "ads" channel
 //   keep MA,DZ 70,80 ads,songs: id3  several countries, decades or categories: the clip airs in each
 //   keep XX 80 cartoons: id4         XX = every country (dubbed cartoons and the like)
+//   keep MA 70 ads lang=ar,fr: id5   the clip's languages (ar, fr, en)
+//   keep MA 70 ads: id6@12           start the clip 12 seconds in, past the uploader's intro
+//   intro 12: Uploader name          skip the first 12 seconds of every clip from that uploader (0 = none)
 //   skip: id4 id5                    never air these
 //   air-unreviewed: on | off         also air suggestions not reviewed yet, or only what was kept
 //
@@ -41,16 +44,26 @@ for (const line of body.split('\n').map(l => l.trim())) {
   if ((m = /^air-unreviewed:\s*(on|off)$/i.exec(line))) {
     reviews.airUnreviewed = m[1].toLowerCase() === 'on';
     notes.push(reviews.airUnreviewed ? 'Clips you have not reviewed yet air too.' : 'Only clips you kept, your playlists and hand-picked clips air now.');
-  } else if ((m = /^keep\s+([A-Z]{2}(?:,[A-Z]{2})*)\s+((?:70|80|90)(?:,(?:70|80|90))*)\s+([\p{L}\p{N}-]{2,30}(?:,[\p{L}\p{N}-]{2,30})*):\s*(.*)$/u.exec(line))) {
+  } else if ((m = /^intro\s+(\d{1,3}):\s*(.+)$/.exec(line))) {
+    reviews.intros ||= {};
+    const secs = Number(m[1]), who = m[2].trim();
+    if (secs) reviews.intros[who] = secs; else delete reviews.intros[who];
+    notes.push(secs ? `Clips from ${who} now start ${secs} s in, past its intro.` : `Clips from ${who} start at the beginning again.`);
+  } else if ((m = /^keep\s+([A-Z]{2}(?:,[A-Z]{2})*)\s+((?:70|80|90)(?:,(?:70|80|90))*)\s+([\p{L}\p{N}-]{2,30}(?:,[\p{L}\p{N}-]{2,30})*)(?:\s+lang=((?:ar|fr|en)(?:,(?:ar|fr|en))*))?:\s*(.*)$/u.exec(line))) {
     const [countries, decades, channels] = m.slice(1, 4).map(x => [...new Set(x.split(','))]);
-    const ids = m[4];
+    const languages = m[4] ? [...new Set(m[4].split(','))] : null;
+    const ids = m[5];
     const unknown = countries.filter(c => !COUNTRIES.has(c));
     if (unknown.length) { notes.push(`⚠️ unknown country ${unknown.join(', ')}`); continue; }
-    for (const id of ids.split(/\s+/).filter(Boolean)) {
-      if (!ID.test(id)) { bad++; continue; }
+    for (const token of ids.split(/\s+/).filter(Boolean)) {
+      const [id, at] = token.split('@');
+      if (!ID.test(id) || (at && !/^\d{1,4}$/.test(at))) { bad++; continue; }
       const v = known.get(id) || await oembed(id);
       if (!v) { bad++; notes.push(`⚠️ ${id}: not found on YouTube`); continue; }
-      reviews.kept[id] = { title: v.title, secs: v.secs || 0, uploader: v.uploader || '', countries, decades, channels, at: reviews.kept[id]?.at || today };
+      reviews.kept[id] = {
+        title: v.title, secs: v.secs || 0, uploader: v.uploader || '', countries, decades, channels,
+        ...(languages ? { languages } : {}), ...(at !== undefined ? { start: Number(at) } : {}), at: reviews.kept[id]?.at || today,
+      };
       delete reviews.skipped[id];
       keptN++;
     }
