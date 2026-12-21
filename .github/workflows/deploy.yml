@@ -7,7 +7,7 @@ on:
     - cron: '17 3 * * *' # every day, 03:17 UTC
   workflow_dispatch:
   workflow_run:
-    workflows: ['Refresh retro video list', 'Add clips']
+    workflows: ['Refresh retro video list', 'Add clips', 'Review clips']
     types: [completed]
 
 permissions:
