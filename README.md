@@ -94,6 +94,22 @@ the TV. Skipped clips never air either way.
 Commentary, reactions and top-10 videos are dropped by title before they reach the queue, and the panel learns
 your category for an uploader from what you kept before.
 
+### Which country is it? (research on each clip)
+
+The search only guesses a clip's country from what it searched for, so a Lebanese series can turn up under
+Morocco. `data/ai-suggestions.json` holds the real answer for each clip it covers: the country (or countries)
+the content belongs to, its decade, its category, how sure that is, and a one-line reason ("Egyptian series
+starring محمد صبحي"). On the panel that shows above the ticks, which start out ticked the way the research says,
+with a link to search the title yourself. A clip the research says is not old Arab TV shows "Suggests skipping".
+The filter next to the search box finds researched, not-yet-researched and suggested-skip clips.
+
+Clips with that answer also air in the right country's channels, and a clip suggested for skipping with high
+confidence stays off the air until you keep it. Research is never applied to what you kept or skipped yourself.
+
+New clips are researched automatically if the repository has an `ANTHROPIC_API_KEY` secret (an Anthropic API key,
+created at console.anthropic.com): the hourly job sends up to 150 new clips, Moroccan focus first, to Claude and
+saves the answers. Without the key, ask Claude in the project thread to research the queue; it writes the same file.
+
 **Optional upgrade:** add a YouTube Data API key as the repository secret `YT_API_KEY`
 (Google Cloud console → APIs & Services → enable *YouTube Data API v3* → Credentials → API key). Searches then
 use the official API, with 50 results each and no blocking, a few per run to stay inside the free daily quota.
