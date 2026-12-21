@@ -269,7 +269,7 @@ function renderStrip() {
   const rest = st.list.slice(from).filter(v => !st.selected.has(v.id));
   const picked = st.list.filter(v => st.selected.has(v.id));
   const items = [...picked, ...rest.slice(0, Math.max(0, (st.tab === 'queue' ? 18 : 120) - picked.length))];
-  $('selectAll').textContent = `Tick all ${st.list.length} shown by the filters`;
+  $('selectAll').textContent = `Select all ${st.list.length} (then keep each as suggested, or all as ticked)`;
   $('selectAll').hidden = st.list.length < 2;
   $('strip').replaceChildren(...items.map(v => {
     const el = document.createElement('div');
