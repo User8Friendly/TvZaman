@@ -38,17 +38,18 @@ const countryName = c => (c === 'XX' ? 'All countries' : st.data.countries[c] ||
 // the research (ai) when there is some, else just the search's guess.
 const lists = v => {
   const a = v.ai || {};
+  const w = v.was || {}; // a flagged clip you had kept: what you chose then
   return {
-    countries: v.countries || (a.c?.length ? a.c : v.country ? [v.country] : []),
-    decades: v.decades || (a.d?.length ? a.d : v.decade ? [v.decade] : []),
-    channels: v.channels || (a.k?.length ? a.k : v.channel ? [v.channel] : []),
-    languages: v.languages || [].concat(v.lang || []),
+    countries: v.countries || w.countries || (a.c?.length ? a.c : v.country ? [v.country] : []),
+    decades: v.decades || w.decades || (a.d?.length ? a.d : v.decade ? [v.decade] : []),
+    channels: v.channels || w.channels || (a.k?.length ? a.k : v.channel ? [v.channel] : []),
+    languages: v.languages || w.languages || [].concat(v.lang || []),
   };
 };
 const describe = l => [l.countries.join(', '), l.decades.map(d => `${d}s`).join(', '), l.channels.map(catName).join(', '), l.languages.join(', ')].filter(Boolean).join(' · ');
 const uploaderOf = v => (v.uploader || '').replace(/\s+/g, ' ').trim(); // one line: it goes into an issue line
 // seconds to skip at the start: the clip's own, else its uploader's intro
-const startOf = v => v.start ?? st.intros[uploaderOf(v)] ?? st.data.intros?.[uploaderOf(v)] ?? null;
+const startOf = v => v.start ?? v.was?.start ?? st.intros[uploaderOf(v)] ?? st.data.intros?.[uploaderOf(v)] ?? null;
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 3500); };
 const decided = id => st.pending[id] || st.sent[id];
 
@@ -95,7 +96,7 @@ function filtered() {
     ];
   return src.filter(v => {
     const l = lists(v);
-    const ai = research === 'none' ? !v.ai : research === 'done' ? !!v.ai : research === 'skip' ? v.ai?.skip : true;
+    const ai = research === 'none' ? !v.ai : research === 'done' ? !!v.ai : research === 'skip' ? v.ai?.skip : research === 'flag' ? !!v.flag : true;
     return ai && (!lang || l.languages.includes(lang)) && (!c || l.countries.includes(c)) && (!d || l.decades.includes(d)) && (!cat || l.channels.includes(cat)) &&
       (!q || `${v.title} ${v.uploader} ${v.via || ''}`.toLowerCase().includes(q));
   });
@@ -129,7 +130,7 @@ function show(v) {
   renderStrip();
   if (!v) return;
   const l = lists(v);
-  if (st.tab === 'queue' && !v.ai) l.channels = [learned(v.uploader) || v.channel];
+  if (st.tab === 'queue' && !v.ai && !v.was) l.channels = [learned(v.uploader) || v.channel];
   showResearch(v);
   st.choice = { countries: new Set(l.countries), decades: new Set(l.decades), channels: new Set(l.channels), languages: new Set(l.languages) };
   $('start').value = startOf(v) ?? '';
@@ -164,6 +165,12 @@ function showResearch(v) {
   const search = Object.assign(document.createElement('a'), {
     href: `https://www.google.com/search?q=${encodeURIComponent(v.title)}`, target: '_blank', rel: 'noopener', textContent: 'search the title ↗',
   });
+  if (v.flag) {
+    const f = v.flag;
+    const who = f.owner ? 'You flagged this (off the air until you decide)' : `Flagged ${f.count > 1 ? `${f.count} times ` : ''}on the TV`;
+    const flag = Object.assign(document.createElement('div'), { className: 'flag', textContent: `⚑ ${who}${f.reasons.length ? `: “${f.reasons.join('” · “')}”` : ''}${v.was ? ' · you had kept it' : ''}` });
+    el.append(flag);
+  }
   if (!a) {
     el.classList.add('none');
     el.append('Not researched yet: the country is only a guess from the search that found it · ', search);

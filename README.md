@@ -125,3 +125,15 @@ saves the answers. Without the key, ask Claude in the project thread to research
 **Optional upgrade:** add a YouTube Data API key as the repository secret `YT_API_KEY`
 (Google Cloud console → APIs & Services → enable *YouTube Data API v3* → Credentials → API key). Searches then
 use the official API, with 50 results each and no blocking, a few per run to stay inside the free daily quota.
+
+## Flagging a clip
+
+The ⚑ button on the TV flags the clip on screen. It opens a "Flag clip" issue on GitHub (a GitHub
+account is needed), with the clip filled in and a line for the reason. The `Flag clip` workflow
+(`scripts/apply-flags.mjs`) saves it in `flagged` in `data/reviews.json`, and the clip goes back to the
+top of the review panel with the reason, even if it was kept (pick "⚑ Flagged" in the research filter to
+see only those). A visitor's flag leaves the clip on the air; a clip the owner flags stops airing until
+it is kept or skipped again on the panel, which settles the flag.
+
+For the focus countries, every clip found goes to the review queue (only the best 40 of each channel air
+unreviewed), and long archive channels are read past their newest 100 videos (`--upload-pages`, default 6).

@@ -628,6 +628,26 @@ $('addBtn').onclick = () => {
   }
   window.open(`https://github.com/User8Friendly/TvZaman/issues/new?${q}`, '_blank', 'noopener');
 };
+// ⚑ flags the clip on screen: it opens a "Flag clip" issue on GitHub, and the clip goes back to the
+// top of the review panel (a clip the owner flags also stops airing until reviewed)
+$('flagBtn').onclick = () => {
+  const v = state.mode === 'retro' ? nowPlaying : null;
+  if (!v) { $('osdTitle').textContent = state.mode === 'retro' ? 'انتظر حتى يبدأ المقطع ثم أبلغ عنه' : 'الإبلاغ متاح لمقاطع زمان فقط'; return; }
+  const c = lineup()?.[state.country];
+  const body = [
+    'اكتب سبب الإبلاغ بعد reason ثم اضغط Create. Write why after reason:, then press Create.',
+    '',
+    'reason: ',
+    '',
+    `flag: ${v.id}`,
+    `where: ${c?.code || ''} ${state.era} ${c?.channels[state.channel]?.id || ''}`,
+    `title: ${v.title || ''}`,
+    `uploader: ${(v.channel || '').replace(/\s+/g, ' ').trim()}`,
+    `https://youtu.be/${v.id}`,
+  ].join('\n');
+  const q = new URLSearchParams({ title: `Flag clip: ${(v.title || v.id).slice(0, 80)}`, body });
+  window.open(`https://github.com/User8Friendly/TvZaman/issues/new?${q}`, '_blank', 'noopener');
+};
 $('guideClose').onclick = () => toggleGuide(false);
 $('fsBtn').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : screen.requestFullscreen?.());
 document.querySelectorAll('.eras button').forEach(b => (b.onclick = () => setEra(b.dataset.era)));
