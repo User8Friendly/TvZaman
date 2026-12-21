@@ -145,6 +145,16 @@ function show(v) {
   st.cur = v || null;
   $('card').hidden = !v;
   $('empty').hidden = !!v;
+  if (!v) {
+    // say where the remaining clips are, so an empty page isn't a mystery
+    const left = st.tab === 'queue' ? sourceList() : [];
+    const by = {};
+    for (const x of left) for (const c of lists(x).countries) by[c] = (by[c] || 0) + 1;
+    const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c, n]) => `${countryName(c)} ${n}`).join(', ');
+    $('empty').textContent = st.tab !== 'queue' ? 'No kept clips match these filters.'
+      : left.length ? `Nothing left with these filters. Still waiting in other countries: ${top}. New clips for your focus country arrive with the next search.`
+      : 'Nothing to review. New clips arrive with the next search.';
+  }
   $('nextTitle').textContent = st.only ? `All from ${st.only.slice(0, 30)} (${st.list.length})` : st.tab === 'queue' ? 'Up next' : 'Kept clips';
   renderStrip();
   if (!v) return;
