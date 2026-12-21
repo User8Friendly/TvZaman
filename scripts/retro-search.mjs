@@ -510,6 +510,8 @@ const add = (decade, country, cat, v, rank) => {
   const a = ai[v.id];
   if (!a) return addRaw(decade, country, cat, v, rank);
   if (a.skip && a.conf === 'high') return addRaw(decade, country, cat, { ...v, hide: true }, rank);
+  // strict research said the era isn't proven: keep it off the air until you keep it
+  if (a.sure === false) return addRaw(decade, country, cat, { ...v, hide: true }, rank);
   for (const c of a.c?.length ? a.c : [country]) {
     for (const d of a.d?.length ? a.d : [decade]) {
       for (const k of a.k?.length ? a.k.map(x => (BASE_CATEGORIES.has(x) ? x : 'tv')) : [cat]) addRaw(d, c, k, v, rank);
@@ -603,7 +605,7 @@ for (const [d, byCountry] of Object.entries(forQueue)) {
         queue.set(v.id, {
           id: v.id, title: v.title, secs: v.secs, uploader: v.channel, country: c, decade: d, channel: cat, rank: v.rank,
           ...(v.via ? { via: v.via } : {}),
-          ...(a ? { ai: { c: a.c || [], d: a.d || [], k: a.k || [], conf: a.conf || 'low', why: a.why || '', skip: !!a.skip } } : {}),
+          ...(a ? { ai: { c: a.c || [], d: a.d || [], k: a.k || [], conf: a.conf || 'low', why: a.why || '', skip: !!a.skip, ...(a.sure != null ? { sure: !!a.sure } : {}) } } : {}),
           lang: langOf(v.id, v.title),
           ...(intros[(v.channel || '').replace(/\s+/g, ' ').trim()] ? { start: intros[(v.channel || '').replace(/\s+/g, ' ').trim()] } : {}),
         });
@@ -635,7 +637,7 @@ for (const [id, f] of Object.entries(flagged)) {
     id, title: k?.title || f.title || '', secs: k?.secs || 0, uploader: k?.uploader || f.uploader || '',
     country: k?.countries?.[0] || f.country || 'MA', decade: k?.decades?.[0] || f.decade || '80', channel: k?.channels?.[0] || f.channel || 'tv',
     lang: langOf(id, k?.title || f.title || ''),
-    ...(ai[id] ? { ai: { c: ai[id].c || [], d: ai[id].d || [], k: ai[id].k || [], conf: ai[id].conf || 'low', why: ai[id].why || '', skip: !!ai[id].skip } } : {}),
+    ...(ai[id] ? { ai: { c: ai[id].c || [], d: ai[id].d || [], k: ai[id].k || [], conf: ai[id].conf || 'low', why: ai[id].why || '', skip: !!ai[id].skip, ...(ai[id].sure != null ? { sure: !!ai[id].sure } : {}) } } : {}),
   };
   if (k) q.was = { countries: k.countries, decades: k.decades, channels: k.channels, languages: k.languages, start: k.start };
   q.flag = { count: f.count || 1, reasons: f.reasons || [], owner: !!f.owner, at: f.at };

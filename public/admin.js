@@ -108,7 +108,7 @@ function filtered() {
   if (st.only) return src.filter(v => uploaderOf(v) === st.only); // one uploader's clips, every filter aside
   return src.filter(v => {
     const l = lists(v);
-    const ai = research === 'none' ? !v.ai : research === 'done' ? !!v.ai : research === 'skip' ? v.ai?.skip : research === 'flag' ? !!v.flag : true;
+    const ai = research === '' ? (!!v.flag || (v.ai?.sure ?? (!!v.ai && !v.ai.skip && v.ai.conf === 'high'))) : research === 'unsure' ? (!!v.ai && v.ai.sure === false && !v.ai.skip) : research === 'any' ? true : research === 'none' ? !v.ai : research === 'done' ? !!v.ai : research === 'skip' ? v.ai?.skip : research === 'flag' ? !!v.flag : true;
     return ai && (!lang || l.languages.includes(lang)) && (!c || l.countries.includes(c)) && (!d || l.decades.includes(d)) && (!cat || l.channels.includes(cat)) &&
       (!q || `${v.title} ${v.uploader} ${v.via || ''}`.toLowerCase().includes(q));
   });
@@ -152,6 +152,7 @@ function show(v) {
     for (const x of left) for (const c of lists(x).countries) by[c] = (by[c] || 0) + 1;
     const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c, n]) => `${countryName(c)} ${n}`).join(', ');
     $('empty').textContent = st.tab !== 'queue' ? 'No kept clips match these filters.'
+      : $('fAi').value === '' && left.some(x => x.ai?.sure === false && !x.ai.skip) ? `You've done every clip I'm 100% sure of. ${left.filter(x => x.ai?.sure === false && !x.ai.skip).length} clips I'm not sure of are waiting: pick "Not sure yet" in the research filter to see them.`
       : left.length ? `Nothing left with these filters. Still waiting in other countries: ${top}. New clips for your focus country arrive with the next search.`
       : 'Nothing to review. New clips arrive with the next search.';
   }
