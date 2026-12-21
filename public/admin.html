@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin panel · TvZaman</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <h1><a href="./">📺 TvZaman</a> · Admin panel</h1>
+    <div class="stats" id="stats">Loading…</div>
+    <label class="air" title="When off, only the clips you kept, your YouTube playlists and hand-picked clips air on the TV">
+      <input type="checkbox" id="air"> Air clips I haven't reviewed yet
+    </label>
+    <button id="save" class="primary" disabled>Save to GitHub</button>
+  </header>
+
+  <nav class="filters">
+    <div class="tabs">
+      <button data-tab="queue" class="active">To review</button>
+      <button data-tab="kept">Kept</button>
+    </div>
+    <select id="fCountry"><option value="">All countries</option></select>
+    <select id="fDecade"><option value="">All decades</option><option value="70">70s</option><option value="80">80s</option><option value="90">90s</option></select>
+    <select id="fCategory"><option value="">All categories</option></select>
+    <input id="fText" type="search" placeholder="Search titles, channels, names…">
+  </nav>
+
+  <main>
+    <section class="card" id="card">
+      <div class="player" id="player"></div>
+      <div class="info">
+        <h2 id="title" dir="auto"></h2>
+        <p class="meta" id="meta" dir="auto"></p>
+        <div class="assign">
+          <label>Country <select id="country"></select></label>
+          <div class="decades" id="decades">
+            <button data-d="70">70s</button><button data-d="80">80s</button><button data-d="90">90s</button>
+          </div>
+        </div>
+        <div class="cats" id="cats"></div>
+        <div class="newcat">
+          <input id="newCat" placeholder="New category, e.g. ramadan or رمضان" maxlength="30">
+          <button id="addCat">Add</button>
+        </div>
+        <div class="actions">
+          <button id="keep" class="keep">Keep <kbd>K</kbd></button>
+          <button id="skip" class="skip">Skip <kbd>S</kbd></button>
+          <button id="later">Later <kbd>→</kbd></button>
+          <button id="undo">Undo <kbd>Z</kbd></button>
+        </div>
+      </div>
+    </section>
+    <p class="empty" id="empty" hidden>Nothing to review here. Try other filters, or wait for the next hourly search.</p>
+    <h3 id="nextTitle">Up next</h3>
+    <div class="strip" id="strip"></div>
+  </main>
+
+  <footer>
+    <p><b>How saving works:</b> your decisions stay in this browser until you press <i>Save to GitHub</i>. That opens a
+    “Review clips” issue already filled in; press <i>Create</i> on GitHub and, about two minutes later, the TV and this
+    page are updated. Only issues opened by the repository owner are applied, so nobody else can change the TV from here.</p>
+    <p>Keys: <kbd>K</kbd> keep · <kbd>S</kbd> skip · <kbd>→</kbd> later · <kbd>Z</kbd> undo · <kbd>1</kbd>–<kbd>9</kbd> category · <kbd>7</kbd><kbd>8</kbd><kbd>9</kbd> with Alt: decade · <kbd>Space</kbd> play</p>
+  </footer>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="admin.js"></script>
+</body>
+</html>

@@ -27,10 +27,12 @@ jobs:
         with:
           node-version: 22
       - name: Search YouTube for old Arabic TV
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }} # optional: searches go through the YouTube Data API when set
         run: node scripts/retro-search.mjs --batch ${{ inputs.batch || '40' }}
       - name: Commit the list
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/retro.json data/retro-state.json data/archive-channels.json data/manual.json data/playlists.json
+          git add public/data/retro.json public/data/review.json data/retro-state.json data/archive-channels.json data/manual.json data/playlists.json
           git diff --cached --quiet || (git commit -m "Refresh retro video list" && git pull --rebase && git push)

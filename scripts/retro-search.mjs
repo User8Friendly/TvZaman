@@ -11,12 +11,22 @@
 //  3. A clip is kept only if its title is dated to the decade (a year like 1985 or the decade's name),
 //     or it comes from an official archive. Reactions, commentary, "where are they now", top-10 lists,
 //     shorts and re-mixes are dropped by title, and very short or very long videos by length.
+//  3b. data/search-terms.json adds searches by name: singers, series, plays, films, shows, cartoons.
+//     A clip found that way needs the name in its title rather than a date; the name gives its decade.
 //  4. data/blocklist.json removes any video or whole channel by hand.
+//  5. Nothing found this way airs by itself: it goes to the review queue (public/data/review.json),
+//     where the owner keeps or skips each clip and puts it in a category on admin.html. Decisions are
+//     kept in data/reviews.json. Set "airUnreviewed": true there to also air clips not reviewed yet.
+//
+// With a YouTube Data API key in the YT_API_KEY environment variable, searches and channel uploads go
+// through the official API instead of reading YouTube's pages (a few searches per run, to stay within
+// the free daily quota). Without one, pages are read slowly, as before.
 //
 // YouTube allows only a few requests from one machine in a row, so each run does a small batch,
 // slowly, and stops as soon as YouTube pushes back. Every part is refreshed about once a week.
 //
 // Usage: node scripts/retro-search.mjs [--out public/data/retro.json] [--state data/retro-state.json] [--batch 40]
+//        [--review public/data/review.json] [--reviews data/reviews.json]
 
 import fs from 'node:fs';
 
@@ -24,6 +34,10 @@ const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i > 0 ?
 const OUT = arg('out', 'public/data/retro.json');        // what the site loads: just the lineup
 const STATE = arg('state', 'data/retro-state.json');      // everything found so far, kept in the repo
 const BATCH = Number(arg('batch', 40));
+const REVIEW = arg('review', 'public/data/review.json');  // the review queue admin.html loads
+const REVIEWS = arg('reviews', 'data/reviews.json');      // the owner's keep / skip decisions
+const API_KEY = process.env.YT_API_KEY || '';
+const API_SEARCHES = 4; // per run; a search costs 100 of the 10,000 free daily units, and runs are hourly
 const WEEK = 7 * 24 * 3600 * 1000;
 
 // f = feminine adjective, tv = the old state broadcaster's popular name
@@ -156,7 +170,47 @@ function* find(o, key) {
 const seconds = t => (t || '').split(':').map(Number).reduce((a, b) => a * 60 + b, 0);
 const text = x => (x?.runs || []).map(r => r.text).join('') || x?.simpleText || '';
 
+// ---------- YouTube Data API (optional, with YT_API_KEY) ----------
+let apiSearches = 0;
+async function api(path, params) {
+  const u = new URL(`https://www.googleapis.com/youtube/v3/${path}`);
+  for (const [k, v] of Object.entries({ ...params, key: API_KEY })) u.searchParams.set(k, v);
+  const r = await fetch(u).catch(() => null);
+  if (!r?.ok) throw new Throttled(`API ${r?.status || 'error'}${r?.status === 403 ? ' (quota used up or key not allowed)' : ''}`);
+  return r.json();
+}
+const isoSecs = d => { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d || '') || []; return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0); };
+// Fills in lengths (1 unit per 50 videos) and drops live, upcoming and unembeddable videos.
+async function apiDetails(items) {
+  const out = [];
+  for (let i = 0; i < items.length; i += 50) {
+    const chunk = items.slice(i, i + 50);
+    const d = await api('videos', { part: 'contentDetails,status,snippet', id: chunk.map(v => v.id).join(','), maxResults: 50 });
+    const byId = new Map((d.items || []).map(x => [x.id, x]));
+    for (const v of chunk) {
+      const x = byId.get(v.id);
+      if (!x || x.snippet?.liveBroadcastContent !== 'none' || x.status?.embeddable === false) continue;
+      out.push({ ...v, secs: isoSecs(x.contentDetails?.duration) });
+    }
+  }
+  return out;
+}
+const unescape = s => (s || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+async function apiSearch(q) {
+  if (apiSearches >= API_SEARCHES) throw new Throttled('API search budget for this run used');
+  apiSearches++;
+  const d = await api('search', { part: 'snippet', type: 'video', maxResults: 50, q, relevanceLanguage: 'ar' });
+  return apiDetails((d.items || []).map(x => ({
+    id: x.id.videoId, title: unescape(x.snippet.title), channel: x.snippet.channelTitle, channelId: x.snippet.channelId,
+  })));
+}
+async function apiUploads(channelId) {
+  const d = await api('playlistItems', { part: 'snippet', playlistId: `UU${channelId.slice(2)}`, maxResults: 50 });
+  return apiDetails((d.items || []).map(x => ({ id: x.snippet.resourceId.videoId, title: x.snippet.title })));
+}
+
 async function search(q) {
+  if (API_KEY) return apiSearch(q);
   // sp=EgIQAQ== limits results to videos
   const data = await page(`https://www.youtube.com/results?sp=EgIQAQ%253D%253D&search_query=${encodeURIComponent(q)}`);
   const out = [];
@@ -213,6 +267,7 @@ function playlistVideos(data) {
 
 // A channel's uploads, newest first (first page, up to ~100 videos).
 async function uploads(channelId) {
+  if (API_KEY) return apiUploads(channelId);
   return playlistVideos(await page(`https://www.youtube.com/playlist?list=UU${channelId.slice(2)}`));
 }
 
@@ -248,6 +303,11 @@ const seeds = readJSON('data/archive-channels.json', []);
 const block = readJSON('data/blocklist.json', { videos: [], channels: [] });
 const blockedVideos = new Set(block.videos || []);
 const blockedChannels = new Set(block.channels || []);
+const terms = readJSON('data/search-terms.json', { terms: [] }).terms || [];
+data.termHits ||= {};
+const reviews = readJSON(REVIEWS, {});
+const kept = reviews.kept || {};       // id -> { title, secs, uploader, country, decade, channel, at }
+const skipped = reviews.skipped || {}; // id -> date
 
 const due = key => !data.refreshed[key] || Date.now() - Date.parse(data.refreshed[key]) > WEEK;
 
@@ -265,6 +325,7 @@ function archiveChannels() {
 function tasks() {
   const t = [];
   for (const s of seeds) if (!s.channelId && s.handle) t.push({ key: `seed:${s.handle}`, kind: 'seed', seed: s });
+  for (const term of terms) t.push({ key: `term:${term.q}`, kind: 'term', term });
   for (const a of archiveChannels()) t.push({ key: `uploads:${a.channelId}`, kind: 'uploads', archive: a });
   for (const [decade, d] of Object.entries(DECADES)) {
     CARTOONS.queries(d).forEach((q, n) => t.push({ key: `cartoons:${decade}:${n}`, kind: 'search', q, country: null }));
@@ -331,6 +392,7 @@ let done = 0;
 const todo = tasks();
 console.log(`${todo.length} parts due; doing up to ${BATCH}.`);
 for (const t of todo.slice(0, BATCH)) {
+  if (API_KEY && apiSearches >= API_SEARCHES && (t.kind === 'search' || t.kind === 'term')) continue; // next run
   try {
     if (t.kind === 'seed') {
       const r = await resolveHandle(t.seed.handle);
@@ -341,6 +403,10 @@ for (const t of todo.slice(0, BATCH)) {
       const vids = await uploads(t.archive.channelId);
       data.archives[t.archive.channelId] = { ...t.archive, videos: vids };
       console.log(`  uploads ${t.archive.name}: ${vids.length} videos`);
+    } else if (t.kind === 'term') {
+      const vids = await search(t.term.q);
+      data.termHits[t.term.q] = vids;
+      console.log(`  name "${t.term.q}": ${vids.length} results`);
     } else {
       const vids = await search(t.q);
       data.hits[t.key] = vids.map(v => ({ ...v, country: t.country }));
@@ -368,11 +434,11 @@ if (seeds.some(s => s.channelId)) fs.writeFileSync('data/archive-channels.json',
 // pool[decade][country][category] = Map(id -> video)
 const pool = {};
 const add = (decade, country, cat, v, rank) => {
-  if (blockedVideos.has(v.id) || blockedChannels.has(v.channelId)) return;
+  if (blockedVideos.has(v.id) || blockedChannels.has(v.channelId) || kept[v.id] || skipped[v.id]) return;
   const key = cat === 'cartoons' ? 'XX' : country;
   const m = (((pool[decade] ||= {})[key] ||= {})[cat] ||= new Map());
   const prev = m.get(v.id);
-  if (!prev || prev.rank < rank) m.set(v.id, { id: v.id, title: v.title, secs: v.secs, channel: v.channel || '', rank });
+  if (!prev || prev.rank < rank) m.set(v.id, { id: v.id, title: v.title, secs: v.secs, channel: v.channel || '', rank, via: v.via || prev?.via });
 };
 
 // search hits: only dated ones
@@ -389,6 +455,18 @@ for (const [key, vids] of Object.entries(data.hits)) {
       const cat = scope === 'cartoons' ? 'cartoons' : (categoryOf(v.title) === 'tv' ? catFromQuery : categoryOf(v.title));
       add(d, country, cat, v, 2 + fromArchive + (d === decade ? 1 : 0));
     }
+  }
+}
+// searches by name: the title must contain the name; a year in the title overrides the term's decade
+const plain = t => t.replace(/\s+/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+for (const term of terms) {
+  const words = (term.match || [term.q]).map(plain);
+  for (const v of data.termHits[term.q] || []) {
+    if (!acceptable(v) || !words.some(w => plain(v.title).includes(w))) continue;
+    const ds = decadesOf(v.title);
+    if (!ds) continue;
+    const fromArchive = data.archives[v.channelId] ? 1 : 0;
+    for (const d of ds.size ? ds : [term.decade]) add(d, term.country, term.channel, { ...v, via: term.q }, 2 + fromArchive + (d === term.decade ? 1 : 0));
   }
 }
 // archive uploads: dated ones, plus undated ones from official archives
@@ -423,8 +501,21 @@ if (unknown.length) {
 }
 data.embeddable = known;
 
+// the review queue: the best suggestions not yet kept or skipped, best first
+const queue = new Map();
+for (const [d, byCountry] of Object.entries(chosen)) {
+  for (const [c, byCat] of Object.entries(byCountry)) {
+    for (const [cat, vids] of Object.entries(byCat)) {
+      for (const v of vids) {
+        if (!known[v.id] || (queue.get(v.id)?.rank ?? -1) >= v.rank) continue;
+        queue.set(v.id, { id: v.id, title: v.title, secs: v.secs, uploader: v.channel, country: c, decade: d, channel: cat, rank: v.rank, ...(v.via ? { via: v.via } : {}) });
+      }
+    }
+  }
+}
+
 data.decades = {};
-for (const decade of Object.keys(DECADES)) {
+for (const decade of reviews.airUnreviewed ? Object.keys(DECADES) : []) {
   const toons = (chosen[decade]?.XX?.cartoons || []).filter(v => known[v.id]);
   data.decades[decade] = Object.entries(COUNTRIES).map(([code, c]) => {
     const channels = CATEGORIES
@@ -434,7 +525,7 @@ for (const decade of Object.keys(DECADES)) {
     if (!channels.length) return null;
     const allToons = [...ownToons, ...toons.filter(v => !ownToons.some(o => o.id === v.id))];
     if (allToons.length >= 2) channels.push({ id: 'cartoons', ar: CARTOONS.ar, videos: allToons });
-    for (const ch of channels) ch.videos = ch.videos.map(({ rank, ...v }) => v);
+    for (const ch of channels) ch.videos = ch.videos.map(({ rank, via, ...v }) => v);
     return { code, ar: c.ar, channels };
   }).filter(Boolean);
 }
@@ -444,9 +535,24 @@ const fromPlaylists = playlists.filter(pl => COUNTRIES[pl.country] && DECADES[pl
 // your playlists are re-checked every run, so a video deleted or locked since then drops out
 const plUnknown = [...new Set(fromPlaylists.map(v => v.id))];
 if (plUnknown.length) { const ok = await embeddable(plUnknown); for (const id of plUnknown) known[id] = ok.has(id); }
-const manual = [...fromPlaylists.filter(v => known[v.id]).reverse(), ...readJSON('data/manual.json', [])];
+// clips kept on the review page air too, after the hand-picked ones
+const keptList = Object.entries(kept).map(([id, k]) => ({ id, ...k, review: true })).sort((a, b) => (a.at || '').localeCompare(b.at || ''));
+const keptUnknown = keptList.map(k => k.id).filter(id => !(id in known));
+if (keptUnknown.length) { const ok = await embeddable(keptUnknown); for (const id of keptUnknown) known[id] = ok.has(id); }
+// a kept clip with country XX (e.g. a dubbed cartoon) airs in every country of its decade
+for (const decade of Object.keys(DECADES)) {
+  const here = new Set([...(data.decades[decade] || []).map(c => c.code), ...keptList.filter(k => k.decade === decade && k.country !== 'XX').map(k => k.country)]);
+  for (const k of keptList.filter(k => k.decade === decade && k.country === 'XX')) {
+    keptList.push(...[...here].map(country => ({ ...k, country })));
+  }
+}
+const manual = [
+  ...keptList.filter(k => known[k.id] && COUNTRIES[k.country]),
+  ...fromPlaylists.filter(v => known[v.id]).reverse(),
+  ...readJSON('data/manual.json', []),
+];
 for (const m of manual) {
-  if (blockedVideos.has(m.id)) continue;
+  if (blockedVideos.has(m.id) || (skipped[m.id] && !m.review)) continue;
   const list = data.decades[m.decade] ||= [];
   let c = list.find(x => x.code === m.country);
   if (!c) {
@@ -461,15 +567,30 @@ for (const m of manual) {
     const rank = id => { const i = CATEGORY_ORDER.indexOf(id); return i < 0 ? 50 : i; };
     c.channels.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
   }
-  ch.videos = [{ id: m.id, title: m.title, secs: m.secs || 0, channel: m.uploader || '', pick: true }, ...ch.videos.filter(v => v.id !== m.id)];
+  ch.videos = [{ id: m.id, title: m.title, secs: m.secs || 0, channel: m.uploader || '', ...(m.review ? {} : { pick: true }) }, ...ch.videos.filter(v => v.id !== m.id)];
 }
+for (const decade of Object.keys(DECADES)) data.decades[decade] ||= [];
 
 data.generated = new Date().toISOString();
 fs.writeFileSync(STATE, JSON.stringify(data));
 fs.writeFileSync(OUT, JSON.stringify({ generated: data.generated, decades: data.decades }));
 
+const categories = new Map(Object.entries(CATEGORY_NAMES).filter(([id]) => id !== 'theatre')); // same as theater
+for (const c of [...playlists, ...Object.values(kept)]) if (c.channel && !categories.has(c.channel)) categories.set(c.channel, c.channel.replace(/-/g, ' '));
+fs.writeFileSync(REVIEW, JSON.stringify({
+  generated: data.generated,
+  airUnreviewed: !!reviews.airUnreviewed,
+  countries: Object.fromEntries(Object.entries(COUNTRIES).map(([k, c]) => [k, c.ar])),
+  categories: Object.fromEntries(categories),
+  skipped: Object.keys(skipped).length,
+  waiting: queue.size,
+  queue: [...queue.values()].sort((a, b) => b.rank - a.rank),
+  kept: Object.entries(kept).map(([id, k]) => ({ id, ...k })).sort((a, b) => (b.at || '').localeCompare(a.at || '')),
+}));
+
 const archives = archiveChannels();
 console.log(`\n${done} requests this run; ${todo.length - done} parts still due.`);
+console.log(`Review queue: ${queue.size} waiting, ${Object.keys(kept).length} kept, ${Object.keys(skipped).length} skipped; unreviewed clips ${reviews.airUnreviewed ? 'air' : 'do not air'}.`);
 console.log(`Archive channels: ${archives.length} (${archives.slice(0, 15).map(a => a.name).join(', ')})`);
 for (const d of Object.keys(DECADES)) {
   console.log(`${d}s: ${data.decades[d].map(c => `${c.code}:${c.channels.map(ch => ch.videos.length).join('/')}`).join(' ') || '-'}`);

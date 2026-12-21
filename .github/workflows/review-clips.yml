@@ -1,0 +1,55 @@
+name: Review clips
+
+# Runs when the repository owner saves decisions on the review page (admin.html), which opens a
+# "Review clips" issue: saves them to data/reviews.json, rebuilds the Zaman lineup and the review
+# queue, answers on the issue and closes it. The site redeploys after this.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: retro
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    if: startsWith(github.event.issue.title, 'Review clips') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Save the decisions
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          node scripts/apply-reviews.mjs > summary.txt
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat summary.txt
+      - name: Rebuild the lineup and commit
+        if: steps.apply.outputs.status == '0'
+        run: |
+          node scripts/retro-search.mjs --batch 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reviews.json public/data/review.json public/data/retro.json data/retro-state.json data/playlists.json
+          git diff --cached --quiet || (git commit -m "Save reviews from #${{ github.event.issue.number }}" && git pull --rebase && git push)
+      - name: Reply and close
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ steps.apply.outputs.status }}" = "0" ]; then
+            printf '%s\n\nThe TV and the review page update in about 2 minutes.' "$(cat summary.txt)" > reply.txt
+          else
+            printf '%s' "$(cat summary.txt)" > reply.txt
+          fi
+          gh issue comment ${{ github.event.issue.number }} --body-file reply.txt
+          gh issue close ${{ github.event.issue.number }}
