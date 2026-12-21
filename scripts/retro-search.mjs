@@ -14,6 +14,10 @@
 //  3b. data/search-terms.json adds searches by name: singers, series, plays, films, shows, cartoons.
 //     A clip found that way needs the name in its title rather than a date; the name gives its decade.
 //  4. data/blocklist.json removes any video or whole channel by hand.
+//  4b. data/ai-suggestions.json (written by scripts/classify-clips.mjs, or by Claude in a session) says which
+//     country a clip really belongs to, its decade and category, and why. It moves the clip to those
+//     channels, and a clip marked "skip" with high confidence is kept out of the airing lineup. Both still
+//     show on the review page, with the reasoning, so nothing is hidden from the owner.
 //  5. Nothing found this way airs by itself: it goes to the review queue (public/data/review.json),
 //     where the owner keeps or skips each clip and puts it in a category on admin.html. Decisions are
 //     kept in data/reviews.json. Set "airUnreviewed": true there to also air clips not reviewed yet.
@@ -309,6 +313,8 @@ const terms = termsFile.terms || [];
 const FOCUS = new Set(termsFile.focus || []);
 const inFocus = c => !FOCUS.size || !c || c === 'XX' || FOCUS.has(c);
 data.termHits ||= {};
+const ai = readJSON('data/ai-suggestions.json', {}).items || {};
+const BASE_CATEGORIES = new Set(['ads', 'series', 'songs', 'tv', 'cartoons']); // the channels unreviewed clips air in
 const reviews = readJSON(REVIEWS, {});
 const kept = reviews.kept || {};       // id -> { title, secs, uploader, country, decade, channel, at }
 const skipped = reviews.skipped || {}; // id -> date
@@ -438,12 +444,23 @@ if (seeds.some(s => s.channelId)) fs.writeFileSync('data/archive-channels.json',
 // ---------- assemble the lineup ----------
 // pool[decade][country][category] = Map(id -> video)
 const pool = {};
-const add = (decade, country, cat, v, rank) => {
+const addRaw = (decade, country, cat, v, rank) => {
   if (blockedVideos.has(v.id) || blockedChannels.has(v.channelId) || kept[v.id] || skipped[v.id]) return;
   const key = cat === 'cartoons' ? 'XX' : country;
   const m = (((pool[decade] ||= {})[key] ||= {})[cat] ||= new Map());
   const prev = m.get(v.id);
-  if (!prev || prev.rank < rank) m.set(v.id, { id: v.id, title: v.title, secs: v.secs, channel: v.channel || '', rank, via: v.via || prev?.via });
+  if (!prev || prev.rank < rank) m.set(v.id, { id: v.id, title: v.title, secs: v.secs, channel: v.channel || '', rank, via: v.via || prev?.via, hide: !!v.hide });
+};
+// With research on a clip, it goes where the research says; "skip" (high confidence) keeps it off the air.
+const add = (decade, country, cat, v, rank) => {
+  const a = ai[v.id];
+  if (!a) return addRaw(decade, country, cat, v, rank);
+  if (a.skip && a.conf === 'high') return addRaw(decade, country, cat, { ...v, hide: true }, rank);
+  for (const c of a.c?.length ? a.c : [country]) {
+    for (const d of a.d?.length ? a.d : [decade]) {
+      for (const k of a.k?.length ? a.k.map(x => (BASE_CATEGORIES.has(x) ? x : 'tv')) : [cat]) addRaw(d, c, k, v, rank);
+    }
+  }
 };
 
 // search hits: only dated ones
@@ -513,7 +530,12 @@ for (const [d, byCountry] of Object.entries(chosen)) {
     for (const [cat, vids] of Object.entries(byCat)) {
       for (const v of vids) {
         if (!known[v.id] || (queue.get(v.id)?.rank ?? -1) >= v.rank) continue;
-        queue.set(v.id, { id: v.id, title: v.title, secs: v.secs, uploader: v.channel, country: c, decade: d, channel: cat, rank: v.rank, ...(v.via ? { via: v.via } : {}) });
+        const a = ai[v.id];
+        queue.set(v.id, {
+          id: v.id, title: v.title, secs: v.secs, uploader: v.channel, country: c, decade: d, channel: cat, rank: v.rank,
+          ...(v.via ? { via: v.via } : {}),
+          ...(a ? { ai: { c: a.c || [], d: a.d || [], k: a.k || [], conf: a.conf || 'low', why: a.why || '', skip: !!a.skip } } : {}),
+        });
       }
     }
   }
@@ -521,16 +543,16 @@ for (const [d, byCountry] of Object.entries(chosen)) {
 
 data.decades = {};
 for (const decade of reviews.airUnreviewed ? Object.keys(DECADES) : []) {
-  const toons = (chosen[decade]?.XX?.cartoons || []).filter(v => known[v.id]);
+  const toons = (chosen[decade]?.XX?.cartoons || []).filter(v => known[v.id] && !v.hide);
   data.decades[decade] = Object.entries(COUNTRIES).map(([code, c]) => {
     const channels = CATEGORIES
-      .map(cat => ({ id: cat.id, ar: cat.ar, videos: (chosen[decade]?.[code]?.[cat.id] || []).filter(v => known[v.id]) }))
+      .map(cat => ({ id: cat.id, ar: cat.ar, videos: (chosen[decade]?.[code]?.[cat.id] || []).filter(v => known[v.id] && !v.hide) }))
       .filter(ch => ch.videos.length >= 2);
-    const ownToons = (chosen[decade]?.[code]?.cartoons || []).filter(v => known[v.id]);
+    const ownToons = (chosen[decade]?.[code]?.cartoons || []).filter(v => known[v.id] && !v.hide);
     if (!channels.length) return null;
     const allToons = [...ownToons, ...toons.filter(v => !ownToons.some(o => o.id === v.id))];
     if (allToons.length >= 2) channels.push({ id: 'cartoons', ar: CARTOONS.ar, videos: allToons });
-    for (const ch of channels) ch.videos = ch.videos.map(({ rank, via, ...v }) => v);
+    for (const ch of channels) ch.videos = ch.videos.map(({ rank, via, hide, ...v }) => v);
     return { code, ar: c.ar, channels };
   }).filter(Boolean);
 }
@@ -595,13 +617,14 @@ fs.writeFileSync(REVIEW, JSON.stringify({
   categories: Object.fromEntries(categories),
   skipped: Object.keys(skipped).length,
   waiting: queue.size,
+  researched: [...queue.values()].filter(q => q.ai).length,
   queue: [...queue.values()].sort((a, b) => b.rank - a.rank),
   kept: Object.entries(kept).map(([id, k]) => ({ id, ...k })).sort((a, b) => (b.at || '').localeCompare(a.at || '')),
 }));
 
 const archives = archiveChannels();
 console.log(`\n${done} requests this run; ${todo.length - done} parts still due.`);
-console.log(`Review queue: ${queue.size} waiting, ${Object.keys(kept).length} kept, ${Object.keys(skipped).length} skipped; unreviewed clips ${reviews.airUnreviewed ? 'air' : 'do not air'}.`);
+console.log(`Review queue: ${queue.size} waiting (${[...queue.values()].filter(q => q.ai).length} researched), ${Object.keys(kept).length} kept, ${Object.keys(skipped).length} skipped; unreviewed clips ${reviews.airUnreviewed ? 'air' : 'do not air'}.`);
 console.log(`Archive channels: ${archives.length} (${archives.slice(0, 15).map(a => a.name).join(', ')})`);
 for (const d of Object.keys(DECADES)) {
   console.log(`${d}s: ${data.decades[d].map(c => `${c.code}:${c.channels.map(ch => ch.videos.length).join('/')}`).join(' ') || '-'}`);

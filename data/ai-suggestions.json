@@ -1,0 +1,6105 @@
+{
+ "version": 1,
+ "items": {
+  "bNJxPNpgZhE": {
+   "c": [
+    "IQ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed cartoon intro from the Iraqi TV archive channel",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "IdAQsKvsy8o": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Russian cartoon dubbed to Arabic; broadcaster not stated",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Iqg1P97-GYo": {
+   "c": [
+    "IQ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed cartoon intro from the Iraqi TV archive channel",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "5lYu4H13bO0": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Kuwait TV 1983: Laurel & Hardy cartoons",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "F_IhQQtrrmk": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Kuwait TV archive channel; Arabic-dubbed cartoon intro",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "2qJMCjxQfGM": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Kuwait TV archive channel; Arabic cartoon",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "SXpoktXGoQg": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Kuwait TV archive channel; Russian cartoon dubbed to Arabic",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "356YDqA900c": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Kuwait TV 1995",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "HItqNxcNrY4": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Kuwait TV 1995",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "3dTRFGb1cGo": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Kuwait TV archive channel; Arabic-dubbed Snow White",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "zhNy3HBlXts": {
+   "c": [],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic ad; no sign of which country",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "mOe5SbFN6f8": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Same uploader as Kuwait TV recordings; unsure",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "SBzfcqzCSGU": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Egyptian dialect in title (\"هافكرك\"); Ramadan nostalgia",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "aIn6XpLG35A": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Egyptian dialect in title (\"هافكرك\"); Ramadan nostalgia",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "fXbn1vPROMY": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Al-Farasha is an Egyptian tea brand",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "p0d4NfM3O0Q": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Gunfire at the 1995 Algerian election result (Liamine Zeroual)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "91Jwr7H6bjE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Al Jazeera report on Ramadan in Morocco, 1998",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "s3XUHegLeMY": {
+   "c": [
+    "AE"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Ajman TV channel",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "lilAYK-_ArQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "MBC is pan-Arab; cartoon aired there",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "DdStXm2xsTY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "General cartoon nostalgia compilation",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "hWEdJn4F1Bk": {
+   "c": [
+    "SA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Saudi TV channel 1",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "FXLMR5UDxf8": {
+   "c": [
+    "SA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Saudi TV channel 2",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "O367kXwptrY": {
+   "c": [
+    "SA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Saudi TV channel 1",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "losZe1-tPG8": {
+   "c": [
+    "SA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Saudi TV channel 1",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "3mfle_SsReU": {
+   "c": [
+    "SA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "First cartoon on Saudi TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "HzLUdXZwNco": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Russian cartoon dubbed to Arabic; broadcaster not stated",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "kncZz9cr2Q4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Compilation of Arabic cartoon theme songs",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "zAg_O8TwlvQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed anime intro (Remi); no broadcaster named",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "8CQaBBIIdlE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed anime intro; no broadcaster named",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "_XWotYWYA9w": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed cartoon; no broadcaster named",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Tp-rgFODNV4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed cartoon intro; no broadcaster named",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "JCzOhDQGYVg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed anime intro; no broadcaster named",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "SGsDoeirTLU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed cartoon; no broadcaster named",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "0IzBxS0DhUI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime intro (Rascal), shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "vlQlSvd1MFU": {
+   "c": [
+    "IQ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Iraq TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "OIS1rPtHxlA": {
+   "c": [
+    "IQ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Iraq TV 80s",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "9ePcI59wIYo": {
+   "c": [
+    "IQ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says dubbed by Iraqi TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "TwVSgUa-ci8": {
+   "c": [
+    "OM"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Oman TV 1982",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ePsOIFNdYrE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Compilation of Arabic cartoon theme songs",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "wpf0STzHDAo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic anime intro (Sally), shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "EZ3PAKtxrlY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic anime end theme (Touch)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "r15oEliYhp4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic anime theme (Sally), shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "bZ3rl-Vrp5g": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "English Hulk theme: not Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "XfUrGnHmOSc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Cartoon nostalgia clip; country not clear",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "E1vOwT3xNjA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic anime intro; no broadcaster named",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "MwshCW3gTgU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed Japanese anime intro (Les Défenseurs)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "MeuQrwyYBys": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "English Ultraforce intro: not Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "pq-0EICPGN0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "English Ultraforce intro: not Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "REKV050LM1Q": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian nostalgia channel; cooking-oil ad with cartoon",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "oqZP0op0hjs": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Egyptian TV: Cartoon World show",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "1nEQH6SmKV8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Ad for a cartoon coming to MBC",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Cj4bVb7KvRw": {
+   "c": [
+    "QA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Qatar TV 1995",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "gw431yQQzfY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Moroccan nostalgia clip of 70s-80s ads",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "sMmWr8mcsL8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Moroccan ads",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ngnes2zjrvo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Moroccan ads (French \"publicité marocaine\")",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "f6ITPrVUUKU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ad: Aicha jam",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "y1HGwFRVIr8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Moroccan army archive footage, not a TV broadcast",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "47qm2doxkp8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Moroccan army archive footage, not a TV broadcast",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "jP4l_kWEZsU": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": true,
+   "why": "City footage of Hama 1977, not a TV broadcast",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "i_B_m__RKvs": {
+   "c": [
+    "SA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": true,
+   "why": "City footage of Jeddah, not a TV broadcast",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "e2PDRAzRDTI": {
+   "c": [
+    "LY"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Gaddafi, Libya becomes a \"jamahiriya\" in 1977",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "CLSwYArgl9s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan songs of the 70s",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "v1xdcM7FM2o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "medium",
+   "skip": true,
+   "why": "Moroccan Ghiwane-style music, but uploader says AI music",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "lQz63aOdEoo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II and Mobutu, Morocco-Zaire parade 1977",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "rt0Pam81ORs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": true,
+   "why": "Execution after the 1971 Skhirat coup: graphic archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "FBCV5YTZPWI": {
+   "c": [
+    "IQ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Black-and-white to colour TV switch; uploader is Iraqi",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "rZf7rm2DcZ0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Nass El Ghiwane, Moroccan band",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "uyoQkgweoeA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Ramadan in Morocco 1979; probably a foreign film, not TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Wr5tcRlUN7I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Ramadan in Morocco in the 70s",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "xr1mSBnbTeE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Foreign tourist home video, not TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ta6vI3YtYYM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "low",
+   "skip": true,
+   "why": "\"Flashez\" 1977 clip; unclear what it is",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "PX54G7PFdLk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Family home video, not TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "FaL-3bZefbA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "US soap General Hospital: not Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "dcDFJwnsoo4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Russian cartoon dubbed to Arabic; broadcaster not stated",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "tOqYgJ4_45c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Title says Moroccan ads",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "8pZOJXGwKSc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II visit to the Moroccan Sahara",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "RdWooTxcEJU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II Friday prayer in Laayoune 1985",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "HgLxDeTJKT0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Singer billed as \"المغربية\"; channel unclear",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Ok1ZZutv7G0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Amazigh band Izmaz; probably Moroccan",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "lbZ4pjEuueY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Amazigh band Izmaz; probably Moroccan",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "TIap3UeEECQ": {
+   "c": [
+    "IQ",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Iraq vs Morocco, Pan Arab Games 1985 final",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ucXGr45Mb3M": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "El Hachemi Guerouabi, Algerian chaabi singer",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "XUsuJbECAmw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Al-Ashbal orchestra, Moroccan chaabi (Sidi Kacem)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "2mXmrQA95ZE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Al-Ashbal group from Sidi Kacem, Morocco",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "d4_ZpWlas0Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Said Chraibi, Moroccan musician",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "2Mce1QkSmZA": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Tahar Fergani, Algerian malouf master",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "gq2GlvIuqms": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "2M Maroc channel 1989",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "q6B9bHfiDew": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan series, Aziz Saadallah and Khadija Assad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "uV1hz2djWNE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series",
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan comedy series \"Laughing Faces\"",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "aglnJ_Xs9gw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan series \"Al-Sarab\" intro",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "iGM3QIzuxWQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Old Moroccan TV (title says Moroccan TV)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "FI90omyqERI": {
+   "c": [],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Ramadan chants; country not stated",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "kyUFYSQaTZ4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Mawlid at the Hassan II Mosque, Casablanca",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "H4oMT9MVoxE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan stars night, 1997",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "OJtfayujZo4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV channel 1 New Year show 1993",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "9wS6Mu4lB0E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Moroccan Mawlid chants 1993",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "xj3yumZTERs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Zina Daoudia on Moroccan TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "i1Cd2YaROvg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Shatha performance; country not clear",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "vNKqlt1GeKw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV New Year show 1996",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "MZGomJ2qbbo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II 1979",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Cl7NfzVSZdI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II 1979",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "k0aI9elFmWo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II interview 1979",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "2HN41Z7VWhg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II and the 1979 government",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "WGdiIR917g4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Cheikhat of Casablanca, 1982",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "yidCd0OP7Bo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Lemchaheb, Moroccan band, 1985",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "yqSiBg1FLFo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": true,
+   "why": "Coin collecting, not TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "LUSeYochXtA": {
+   "c": [
+    "MA",
+    "SA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Prince Saud al-Faisal hosted by Hassan II, 1977",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Llumka1a4uM": {
+   "c": [
+    "TN",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Tunisia vs Morocco, 1978 World Cup qualifiers",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "1frKS9rS_QE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ECLiYJaTtD0": {
+   "c": [
+    "MA",
+    "DZ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Morocco complains about Algeria at the UN, 1977; Algerian archive channel",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "GK1Nuyb5l58": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Kps7uLLzJCg": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "mCofers57WE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "9-cpd21ZrCs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "-JUClFswxEA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "I1M2_GuKGEc": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "PM01j9-m3Lc": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "1dFHgAtNhAM": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "fjouB1QCqwQ": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "M8FfIgjfu2w": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "mSIGlO2seaM": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "EzF49nUcjfc": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "fcSnuiovHRU": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "igddO9BoxQ4": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "P64mvNXcyYg": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "-jd_VnwCL4k": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "g3UQsRFSsKQ": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ozsFW82yn18": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "jJTxRSqaPuE": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "pRG2lX2javg": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ZS-xorblfwE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "SW2GoLgjQ4I": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "5tcfHcNv4Mo": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "fETegurEpJU": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "bdYgN43uUrY": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "xSSmb0LrpVk": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "335TiUdVug8": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Uh1mOiFseU8": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "v6TvYLsVINA": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "X8bo3pkvE7s": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "yY3yIB9qNQQ": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "tNo9V3HEwOE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "gOUTEe37EAs": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "WSqWZJo-fj4": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "r56_db_PTjI": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "IbOLCF-wIzA": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "uthcEV_Bx-8": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "NNvlZCOkJPs": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "BJ3aEZ5pYdE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "aSveYgRGtjI": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "zGy9deqqEcs": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "GxIvrygdk5Q": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "jnXNaNgvXEk": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "oHVfrM_S9WI": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Tgdb0mM_GjA": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "6fLeRTIxxtQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Andalusian soirée with Abdelkrim Raïss, Moroccan",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "w6a0rlmVIB8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "rtYNLsAZA8E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "8QVylxD4tyI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Looks like an Arabic cartoon or serial theme; country unclear",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "pFIK-ieWEHs": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "1nrKrGctcrc": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "YzZ4P5-iE8Q": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "pN4XrSomC6U": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "m1yOJ9D797I": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ut684pLhL60": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "iD786jiss8A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "gx_IWSo5WQo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "p8qcu-YB2Lc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "8fEW0Pp9B4c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "8Dkeog4wr7o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "tOD5VYbGYk0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ZjCgdYPNARM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "K7CJ2_AuzqE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "52cIwS54rgI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "TFPi5rPL7H8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "-ez-lSOskyo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Cq1pgZaG7HE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "q-zOKZ0uiyU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "NsqpinxwuQY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Trailer of a foreign film in French, as shown on Moroccan TV?",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "DiZXZjsh2sg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "-KikWvoMSVs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Trailer of a foreign film in French, as shown on Moroccan TV?",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "EH1GM6bYgG8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "0N-tKZ2Lzjk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "sBJG5USIPrs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "oV8QBLIg9Kg": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "WeTBlo9ol20": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "2pwY7IaZ3cE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "bAbJ4b6Q7Bs": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ZwXoTqJPdRo": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "x0BfTo8kHYw": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "5Au0jzD0t38": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "bWYz-koP8d8": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "FEXpvQVgoqA": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "TpKSVKdW1AM": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "jqJZaSlCxOk": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ih692-hgl0Y": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "i2ZbowYZf2Y": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "zhvOj6JFoSo": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "h_qL1pWAJNA": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "-Yhq-OrC4dE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "6ynBkeG6vJg": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "2icXdyeWv6E": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "gcyJmvjnozI": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "JscZhHAbeH0": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "2BEXU237cHo": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "yi7Ixg4tJ6Y": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "r7BWCe4jsq4": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "QY_GPZDcF4c": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "RYvtxPbWseI": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "YlZIJ3sAtHE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ZZzldHsGmzk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "REw8PqRGi6I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "42DelowF2cY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "D0PAsIvDgf8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Ad for the Moroccan film \"Bamou\" by Driss Mrini",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "3pAP1iTyPXE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Youssef Chahine film, Egypt",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "pPDSQWXvqa4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "HecKZF0XHHs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Rp2NCge5zPY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "hpVx_KNEBXY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "cuoTWJ4Rpzg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "3XyG1eTaxVU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "8IQfQ5s3mGM": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "OXsdiLgBsTA": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "GVYgtDZRk38": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "OuykB2te39w": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "cO4j3liSXlA": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "fo_-hQLWqRc": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "oRiGUOx6bkE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Hs37KHvq4dM": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian drama (محمد صبحي, حسن يوسف, صلاح ذو الفقار…)",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ju8lkGBDyR0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "5SVvP83rfZI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "IldbtbSzi6s": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "bDv0eiAOsqE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "kZoLmMrztXI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "5W3DeRdDsa4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "eFwwxY3RUrU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Looks like an Arabic cartoon or serial theme; country unclear",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "9Ef709w9dpE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Looks like an Arabic cartoon or serial theme; country unclear",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "65_BBtN-BiU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "oyLjgISqPkQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Q-qJQdMllIM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "O6gjcearMPE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "HwMlyz0gKyU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "6G-ALBTgMOk": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ykitBduwoeg": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "fNQXBEgk5sQ": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "0I30-pZUXNs": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "YfxZMny8ixU": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "zYZf3ZQbSwM": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "vuZSZZt0338": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "G6LLcPbfs1o": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "r5uWj_uh-I8": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "NR8doxHR59M": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "sFkZ_YxI1ks": {
+   "c": [
+    "MA",
+    "DZ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "4sGkvBQUURU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "SwduS06621g": {
+   "c": [
+    "MA",
+    "DZ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "_Plnujx8DA8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "OB0DH7IoBXc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "cDZPzjuapak": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "M-Ls2eg_l8o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "mEF26i8Ggs8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "fGeMc1-pAJU": {
+   "c": [
+    "MA",
+    "DZ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "LtPp2_YPUJc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "UxzJiZ6SruE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Kn9kLN3hi2Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "YuH3P10Z7qU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "J9UUQM_g5Ms": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "GkbuPvbuAQI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "H1Gv-G3aT68": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "lY2IwdmI6PU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Npc729O7Ulw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "6cYtP-xh2WI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "pUlPwwe1I3w": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "VIDLdDQS818": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "dO3IT2xF7s4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Nt8ObpU2__c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "o65atnCZUbE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "AetGwcvb96o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "u2OM7TO7q9k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "YKYtg_nZHHo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "sk5tFALelXA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "9pXOKtM41Ow": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "DnAwICdPBKY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "GsCq3sVXNv4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "iCy5zc8lIpk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "BnlNSjComWU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "dsyVROo_ew4": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "54kX87i-r1s": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "VKKn_H5pJok": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "x16opzE0y5Q": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "jbltZ4bD0U8": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "ppetuVx45FE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "xJy38NmC-yM": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "HqekRTaZvjo": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "EPQC0gz1vqE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "CA8BYZ0UkgI": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "9W97nT6hE_I": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "L-csXu19XZw": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "lp0DULmPqlE": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "nto-Y23vzzg": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "D174rcmRLl4": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "5q3m5zNrlc0": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "xJ9Q70gXZ0A": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "bW7jeprHWJg": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "_3jV_ZwCsEA": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "FUaAYaIYGZA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "dqmD4Xjsx6g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "3iUQ9ECeN_g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "2kMML2QVSZc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: ad",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "HPNje_PwCSo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "dgGP7Dz3Vi4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "GFDRwWFpfVA": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "svA-PFfMUnA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "oVopGgOma3s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "A7FS5ZK7agY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed Latin American telenovela song",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "wG3GokonGPo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Intro of a foreign series in French, as shown on Moroccan TV?",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "b94MHfCyaXs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "pgo2bcJvE4g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Intro of a foreign series in French, as shown on Moroccan TV?",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "yiGSj6Svtjk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed Latin American telenovela song",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "6mGRGHq7OLA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Intro of a foreign series in French, as shown on Moroccan TV?",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "XhpWlJMNNcI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed Latin American telenovela song",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "bgmaoM1rBbk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Arabic-dubbed Latin American telenovela song",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Cu3NXeU_zx8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "low",
+   "skip": false,
+   "why": "Intro of a foreign series in French, as shown on Moroccan TV?",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "6FOWFE1S1fQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "382364cByrg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "KNrJxXUWUkE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "muAmHYLLKjc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "YT21E0cJpwI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "nVNWqXQs8ac": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "j5hexdDjWPM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "cskOjdU1zOM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "6_knicXzCQw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "D_-dnVJiOcw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan theatre of Abderrazak El Badaoui",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "hTkbHfKD6Wg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "QM0SdOTCp2o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "7laqAwC0gA4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "XhlfLDlidNY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "x-t8ycYUPN8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "h1WqeDmmQ4Q": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Takfarinas, Algerian Kabyle singer",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "sTOLEZ46XB8": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Ali Hmeida, Egyptian singer",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "S8bqEJY_RFk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "-Jtv2pajdig": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "40Dl_PvDeZs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "4K03_JGCfTM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "_chVmQIRVZQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "dxYWDfIppz0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel collects Moroccan TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "u_QXliwZYEc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "wCQO-8scmi0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "3j6w3u6a77M": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "enmIn1O6EU0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "N3izImQ-mn0": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Speech of President Boumediene, Algeria",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "6xx4bj0j0uc": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "VDKQNYGnX_k": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "VLX5L4usduc": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "jwvJuZerM9I": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "85oJMCCv9uc": {
+   "c": [
+    "EG"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Egyptian ad/clip: the channel collects Egyptian TV memories",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "gWErWp2TIqI": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "LEvArBw7ieM": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "_OGV26q-X08": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "0xwVPOGS62I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "sZQdFh_AvKI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "bBW5huPlOjc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "FsJQ-0vm7dg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "3ZAg7dzOsrU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "tBK5UCQMb3Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "WwccK_yg7Vc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "Tmz5NRHoKgo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "QjDqFR_mvhw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "S_QrvC6OEIE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "fuKCMciQaUI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "OUgjPqGPH8g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "DwMFK0U3UC0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Hassan II speech or Moroccan state event, Moroccan TV archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "0yAnCIWVn3g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "66QFqNSHbk8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan TV nostalgia channel: RTM / 2M archive",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "k4EjJwEfOXg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "fOjea3LE4X4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "7hSYm40iIzE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "daTTGlBET9Q": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "5Kxw1v1sGyM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "HfbytmN13_M": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "_647tOuiMbU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Arabic-dubbed anime theme, shared across Arab TV",
+   "by": "claude",
+   "at": "2026-12-21"
+  },
+  "L49oP6tVNho": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Channel archives Lebanese TV drama (cast like هند أبي اللمع, عبدالمجيد مجذوب); some guests are Egyptian",
+   "by": "claude",
+   "at": "2026-12-21"
+  }
+ }
+}

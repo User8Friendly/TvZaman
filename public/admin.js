@@ -23,17 +23,21 @@ const st = {
   history: [],      // ids decided in this session, for undo
 };
 const persist = () => localStorage.setItem(STORE, JSON.stringify({ pending: st.pending, sent: st.sent, air: st.air, extraCats: st.extraCats, filters: st.filters }));
-const FILTERS = ['fCountry', 'fDecade', 'fCategory'];
+const FILTERS = ['fCountry', 'fDecade', 'fCategory', 'fAi'];
 
 const fmt = s => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
 const catName = id => st.data.categories[id] || st.extraCats[id] || id.replace(/-/g, ' ');
 const countryName = c => (c === 'XX' ? 'All countries' : st.data.countries[c] || c);
-// a queue suggestion has one guess of each; a kept clip has lists (older ones may have single values)
-const lists = v => ({
-  countries: v.countries || (v.country ? [v.country] : []),
-  decades: v.decades || (v.decade ? [v.decade] : []),
-  channels: v.channels || (v.channel ? [v.channel] : []),
-});
+// What a clip is filed under. A kept clip has lists of its own (older ones a single value); a suggestion has
+// the research (ai) when there is some, else just the search's guess.
+const lists = v => {
+  const a = v.ai || {};
+  return {
+    countries: v.countries || (a.c?.length ? a.c : v.country ? [v.country] : []),
+    decades: v.decades || (a.d?.length ? a.d : v.decade ? [v.decade] : []),
+    channels: v.channels || (a.k?.length ? a.k : v.channel ? [v.channel] : []),
+  };
+};
 const describe = l => `${l.countries.join(', ')} · ${l.decades.map(d => `${d}s`).join(', ')} · ${l.channels.map(catName).join(', ')}`;
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 3500); };
 const decided = id => st.pending[id] || st.sent[id];
@@ -72,6 +76,7 @@ function fillCategoryFilter() {
 
 function filtered() {
   const c = $('fCountry').value, d = $('fDecade').value, cat = $('fCategory').value, q = $('fText').value.trim().toLowerCase();
+  const research = $('fAi').value;
   const src = st.tab === 'queue'
     ? st.data.queue.filter(v => !decided(v.id))
     : [
@@ -80,7 +85,8 @@ function filtered() {
     ];
   return src.filter(v => {
     const l = lists(v);
-    return (!c || l.countries.includes(c)) && (!d || l.decades.includes(d)) && (!cat || l.channels.includes(cat)) &&
+    const ai = research === 'none' ? !v.ai : research === 'done' ? !!v.ai : research === 'skip' ? v.ai?.skip : true;
+    return ai && (!c || l.countries.includes(c)) && (!d || l.decades.includes(d)) && (!cat || l.channels.includes(cat)) &&
       (!q || `${v.title} ${v.uploader} ${v.via || ''}`.toLowerCase().includes(q));
   });
 }
@@ -113,7 +119,8 @@ function show(v) {
   renderStrip();
   if (!v) return;
   const l = lists(v);
-  if (st.tab === 'queue') l.channels = [learned(v.uploader) || v.channel];
+  if (st.tab === 'queue' && !v.ai) l.channels = [learned(v.uploader) || v.channel];
+  showResearch(v);
   st.choice = { countries: new Set(l.countries), decades: new Set(l.decades), channels: new Set(l.channels) };
   const p = $('player');
   p.replaceChildren();
@@ -130,6 +137,27 @@ function show(v) {
   $('keep').textContent = st.tab === 'queue' ? 'Keep ' : 'Save changes ';
   $('keep').append(Object.assign(document.createElement('kbd'), { textContent: 'K' }));
   renderChoice();
+}
+
+// The research line: what the clip is and why, so you don't have to google the title.
+function showResearch(v) {
+  const el = $('ai');
+  el.replaceChildren();
+  el.className = 'ai';
+  el.hidden = st.tab !== 'queue';
+  const a = v.ai;
+  const search = Object.assign(document.createElement('a'), {
+    href: `https://www.google.com/search?q=${encodeURIComponent(v.title)}`, target: '_blank', rel: 'noopener', textContent: 'search the title ↗',
+  });
+  if (!a) {
+    el.classList.add('none');
+    el.append('No research on this one yet · ', search);
+    return;
+  }
+  el.classList.add(`conf-${a.conf}`, ...(a.skip ? ['skip'] : []));
+  const where = a.c.length ? a.c.map(c => (c === 'XX' ? 'All countries' : `${c} ${st.data.countries[c] || ''}`.trim())).join(' + ') : 'country unclear';
+  const head = Object.assign(document.createElement('b'), { textContent: a.skip ? '⚠ Suggests skipping' : `🔎 ${where}` });
+  el.append(head, ` · ${a.conf} confidence · ${a.why} · `, search);
 }
 
 function renderChoice() {

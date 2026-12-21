@@ -30,9 +30,15 @@ jobs:
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }} # optional: searches go through the YouTube Data API when set
         run: node scripts/retro-search.mjs --batch ${{ inputs.batch || '40' }}
+      - name: Research which country the new clips belong to
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }} # optional: without it this step does nothing
+        run: |
+          node scripts/classify-clips.mjs --max 150
+          git diff --quiet data/ai-suggestions.json || node scripts/retro-search.mjs --batch 0
       - name: Commit the list
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/retro.json public/data/review.json data/retro-state.json data/archive-channels.json data/manual.json data/playlists.json
+          git add public/data/retro.json public/data/review.json data/ai-suggestions.json data/retro-state.json data/archive-channels.json data/manual.json data/playlists.json
           git diff --cached --quiet || (git commit -m "Refresh retro video list" && git pull --rebase && git push)

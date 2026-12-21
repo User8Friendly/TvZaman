@@ -26,6 +26,7 @@
     <select id="fCountry"><option value="">All countries</option></select>
     <select id="fDecade"><option value="">All decades</option><option value="70">70s</option><option value="80">80s</option><option value="90">90s</option></select>
     <select id="fCategory"><option value="">All categories</option></select>
+    <select id="fAi"><option value="">Any research</option><option value="done">Researched</option><option value="none">Not researched</option><option value="skip">Suggested skip</option></select>
     <input id="fText" type="search" placeholder="Search titles, channels, names…">
   </nav>
 
@@ -35,6 +36,7 @@
       <div class="info">
         <h2 id="title" dir="auto"></h2>
         <p class="meta" id="meta" dir="auto"></p>
+        <p class="ai" id="ai"></p>
         <div class="row"><span class="label">Decade</span>
           <div class="decades chips" id="decades">
             <button data-d="70">70s</button><button data-d="80">80s</button><button data-d="90">90s</button>
