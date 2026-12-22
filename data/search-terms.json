@@ -2566,6 +2566,107 @@
     "صاحب الظل الطويل"
    ],
    "dated": true
+  },
+  {
+   "q": "سهرات مع الأقاليم التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "سهرات مع الأقاليم",
+    "سهرات الأقاليم"
+   ],
+   "dated": true
+  },
+  {
+   "q": "على ضفاف الأنهار عتيق بنشيكر",
+   "country": "MA",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "على ضفاف الأنهار"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Khadija Assad Aziz Saadallah TV3",
+   "country": "MA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "Saadallah dans TV3",
+    "سعد الله TV3",
+    "TV3 سعد الله",
+    "TV3 عزيز",
+    "TV3 التلفزة المغربية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "صور ضاحكة خديجة أسد وعزيز سعد الله",
+   "country": "MA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "صور ضاحكة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ألف لام نعيمة المشرقي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "ألف لام",
+    "Alif Lam"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الطرب الملحون التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الملحون"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل الزنكلوني",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "الزنكلوني",
+    "الزنكوني"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "المرأة الآلية جيمي",
+   "country": "MA",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "المرأة الآلية",
+    "Bionic Woman"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Fantômette série",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Fantômette",
+    "Fantomette"
+   ],
+   "dated": true
   }
  ]
 }
