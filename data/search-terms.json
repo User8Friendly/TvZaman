@@ -1,5 +1,5 @@
 {
- "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
+ "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); not: skip a clip whose title contains these words; country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
  "focus": [
   "MA"
  ],
@@ -2076,6 +2076,9 @@
    "channel": "series",
    "match": [
     "خمسة وخميس"
+   ],
+   "not": [
+    "خمسة وخميسة"
    ]
   },
   {
@@ -2252,7 +2255,10 @@
    "decade": "90",
    "channel": "comedy",
    "match": [
-    "نهار تسمع خبار"
+    "سيتكوم عيش نهار",
+    "سيت كوم عيش نهار",
+    "سيت كوم \" عيش",
+    "سيتكوم نادر عيش نهار"
    ]
   },
   {
@@ -2558,6 +2564,107 @@
    "channel": "cartoons",
    "match": [
     "صاحب الظل الطويل"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سهرات مع الأقاليم التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "سهرات مع الأقاليم",
+    "سهرات الأقاليم"
+   ],
+   "dated": true
+  },
+  {
+   "q": "على ضفاف الأنهار عتيق بنشيكر",
+   "country": "MA",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "على ضفاف الأنهار"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Khadija Assad Aziz Saadallah TV3",
+   "country": "MA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "Saadallah dans TV3",
+    "سعد الله TV3",
+    "TV3 سعد الله",
+    "TV3 عزيز",
+    "TV3 التلفزة المغربية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "صور ضاحكة خديجة أسد وعزيز سعد الله",
+   "country": "MA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "صور ضاحكة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ألف لام نعيمة المشرقي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "ألف لام",
+    "Alif Lam"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الطرب الملحون التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الملحون"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل الزنكلوني",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "الزنكلوني",
+    "الزنكوني"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "المرأة الآلية جيمي",
+   "country": "MA",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "المرأة الآلية",
+    "Bionic Woman"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Fantômette série",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Fantômette",
+    "Fantomette"
    ],
    "dated": true
   }
