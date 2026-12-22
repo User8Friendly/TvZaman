@@ -14,6 +14,8 @@
 //  3b. data/search-terms.json adds searches by name: singers, series, plays, films, shows, cartoons.
 //     A clip found that way needs the name in its title rather than a date; the name gives its decade.
 //     A term with "dated": true (a show that ran for years) also needs a year or decade in the title.
+//     A term with "aired": ["MA"] is a foreign show that ran on Moroccan TV: it is searched with Morocco and
+//     its clips go to Morocco as well as to the show's own country.
 //  4. data/blocklist.json removes any video or whole channel by hand.
 //  4b. data/ai-suggestions.json (written by scripts/classify-clips.mjs, or by Claude in a session) says which
 //     country a clip really belongs to, its decade and category, and why. It moves the clip to those
@@ -399,7 +401,7 @@ function tasks() {
     }
   }
   // seeds first, then never-done, then the oldest
-  const country = x => x.term?.country || x.archive?.country || x.seed?.country || x.country;
+  const country = x => x.term?.aired?.find(c => FOCUS.has(c)) || x.term?.country || x.archive?.country || x.seed?.country || x.country;
   return t.filter(x => due(x.key) && inFocus(country(x))).sort((a, b) =>
     (a.kind === 'seed' ? -1 : 0) - (b.kind === 'seed' ? -1 : 0) || (data.refreshed[a.key] || '').localeCompare(data.refreshed[b.key] || ''));
 }
@@ -507,13 +509,19 @@ const addRaw = (decade, country, cat, v, rank) => {
   if (!prev || prev.rank < rank) m.set(v.id, { id: v.id, title: v.title, secs: v.secs, channel: v.channel || '', rank, via: v.via || prev?.via, hide: !!v.hide || offAir(v.id) });
 };
 // With research on a clip, it goes where the research says; "skip" (high confidence) keeps it off the air.
+// A clip from a term with "aired" (a foreign show that ran on those countries' TV) goes there too, ranked
+// just ahead so that the review queue lists it under the country it aired in.
 const add = (decade, country, cat, v, rank) => {
+  for (const c of v.aired || []) if (c !== country) place(decade, c, cat, v, rank + 0.5, true);
+  place(decade, country, cat, v, rank);
+};
+const place = (decade, country, cat, v, rank, fixed) => {
   const a = ai[v.id];
   if (!a) return addRaw(decade, country, cat, v, rank);
   if (a.skip && a.conf === 'high') return addRaw(decade, country, cat, { ...v, hide: true }, rank);
   // strict research said the era isn't proven: keep it off the air until you keep it
   if (a.sure === false) return addRaw(decade, country, cat, { ...v, hide: true }, rank);
-  for (const c of a.c?.length ? a.c : [country]) {
+  for (const c of a.c?.length && !fixed ? a.c : [country]) {
     for (const d of a.d?.length ? a.d : [decade]) {
       for (const k of a.k?.length ? a.k.map(x => (BASE_CATEGORIES.has(x) ? x : 'tv')) : [cat]) addRaw(d, c, k, v, rank);
     }
@@ -545,7 +553,7 @@ for (const term of terms) {
     const ds = decadesOf(v.title);
     if (!ds || (term.dated && !ds.size)) continue;
     const fromArchive = data.archives[v.channelId] ? 1 : 0;
-    for (const d of ds.size ? ds : [term.decade]) add(d, term.country, term.channel, { ...v, via: term.q }, 2 + fromArchive + (d === term.decade ? 1 : 0));
+    for (const d of ds.size ? ds : [term.decade]) add(d, term.country, term.channel, { ...v, via: term.q, aired: term.aired }, 2 + fromArchive + (d === term.decade ? 1 : 0));
   }
 }
 // archive uploads: dated ones, plus undated ones from official archives
