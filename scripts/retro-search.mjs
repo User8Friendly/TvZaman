@@ -549,7 +549,7 @@ const plain = t => t.replace(/\s+/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/
 for (const term of terms) {
   const words = (term.match || [term.q]).map(plain);
   for (const v of data.termHits[term.q] || []) {
-    if (!acceptable(v) || !words.some(w => plain(v.title).includes(w))) continue;
+    if (!acceptable(v) || !words.some(w => plain(v.title).includes(w)) || (term.not || []).some(w => plain(v.title).includes(plain(w)))) continue;
     const ds = decadesOf(v.title);
     if (!ds || (term.dated && !ds.size)) continue;
     const fromArchive = data.archives[v.channelId] ? 1 : 0;

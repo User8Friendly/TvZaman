@@ -32618,6 +32618,2363 @@
    "by": "claude",
    "at": "2026-12-22",
    "sure": true
+  },
+  "OdX1Cp1bsMg": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1983 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "FPj_Q-FDu_Y": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "lyfUMSBrIfk": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "xNFrn51wJq8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "u-1M-BBZfHc": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Modern clip or later story",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "1V2K_5T2mLE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "9Q3JMhfVlq8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "BRa0HKP8zFo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "HTMPtZgNsI8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "ZdwCyz5-oWQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "g-WJJWV3f5E": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "0oG7_hbsYDc": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "2czlZ4cX0eE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "mrX-8eNZC_M": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "X7af7qlTOzM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1988",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "-GfaEGPFxEY": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "A later Syrian comedy with a similar name, not the 1988 Moroccan series",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "i2qU-tG9pZo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1988",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "StSSzQ09zhY": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "A later Syrian comedy with a similar name, not the 1988 Moroccan series",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "SkVSWF2oRE0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "PGWTdicUuaQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "4RXV4rwDi1c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "kgf3MLmzHSY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "v8FC_NFcBMQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "bhBUhV6mRJI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "7EszQWNvLvk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "KsZn27RYBQ4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "9xwB_fncAxo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "32OFXWIRFkA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ttb0-oIEvWI": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "O0Duux7zVa4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "7he3fxmgX3c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "s3w1NWvK_3Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1993-1996",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "HRByfh2HOoE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Ex_-yQJvE3o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Modern clip or later story",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "9fqCi1wDsew": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "DzSczhU366k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "sJQmWahMaq0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "djRxgygIk30": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "JRthbgvjT58": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "YW-txhyDB_U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "K-VwTL3XulY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "EeFW-vr9QqU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "vDNy3xLXvFo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "wb4WwzMRElk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Modern clip or later story",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "DsxObFGumdw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Modern clip or later story",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "HDSYjkHuDdE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Modern clip or later story",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "EP2tR38qOsQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "QOKPNvl0YuI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80",
+    "90"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "mEGQxjzpnSU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "QvdLS19AXjA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell the era from the title",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "tnVPqhIAXB8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "gZwK48jT8TM": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "QYaVAnE8dms": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1988",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "DMCP6NqfrQc": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "A later Syrian comedy with a similar name, not the 1988 Moroccan series",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "QXifcdFWlO4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "1iUsYSj55nI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "hEzXnPqlVI8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "f_Kaa-G9vsM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "pW3OTwUvLkY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "7bxiXsLA6X8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "jYGlNY6dy_Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "7ny_Fbki1f4": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1983 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "PwF4t9vhwW0": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "uSKDZ8pNNKE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "dhVAYMXowBg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1988",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "z-JZUuJ_gnc": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "A later Syrian comedy with a similar name, not the 1988 Moroccan series",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "Y4ujoy0IrU4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "5Pal4QO0I0A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "RvuBwRg2paM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ovry2teIupE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "r7YoceGYcxs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Z3PCWfp_8lg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "IA3IR7ivJtI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Vix6fl6R5nU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1983 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "-5VPEH5k3YY": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "6wmDyvhbVaE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "_SRv5xjTn9Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1988",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "eCN94_bfOK0": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "A later Syrian comedy with a similar name, not the 1988 Moroccan series",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "byO7w5J5fYw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "nvTdnnkNVNs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "kmws2VhmxD0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Modern clip or later story",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "cq-4YVuuS_s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "PUFVu13leUw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "j3wCbB07cio": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "8Pw9tc0kCeo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1983 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "IjmXs7EdB6k": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "VFbdiewqmck": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1988",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "OgkrmnjMuxs": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "A later Syrian comedy with a similar name, not the 1988 Moroccan series",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "rTMOea55Fic": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "qkkHeDU07hA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "2UWJpwY32-w": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Modern clip or later story",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "eceOvz_4fkE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "A2D9sw3GaW0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "AiCSefFSimE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ysppMq5if_w": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1983 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "RyMBIoRHw_Q": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "G6ZIyUC-o18": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "A later Syrian comedy with a similar name, not the 1988 Moroccan series",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "neTCis85XAo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "i9y7uH8PSUs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "eSeaeaYUywQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "DatXQTle8Lo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "UAho_ogzHA4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "OaK1PwJSwfA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "5N8rjWdUGmc": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "T70vg9ivcEI": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "A later Syrian comedy with a similar name, not the 1988 Moroccan series",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "OvEmO2_llrQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "oxvaFybIccs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "vujz8HXuapI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "NOEVD_g0pmc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "yyuAadFyycQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "cHDvkC448_0": {
+   "c": [
+    "SY"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "A later Syrian comedy with a similar name, not the 1988 Moroccan series",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "MiSqQ22SClc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "1Y3t8UI71r4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Bq_ZuMwwu1A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "PZeG2O5PIMM": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "g9cSJMVXrno": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Moroccan show from 1998",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "BjE2C-AVuCc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ZWQmHvjjS4M": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "5zAjkRGWKbY": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "_tIcO9uZWnE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "MDPkSR8Fkoc": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1987 on",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "dlpB1SguWkE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "RItG-C1_2wA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "P0j1gYsGVwg": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "IpANdMLge9I": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "5VuxDwLV1oo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "xZqYY-MY4Lo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "sa4Dv0nJKnc": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Q_c8vZhI-rA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "zQEX6y8Al7I": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "5VgwX6RHE8g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "5-Y4x3Tv48M": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: Egyptian show that aired in Morocco from 1993 and 1995",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "pgPm6epOI70": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "--YTGq-nHjU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "suagzYb7PRE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Mwk7QJjZLG4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
   }
  }
 }

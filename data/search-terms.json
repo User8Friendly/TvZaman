@@ -1,5 +1,5 @@
 {
- "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
+ "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); not: skip a clip whose title contains these words; country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
  "focus": [
   "MA"
  ],
@@ -2076,6 +2076,9 @@
    "channel": "series",
    "match": [
     "خمسة وخميس"
+   ],
+   "not": [
+    "خمسة وخميسة"
    ]
   },
   {
@@ -2252,7 +2255,10 @@
    "decade": "90",
    "channel": "comedy",
    "match": [
-    "نهار تسمع خبار"
+    "سيتكوم عيش نهار",
+    "سيت كوم عيش نهار",
+    "سيت كوم \" عيش",
+    "سيتكوم نادر عيش نهار"
    ]
   },
   {
