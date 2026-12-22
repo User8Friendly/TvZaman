@@ -13,6 +13,7 @@
 //     shorts and re-mixes are dropped by title, and very short or very long videos by length.
 //  3b. data/search-terms.json adds searches by name: singers, series, plays, films, shows, cartoons.
 //     A clip found that way needs the name in its title rather than a date; the name gives its decade.
+//     A term with "dated": true (a show that ran for years) also needs a year or decade in the title.
 //  4. data/blocklist.json removes any video or whole channel by hand.
 //  4b. data/ai-suggestions.json (written by scripts/classify-clips.mjs, or by Claude in a session) says which
 //     country a clip really belongs to, its decade and category, and why. It moves the clip to those
@@ -542,7 +543,7 @@ for (const term of terms) {
   for (const v of data.termHits[term.q] || []) {
     if (!acceptable(v) || !words.some(w => plain(v.title).includes(w))) continue;
     const ds = decadesOf(v.title);
-    if (!ds) continue;
+    if (!ds || (term.dated && !ds.size)) continue;
     const fromArchive = data.archives[v.channelId] ? 1 : 0;
     for (const d of ds.size ? ds : [term.decade]) add(d, term.country, term.channel, { ...v, via: term.q }, 2 + fromArchive + (d === term.decade ? 1 : 0));
   }

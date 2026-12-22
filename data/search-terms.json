@@ -1,5 +1,5 @@
 {
- "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
+ "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
  "focus": [
   "MA"
  ],
@@ -1935,6 +1935,405 @@
    "match": [
     "1999"
    ]
+  },
+  {
+   "q": "عمي إدريس برنامج الأطفال التلفزة المغربية",
+   "country": "MA",
+   "decade": "70",
+   "channel": "kids",
+   "match": [
+    "عمي إدريس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "علاش بابا تقلق",
+   "country": "MA",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "بابا تقلق"
+   ]
+  },
+  {
+   "q": "مشاكل بابا مسرحية مغربية",
+   "country": "MA",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "مشاكل بابا"
+   ],
+   "dated": true
+  },
+  {
+   "q": "قاضي الأطفال أوبريت مغربية",
+   "country": "MA",
+   "decade": "70",
+   "channel": "kids",
+   "match": [
+    "قاضي الأطفال"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الوقت الثالث التلفزة المغربية",
+   "country": "MA",
+   "decade": "70",
+   "channel": "tv",
+   "match": [
+    "الوقت الثالث"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مواهب عبد النبي الجراري",
+   "country": "MA",
+   "decade": "70",
+   "channel": "tv",
+   "match": [
+    "عبد النبي الجراري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "القناة الصغيرة التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "القناة الصغيرة",
+    "قناة الصغيرة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كمبيوتر 7 التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "كمبيوتر 7",
+    "كومبيوتر 7",
+    "كمبيوتر سبعة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سباق المدن التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "سباق المدن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ملفات السينما التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "ملفات السينما"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ركن المفتي",
+   "country": "MA",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "ركن المفتي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل خمسة وخميس",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "خمسة وخميس"
+   ]
+  },
+  {
+   "q": "منتدى الثقافة فاطمة التواتي",
+   "country": "MA",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "منتدى الثقافة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سينما الخميس علي حسن",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "سينما الخميس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "وجه وحدث 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "وجه وحدث"
+   ]
+  },
+  {
+   "q": "نغم عربي عتيق بنشيكر",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "نغم عربي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "رياض الفكر التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "رياض الفكر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "قطار الأطفال القناة الأولى المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "قطار الأطفال"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سمر فني التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "سمر فني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "السهرة الأسبوعية التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "السهرة الأسبوعية",
+    "سهرة أسبوعية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سهرة الرواد التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "سهرة الرواد"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج المسافر عزيز شهال",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "عزيز شهال"
+   ],
+   "dated": true
+  },
+  {
+   "q": "بسمة رمضان التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "بسمة رمضان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل طريق المجهول المغربي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "طريق المجهول"
+   ]
+  },
+  {
+   "q": "مسلسل أبواب النافذة محمد الجم",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "أبواب النافذة",
+    "أبواب النافدة"
+   ]
+  },
+  {
+   "q": "مسلسل ذئاب في الدائرة",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "ذئاب في الدائرة"
+   ]
+  },
+  {
+   "q": "مسلسل من دار لدار المغربي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "من دار لدار"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل أولاد الناس فريدة بورقية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "أولاد الناس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سيتكوم أنا وخويا ومراتو",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "خويا ومراتو",
+    "خويا و مراتو"
+   ]
+  },
+  {
+   "q": "سيتكوم عيش نهار تسمع خبار",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "نهار تسمع خبار"
+   ]
+  },
+  {
+   "q": "القواسة التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "القواسة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية وجوه الخير محمد الجم",
+   "country": "MA",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "وجوه الخير"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية الدبلوم والدربوكة",
+   "country": "MA",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "الدبلوم والدربوكة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية بين الطبيب والمحامي البدوي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "الطبيب والمحامي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ذاكرة المدن التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "ذاكرة المدن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "العالم الرياضي التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "العالم الرياضي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "في الواجهة مليكة ملاك 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "في الواجهة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المفاتيح السبعة التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "المفاتيح السبعة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "شهية طيبة 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "شهية طيبة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "نهاية الإرسال التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "التلفزة المغربية",
+    "الأولى المغربية"
+   ],
+   "dated": true
   }
  ]
 }
