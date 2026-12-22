@@ -28873,6 +28873,3751 @@
    "by": "claude",
    "at": "2026-12-21",
    "sure": false
+  },
+  "nJ5usULP8-I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "iPoyuQFeCT0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "OcL8f5-Q6Kw": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From DZ TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "hhWzEupiIRI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "Don1O2UmFy4": {
+   "c": [
+    "TN"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From TN TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "m-p5hAROe_Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "85093gxmouo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "GQpfedn12yE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: a later analysis",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "G6BjdGM8vMc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan sports (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "kuT3XMQrHoQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "7dIrq1rwSHM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "4o1ZswpR980": {
+   "c": [],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "5KcAdyYBgeE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80",
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "XrzueRdsRmA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan kids (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Eq4YY0PxHuY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Lcw9j0PhG7A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Hk2Esl8FN8Y": {
+   "c": [
+    "TN"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From TN TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "0DylZB3l_kA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80",
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "i1cTGVNDICs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "z3CGUx5bDA8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "vSvyb5lYaVk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan kids (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "XEeUNcOyddY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "JHgsRqBv9z4": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From KW TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "DmXpt785Li8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "aub_aocEY1M": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "vKCktYJBQcE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "byV_mpBEat0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "xwHbd7zg-Ng": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "4-_HBt4IBjs": {
+   "c": [],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: title does not show the country",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "dWegGq_rwgU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: radio, not TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "tKiiAJV3ZbM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "9KS5pkjjNek": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan kids (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "WR3kiZvdzXw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan songs (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "xOHOkPEFvLo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "HPFTQIyOhlc": {
+   "c": [
+    "KW"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From KW TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "XYnPeDYoigo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan sports (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "vpFQeRsdheQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "ei5-beomMN0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "qlcI4noPQNk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "eZs_gxz_Alg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan sports (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ZgCFpLF-iP8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "I8BW715cd4E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan quiz (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "v21wuZrm2lA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan quiz (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "8_0IwWKwIc8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan quiz (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "-Bj_00ku-M4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "0mDpSQoHHgI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "65iVF5sXpsU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80",
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan songs (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "qWxMW7xDdNM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Sod8WDwbrVc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "gQNzFtT1fLc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Later story or not old Arab TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "ql7-Rg1pQvo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "Ge8iRb4AVEI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: radio, not TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "GuiWg0V7dG8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "lOjkevgZSwM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "lZ9tsaR-AXY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "JejHkwIG_Co": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "9X7EkrUrPVc": {
+   "c": [],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: pan-Arab channel, not Moroccan",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "hITFEfPevE8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan movies (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "aeneU9mFHQ8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan religious (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Ytr7PQDK4H0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan religious (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "QItnE2SOItM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan series (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "RT8ULEMR3y8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ENgzAmnJmzo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "5npDlWvAbo8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "bwLFDRlWCN0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan comedy (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "99WlkN3KiXo": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From DZ TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "mWvhiiAsEPs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan comedy (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "gIXd8mDgins": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Skl7TP8RE2I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "EWfD0mEIp9w": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "IVyUpPhwHbI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "xVhhiIma0Go": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "GJBEK0Pmg1s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "SReZvi49BxA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "tZpZ4DD9DYo": {
+   "c": [
+    "QA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From QA TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "VH3ajUd1pL8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the year in the title may be wrong for this brand",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "E5LUEI46WFo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "2Ha9pATh68I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan series (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ILJp8GWOpwI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "fCcVpuCR_Y0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "TLfNMa9ruq0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "AyZnEtAgLsI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan kids (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "n4QxXvS2E5M": {
+   "c": [],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: title does not show the country",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "MemBmCcoIY0": {
+   "c": [],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: title does not show the country",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "hWq9pOFCVuA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "lR5CPSSq4F4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "BTUtYoPXT8c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "FQ1NCSNUW4A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "xyG4rZaCJXs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "iMluFV0GuEs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "akFf0IzXw3k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "c6Ahi4hCrRw": {
+   "c": [],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: title does not show the country",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "B38WTv_uMzo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "TxYFpqMcqeM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "siNeEty5opE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "W42i8dzgp8k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "eRzLJP224cE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "EP4y00j53Pc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "fQnkFOVZ50M": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: radio, not TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "oVGnySlndnQ": {
+   "c": [
+    "DZ"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From DZ TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "5I-6ZXx9auc": {
+   "c": [],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: title does not show the country",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "TjvWze0UsJA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan sports (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "w2aQo52WwCM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "l9tZWn8kA6Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "f4iNtazD0vg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan songs (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "g3FdK9hy39Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "-wmwDldxT14": {
+   "c": [
+    "TN"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From TN TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "zRMljxaXruo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "FCO0xNRoGrQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "n3BySowOB7U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "897mIzZGanE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "y8Ttu6yaYqE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan movies (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "gTxVQP6jD2M": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan series (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "PHVBcYaacFE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "2cfXBMeau8Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "EbCGSPwWMOQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "JBDjX3iHPw8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "N53LP2Hoqjw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "PeuqMl3iKDY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "SUG5xeG_ZRg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "YUQpgf7ABIg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ZRWttBBNSyg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "9seQTMa8QBk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: radio, not TV",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "P22E4css4AA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "kiqV9mTWGog": {
+   "c": [
+    "QA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From QA TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "t09W1otVc-E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "k0-N0n3djOg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan kids (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "jjkcxkzsRjA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that this is old TV footage",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "0MUN4RpixF8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan sports (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "KsauOi08Yt4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan songs (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "7WK0DkJxg0s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "SE0-1CoYy6Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "YgTUbsfSJM4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan movies (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "zg6djQpQGC0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "jPTDxw8mzRQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "v4xE0Gs1eNc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "rRwyNwpnKQ0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "_YIqUei9svY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "bzSzBO3-Ik0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "wn7DOsPwZd0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "WRQ29FOE79U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "qBVeT_oDGTI": {
+   "c": [
+    "QA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From QA TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "q88n1OlMac4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "1-jqbRuFJeI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan songs (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "MzzBFgqXZhM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "rINMSgCUiLk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: uploader says it is a reconstruction",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "JSw9BqK6Ddw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ZrRUECLcl4E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "A2mn_Ga0epU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "oaO4Y5sqZNc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "taQrZmbMaM0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "fdQ9noUuqWQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "yuS2Y3gJexw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan kids (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "81hiuH-HNJY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "28eRZ5Qv_Cs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "6TKOVgH2vZY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "o0BJ3AbTVZA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "dzJZgOYFQl4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: same uploader makes reconstructions",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "6et3ZdEKuUI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "88ZWaBsUpyg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "3ELZS3yEvrk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "LtIGI64S9-g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "A4znfZyjkY8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "kPcp-1oXM5s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan comedy (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "_d-5jwMB3po": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "naZuCx_3SiE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "zzqM4IJabDk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "sC22FU9TRCE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "ZSR13lWD9yc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "dtvzIpn3k38": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "SYudVrPE_Ro": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "fwAY6sCwlEQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "8P_xCexltqM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "okhUAdGEwBs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "-CQDkbhGRvw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Jbit9gfm9zo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "QfsTxh9gBS4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "47hIsxeQVBk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "IjSGhx5IlUM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Cbs7-fNwbaQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan kids (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Xk4eDwB4DLc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "GJEsdBgsQ20": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Bar50mTQc_s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "y1zz0jIOuyY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "qcVPKMCMKuQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "gWhwVjuU4a4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "B207E_neavI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the year in the title may be wrong for this brand",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "69AauPOv4kg": {
+   "c": [],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: title does not show the country",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "Rxjg0qhiDGU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "RHN2gmz6nUI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "F7fM_wyEZOA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "5d5uG2y9pe0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan sports (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "W9hQtgFMxaw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "8WhzQbHfHdA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "QJ1QED4usB0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "p4u9rA1i2ZM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "n00Z4Xmmj4E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "9G4v4nW6p3Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "o4DZ8_mrfm4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Q-L9oEJSrMk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan comedy (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "2w3CY8yoInY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "qCh6d0YA2r4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "giClbHEwGWA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "Lv9PVS5bf_U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "k4vNSDRV1ec": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: title makes a later claim about the clip",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": false
+  },
+  "p89P83FTkDw": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From EG,MA TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "rlTSht1Qcqc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "s4ayP9KMo04": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "yXpEFRlz22w": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "iom0F1C2upg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "_4HDrfqyrN0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "l4jvNOSgWw8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "3vWvZ466Pcs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "MkwqoM80PBM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "1WqYYegeZt4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "bfUzAdxTvmE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan news (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "uc6pEEn3aYM": {
+   "c": [
+    "LB"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From LB TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "1sYdvwIt3R8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan tv (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "wxBYjjQ_iXc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "-I3UdgQscq8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Moroccan ads (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
+  },
+  "XVSNDKVkoyQ": {
+   "c": [
+    "OM"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "From OM TV (sure: the title gives the year)",
+   "by": "claude",
+   "at": "2026-12-22",
+   "sure": true
   }
  }
 }

@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }} # the latest commit, not the one from when a waiting run was queued
       - uses: actions/setup-node@v7
         with:
           node-version: 22

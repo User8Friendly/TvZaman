@@ -151,8 +151,11 @@ function show(v) {
     const by = {};
     for (const x of left) for (const c of lists(x).countries) by[c] = (by[c] || 0) + 1;
     const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c, n]) => `${countryName(c)} ${n}`).join(', ');
+    const here = left.filter(x => !$('fCountry').value || lists(x).countries.includes($('fCountry').value));
+    const unsure = here.filter(x => x.ai?.sure === false && !x.ai.skip).length;
+    const fresh = here.filter(x => !x.ai).length;
     $('empty').textContent = st.tab !== 'queue' ? 'No kept clips match these filters.'
-      : $('fAi').value === '' && left.some(x => x.ai?.sure === false && !x.ai.skip) ? `You've done every clip I'm 100% sure of. ${left.filter(x => x.ai?.sure === false && !x.ai.skip).length} clips I'm not sure of are waiting: pick "Not sure yet" in the research filter to see them.`
+      : $('fAi').value === '' && (unsure || fresh) ? `You've done every clip I'm 100% sure of.${unsure ? ` ${unsure} clips I'm not sure of are waiting: pick "Not sure yet" in the research filter to see them.` : ''}${fresh ? ` ${fresh} new clips still need research: ask Claude in the project to research them, or pick "Not researched" to see them now.` : ''}`
       : left.length ? `Nothing left with these filters. Still waiting in other countries: ${top}. New clips for your focus country arrive with the next search.`
       : 'Nothing to review. New clips arrive with the next search.';
   }
