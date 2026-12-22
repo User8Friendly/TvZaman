@@ -1,5 +1,5 @@
 {
- "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
+ "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
  "focus": [
   "MA"
  ],
@@ -92,7 +92,11 @@
    "channel": "series",
    "match": [
     "ليالي الحلمية"
-   ]
+   ],
+   "aired": [
+    "MA"
+   ],
+   "dated": true
   },
   {
    "q": "مسلسل رأفت الهجان",
@@ -101,6 +105,9 @@
    "channel": "series",
    "match": [
     "الهجان"
+   ],
+   "aired": [
+    "MA"
    ]
   },
   {
@@ -128,6 +135,9 @@
    "channel": "series",
    "match": [
     "المال والبنون"
+   ],
+   "aired": [
+    "MA"
    ]
   },
   {
@@ -137,7 +147,11 @@
    "channel": "series",
    "match": [
     "ونيس"
-   ]
+   ],
+   "aired": [
+    "MA"
+   ],
+   "dated": true
   },
   {
    "q": "مسلسل ذئاب الجبل",
@@ -155,7 +169,11 @@
    "channel": "series",
    "match": [
     "بوابة الحلواني"
-   ]
+   ],
+   "aired": [
+    "MA"
+   ],
+   "dated": true
   },
   {
    "q": "فوازير نيللي",
@@ -182,6 +200,9 @@
    "channel": "kids",
    "match": [
     "بوجي"
+   ],
+   "aired": [
+    "MA"
    ]
   },
   {
@@ -2332,6 +2353,211 @@
    "match": [
     "التلفزة المغربية",
     "الأولى المغربية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل هارون الرشيد نور الشريف",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "هارون الرشيد نور الشريف",
+    "هارون الرشيد - نور الشريف",
+    "هارون الرشيد بطولة نور الشريف",
+    "نور الشريف هارون الرشيد",
+    "هارون الرشيد 1997"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل ألف ليلة وليلة قديم",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "ألف ليلة وليلة"
+   ],
+   "aired": [
+    "MA"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل دموع في عيون وقحة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "دموع في عيون وقحة"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل محمد رسول الله قديم",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "محمد رسول الله"
+   ],
+   "aired": [
+    "MA"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل هوانم جاردن سيتي",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "هوانم جاردن",
+    "هوانم غاردن"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل لن أعيش في جلباب أبي",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "جلباب أبي"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل جميل وهناء",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "جميل وهناء"
+   ],
+   "aired": [
+    "MA"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل غوادالوبي المكسيكي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "غوادالوبي",
+    "غوادلوبي",
+    "كوادالوبي",
+    "جوادالوبي"
+   ]
+  },
+  {
+   "q": "مسلسل إزميرالدا المكسيكي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "إزميرالدا",
+    "ازميرالدا"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل دالاس الأمريكي",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "دالاس",
+    "dallas"
+   ],
+   "dated": true
+  },
+  {
+   "q": "La petite maison dans la prairie",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "petite maison dans la prairie"
+   ]
+  },
+  {
+   "q": "Xena la guerrière 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "xena"
+   ],
+   "dated": true
+  },
+  {
+   "q": "السنافر كرتون قديم",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "السنافر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سالي كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "سالي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ماوكلي فتى الأدغال كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "ماوكلي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ريمي كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "ريمي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "بيل وسيباستيان كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "سيباستيان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "صاحب الظل الطويل كرتون",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "صاحب الظل الطويل"
    ],
    "dated": true
   }
