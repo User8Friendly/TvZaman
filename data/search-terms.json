@@ -5165,6 +5165,653 @@
     "2024",
     "jeu"
    ]
+  },
+  {
+   "q": "مسلسل ليالي الحلمية الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "ليالي الحلمية"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل رأفت الهجان الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "رأفت الهجان"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل المال والبنون الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "المال والبنون"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل الشهد والدموع الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "الشهد والدموع"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل ذئاب الجبل الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "ذئاب الجبل"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل بوابة الحلواني الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "بوابة الحلواني"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل زيزينيا الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "زيزينيا"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل الضوء الشارد الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الضوء الشارد"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل نصف ربيع الآخر الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "نصف ربيع الآخر",
+    "نصف ربيع الاخر"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل خالتي صفية والدير الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "خالتي صفية والدير"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل رحلة أبو العلا البشري الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "رحلة أبو العلا البشري",
+    "أبو العلا البشري",
+    "ابو العلا البشري"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل عصفور النار الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "عصفور النار"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل السيرة الهلالية الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "السيرة الهلالية"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل الوسية الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الوسية"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل يوميات مدير عام الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "يوميات مدير عام"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل عيلة خمس نجوم الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "عيلة خمس نجوم",
+    "عيلة 5 نجوم"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل أيام شامية الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "أيام شامية",
+    "ايام شامية"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل الموت القادم إلى الشرق الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الموت القادم إلى الشرق",
+    "الموت القادم الى الشرق"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل صح النوم الحلقة",
+   "country": "SY",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "صح النوم"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "كرتون صقور الأرض الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "صقور الأرض",
+    "صقور الارض"
+   ]
+  },
+  {
+   "q": "كرتون القناع الزجاجي الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "القناع الزجاجي"
+   ]
+  },
+  {
+   "q": "كرتون وداعا ماركو الحلقة",
+   "country": "XX",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "وداعا ماركو",
+    "وداعاً ماركو"
+   ]
+  },
+  {
+   "q": "كرتون ليدي أوسكار الحلقة",
+   "country": "XX",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "ليدي أوسكار",
+    "ليدي اوسكار"
+   ]
+  },
+  {
+   "q": "كرتون الأحلام الذهبية الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "الأحلام الذهبية",
+    "الاحلام الذهبية"
+   ]
+  },
+  {
+   "q": "كرتون حكايات لا تنسى الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "حكايات لا تنسى",
+    "حكايات لاتنسى"
+   ]
+  },
+  {
+   "q": "كرتون سيف النار الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "سيف النار"
+   ]
+  },
+  {
+   "q": "كرتون سوار العسل الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "سوار العسل"
+   ]
+  },
+  {
+   "q": "كرتون الصقر الذهبي الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "الصقر الذهبي"
+   ]
+  },
+  {
+   "q": "Albator 78 épisode VF",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Albator 78"
+   ]
+  },
+  {
+   "q": "Candy dessin animé épisode VF",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Candy dessin animé",
+    "Candy"
+   ]
+  },
+  {
+   "q": "Capitaine Flam épisode VF",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Capitaine Flam"
+   ]
+  },
+  {
+   "q": "Les Mondes engloutis épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Les Mondes engloutis"
+   ]
+  },
+  {
+   "q": "Princesse Sarah épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Princesse Sarah"
+   ]
+  },
+  {
+   "q": "Jeanne et Serge épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Jeanne et Serge"
+   ]
+  },
+  {
+   "q": "Rémi sans famille épisode VF",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Rémi sans famille"
+   ]
+  },
+  {
+   "q": "Barbapapa épisode VF",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Barbapapa"
+   ]
+  },
+  {
+   "q": "Satanas et Diabolo épisode VF",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Satanas et Diabolo"
+   ]
+  },
+  {
+   "q": "Cosmocats épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Cosmocats"
+   ]
+  },
+  {
+   "q": "Il était une fois l'espace épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Il était une fois l'espace",
+    "Il était une fois l’espace"
+   ]
+  },
+  {
+   "q": "Il était une fois l'homme épisode VF",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Il était une fois l'homme",
+    "Il était une fois l’homme"
+   ]
+  },
+  {
+   "q": "كلاسيكو الجيش الملكي الوداد 1989",
+   "country": "MA",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المنتخب المغربي تصفيات كأس العالم 1993",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المنتخب المغربي 1997 مباراة كاملة",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الرجاء البيضاوي 1999 دوري أبطال افريقيا",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سهرة مغربية 1987 التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سهرة فنية القناة الثانية 2M 1996",
+   "country": "MA",
+   "decade": "90",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مهرجان الأغنية المغربية 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "عيد الشباب 1990 سهرة التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم وثائقي المغرب 1975 التلفزة",
+   "country": "MA",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "حوار الملك الحسن الثاني 1989 القناة",
+   "country": "MA",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "زلزال فيضانات أخبار المغرب 1995 التلفزة",
+   "country": "MA",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "جنازة الحسن الثاني 1999 التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "الوداد",
+    "الرجاء",
+    "الجيش",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
   }
  ]
 }
