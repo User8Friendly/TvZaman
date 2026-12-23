@@ -123,8 +123,10 @@ created at console.anthropic.com): the hourly job sends up to 150 new clips, Mor
 saves the answers. Without the key, ask Claude in the project thread to research the queue; it writes the same file.
 
 **Optional upgrade:** add a YouTube Data API key as the repository secret `YT_API_KEY`
-(Google Cloud console → APIs & Services → enable *YouTube Data API v3* → Credentials → API key). Searches then
-use the official API, with 50 results each and no blocking, a few per run to stay inside the free daily quota.
+(Google Cloud console → APIs & Services → enable *YouTube Data API v3* → Credentials → API key). The
+hourly job then also drops videos that need an age confirmation or are spoken in English (songs and themes
+excepted), and moves videos that probably carry ads to the end of the review queue. If YouTube refuses the search
+pages, the run goes on through the API. The key stays inside the free daily quota.
 
 ## Flagging a clip
 

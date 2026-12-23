@@ -29,9 +29,9 @@
 //     where the owner keeps or skips each clip and puts it in a category on admin.html. Decisions are
 //     kept in data/reviews.json. Set "airUnreviewed": true there to also air clips not reviewed yet.
 //
-// With a YouTube Data API key in the YT_API_KEY environment variable, searches and channel uploads go
-// through the official API instead of reading YouTube's pages (a few searches per run, to stay within
-// the free daily quota). Without one, pages are read slowly, as before.
+// With a YouTube Data API key in the YT_API_KEY environment variable, clips are also checked for age limits,
+// spoken English and likely ads, and if YouTube refuses its pages, the run goes on through the official API
+// (a few searches per run, to stay within the free daily quota).
 //
 // YouTube allows only a few requests from one machine in a row, so each run does a small batch,
 // slowly, and stops as soon as YouTube pushes back. Every part is refreshed about once a week.
@@ -189,6 +189,17 @@ async function page(url) {
   try { return m ? JSON.parse(m[1]) : null; } catch { return null; }
 }
 
+// With an API key, a page YouTube refuses is not the end of the run: the rest goes through the API.
+let pagesRefused = false;
+async function pageOr(url) {
+  try { return await page(url); } catch (e) {
+    if (!API_KEY || !(e instanceof Throttled)) throw e;
+    console.log(`YouTube pages refused (${e.message}); using the API for the rest of this run.`);
+    pagesRefused = true;
+    return null;
+  }
+}
+
 function* find(o, key) {
   if (!o || typeof o !== 'object') return;
   if (o[key]) yield o[key];
@@ -238,9 +249,10 @@ async function apiUploads(channelId) {
 }
 
 async function search(q) {
-  if (API_KEY) return apiSearch(q);
+  if (pagesRefused) return apiSearch(q);
   // sp=EgIQAQ== limits results to videos
-  const data = await page(`https://www.youtube.com/results?sp=EgIQAQ%253D%253D&search_query=${encodeURIComponent(q)}`);
+  const data = await pageOr(`https://www.youtube.com/results?sp=EgIQAQ%253D%253D&search_query=${encodeURIComponent(q)}`);
+  if (pagesRefused) return apiSearch(q);
   const out = [];
   for (const v of find(data, 'videoRenderer')) {
     if (!v.videoId || v.upcomingEventData || !v.lengthText) continue; // no length: live or upcoming
@@ -322,8 +334,9 @@ async function more(token) {
 // countries, so long archives are read past their newest videos (one slow request per page).
 const UPLOAD_PAGES = Number(arg('upload-pages', '6'));
 async function uploads(channelId, deep) {
-  if (API_KEY) return apiUploads(channelId);
-  let data = await page(`https://www.youtube.com/playlist?list=UU${channelId.slice(2)}`);
+  if (pagesRefused) return apiUploads(channelId);
+  let data = await pageOr(`https://www.youtube.com/playlist?list=UU${channelId.slice(2)}`);
+  if (pagesRefused) return apiUploads(channelId);
   const out = playlistVideos(data);
   for (let i = 1; deep && i < UPLOAD_PAGES; i++) {
     data = await more(nextToken(data));
@@ -504,7 +517,7 @@ let done = 0;
 const todo = tasks();
 console.log(`${todo.length} parts due; doing up to ${BATCH}.`);
 for (const t of todo.slice(0, BATCH)) {
-  if (API_KEY && apiSearches >= API_SEARCHES && (t.kind === 'search' || t.kind === 'term')) continue; // next run
+  if (pagesRefused && apiSearches >= API_SEARCHES && (t.kind === 'search' || t.kind === 'term')) continue; // next run
   try {
     if (t.kind === 'seed') {
       const r = await resolveHandle(t.seed.handle);
