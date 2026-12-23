@@ -81,9 +81,10 @@ like (the clip airs in every combination), then press **Keep** (K) or **Skip** (
 category with 1–9 or type a new one (a new category becomes a new TV channel). The **Kept** tab lets you move or
 remove clips you kept earlier.
 
-The site is static, so the panel saves through GitHub: **Save to GitHub** opens a filled-in “Review clips” issue,
+The site is static, so the panel saves through GitHub: **Save** opens a filled-in “Review clips” issue,
 and `.github/workflows/review-clips.yml` applies it (only for issues opened by the repository owner), writes
 `data/reviews.json` and rebuilds the TV within a couple of minutes.
+**Copy** puts the same decisions on the clipboard as text, to hand to Claude when signing in to GitHub isn't possible.
 
 Untick **Air clips I haven't reviewed yet** to put only kept clips, your YouTube playlists and hand-picked clips on
 the TV. Skipped clips never air either way.

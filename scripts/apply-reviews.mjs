@@ -44,7 +44,7 @@ for (const line of body.split('\n').map(l => l.trim())) {
   if ((m = /^air-unreviewed:\s*(on|off)$/i.exec(line))) {
     reviews.airUnreviewed = m[1].toLowerCase() === 'on';
     notes.push(reviews.airUnreviewed ? 'Clips you have not reviewed yet air too.' : 'Only clips you kept, your playlists and hand-picked clips air now.');
-  } else if ((m = /^intro\s+(\d{1,3}):\s*(.+)$/.exec(line))) {
+  } else if ((m = /^intro\s+(\d{1,4}):\s*(.+)$/.exec(line))) {
     reviews.intros ||= {};
     const secs = Number(m[1]), who = m[2].trim();
     if (secs) reviews.intros[who] = secs; else delete reviews.intros[who];
