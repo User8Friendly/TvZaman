@@ -94402,6 +94402,8711 @@
    "by": "claude",
    "at": "2026-12-23",
    "sure": true
+  },
+  "wMTPT2xnSk8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "iP-58RkdsBE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Efc5wpQUbS0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "btmTl_H46bk": {
+   "c": [
+    "LB",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "SRraY-KefK0": {
+   "c": [
+    "LB",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4E-tvUtoFcs": {
+   "c": [
+    "LB",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "SywUL7tZ1zY": {
+   "c": [
+    "LB",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "XgF8FVg5vB4": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Peiyhr4J9Wo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IMJIAJ5RzwI": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "G-Cwb-zdc-s": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "tSma6KvB5HU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "dVdv5pNFJPI": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "k9Oxvjo0SvU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Cw8AERYWOV4": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "s5lQAC3iEEw": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Laxu14GGoQs": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "OWZVq-LNLXw": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "soT-HsXsJaU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "d91t1sHKNZk": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aFbIyoYWzv8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Ae33rc-h3b4": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5MHAKB8jtlw": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Kl4bqzDi2eI": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "iEj2xbMMm0c": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UG20bH9zmZw": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "e_5pH-CIb2g": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "lMexWIIXiJ8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "25GaDXzgf6E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "57wzhyq3JRk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-8WZC7AdX6Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fXA8i7oMbFI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Cz_mrtajgko": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WRSfpkARR08": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "tyuCFz895Hw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "i746JWbhlxI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aou9PYfzmXs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "0en7gPSwuSc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Y4h8agJuKq4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_wtPuDit92M": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mZixw1XlOBc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Dl_OV9jGtzI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5wgcBQWbD6I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4vT_K1ceofA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9uBZMy-86Js": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "int5EeCg_2E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "0g9hlfjWFU8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "psi2izFKqBI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "tkTmviQLzI4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wvz5xXQqFvg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5wZGfS9qYqE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WUq3YPEkdz8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "HY3T6_ZfrXU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "pLp-uh5ixD8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "upmA3K7SA-8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4E2j1geqZgQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xqurmvRMl5U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "z-1d6_bROiA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "1g_iMvrO-88": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "9KMIkV3d6Co": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "iPDqhwXf25I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "LJ95zWn7bkA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "16HJq72POmY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "3ZM9UsDL5pY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "s36odTAqArk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "khO0m-sROjw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "dgWCj3btpqA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7Oo6hgYxTGA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-tQvxmHn4Ck": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "yY2RbuABqxU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "NJFxliIZc5c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "UMNza0dnrcc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mqMIqyduJBE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Yb3zuskNWeI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MDynJDFdXsg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "T_4cv-NYMDs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "zGj3FAWKmwY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "6cjVcNkzNV8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "l": [
+    "ar"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "jfj27GJ9yq8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "NAQDiQwRjug": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "im5tMqhis68": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "usV2tmKpeh0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LL2VMEyCBhA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "PApZ-YQkI44": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9PebiOE0UDo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "d9M-5CPEtr0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GcfSc5Luk6k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "N9jjMp-RcmQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JFaRCp_7P60": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "0kbtLMLAhkQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "qBSkEdsujRw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "u6QJTzPf8Mo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "RR-qheI0q_4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "LokzjQpnPcE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "SyTqswqewfE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EN9m3YQZmxM": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EBizQqt6sNs": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "RpBEWi8AMaI": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Df0vgsTSPA4": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "YbkO9yO5nhg": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "GTh0zooMHKw": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QfJLeT7-BqI": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_9tAt4hr9Y0": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JTz2rdUNWnE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "VwadwMaCahM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BvW8MrESTWw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "luRS3DhJ2Dk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "sQIuxgTleiQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "r2HXLL_V0k4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_-B9dmm_S5g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "c-Jyx9t2V6w": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "jX6szYYpAtQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "K03uENGjjV8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Hz_ad9W4bg8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "8ksLVdHU6Rc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "PlVFXa6WNNI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FcAG6hQYnYs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "rlfHcCLn4pk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "35xM48FAW3w": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "badRuS2emc0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aC4x19jPA8Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Py-AFgjgbrI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "OXWSU3ySVOs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Z6HdswYs6mQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "HJoPjAxLWnU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5Ii92zlsBlY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "e4A5AqWFW1c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "LBIgXhiOpeQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xIaXl7SqkBw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "sy5fWt44_60": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "U09iCu_Cbl4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fgxRjepvsfg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "NdKY5euNujg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Nk0kNuu7uKw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FM5KHmtRCo0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_9TRiz9O41I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "XWn5HV9dRbU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "dcwAs-tXtcE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_I8-S7lekNY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "KjxVQZ-3upU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "cQGf3w4Z8fk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "m5XV9qkO0U8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "k9OFKWmwp6U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WqA4Y1rrEk4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9mnQ21fl2gU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "oD_ff1ptIvI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "XGi0nLdiuEg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "hsYvM3mpLq0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UlCq6o0jJmU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "OOmUAHvTYeU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xFm6GekbHsY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "GNpMLQRcDGE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "VVX69mCp_8A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BEZuAhiSBlk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "RzBkzmD6Moo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "z7w7UV5b1lc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "HHBc99Q5ioQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "3BKMtZ5_E14": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "qSIn2mn0mhg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Mg-x1Mhjwgk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Dsk6mMip6Rg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "KvIZ1sOvuZk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xd2-DW77IoI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xDPquK-QKU0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hHMlMlghsDQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "3KzEy0lkw74": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "r4dZ0S2AvGs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "d8lwftPdHxQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "nIbP9RhpnxY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "6qIGt28-QU8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hjTUzjyuj08": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "q0lq7FfZAf4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "nImXyhtafQg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "pz_buTTEm90": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aVi3_gio1J8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "jGcSF1FwWV0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "2LmneuusCfI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "82wSwZUmVxU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "BLtCqXoCE9s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "2NE4pvR55CA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hF84kO5-Wns": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "RgffvzDbBi4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "BWcBXAPw1Ec": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "KLQ2ipd_A_Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "sapOZuC4rfU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "jMV_w0ekmGc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "cjHeXMFvsEU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "buhSi3b2wYA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "eC286t4BX7g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "QODbHnU5jqQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "I-eNIqw76jc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7pqiLgKWAgQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "TJoLRQEl0no": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Ea8VEWQ3V8g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "1VACujtOObE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ybHEfCMdWJo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "HI_u9L6tbBw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Z1uPM5Rhy2s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "X6GCKesmPO8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "jmeRYN0Li2U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WX8H7mXpy-Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "qamsSPTVa38": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "0VaDWsHjFio": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IkGp0Rg1vnU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "CdUC3BEKFk8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QPKiG-upSVA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "RQCqOXlpVkY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Fy7kDnMBxXI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "DcPG_Gk9GXc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QKgq63CqCDY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UvrDz6YB08I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xdagiA67vbQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "uF6qxkTQVuc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5mt4ZAklutI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ZS8a3ynhwPk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "D9twFYU6HR8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "VRrgO2xkm-c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "GHvYx6_QS8g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "d4CV6JB1i-4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ilzhb0aLH70": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xlez200gHaU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ToGLbFqTjvc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Xdy9jlVV_OM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "KmUad-JpiuI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QuglxyKmYMI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "lc_o87Lk6II": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mXrK8kXJ2cU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "rKNDJC6Wq24": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "YD7WhUGx0Ig": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "w1OcevlHvfs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "eYBSZhU5vS8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ByrQ9m_LJf0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "CuaxP44JqyA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WdanZstvdGk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9CLjNWyIiEM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "bk6SDiX7KRs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "1sDJEvZlxZU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9mHvZpiEz7k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "coEnQ_2ZVcw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "jpP4ldfwtzM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "vNalEilljOo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "GwK8Kto5m5Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "o3oVuKHy60I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WBTeJhboiIw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qIqsQuoSg24": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "d4VlUz3SMY8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "WU0ziMov65s": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ljIYQeNRHRI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_2wnzqk6J04": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LZ125sfh7zA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fQKdySv8WVk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "B8RhRQXV2Fw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "KFFdAwiFwpU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "v0FqScRNIhw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "WMKR7642EBs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wqM36AlILAI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "62NU8GTBe6s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "YFDs-YVnwOI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "r8eqDPmgNn0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "f2xOM_8Fzd4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JF7hPvQXdnk": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "z-Dqn_Kq9t8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "JOJ9ADrVEVU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "DLlnYk0C-AU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Ggw48EXUr7w": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "t4IrCdewWmI": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WvYMeMI3Mt8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "tE1nkG-SDhE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9ESJddLYBOA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "dmSvR5jjMHk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "3bs8gHwLqgk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "nyWczirv24o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "yiiioflg5Go": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "vltU9oRM7FU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "dOLaFLAmxbM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "J_R-B5ikYA0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "pMzIjJTUrcA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9wc1Efzcg_E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "irQ2Y6ZctWk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hWEzbyz-Yy8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "YYOOPsz-0Yg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "1a0GNaV6xqQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "zKubQ_kmrg8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "QHTnFItbAro": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "bzxEM_qG5zc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "GublI6uJyAM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hsOQpWHH6Ig": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xKSbUS8e7nc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mqFDKhq3Lus": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-paOTeIlQW8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "oKE3cvk9yOQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "sdUH6vsWDfU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QuMtQm7atEc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WWlb0RYKmIk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "waE8tSNSMKI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "NkixXpLinMw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "VY2H_wYXGY8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "0BYZU-ZEyNA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "oBSdRtT5z-o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IBwra71-FeQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Q2WPpZcijHQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "--K69zKAlI4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ZE_MuetoM9o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "67vsyWsl_Bo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "WIFWfXvaqKE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "dWIt7PVqC_8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "1Zcq8vidv58": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "71-p08NqHmM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "q-Ur8GcRnvI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "qMGTQxEIG0c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "CLgQRuuLjM0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "md8s-Sp_Fpg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "BmKbMjyFyhg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "FHoRBNZus8U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "63oCMv02plY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "t4M2feuXw0o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "uDocuhKNrWw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "93Le-lhK_HQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Zc2ZXB6W_Ro": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MgiyMd98hiA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "sli4o-wEHCU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7hNc0799UQc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GFAAA7Ea0iU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "yhWpn-5i1d8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "CqA6_TLfPa8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "jnhQOXwmwZ0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "O5TCD2ryzbI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xZHRh7a371Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wcXxjFo4ZFk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JQPodAtmdnQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "uMyKzu0PtWY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "3I-tj2SjJdc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "egVa2I2yZV8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "rE2sgAkk0Sg": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "TK0HkiYf-w4": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9cRBe0QRjlA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "TaVv3OJpUlw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "r2OaVnBIFjw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "C2yPNun7zsk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_tqGdFZVdq4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "WdYAROnAg0c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Qr88tzHklNs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "z788fMXkf1U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "AZj-0CngVjk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "iWzPwpA5z_4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "tjxCZz0RexA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "SqiiQIEflhI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "H-bOdGu-vhM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "RyoHtpPA6Cs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wQiMK0dwNuE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ar"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "YbL6qcbiZ-0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "RW3rafyKZV4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "1gBJj47t_OA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mtq551anaBw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "zSvPDmX5LJQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fMgp3AmTKvE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "5m_QXEyPF48": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "CS5aEBA2qns": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "QpPhlAM2mjI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WkM3xIbt8V4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "0mul-xIXfro": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9jsGOJke0Mg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "l-a-oLHsiRQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "CILKmpJd4Zo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "BSLeU63m3QI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "LBMI8aH04mk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MFDdb-s8avk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mySPFsAPmMU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wBz6RYTIkOQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "SARIz-d7iE0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ar"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "yNZ7rmChKv0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "OTSTHnFJ_tA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_6AkAOYRPvo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "XyQtY8xtJrc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "OIsSS0hqZCA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BD9Tp-4-5Zw": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "2WxaTMAWuuQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "hWo3XhFhtZA": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "eXX-nmrtZ1k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MBe0vz3DYvo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "80SCEtDWN4w": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "DSrGLhykwnk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Itjodiun2DE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Bh357vkI25c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "iCk__2x_Dvo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "NOSYtxbfRDE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "RNqKJuMZwK4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "XO0JJP7yjOE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "JB5kVcoKsQ8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aZCM15jPxwI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "VJTwo3Jh6UE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Z32IrQsLUo8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "QIHvUpjej58": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "F5ITvgrXWLY": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "SloiV0Dwh30": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "AzS8hMQtI1U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "geaFW5y_en4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "8_KCGZXJtTM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fGjgkVrqhvU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "m5CJF-wrGfM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_edhbH3kXDk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "LDuNFty3jEs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "a63_6oL2FVg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "OWXw-RKDeDY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IvGKbgubqxg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "TwBU_2e7WFc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "zokGweDiD74": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "QqUMLiFD3MQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "rCeWCT1eXFM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xPkQzuhBbks": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LYlCPj9e3CI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mHrOQ5a9UUg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "yiRRcKZnuZk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "82-gzH9Q09I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MYrfOw2WW-g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "3fNBXCE_0fg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ANBsRnJKMM8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-ZRglatQULk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "35EIFWa3OSs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "series"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "DothnlB6Pf0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "1OrcEcQzguw": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wiWNlkN5LT8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "8n47IvAEeDY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JI68N7k3Dg4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ljCos5pwKB0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "pOpzbS3AX7s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FbDKGQCFVOc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ARrau1abY_U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "vnqC-_1l114": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "enQtBJ3poxQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "cG60sHdzG-Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "YEBw0AUwvaM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wvlbIoayEUM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "music"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "lmALmPWpmq4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "tfsO8HiX6Tc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "rbcnpgBWxus": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FO829qfD_ag": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "_5YLBP_zm9Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "5dfW0QJo8UY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "jpoPVnt6d3E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FqTpk_hF2nI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "uuHl9-4yXIc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4BEm_YDUECg": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "KCg0SAaP1pQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "zBMKHsZwdbw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ZFTNGouW5Ro": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Tmx7eKzeGrA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "68xGYlJ0TeY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "XACK_6kUjR4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "TKlmyKaNMrs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: the title does not prove the date, or it is only sound over a still picture",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mkHTk_UG-Yg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "tyeQS-KZkYM": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "sSQNYwGUtJU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "lP5BIStFWnw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "nnYXfMMsSGY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "e_xQ52ZJJ2Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "lT5in15slkY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "QaXrvdoTxaQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "10T7kz9BWT4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "l": [
+    "ber"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "0cDH2B2oAcw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "cNHj-0MP7-0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "kids"
+   ],
+   "l": [
+    "fr"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the show or artist is from before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "lvqBbp93hRc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "documentary"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, cover, short extract or new version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
   }
  }
 }

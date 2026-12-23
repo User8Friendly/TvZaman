@@ -27,7 +27,7 @@ const state = {
   mode: saved.mode === 'live' ? 'live' : 'retro',
   // what the viewer unticked, so categories added later start out ticked (choices from before v3 meant something else)
   offCategories: new Set(saved.v === 3 ? saved.offCategories : []),
-  offLanguages: new Set(saved.v === 3 ? saved.offLanguages : []), // clip languages: ar, fr, en
+  offLanguages: new Set(saved.v === 3 ? saved.offLanguages : []), // clip languages: ar, ber (Amazigh), fr, en
   badVideos: new Set(saved.v >= 2 ? saved.badVideos || [] : []),
   country: 0,
   channel: 0,
@@ -54,7 +54,7 @@ function ticked(ids, off) {
 }
 const langsOf = v => [].concat(v.lang || 'ar');
 const languagesOf = c => Object.keys(LANGUAGES).filter(l => c.cats.some(cat => cat.videos.some(v => langsOf(v).includes(l))));
-const LANGUAGES = { ar: 'العربية', fr: 'Français', en: 'English' };
+const LANGUAGES = { ar: 'العربية', ber: 'Amazigh', fr: 'Français', en: 'English' };
 
 // The clips of a country that match the ticks, category by category.
 function chosen(c) {
