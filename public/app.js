@@ -1,11 +1,11 @@
 // Zaman TV: a retro TV for Arabic television, country by country.
 // "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
+import { firstCountry, USUAL } from './visitor.js';
 import { createSet } from './tv.js';
 import { createSounds } from './sounds.js';
 import { createRoom } from './room.js';
 import { createReception } from './reception.js';
 import { readCategories, buildChannels } from './mix.js';
-import { firstCountry, USUAL } from './visitor.js';
 
 const $ = id => document.getElementById(id);
 
