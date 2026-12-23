@@ -29,7 +29,7 @@ const st = {
   history: [],      // what each decision of this session replaced, for undo
 };
 const persist = () => localStorage.setItem(STORE, JSON.stringify({ pending: st.pending, sent: st.sent, air: st.air, extraCats: st.extraCats, filters: st.filters, intros: st.intros, sentMeta: st.sentMeta }));
-const LANGS = { ar: 'Arabic', fr: 'French', en: 'English' };
+const LANGS = { ar: 'Arabic', ber: 'Amazigh', fr: 'French', en: 'English' };
 const FILTERS = ['fCountry', 'fDecade', 'fCategory', 'fAi', 'fLang'];
 
 const fmt = s => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
