@@ -25674,10 +25674,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: الوداد الرجاء ديربي قديم (not sure: looks like a later story, edit, interview or another country's footage)",
+   "why": "Sure: the title gives the date",
    "by": "claude",
    "at": "2026-12-21",
-   "sure": false
+   "sure": true
   },
   "4980HviGMMw": {
    "c": [
@@ -25724,10 +25724,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة (not sure: looks like a later story, edit, interview or another country's footage)",
+   "why": "Sure: the title gives the date",
    "by": "claude",
    "at": "2026-12-21",
-   "sure": false
+   "sure": true
   },
   "jZfAlLIcA7k": {
    "c": [
@@ -25939,10 +25939,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: سعيد عويطة (not sure: looks like a later story, edit, interview or another country's footage)",
+   "why": "Sure: the title gives the date",
    "by": "claude",
    "at": "2026-12-21",
-   "sure": false
+   "sure": true
   },
   "FI0ww9wBafA": {
    "c": [
@@ -26172,10 +26172,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Moroccan football archive: محمد التيمومي (not sure: looks like a later story, edit, interview or another country's footage)",
+   "why": "Sure: the title gives the date",
    "by": "claude",
    "at": "2026-12-21",
-   "sure": false
+   "sure": true
   },
   "t9N1uGE4VJk": {
    "c": [
@@ -26371,10 +26371,10 @@
    ],
    "conf": "high",
    "skip": false,
-   "why": "Morocco v Egypt, 1986 World Cup qualifier (not sure: looks like a later story, edit, interview or another country's footage)",
+   "why": "Sure: the title gives the date",
    "by": "claude",
    "at": "2026-12-21",
-   "sure": false
+   "sure": true
   },
   "DcsDN44hhAM": {
    "c": [
@@ -51604,6 +51604,6925 @@
    "conf": "high",
    "skip": false,
    "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xGGIVsbYhiQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "9ka9oWK5mKc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mgmOdw2N8n8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GH-tEsFGhl4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "leKASw7pYGM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7mpFZVnMOiE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "0tfhnF_CfvI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "aT6TvvpNd7A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "En2k4vroKEM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Sts_tH_rjTU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "HD29j6zw_Qs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UejMJ17ok4k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_Nj2fnmt1DY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "gEmRZFn4WdA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "EhVV4lRmJgE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Dn5IJWtvrts": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "tzNmlADlVnI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "N0TUfFRCHiA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7k0fFKFRSvY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "on6QcJGliAg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7B7B4c9OaLI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fRhRg7L4Pfo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "QF6jKZlE8bI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "zcLBPZRvYhM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ikan_UUMLIE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Bljj82HZjuY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ylZnmXplktc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "8_SvqtZtXgM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "APU5M9qRu4k": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "vAdAjBYX69A": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IVkoK9fHBxU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "N27kiAp8NsA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "1bI7N2anQEs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "R3xT9C2b2Lc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "by0LHKl_VLw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "3Cjyhq6WOxw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "5r9ee0p3AOA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "B07GhSnr1aQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "hnbxkQ_XCKE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "yfFw2WRrYVg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Cn7FV3vOz38": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "0VlWEjS6A2Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-l3EGGfxIz0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "74Ew7VrCRrc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "JOV432UUo-I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "PtYdddVWFa8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "cc1OrUmxnmM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "R3jn53gaZK4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5csKjdmnK4Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Zkp0Cr0BZYY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ABTfW45mvsw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "XM1GNHHfNt8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "T-zztnZhYEo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "9MUP8LKV7nk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "2xWSWVvVsJI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ueCFh-jmnUI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FLMcBoyIDMc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-j7oKQ1PFbY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "6Rbc4ZbIWYI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Eh7cUkZV_r4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "P-k28EMlHHI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "OnTcbNmprM0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "kmQBuXjR6R8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "jA334BW-ZqI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mDbzo6kVK0w": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "uBJbRn69E5I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "kxX4sBqnxog": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "_5mJ9FBG2nE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "PeHPjukitRg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ZkWTCC7gZYs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hlSCJSkg0iY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Tx3q4JwBknY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Sv2Zpab5RdM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "JLuxG2O4DNs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MSUbdzvq5Lc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Hg92rYcs7n4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wxFD5Lq9cDQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "arJb-h3eDXQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "TYD9e-j21iQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "do77vbDDtZg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "mP_hvShaQf4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WTi0Tg74Bz0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qcSzdcDceg0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "qwO-TvnxXQQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5XGO3F4qGmY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QY2mJI54mZg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "n0lk9Wh_0Yc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ebAoi_zeWms": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "eRMj9eVmnkQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "CR42PCf3aR4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mYQSI2zitzQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "krvTYkkWtdk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "eqjH6ZNx0Pk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "z1bgYV92QJs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "GJU0wWmlKcQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ioSu8PVQ_9k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "vx9iUhHDaHQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GybSsiuzFSg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ID6q-D2sYvs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ckl7jEPbQms": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "nNGyVAxaX-E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "jhx8VgsiolY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FgCDbsMuIBU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "NHvPxuYpy3M": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "LsAyIee6ULA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "31_yfZvA3Jc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "m6EcbAA4P10": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "D4Q2ypUSykA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "lTuOmGu-z7o": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ga0Phe2_rNc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "OYsboffCdOk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "OhEWWpBm7Rc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "bqoDUVhdCZ0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Os8zcd-c4uA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "T9K-5LJJDH8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "yVa5nfnpiv0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "rJ-DtKVJA68": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "lMU0vacxez8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BJkGbUwUIZA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "a157kHcF_Eg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "w0_bmXpbHXQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "F-bxZuvoS9I": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "w6zQHI2Z6Gg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "oZI2njF5rx0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-rZrCrH6rL4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ggUYEr1JiE8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "tKMh9hd2HGI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "LDBtLSRG8vE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "dpvwDlN6AqU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "dufo2xqlX-U": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "vh3CjEkzXpQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MJ9rbA3S7IY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "1NEoBgK_KjE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "n21CUM2LeiY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Z_pJveioiZQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "k2bbIzqow3s": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7yocYdbsYxY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "nJGBX12zSdo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "IkZ3Tyn1YA0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "iTGPDlaof2g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "EXnya3iXvoE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xerKHsMXzUA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "53IKkGQHg7A": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "bve04dt4HqE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "4wL3146dI2g": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Cihkk-o6S70": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UijjjG8N_RY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_iVDxY6rpYk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "3TsLPOq5Mro": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "G_uPqVLXtQc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "TfC51_MVf2U": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "33TUPdx8Kdo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "cdNlnpGspRg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "17_sEjyp8Yg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "W-tLgQSHIFM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aZchQYXR-N0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "kTIQRrwWJg0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FpMX5Wt8O-c": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "KUKydEvH4sw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "NQnLrMZLdSI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5pFpQb7r_8s": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "HGyhIcg58x8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "A0ldWxnrbSo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "nMMRuVi6dU0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IznB1bqxsmQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "h7pNOq-0_KY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EYWESINA7Tc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "D2v_5jfZ7yg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4sKmPw7jW_A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "bixqtEV-myc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "gvHW61_T-jI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "YXA75nhs7_k": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "TuQi9vreuW0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BTUcOZbv8C0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "bcKl205xUws": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "FCfCM-x4F-4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "0szbbwhu9jw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "EnOWQvwzJyY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "nKqIgnnm5Uw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Y7vezPUPYUM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "koeGtvvMtmo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "8riA2bJt8rc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fzaXIWby8tw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Sn9fJXInIkA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "HiORJJH3TGc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "D6uBUQ-SomU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IqZQGtCEVTQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Fw8kLpjLIiA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "oJqUB5vSsWk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "EYW4fVDinrs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "EySOcrrFuGc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "KW4TSDfsItY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "vz4GS1dG3z8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "TPMtln-54t0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xSJ9FV3lw_Q": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "BKzxzZjXZ7Q": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Iil1Iye24mo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "theater"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "k5stKUXkBS4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "RfWjuZuY2CY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7IlchoWiwK4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "y8-wUK2F8qw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "lR6KGhu9QsY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GXEkKRnn3Uw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Ssr0aZjFm1c": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "t24uDwjbDqY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wgBOML9lidQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "K0WZhBtfjvM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "XJajqxXh92A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ZJYrlq6-Tz8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "pNZztecIYoc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7eBiZWoJVNs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "STWvK6_yJa8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "L28k83C8WBU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "dE5Jy69BAtc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "34OX0RYvNCI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9PMPjtyk4Es": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "z_KQFqLyOkU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, trailer, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wlgRh9CX_1g": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "-Nvz3g06TFA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "snU3C_BCslA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the film, show or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "a8Xc_-hQTxg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "5YFnnM-iXxc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "comedy"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "z1t6a-8YdNQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "WOYTAucDHTg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "yJBGwoIlTvs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "UekxCPkQH2c": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "S0OmCiBR0Rk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "dX2hWEN2L9Y": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "OgcDHImK6Vg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-xeTpWYoFWc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mvi6eOufR3U": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "W5wMzTNokxQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "bjLpXH0PyHA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MZmUuiYrIY4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FWqsG7yAzCI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "uqu2Tjym2U0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "EyEWQXkxnqg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_FpOv5T92BU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7u5a4oB9ZFM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "-NK-1M08xAc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "lKGHDzPxCng": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "n6G5NFfErVQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "9M_KXlz2h1E": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7KUidavL3V8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IrdjWfVsQo4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LdBDu-IjPDo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ys-t1J34XGI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xyo1qnoIpQw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "RK8BqRtR-pE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "en7EOEF-ydw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "gw58RxaMQZA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ddfZgTBT77k": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "m_DHrjLPYcQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7qnkGPlueOQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "8MxQqhm9zJU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xG3pS1O7i7I": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "x_ui6W1CYfM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "jssW7uFG5js": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "aTxR_6lPm_I": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "oMlNcDEDfIY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "songs"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4o24yVGaayo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wWZYxIVNjN8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "bYfyhcD0cgA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "36BFTls9rU4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "66lSjs8Ofio": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "L78oWJ0AiqQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "gL3JmA1nj_A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "DRo5qo6zUIo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "zh56-556KZo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EORUVwA25qk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "F_4uNUrG7Xk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "OY8hnuZLKUg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aNgVGO51OB0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LG15uXIKfxQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Jbi9DBkD6XI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MRofMvbFtKg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "c1MnAWQlbTM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BbsEqwDlE-U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "-7fITu69nFQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_BGTfkFqFgk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MLkWUc9PakE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "C11rXhmUSlE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xG875p74hO0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "VQ7YicJ5EUQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "8nMpyYvPqZU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "GsRmiy6gkXs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BLvQTRZqR4k": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "eCBFHsSl-ro": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "zMt54Z87_B4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "lXNmOjzxS_M": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4CkGo6D3-mE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QG6DEfZBs3k": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7aYc8Do6yII": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "3lZPnnPxm5Y": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5iu4g118gWw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "N2AAyZDverY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "V3DvXAmNVs0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "zHdlSofl5YU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5Aaou-R5WK0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "nqYBaJ6LVsw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "zEDrfBs2Nvg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "SZl8Nl7NTxE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "9wGQeyKJ4y4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "1RqUPX7lyBk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_FNcjRkYHSI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "s26E3Cs0UiI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "vfJWsdDyL1Q": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7nVOobadtYQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "omIopuBX0yo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7G-W1cMtFwc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GomgFs1py8Q": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "O1BgXzfbfCY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xPbkTkyJgro": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "h8whOTUY-rs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "N9otdZIHc5A": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "KbjFxFDPD6A": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "1-1p-NX02e4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "62jbrYdMbq4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "gHFxCIyDdQI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MAsjOD7Nvvs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "dlvUHz8q5cw": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UtoRT8UaRJM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IU0SIu4D9AQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hqOPNzIJjVk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "cGJH-ST2S2E": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "I6QjunKChS4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "roKqHa36Tso": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "HWuU9-AXsco": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "TsJ9RU9jgtE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LKjBb4YHzy8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "NkM2uAVSYz4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "NBVgeAsgGtU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "RtO532n7QYY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qPvT-_nZ0WU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "bh7d7EZXE9Q": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7NsqWGWpS5E": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EFy1CcEpbqw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "v0edLRdPSTw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "VpM1JOTH1eU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "4YziT_oVNvQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "-vYfPNwRuVU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "2TIQA-pYKxE": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "t1L2VMbqYlU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "SsFvwMGRSmA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wN52M22GH1M": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "nnuut4Zr_7I": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LSdI8jnYCqQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "PX8Qf5bbZh4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "fbWATZSJ4u4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "4_frEt_SLoI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "yHl1mD8BRDE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "XTik63ixKCY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "2bAJeC6hojY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "9YIdpysFQoQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, remake, montage or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UHNRjsFsDgU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wSX7t31XNHA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "rJ1qzPCFDCs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "37JsOblES80": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "SMC1ntFu9uA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "soLc9va83aY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "uWg-pndXW70": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "kNC5nPJwaqs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "jnHAnHWipX0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "uT_oiaNnbuE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hQxeSxGY1mU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "UImGaf0JWeA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "2WN8xa6Vsr8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9SssignxxaQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "8_zLtCZG0Eg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xeWnFNX2A4E": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "NcokB6j6s3U": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the old broadcast",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IM5TuZUB_9M": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BA0ChpK-phI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "peOmP_1X20o": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "v8vSu62FaQc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xdxDozTGlmA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "2795_qMMOAs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "FJR00m4HBxg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GDYrt4ec3rc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "OqWe7yd5xpU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "sDDFyb4UBik": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "G0FkOTIMWhc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "5lcjSuIuREA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "QX8o-LLsztc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "RA1mxqbovUo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MnQB75vSKwY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wdZLvX4ckJQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "DNidxpxC25E": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "0ubm3aKr8ko": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "5ZarfKxJeYU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "4rldEEiOZD8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "M8JwXSC9Aws": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "s_teJkInXwo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ZF-8plamix8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "pvKTUsG0hfM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "37iQv0UW964": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "8P2floeNbuw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "kLBvhB6Kzmc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "paQcl2JnmS0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "L8rnyQC5XyM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "w_YpLpVrtPM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "XVCAv-rA-OE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "pnmwMHCiFeQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "RDAczwKniQY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "kB0a66D3k8w": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "zDVKyVwqEOM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "bNm8EdSYcFU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the cartoon was made before 2000",
    "by": "claude",
    "at": "2026-12-23",
    "sure": true
