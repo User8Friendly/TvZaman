@@ -122,9 +122,7 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
 }
 .osd.show { opacity: 1; }
 .osd-ch { font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1; }
-.osd-name { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: clamp(.9rem, 2.2vw, 1.3rem); direction: rtl; }
-.osd-country { font-size: clamp(1rem, 2.4vw, 1.4rem); opacity: .9; font-family: 'Cairo', sans-serif; direction: rtl; }
-.osd-title { font-family: 'Cairo', sans-serif; font-size: clamp(.75rem, 1.6vw, .95rem); direction: rtl; max-width: 46ch; margin-top: 4px; opacity: .85; }
+.osd-title { font-family: 'Cairo', sans-serif; font-weight: 700; font-size: clamp(.95rem, 2.1vw, 1.35rem); line-height: 1.35; direction: rtl; max-width: 24em; margin-top: 4px; }
 
 .nosignal {
   position: absolute; inset: 0; z-index: 4; display: grid; place-content: center; text-align: center;
@@ -154,34 +152,71 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
   100% { transform: scale(1, 1); filter: brightness(1); }
 }
 
-/* ---------- the programme card: a page from a TV magazine, beside the set ---------- */
-.program {
-  position: relative; width: 298px; flex: none; padding: 16px 18px 14px; border-radius: 3px;
-  background: linear-gradient(100deg, rgba(120, 80, 30, .16), transparent 12%), #f1e8d2; color: #2a2118;
-  box-shadow: 0 1px 0 #fff inset, 0 14px 30px rgba(0, 0, 0, .5);
-}
-.program h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #2a2118; font: 700 1.05rem 'Reem Kufi', sans-serif; }
+/* ---------- the programme card: made of the same stuff as the set it stands beside ---------- */
+.program { position: relative; width: 298px; flex: none; padding: 16px 18px 14px; color: var(--p-ink); }
+.program h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--p-line); box-shadow: 0 1px 0 var(--p-edge); font: 700 1.05rem 'Reem Kufi', sans-serif; }
 .program .link, .foot .link { background: none; border: 0; padding: 0; color: inherit; font: 700 .82rem 'Cairo', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
-.program :focus-visible { outline: 2px solid #a63208; outline-offset: 2px; }
-.modes { display: grid; grid-template-columns: 1fr 1fr; margin: -16px -18px 12px; }
-.modes button { border: 0; padding: 9px 4px; background: #d8caa8; color: #5b4c38; font: 700 1rem 'Reem Kufi', sans-serif; }
-.modes button.active { background: none; color: #a63208; }
+.program :focus-visible { outline: 2px solid var(--p-on); outline-offset: 2px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 12px; }
+.modes button { border: 0; padding: 7px 4px; font: 700 1rem 'Reem Kufi', sans-serif; color: inherit; border-radius: var(--p-round); background: var(--p-key); box-shadow: var(--p-key-up); }
+.modes button.active { background: var(--p-key-on); box-shadow: var(--p-key-down); color: var(--p-on); }
 .country { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-.country select { flex: 1; min-width: 0; font: inherit; color: inherit; background: #fffaf0; border: 1px solid #8d7a5c; border-radius: 3px; padding: 5px 8px; }
+.country select {
+  flex: 1; min-width: 0; font: inherit; border: 0; border-radius: 3px; padding: 6px 10px 6px 28px; appearance: none; -webkit-appearance: none; cursor: pointer;
+  color: var(--p-plate-ink); background: linear-gradient(45deg, transparent 50%, currentColor 50%) 12px 55% / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, currentColor 50%) 18px 55% / 6px 6px no-repeat, var(--p-plate);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5), 0 1px 0 var(--p-edge);
+}
+.country option { color: #111; background: #fff; }
 .checks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
 #setLanguages { grid-template-columns: repeat(3, auto); }
 .checks label { display: flex; gap: 8px; align-items: center; min-height: 32px; cursor: pointer; font-size: .92rem; font-weight: 700; line-height: 1.2; }
-.checks input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #a63208; cursor: pointer; }
-.checks input:not(:checked) + span { opacity: .55; }
-.checks.none::after { content: 'لم تختر شيئًا، فالتلفزيون يعرض الكل.'; grid-column: 1 / -1; font-size: .82rem; color: #a63208; }
+.checks input { flex: none; appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 20px; height: 20px; margin: 0; cursor: pointer; border-radius: var(--p-box-round); background: var(--p-box); box-shadow: inset 0 1px 4px rgba(0, 0, 0, .75), 0 1px 0 var(--p-edge); }
+.checks input:checked::before { content: ''; width: 14px; height: 14px; background: var(--p-tick); clip-path: polygon(10% 52%, 24% 38%, 42% 57%, 78% 14%, 93% 27%, 43% 86%); }
+.checks input:not(:checked) + span { opacity: .72; }
+.checks.none::after { content: 'لم تختر شيئًا، فالتلفزيون يعرض الكل.'; grid-column: 1 / -1; font-size: .82rem; color: var(--p-on); }
 .checks.none input:not(:checked) + span { opacity: 1; }
-.stations { list-style: none; margin: 12px 0 0; padding: 0; max-height: 380px; overflow-y: auto; position: relative; border-top: 2px solid #2a2118; }
-.stations button { display: grid; grid-template-columns: 30px 1fr; width: 100%; padding: 6px 4px; border: 0; border-bottom: 1px dotted #a8977a; background: none; color: inherit; text-align: right; }
-.stations button:hover { background: rgba(166, 50, 8, .08); }
+.stations { list-style: none; margin: 12px 0 0; padding: 0; max-height: 380px; overflow-y: auto; position: relative; border-top: 1px solid var(--p-line); }
+.stations button { display: grid; grid-template-columns: 30px 1fr; width: 100%; padding: 6px 4px; border: 0; border-bottom: 1px solid var(--p-line); background: none; color: inherit; text-align: right; }
+.stations button:hover { background: rgba(128, 128, 128, .22); }
 .stations b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.stations .current button { background: #a63208; color: #fff; }
+.stations .current button { background: var(--p-key-on); box-shadow: var(--p-key-down); color: var(--p-on); }
 .stations .bad button { opacity: .5; }
-.actions { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 9px; border-top: 1px solid rgba(42, 33, 24, .35); }
+.actions { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 9px; border-top: 1px solid var(--p-line); box-shadow: inset 0 1px 0 var(--p-edge); }
+
+/* 70s: an aluminium plate in a walnut frame, ivory keys, amber ticks */
+.era-70 .program {
+  --p-ink: #221a12; --p-line: rgba(0, 0, 0, .45); --p-edge: rgba(255, 255, 255, .5); --p-on: #9c2f06; --p-round: 2px; --p-box-round: 3px;
+  --p-key: linear-gradient(#fffaf0, #e6dcc6 55%, #bcb098); --p-key-up: 0 0 0 2px #0d0b09, inset 0 1px 0 #fff, inset 0 -3px 3px rgba(80, 60, 30, .35);
+  --p-key-on: linear-gradient(#c8bb9f, #e3d8bf); --p-key-down: 0 0 0 2px #0d0b09, inset 0 3px 5px rgba(0, 0, 0, .55);
+  --p-plate: linear-gradient(#efe3c4, #dccb9f); --p-plate-ink: #2b1d10; --p-box: #15110e; --p-tick: #ffab35;
+  border: 9px solid; border-image: url(img/walnut.webp) 90 / 9px; padding: 13px 9px 11px;
+  background: linear-gradient(115deg, rgba(255, 255, 255, .38), transparent 30%, rgba(0, 0, 0, .14) 62%, rgba(255, 255, 255, .2)) padding-box, url(img/brushed.webp) 0 0 / 512px 256px padding-box, #b9b2a2;
+  background-blend-mode: normal, soft-light, normal;
+  box-shadow: 0 20px 34px rgba(0, 0, 0, .6), inset 0 0 0 2px #d9d4c8, inset 0 0 0 3px #6d675c, inset 0 2px 8px 2px rgba(0, 0, 0, .35);
+}
+.era-70 .modes { gap: 2px; }
+/* 80s: the same black plastic, printed in white, red lamps */
+.era-80 .program {
+  --p-ink: #dcdce2; --p-line: #000; --p-edge: rgba(255, 255, 255, .16); --p-on: #ff6a5c; --p-round: 3px; --p-box-round: 2px;
+  --p-key: linear-gradient(#5b5b63, #35353a 55%, #1f1f22); --p-key-up: 0 3px 0 #000, 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .32);
+  --p-key-on: linear-gradient(#1c1c1f, #34343a); --p-key-down: 0 0 0 1px #000, inset 0 2px 4px #000;
+  --p-plate: linear-gradient(150deg, rgba(255, 255, 255, .12), transparent 45%), #170304; --p-plate-ink: #ff5a4c; --p-box: #0a0506; --p-tick: #ff3b2f;
+  border-radius: 11px 11px 7px 7px;
+  background: url(img/grain.webp) 0 0 / 80px, linear-gradient(172deg, #4a4a50, #2a2a2e 12%, #1d1d20 80%, #121214);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, .65), inset 0 2px 1px rgba(255, 255, 255, .28), inset 0 -3px 4px #000;
+}
+.era-80 .checks input:checked { box-shadow: inset 0 0 7px rgba(255, 59, 47, .55), inset 0 1px 4px #000, 0 1px 0 var(--p-edge); }
+/* 90s: silver-grey plastic, round buttons, a green LCD window */
+.era-90 .program {
+  --p-ink: #2c3034; --p-line: rgba(0, 0, 0, .28); --p-edge: rgba(255, 255, 255, .7); --p-on: #0b3f9e; --p-round: 999px; --p-box-round: 5px;
+  --p-key: linear-gradient(#f3f5f6, #c3c7ca 50%, #9ca1a6); --p-key-up: 0 0 0 1px #6f7479, 0 2px 3px rgba(0, 0, 0, .4), inset 0 1px 0 #fff;
+  --p-key-on: linear-gradient(#8f949a, #b9bdc1); --p-key-down: 0 0 0 1px #5e6368, inset 0 2px 4px rgba(0, 0, 0, .5);
+  --p-plate: linear-gradient(#93a28e, #a9b8a3); --p-plate-ink: #1b241a; --p-box: linear-gradient(#26282b, #3a3d41); --p-tick: #5dff72;
+  border-radius: 22px 22px 26px 26px / 16px 16px 22px 22px;
+  background: url(img/grain.webp) 0 0 / 80px, linear-gradient(178deg, #e3e6e8, #b9bdc1 14%, #a4a9ae 74%, #868b91);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, .5), inset 0 2px 2px rgba(255, 255, 255, .85), inset 0 -4px 6px rgba(0, 0, 0, .35);
+}
+.era-90 .stations .current button { border-radius: 6px; }
 
 /* ---------- footer ---------- */
 .foot { text-align: center; font-size: .8rem; opacity: .75; padding: 0 16px 18px; }

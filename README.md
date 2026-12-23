@@ -1,4 +1,4 @@
-# TvZaman · تلفزيون زمان
+# Zaman TV · تلفزيون زمان
 
 A retro TV set in the browser that tunes into **live Arabic TV channels, country by country**.
 Turn the country knob to pick Morocco, Egypt, Lebanon, Iraq and the rest of the Arab world; flip channels
@@ -78,7 +78,7 @@ Pages is free for public repositories; a private repository needs a paid GitHub 
 - Streams belong to their broadcasters and come from their own public servers. Some only work inside their
   country, and some are not on air 24/7.
 - To hide a channel or add one that is missing, contribute to [iptv-org](https://github.com/iptv-org/iptv),
-  and it will reach TvZaman with the next daily build.
+  and it will reach Zaman TV with the next daily build.
 
 ## Admin panel: review clips before they air
 

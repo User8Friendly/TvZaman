@@ -1,9 +1,14 @@
-// TvZaman: a retro TV for Arabic television, country by country.
+// Zaman TV: a retro TV for Arabic television, country by country.
 // "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
 import { createSet } from './tv.js';
 import { readCategories, buildChannels } from './mix.js';
 
 const $ = id => document.getElementById(id);
+
+// iPhones before iOS 16.4 can't run the title rules: they get the uploader's title, not a broken page
+let shortTitle = title => title || '';
+import('./titles.js').then(m => (shortTitle = m.shortTitle)).catch(() => {});
+
 const video = $('video');
 const screen = $('screen');
 const canvas = $('static');
@@ -150,13 +155,11 @@ const noise = {
 
 // ---------- OSD ----------
 let osdTimer;
+// Only the channel number and what is on: the country, decade and categories are on the card beside the TV.
 function showOSD(sticky = false) {
-  const c = lineup()[state.country];
-  const ch = c.channels[state.channel];
-  $('osdCh').textContent = `CH ${toArabicDigits(state.channel + 1)}`;
-  $('osdName').textContent = ch.videos ? categoryNow()?.name || '' : ch.nameAr && ch.nameAr.length < 28 ? `${ch.name} · ${ch.nameAr}` : ch.name;
-  $('osdCountry').textContent = state.mode === 'retro' ? `${c.ar} · ${eraLabel()}` : `${c.code} · ${c.ar}`;
-  $('osdTitle').textContent = state.mode === 'retro' && nowPlaying ? nowPlaying.title : '';
+  const ch = lineup()[state.country].channels[state.channel];
+  $('osdCh').textContent = toArabicDigits(state.channel + 1);
+  $('osdTitle').textContent = ch.videos ? shortTitle(nowPlaying?.title) : ch.nameAr || ch.name;
   osd.classList.add('show');
   clearTimeout(osdTimer);
   if (!sticky) osdTimer = setTimeout(() => osd.classList.remove('show'), 4000);
@@ -359,7 +362,7 @@ function playRetro(ch, token) {
     const next = (failed, code) => {
       if (session !== s) return;
       if (failed) {
-        console.warn(`[TvZaman] skipping ${videos[i].id}${code ? ` (YouTube error ${code})` : ' (stuck)'}`);
+        console.warn(`[Zaman TV] skipping ${videos[i].id}${code ? ` (YouTube error ${code})` : ' (stuck)'}`);
         // only remember videos that are gone or not embeddable, not passing network trouble
         if ([100, 101, 150].includes(code)) { state.badVideos.add(videos[i].id); marked.push(videos[i].id); }
         if (++failures >= Math.min(15, videos.length)) {
@@ -503,7 +506,7 @@ async function tune() {
       persist();
     } catch (e) {
       if (token !== tuneToken) return;
-      console.warn(`[TvZaman] ${ch.name}: ${e.message}`);
+      console.warn(`[Zaman TV] ${ch.name}: ${e.message}`);
       $('nosignal').hidden = false;
       noise.stop();
       showOSD(true);
@@ -531,7 +534,7 @@ async function tune() {
       return;
     } catch (e) {
       if (token !== tuneToken) return;
-      console.warn(`[TvZaman] ${ch.name}: ${s.url || 'YouTube ' + s.videoId} failed (${e.message})`);
+      console.warn(`[Zaman TV] ${ch.name}: ${s.url || 'YouTube ' + s.videoId} failed (${e.message})`);
       if (s.url) state.bad.add(s.url);
       stopPlayback();
     }
@@ -915,7 +918,7 @@ function markButtons() {
   document.querySelectorAll('.eras button').forEach(b => b.classList.toggle('active', b.dataset.era === state.era));
   document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === state.mode));
 }
-// a TvZaman link opened, or the address edited, while the page is already open
+// a Zaman TV link opened, or the address edited, while the page is already open
 addEventListener('hashchange', () => {
   const before = here();
   const { code = before.code, channel } = readAddress();
