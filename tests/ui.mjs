@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { shortTitle } from '../public/titles.js';
+import { readCategories, buildChannels } from '../public/mix.js';
+import { organise } from '../public/episodes.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = path.join(import.meta.dirname, '../public');
@@ -129,6 +131,19 @@ await check('ticking one or two categories: every channel plays only those', asy
   }
   await p.reload(); await ready(p);
   return await p.locator('#setCategories input:checked').count() === 2;
+});
+await check('a series is joined partway at its hour, then the mix carries on', async () => {
+  const cats = readCategories(filed.decades[90].find(c => c.code === 'MA').channels);
+  const channels = buildChannels(cats, '90/MA', organise([...new Set(cats.flatMap(c => c.videos))]));
+  let when = Date.UTC(2027, 0, 5), k;
+  while ((k = channels.findIndex(c => c.episodeAt(when)?.offset >= 600)) < 0) when += 600000;
+  const found = { when, k, id: channels[k].episodeAt(when).videos[0].id };
+  const tv = await open(`#90/MA/${found.k + 1}`, { init: `{ const shift = ${found.when} - Date.now(), now = Date.now.bind(Date); Date.now = () => now() + shift; }` });
+  await ready(tv); await tv.click('#powerBig'); await playing(tv);
+  const first = await tv.evaluate(() => fake.loads.at(-1));
+  if (first.videoId !== found.id || first.startSeconds < 590) return { first, found };
+  await tv.evaluate(() => fake.player.set(0)); await tv.waitForFunction(() => fake.loads.length > 1);
+  return await tv.evaluate(() => fake.loads.at(-1).videoId) !== found.id;
 });
 await check('unticking what is on changes the clip; any other tick leaves it playing', async () => {
   const p = await open('#80/MA/2'); await ready(p);
