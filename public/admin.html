@@ -15,6 +15,7 @@
     <label class="air" title="When off, only the clips you kept, your YouTube playlists and hand-picked clips air on the TV">
       <input type="checkbox" id="air"> <span class="long">Air clips I haven't reviewed yet</span><span class="short">Air unreviewed</span>
     </label>
+    <button id="copy" hidden title="Copy your decisions, to paste to Claude when GitHub won't let you sign in">Copy</button>
     <button id="save" class="primary" disabled>Save</button>
   </header>
 
@@ -79,12 +80,13 @@
   </main>
 
   <footer>
-    <p><b>How saving works:</b> your decisions stay in this browser until you press <i>Save to GitHub</i>. That opens a
+    <p><b>How saving works:</b> your decisions stay in this browser until you press <i>Save</i>. That opens a
     “Review clips” issue already filled in; press <i>Create</i> on GitHub and, about two minutes later, the TV and this
-    page are updated. Only issues opened by the repository owner are applied, so nobody else can change the TV from here.</p>
+    page are updated. Only issues opened by the repository owner are applied, so nobody else can change the TV from here.
+    Can't sign in to GitHub? Press <i>Copy</i> and paste the text to Claude in the project.</p>
     <p><b>Several at once:</b> tick clips in the list under the card (or “Tick all shown by the filters”), set the ticks on the card, then Keep or Skip them together.
     <b>Intros:</b> play a clip, press ⏱ Now where the real programme starts, and tick “all from …” to skip that uploader's intro on every clip.</p>
-    <p>Keys: <kbd>K</kbd> keep · <kbd>S</kbd> skip · <kbd>→</kbd> later · <kbd>Z</kbd> undo · <kbd>1</kbd>–<kbd>9</kbd> tick a category · <kbd>Alt</kbd>+<kbd>7</kbd>/<kbd>8</kbd>/<kbd>9</kbd> tick a decade · <kbd>Space</kbd> play</p>
+    <p>Keys: <kbd>K</kbd> keep · <kbd>S</kbd> skip · <kbd>→</kbd> later · <kbd>←</kbd> back · <kbd>Z</kbd> undo · <kbd>1</kbd>–<kbd>9</kbd> tick a category · <kbd>Alt</kbd>+<kbd>7</kbd>/<kbd>8</kbd>/<kbd>9</kbd> tick a decade · <kbd>Space</kbd> play</p>
   </footer>
 
   <div class="toast" id="toast" hidden></div>

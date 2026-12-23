@@ -9,7 +9,7 @@ const STORE = 'tvzaman:review:v1';
 const URL_LIMIT = 7000; // GitHub refuses very long "new issue" links
 const $ = id => document.getElementById(id);
 
-const saved = JSON.parse(localStorage.getItem(STORE) || '{}');
+const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
 const st = {
   data: null,
   pending: saved.pending || {}, // id -> { keep: true, countries, decades, channels } | { keep: false }
@@ -17,6 +17,7 @@ const st = {
   air: saved.air ?? null,       // a change to "air unreviewed" not saved yet
   extraCats: saved.extraCats || {},
   intros: saved.intros || {},   // uploader -> seconds, not saved yet
+  sentMeta: saved.sentMeta || null, // { air, intros, at }: the same two, once their issue was opened
   selected: new Set(),          // clips ticked in the list, for keeping or skipping together
   yt: null,                     // the preview player
   filters: saved.filters || { fCountry: 'MA' }, // Morocco first
@@ -25,9 +26,9 @@ const st = {
   index: 0,
   cur: null,        // the clip on the card
   choice: null,     // { countries, decades, channels }: Sets of what is ticked on the card
-  history: [],      // lists of ids decided together in this session, for undo
+  history: [],      // what each decision of this session replaced, for undo
 };
-const persist = () => localStorage.setItem(STORE, JSON.stringify({ pending: st.pending, sent: st.sent, air: st.air, extraCats: st.extraCats, filters: st.filters, intros: st.intros }));
+const persist = () => localStorage.setItem(STORE, JSON.stringify({ pending: st.pending, sent: st.sent, air: st.air, extraCats: st.extraCats, filters: st.filters, intros: st.intros, sentMeta: st.sentMeta }));
 const LANGS = { ar: 'Arabic', fr: 'French', en: 'English' };
 const FILTERS = ['fCountry', 'fDecade', 'fCategory', 'fAi', 'fLang'];
 
@@ -51,7 +52,7 @@ const lists = v => {
 const describe = l => [l.countries.join(', '), l.decades.map(d => `${d}s`).join(', '), l.channels.map(catName).join(', '), l.languages.join(', ')].filter(Boolean).join(' · ');
 const uploaderOf = v => (v.uploader || '').replace(/\s+/g, ' ').trim(); // one line: it goes into an issue line
 // seconds to skip at the start: the clip's own, else its uploader's intro
-const startOf = v => v.start ?? v.was?.start ?? st.intros[uploaderOf(v)] ?? st.data.intros?.[uploaderOf(v)] ?? null;
+const startOf = v => v.start ?? v.was?.start ?? st.intros[uploaderOf(v)] ?? st.sentMeta?.intros[uploaderOf(v)] ?? st.data.intros?.[uploaderOf(v)] ?? null;
 const toast = msg => { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 3500); };
 const decided = id => st.pending[id] || st.sent[id];
 
@@ -67,6 +68,7 @@ function learned(uploader) {
 
 async function load() {
   const r = await fetch(`data/review.json?${Date.now()}`);
+  if (!r.ok) throw new Error(`the site answered ${r.status}`);
   st.data = await r.json();
   // decisions the site already has are not "sent" any more; one the site still doesn't have after a
   // rebuild never arrived (the GitHub issue wasn't created), so it goes back to the decisions to save
@@ -75,6 +77,24 @@ async function load() {
   for (const [id, d] of Object.entries(st.sent)) {
     if (d.keep ? keptIds.has(id) : skippedIds?.has(id)) delete st.sent[id];
     else if (skippedIds && d.at < Date.parse(st.data.generated)) { const { at, ...p } = d; st.pending[id] ||= p; delete st.sent[id]; }
+  }
+  // decisions the site has got some other way (Claude applied a copied list, or another device saved them)
+  const keptNow = new Map(st.data.kept.map(k => [k.id, k]));
+  const filed = d => JSON.stringify([d.countries, d.decades, d.channels, d.languages].map(x => [...(x || [])].sort()).concat(d.start ?? null));
+  for (const [id, d] of Object.entries(st.pending)) {
+    if (d.keep ? keptNow.has(id) && filed(keptNow.get(id)) === filed(d) : skippedIds?.has(id)) delete st.pending[id];
+  }
+  // the same for uploader intros and the "air unreviewed" switch
+  const m = st.sentMeta;
+  if (m) {
+    const lost = m.at < Date.parse(st.data.generated);
+    for (const [who, secs] of Object.entries(m.intros)) {
+      if ((st.data.intros?.[who] || 0) === secs) delete m.intros[who];
+      else if (lost) { st.intros[who] ??= secs; delete m.intros[who]; }
+    }
+    if (m.air === st.data.airUnreviewed) m.air = null;
+    else if (m.air !== null && lost) { st.air ??= m.air; m.air = null; }
+    if (m.air === null && !Object.keys(m.intros).length) st.sentMeta = null;
   }
   persist();
   const cs = Object.entries(st.data.countries);
@@ -97,15 +117,21 @@ function fillCategoryFilter() {
 function sourceList() {
   return st.tab === 'queue'
     ? st.data.queue.filter(v => !decided(v.id))
-    : [
-      ...Object.entries(st.pending).filter(([, p]) => p.keep).map(([id, p]) => ({ id, ...p })),
-      ...st.data.kept.filter(v => !st.pending[v.id]),
-    ];
+    : keptList();
+}
+// kept clips as they stand after this browser's decisions, in a steady order: new ones first
+function keptList() {
+  const known = new Set(st.data.kept.map(v => v.id));
+  const mine = { ...st.sent, ...st.pending };
+  return [
+    ...Object.entries(mine).filter(([id, p]) => p.keep && !known.has(id)).map(([id, p]) => ({ ...p, id })),
+    ...st.data.kept.filter(v => mine[v.id]?.keep !== false).map(v => (mine[v.id] ? { ...v, ...mine[v.id], id: v.id } : v)),
+  ];
 }
 
 function filtered() {
   const c = $('fCountry').value, d = $('fDecade').value, cat = $('fCategory').value, q = $('fText').value.trim().toLowerCase();
-  const research = $('fAi').value, lang = $('fLang').value;
+  const research = st.tab === 'kept' ? 'any' : $('fAi').value, lang = $('fLang').value;
   const src = sourceList();
   if (st.only) return src.filter(v => uploaderOf(v) === st.only); // one uploader's clips, every filter aside
   return src.filter(v => {
@@ -118,26 +144,41 @@ function filtered() {
 
 function stats() {
   const p = Object.values(st.pending);
+  const skippedIds = new Set(st.data.skippedIds || []);
+  const mine = Object.entries({ ...st.sent, ...st.pending });
   const waiting = st.data.queue.filter(v => !decided(v.id)).length;
-  const keptN = st.data.kept.length + p.filter(x => x.keep && !st.data.kept.some(k => k.id === x.id)).length;
-  $('stats').textContent = `${waiting} to review · ${keptN} kept · ${st.data.skipped + p.filter(x => !x.keep).length} skipped`;
-  const sentN = Object.keys(st.sent).length;
+  const keptN = keptList().length;
+  const skippedN = st.data.skipped + mine.filter(([id, x]) => !x.keep && !skippedIds.has(id)).length - mine.filter(([id, x]) => x.keep && skippedIds.has(id)).length;
+  $('stats').textContent = `${waiting} to review · ${keptN} kept · ${skippedN} skipped`;
+  const sentN = Object.keys(st.sent).length + (st.sentMeta ? Object.keys(st.sentMeta.intros).length + (st.sentMeta.air !== null ? 1 : 0) : 0);
   if (sentN) {
     const again = Object.assign(document.createElement('button'), { className: 'resend', textContent: `${sentN} sent, not on the site yet · send again`, title: 'If the GitHub issue was not created, this opens it again' });
-    again.onclick = () => { for (const [id, d] of Object.entries(st.sent)) { const { at, ...p } = d; st.pending[id] ||= p; } st.sent = {}; persist(); save(); };
+    again.onclick = () => { for (const [id, d] of Object.entries(st.sent)) { const { at, ...p } = d; st.pending[id] ||= p; }
+      if (st.sentMeta) { st.intros = { ...st.sentMeta.intros, ...st.intros }; st.air ??= st.sentMeta.air; }
+      st.sent = {}; st.sentMeta = null; persist(); save();
+    };
     $('stats').append(' · ', again);
   }
   const n = p.length + (st.air !== null ? 1 : 0) + Object.keys(st.intros).length;
   $('save').disabled = !n;
-  $('save').textContent = n ? `Save ${p.length || ''}`.trim() : 'Save';
+  $('copy').hidden = !n;
+  $('save').textContent = n ? `Save ${n}` : 'Save';
   $('save').title = 'Opens a filled-in issue on GitHub: press Create there';
-  $('air').checked = st.air ?? st.data.airUnreviewed;
+  $('air').checked = st.air ?? st.sentMeta?.air ?? st.data.airUnreviewed;
+  $('fAi').hidden = st.tab === 'kept'; // kept clips carry no research
 }
 
 function refresh(keepIndex) {
   st.list = filtered();
   if (st.only && !st.list.length) { st.only = null; st.list = filtered(); } // that uploader is done
   if (!keepIndex) st.index = 0;
+  // never leave clips ticked that the filters hide: a bulk Skip would take them along unseen
+  if (st.selected.size) {
+    const shown = new Set(st.list.map(v => v.id));
+    const before = st.selected.size;
+    for (const id of st.selected) if (!shown.has(id)) st.selected.delete(id);
+    if (st.selected.size !== before) renderBulk();
+  }
   st.index = Math.min(st.index, Math.max(0, st.list.length - 1));
   stats();
   show(st.list[st.index]);
@@ -161,7 +202,7 @@ function show(v) {
       : left.length ? `Nothing left with these filters. Still waiting in other countries: ${top}. New clips for your focus country arrive with the next search.`
       : 'Nothing to review. New clips arrive with the next search.';
   }
-  $('nextTitle').textContent = st.only ? `All from ${st.only.slice(0, 30)} (${st.list.length})` : st.tab === 'queue' ? 'Up next' : 'Kept clips';
+  $('nextTitle').textContent = st.only ? `All from ${st.only.slice(0, 30)} (${st.list.length})` : st.tab === 'queue' ? 'Up next' : `Kept clips (${st.list.length}${st.list.length > 120 ? ', showing 120' : ''})`;
   renderStrip();
   if (!v) return;
   const l = lists(v);
@@ -275,7 +316,7 @@ function renderStrip() {
   const rest = st.list.slice(from).filter(v => !st.selected.has(v.id));
   const picked = st.list.filter(v => st.selected.has(v.id));
   const items = [...picked, ...rest.slice(0, Math.max(0, (st.tab === 'queue' ? 18 : 120) - picked.length))];
-  $('selectAll').textContent = `Select all ${st.list.length} (then keep each as suggested, or all as ticked)`;
+  $('selectAll').textContent = `Select all ${st.list.length}`;
   $('selectAll').hidden = st.list.length < 2;
   $('strip').replaceChildren(...items.map(v => {
     const el = document.createElement('div');
@@ -337,7 +378,11 @@ function ticks() {
     languages: order(c.languages, Object.keys(LANGS)),
   };
 }
-const findClip = id => st.data.queue.find(v => v.id === id) || st.data.kept.find(v => v.id === id) || (st.pending[id] && { id, ...st.pending[id] });
+const findClip = id => (st.tab === 'kept' ? st.list.find(v => v.id === id) : null) || st.data.queue.find(v => v.id === id) || st.data.kept.find(v => v.id === id) || (decided(id) && { ...decided(id), id });
+// call before changing decisions, so undo can put back exactly what was there
+function remember(ids) {
+  st.history.push({ ids, before: ids.map(id => [id, st.pending[id]]), intros: { ...st.intros } });
+}
 
 function renderBulk() {
   st.bulkSure = '';
@@ -356,6 +401,7 @@ function bulk(keep) {
   const l = ticks();
   if (keep === 'own') {
     let n = 0;
+    remember(ids);
     for (const id of ids) {
       const v = findClip(id);
       const o = v && lists(v);
@@ -364,7 +410,7 @@ function bulk(keep) {
       st.selected.delete(id);
       n++;
     }
-    st.history.push(ids.filter(id => !st.selected.has(id)));
+    if (!n) st.history.pop();
     persist();
     refresh(true);
     renderBulk();
@@ -382,12 +428,12 @@ function bulk(keep) {
       return toast(`${other} of these are not suggested as ${as}. Tap again to keep all ${ids.length} that way, or use "as suggested"`);
     }
   }
+  remember(ids);
   for (const id of ids) {
     const v = findClip(id);
     if (!v) continue;
     st.pending[id] = keep ? { keep: true, ...l, title: v.title, secs: v.secs, uploader: v.uploader, ...(v.start != null ? { start: v.start } : {}) } : { keep: false };
   }
-  st.history.push(ids);
   st.selected.clear();
   persist();
   refresh(true);
@@ -402,29 +448,31 @@ function decide(keep) {
   if (keep && (!l.countries.length || !l.decades.length || !l.channels.length)) return toast('Tick at least one country, decade and category');
   const raw = $('start').value.trim();
   const start = raw === '' ? null : Math.max(0, Math.min(3600, Math.floor(Number(raw)) || 0));
+  remember([v.id]);
   if ($('startAll').checked && uploaderOf(v)) st.intros[uploaderOf(v)] = start || 0;
   const own = start != null && !$('startAll').checked && start !== (st.data.intros?.[uploaderOf(v)] ?? null);
   st.pending[v.id] = keep
     ? { keep: true, ...l, title: v.title, secs: v.secs, uploader: v.uploader, ...(own ? { start } : {}) }
     : { keep: false };
-  st.history.push([v.id]);
   persist();
-  if (st.tab === 'queue') refresh(true); else refresh(true);
+  refresh(true);
   toast(keep ? `Kept: ${describe(l)}` : 'Skipped');
 }
 
 function undo() {
-  const ids = st.history.pop();
-  if (!ids) return toast('Nothing to undo');
-  for (const id of ids) delete st.pending[id];
+  const last = st.history.pop();
+  if (!last) return toast('Nothing to undo. Saved clips can be changed in the Kept tab');
+  const { ids } = last;
+  for (const [id, p] of last.before) if (p) st.pending[id] = p; else delete st.pending[id];
+  st.intros = last.intros;
   persist();
   refresh(true);
   const i = st.list.findIndex(v => v.id === ids[0]);
   if (i >= 0) { st.index = i; show(st.list[i]); }
 }
 
-// Groups decisions into the lines review-clips.yml reads, and opens as many as fit in one issue link.
-function save() {
+// Groups decisions into the lines review-clips.yml reads, as many as fit.
+function decisionLines(head, fits) {
   const entries = Object.entries(st.pending);
   const lines = [];
   if (st.air !== null) lines.push(`air-unreviewed: ${st.air ? 'on' : 'off'}`);
@@ -436,37 +484,74 @@ function save() {
     const key = p.keep ? `keep ${l.countries.join(',')} ${l.decades.join(',')} ${l.channels.join(',')}${lang}` : 'skip';
     (groups.get(key) || groups.set(key, []).get(key)).push(p.keep && p.start != null ? `${id}@${p.start}` : id);
   }
-  const head = 'Saved from the TvZaman admin panel. Press Create to apply these decisions; nothing else is needed.\n\n';
-  const url = body => `https://github.com/${REPO}/issues/new?${new URLSearchParams({ title: `Review clips (${new Date().toISOString().slice(0, 10)})`, body })}`;
   const included = [];
   let body = head + lines.join('\n');
   outer: for (const [key, ids] of groups) {
     let line = '';
     for (const id of ids) {
       const next = line ? `${line} ${id}` : `${key}: ${id}`;
-      if (url(`${body}\n${next}`).length > URL_LIMIT) { if (line) body += `\n${line}`; break outer; }
+      if (!fits(`${body}\n${next}`)) { if (line) body += `\n${line}`; break outer; }
       line = next;
       included.push(id.split('@')[0]);
     }
     body += `\n${line}`;
   }
-  window.open(url(body.trim()), '_blank', 'noopener');
+  return { body: body.trim(), included };
+}
+
+// Opens a filled-in issue on GitHub.
+function save() {
+  const url = body => `https://github.com/${REPO}/issues/new?${new URLSearchParams({ title: `Review clips (${new Date().toISOString().slice(0, 10)})`, body })}`;
+  const { body, included } = decisionLines(
+    'Saved from the TvZaman admin panel. Press Create to apply these decisions; nothing else is needed.\n\n',
+    text => url(text).length <= URL_LIMIT,
+  );
+  window.open(url(body), '_blank', 'noopener');
   const at = Date.now();
   for (const id of included) { st.sent[id] = { ...st.pending[id], at }; delete st.pending[id]; }
+  if (st.air !== null || Object.keys(st.intros).length) {
+    st.sentMeta = { air: st.air ?? st.sentMeta?.air ?? null, intros: { ...st.sentMeta?.intros, ...st.intros }, at };
+  }
   st.air = null;
   st.intros = {};
+  st.history = []; // undo can't reach what is on GitHub
   persist();
   refresh(true);
   const left = Object.keys(st.pending).length;
   toast(left ? `Opened an issue with ${included.length}. Press Create on GitHub, then Save again for the other ${left}.` : `Opened an issue with ${included.length} decisions. Press Create on GitHub.`);
 }
 
+// The same decisions as text, all of them, to paste to Claude when GitHub won't let you sign in.
+// They stay here until the site has them.
+async function copy() {
+  const { body } = decisionLines('Please save these TvZaman panel decisions:\n\n', () => true);
+  try {
+    await navigator.clipboard.writeText(body);
+  } catch {
+    const t = Object.assign(document.createElement('textarea'), { value: body });
+    document.body.append(t);
+    t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    if (!ok) return toast('This browser did not allow copying');
+  }
+  toast('Copied. Paste it to Claude in the project');
+}
+
 // ---------- controls ----------
 $('keep').onclick = () => decide(true);
 $('skip').onclick = () => decide(false);
-$('later').onclick = () => { if (st.index < st.list.length - 1) { st.index++; show(st.list[st.index]); } };
+function step(by) {
+  const n = st.list.length;
+  if (n < 2) return toast('This is the only clip with these filters');
+  if (st.index + by >= n) toast('That was the last one: back to the first');
+  st.index = (st.index + by + n) % n;
+  show(st.list[st.index]);
+}
+$('later').onclick = () => step(1);
 $('undo').onclick = undo;
 $('save').onclick = save;
+$('copy').onclick = copy;
 $('player').onclick = play;
 $('startNow').onclick = startNow;
 $('bulkKeep').onclick = () => bulk(true);
@@ -498,14 +583,20 @@ document.querySelectorAll('.tabs button').forEach(b => (b.onclick = () => {
   refresh();
 }));
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input, select, textarea') || e.ctrlKey || e.metaKey || !st.cur) return;
-  const k = e.key.toLowerCase();
+  if (e.target.matches('input, select, textarea') || e.ctrlKey || e.metaKey) return;
+  // a button reached with Tab keeps Enter and Space for itself
+  if ((e.key === ' ' || e.key === 'Enter') && e.target.matches('button:focus-visible, a:focus-visible')) return;
+  // on an Arabic keyboard the same keys give Arabic letters: go by the key's place
+  const k = /^Key/.test(e.code) && !/^[a-z]$/i.test(e.key) ? e.code[3].toLowerCase() : e.key.toLowerCase();
+  if (k === 'z' && !e.altKey) { undo(); return e.preventDefault(); }
+  if (!st.cur) return;
+  if (st.selected.size && ['k', 'enter', 's', 'x'].includes(k)) return toast(`${st.selected.size} clips are ticked: use the buttons, or Clear first`);
   if (e.altKey && ['7', '8', '9'].includes(k)) { $('decades').querySelector(`[data-d="${k}0"]`).click(); e.preventDefault(); return; }
   if (e.altKey) return;
   if (k === 'k' || k === 'enter') decide(true);
   else if (k === 's' || k === 'x') decide(false);
-  else if (k === 'arrowright' || k === 'arrowleft' && document.dir === 'rtl') $('later').click();
-  else if (k === 'z') undo();
+  else if (k === 'arrowright') step(1);
+  else if (k === 'arrowleft') step(-1);
   else if (k === ' ') { play(); }
   else if (/^[1-9]$/.test(k)) { const b = $('cats').children[Number(k) - 1]; if (b) b.click(); }
   else return;

@@ -307,7 +307,8 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
 /* ---------- footer ---------- */
 .foot { text-align: center; font-size: .8rem; opacity: .75; padding: 0 16px 18px; }
 .foot p { margin: 4px 0; }
-.foot a { color: var(--accent); }
+.foot a, .set-body a { color: var(--accent); }
+@media (hover: none) { .foot .keys { display: none; } } /* no keyboard on a phone */
 
 /* fullscreen: the screen alone */
 .screen:fullscreen { border-radius: 0; aspect-ratio: auto; }
@@ -333,5 +334,24 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
 .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
 .checks label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
 .checks input { accent-color: var(--accent); width: 18px; height: 18px; }
-.set-body .hint { opacity: .6; font-size: .8rem; margin-top: 16px; }
+.set-body .hint { color: rgba(243, 230, 207, .7); font-size: .8rem; margin-top: 16px; }
 .switches { flex-wrap: wrap; justify-content: center; }
+
+/* the browser refused sound: a note on the screen, one tap turns it on */
+.sound-hint {
+  position: absolute; bottom: 9%; left: 50%; transform: translateX(-50%); z-index: 6;
+  background: rgba(0, 0, 0, .75); color: #fff; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; padding: 6px 18px; white-space: nowrap;
+}
+/* short messages, whatever the TV is showing */
+.say {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 60; width: max-content; max-width: 90vw;
+  background: var(--accent); color: #111; font-weight: 700; padding: 10px 18px; border-radius: 10px; text-align: center;
+}
+/* full screen where the browser has none for a page element (iPhone): the screen covers the page */
+.screen.fill { position: fixed; inset: 0; z-index: 50; border-radius: 0; aspect-ratio: auto; touch-action: none; }
+html.filled { overflow: hidden; }
+.full-close { display: none; position: absolute; top: 12px; left: 12px; z-index: 6; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .55); color: #fff; font-size: 1.2rem; }
+.screen.fill .full-close { display: block; }
+@media (hover: none) { .screen:fullscreen .full-close { display: block; } }
+.screen:fullscreen { touch-action: none; }
+.top { position: relative; z-index: 1; } /* the antenna must not cover the decade buttons */

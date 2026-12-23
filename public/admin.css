@@ -92,7 +92,9 @@ footer { color: var(--dim); font-size: 13px; padding: 10px 20px 30px; max-width:
   header { padding: 8px 12px; gap: 8px; flex-wrap: nowrap; }
   header h1 { font-size: 18px; }
   .stats { font-size: 12px; line-height: 1.25; }
-  .air { font-size: 12px; white-space: nowrap; }
+  .air { font-size: 11px; line-height: 1.2; max-width: 84px; }
+  header button { padding: 6px 10px; white-space: nowrap; }
+  #startNow { white-space: nowrap; }
   header .primary { padding: 6px 10px; }
   .filters { padding: 6px 12px; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .filters::-webkit-scrollbar, .chips::-webkit-scrollbar { display: none; }
@@ -127,3 +129,5 @@ footer { color: var(--dim); font-size: 13px; padding: 10px 20px 30px; max-width:
   .toast { bottom: 84px; }
 }
 .resend { background: none; border: 0; color: #ffb347; text-decoration: underline; padding: 0; font: inherit; cursor: pointer; }
+/* keep the hidden attribute working on elements that set their own display */
+[hidden] { display: none !important; }
