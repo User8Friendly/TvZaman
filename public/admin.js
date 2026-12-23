@@ -33,6 +33,8 @@ const FILTERS = ['fCountry', 'fDecade', 'fCategory', 'fAi', 'fLang'];
 
 const fmt = s => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
 const catName = id => st.data.categories[id] || st.extraCats[id] || id.replace(/-/g, ' ');
+// a clip for all countries (a shared cartoon) shows under each of them
+const inCountry = (l, c) => l.countries.includes(c) || l.countries.includes('XX');
 const countryName = c => (c === 'XX' ? 'All countries' : st.data.countries[c] || c);
 // What a clip is filed under. A kept clip has lists of its own (older ones a single value); a suggestion has
 // the research (ai) when there is some, else just the search's guess.
@@ -109,7 +111,7 @@ function filtered() {
   return src.filter(v => {
     const l = lists(v);
     const ai = research === '' ? (!!v.flag || (v.ai?.sure ?? (!!v.ai && !v.ai.skip && v.ai.conf === 'high'))) : research === 'unsure' ? (!!v.ai && v.ai.sure === false && !v.ai.skip) : research === 'any' ? true : research === 'none' ? !v.ai : research === 'done' ? !!v.ai : research === 'skip' ? v.ai?.skip : research === 'flag' ? !!v.flag : true;
-    return ai && (!lang || l.languages.includes(lang)) && (!c || l.countries.includes(c)) && (!d || l.decades.includes(d)) && (!cat || l.channels.includes(cat)) &&
+    return ai && (!lang || l.languages.includes(lang)) && (!c || inCountry(l, c)) && (!d || l.decades.includes(d)) && (!cat || l.channels.includes(cat)) &&
       (!q || `${v.title} ${v.uploader} ${v.via || ''}`.toLowerCase().includes(q));
   });
 }
@@ -151,7 +153,7 @@ function show(v) {
     const by = {};
     for (const x of left) for (const c of lists(x).countries) by[c] = (by[c] || 0) + 1;
     const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c, n]) => `${countryName(c)} ${n}`).join(', ');
-    const here = left.filter(x => !$('fCountry').value || lists(x).countries.includes($('fCountry').value));
+    const here = left.filter(x => !$('fCountry').value || inCountry(lists(x), $('fCountry').value));
     const unsure = here.filter(x => x.ai?.sure === false && !x.ai.skip).length;
     const fresh = here.filter(x => !x.ai).length;
     $('empty').textContent = st.tab !== 'queue' ? 'No kept clips match these filters.'

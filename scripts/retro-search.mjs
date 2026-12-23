@@ -17,6 +17,7 @@
 //     A term with "aired": ["MA"] is a foreign show that ran on Moroccan TV: it is searched with Morocco and
 //     its clips go to Morocco as well as to the show's own country.
 //     A term with "dubbed": true (a series that aired dubbed) needs a sign of the dub in the title, or a theme song.
+//     A term with "classic": true (an old cinema cartoon shown on TV later) needs a year before 1970 in the title.
 //  3c. Every clip is checked again over time, and videos that were removed or blocked drop out. With YT_API_KEY
 //     set, so do age-restricted videos and ones spoken in English (songs and themes excepted), and videos that
 //     probably carry ads go to the end of the review queue.
@@ -150,7 +151,7 @@ function aboutOtherCountry(title, code) {
 }
 
 // A series that aired dubbed: the title must say so, or be the theme song (those aired as they were).
-const DUBBED = /(?<![a-z])vf(?![a-z])|version fran|french version|fran[cç]ais|doubl[ée]e? en|مدبلج|بالفرنسية/i;
+const DUBBED = /(?<![a-z])vf(?![a-z])|version fran|french version|arabic version|fran[cç]ais|doubl[ée]e? en|مدبلج|بالفرنسية/i;
 const THEME = /g[ée]n[ée]rique|th[eè]me|opening|closing|intro|soundtrack|song|chanson|entrada|شارة|جنريك|جينيريك|تتر|مقدمة|أغنية|اغنية/i;
 
 function acceptable(v) {
@@ -613,6 +614,7 @@ for (const term of terms) {
     if (!acceptable(v) || !words.some(w => plain(v.title).includes(w)) || (term.not || []).some(w => plain(v.title).includes(plain(w)))) continue;
     const ds = decadesOf(v.title);
     if (!ds || (term.dated && !ds.size)) continue;
+    if (term.classic && !/(?<!\d)19[2-6]\d(?!\d)/.test(v.title)) continue;
     if (term.dubbed && !DUBBED.test(v.title) && !THEME.test(v.title)) continue;
     const fromArchive = data.archives[v.channelId] ? 1 : 0;
     for (const d of ds.size ? ds : [term.decade]) add(d, term.country, term.channel, { ...v, via: term.q, aired: term.aired }, 2 + fromArchive + (d === term.decade ? 1 : 0));
