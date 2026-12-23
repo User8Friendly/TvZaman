@@ -1,6 +1,9 @@
 // Zaman TV: a retro TV for Arabic television, country by country.
 // "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
 import { createSet } from './tv.js';
+import { createSounds } from './sounds.js';
+import { createRoom } from './room.js';
+import { createReception } from './reception.js';
 import { readCategories, buildChannels } from './mix.js';
 import { organise } from './episodes.js';
 
@@ -101,6 +104,8 @@ function here() {
 }
 const channelIndex = (channels, id) => Math.max(0, channels.findIndex(ch => ch.id === id));
 
+const room = createRoom();
+
 // ---------- static noise ----------
 const ctx = canvas.getContext('2d');
 canvas.width = 320; canvas.height = 240;
@@ -121,15 +126,20 @@ function drawStatic() {
   ctx.fillRect(0, y, canvas.width, 40);
   requestAnimationFrame(drawStatic);
 }
+function snow() { if (!staticRunning) { staticRunning = true; drawStatic(); } }
 function staticOn(hiss = true) {
+  reception.clear();
   screen.classList.add('tuning');
-  if (!staticRunning) { staticRunning = true; drawStatic(); }
+  snow();
+  room.light($('between').hidden ? 'snow' : 'card');
   if (hiss) noise.start();
 }
 function staticOff() {
   screen.classList.remove('tuning');
   staticRunning = false;
   noise.stop();
+  $('between').hidden = true;
+  room.light(state.on ? 'picture' : 'off', nowPlaying?.id);
 }
 
 // ---------- static hiss (Web Audio) ----------
@@ -163,6 +173,24 @@ const noise = {
     this.gain.gain.setTargetAtTime(0, this.ac.currentTime, 0.05);
   },
 };
+
+// ---------- the set's own sounds, and its moods ----------
+const sounds = createSounds({
+  era: () => state.era,
+  context: () => { // nothing before the first tap or key: a browser would keep the sounds and play them all at once
+    if (state.muted || navigator.userActivation?.hasBeenActive === false) return null;
+    noise.init();
+    noise.ac?.resume();
+    return noise.ac;
+  },
+});
+const reception = createReception({
+  steady: () => state.on && state.mode === 'retro' && !document.hidden && !isFull() && !screen.classList.contains('tuning') && $('nosignal').hidden,
+  start: snow,
+  stop: () => { staticRunning = false; },
+  thump: () => sounds.thump(),
+  hint: () => say('الصورة تهرب؟ اضرب على التلفزيون'),
+});
 
 // ---------- OSD ----------
 let osdTimer;
@@ -368,6 +396,8 @@ function stopRetro() {
 const PATIENCE = [4000, 6000, 9000, 14000];
 const slowVideos = new Set(); // took too long since the page was opened: other clips go first
 
+const CARD = 1000; // the card between programmes stays at least this long, plus the time the next clip needs to start
+
 function playRetro(ch, token) {
   let videos = ch.videos.filter(v => !state.badVideos.has(v.id));
   // every clip failed before: give them another chance rather than a channel that is dead for good
@@ -442,23 +472,27 @@ function playRetro(ch, token) {
       player.loadVideoById({ videoId: videos[i].id, startSeconds });
       arm();
     };
+    // Moves on to the next clip; true when it is the next part of the same episode.
     const advance = () => {
       if (guests.delete(videos[i])) videos.splice(i, 1); else i++;
       i %= videos.length; // the end of the playlist loops back to the start
-      if (guests.has(videos[i])) return; // the next part of the same episode
+      if (guests.has(videos[i])) return true;
       const e = invite();
       if (e) {
         // it began while something else was finishing: show it from its beginning
         e.videos.forEach(v => guests.add(v));
         videos.splice(i, 0, ...e.videos);
-        return;
+        return false;
       }
       // an episode is due soon: prefer clips that end by then
       const left = ch.untilEpisode?.(Date.now()) ?? Infinity;
       for (let tries = 0; tries < 12 && (videos[i].secs || 0) - (videos[i].start || 0) > left + 300; tries++) i = (i + 1) % videos.length;
+      return false;
     };
+    const isAd = v => v.cats?.includes('ads');
     const next = (failed, code) => {
       if (session !== s) return;
+      const before = videos[i];
       if (failed) {
         console.warn(`[Zaman TV] skipping ${videos[i].id}${code ? ` (YouTube error ${code})` : ' (stuck)'}`);
         // only remember videos that are gone or not embeddable, not passing network trouble
@@ -468,12 +502,19 @@ function playRetro(ch, token) {
           // so many in a row is trouble with YouTube, not with the clips: don't hold it against them
           for (const id of marked) state.badVideos.delete(id);
           noise.stop();
+          $('between').hidden = true;
           if (!started) reject(new Error('videos unavailable')); else $('nosignal').hidden = false;
           return;
         }
       }
-      advance();
-      load(videos[i].start || 0, !failed);
+      const sameEpisode = advance();
+      if (failed || sameEpisode || (isAd(before) && isAd(videos[i]))) return load(videos[i].start || 0, !failed); // adverts follow one another
+      // a programme is over: the station's card, long enough to be read, while the next one gets ready
+      $('ytRetro').hidden = true;
+      shown = false;
+      $('between').hidden = false;
+      staticOn(false);
+      setTimeout(() => session === s && load(videos[i].start || 0, false), CARD);
     };
     s.onState = st => {
       if (session !== s) return;
@@ -597,6 +638,7 @@ async function tune() {
   clearTimeout(nosignalTimer);
   $('nosignal').hidden = true;
   stopPlayback();
+  $('between').hidden = true;
   staticOn();
   showOSD(true);
   persist();
@@ -659,7 +701,7 @@ async function tune() {
 const set = createSet({
   setChannel: i => setChannel(i),
   setVolume: v => setVolume(v),
-  clickSound: () => (state.on && !state.muted ? noise.ac : null),
+  press: () => sounds.press(),
 });
 function syncSet() {
   set.update({
@@ -671,6 +713,7 @@ function syncSet() {
 function changeChannel(delta) {
   if (!lineup()) return;
   const n = lineup()[state.country].channels.length;
+  sounds.press();
   setChannel((state.channel + delta + n) % n);
 }
 
@@ -695,19 +738,27 @@ function setCountry(i) {
   tune();
 }
 
-let powerTimer;
+// How long the tube takes to warm up, and how long the white dot stays when it goes out (style.css has the same).
+const WARM = { 70: 2000, 80: 900, 90: 500 };
+const DOT = { 70: 1500, 80: 1000, 90: 650 };
+const COLLAPSE = 450;
+let powerTimers = [];
+const later = (fn, ms) => powerTimers.push(setTimeout(fn, ms));
 let poweredAt = 0;
 let bootFailed = false;
 function powerOn() {
   if (bootFailed) return location.reload();
-  clearTimeout(powerTimer); // switched back on while still fading out
+  powerTimers.forEach(clearTimeout); // switched back on while still fading out
+  powerTimers = [];
   poweredAt = Date.now();
   noise.init();
   noise.ac?.resume();
+  sounds.on();
+  reception.on();
   state.on = true;
   screen.classList.remove('turning-off');
   screen.classList.add('on', 'turning-on');
-  setTimeout(() => screen.classList.remove('turning-on'), 500);
+  later(() => screen.classList.remove('turning-on'), WARM[state.era]);
   $('led').classList.add('on');
   syncSet();
   if (lineup()) tune(); else staticOn(); // still loading: boot() tunes in when the list is here
@@ -715,21 +766,33 @@ function powerOn() {
 
 function powerOff() {
   state.on = false;
+  sounds.off();
+  reception.off();
   syncSet();
   tuneToken++;
+  powerTimers.forEach(clearTimeout);
+  powerTimers = [];
+  // the sound goes at once, the picture shrinks to a dot, and the dot fades
+  video.muted = true;
+  for (const p of [yt, retroPlayer]) p?.mute?.();
+  noise.stop();
+  room.light('off');
   clearTimeout(osdTimer);
   soundHint.hidden = true;
   soundRefused = false;
   state.autoMuted = false; // the next switch-on is a tap, so sound may be allowed again
+  screen.classList.remove('turning-on');
   screen.classList.add('turning-off');
-  powerTimer = setTimeout(() => {
+  later(() => {
     stopPlayback();
     staticOff();
     osd.classList.remove('show');
     $('nosignal').hidden = true;
+  }, COLLAPSE);
+  later(() => {
     screen.classList.remove('on', 'turning-off');
     $('led').classList.remove('on');
-  }, 450);
+  }, DOT[state.era]);
 }
 
 function setEra(era) {
@@ -889,9 +952,9 @@ $('power').onclick = () => (state.on ? powerOff() : powerOn());
 $('chUp').onclick = () => changeChannel(1);
 $('chDown').onclick = () => changeChannel(-1);
 $('countrySelect').onchange = e => { setCountry(Number(e.target.value)); if (byPointer) e.target.blur(); };
-$('volUp').onclick = () => setVolume(state.volume + 0.1);
-$('volDown').onclick = () => setVolume(state.volume - 0.1);
-$('muteBtn').onclick = toggleMute;
+$('volUp').onclick = () => { sounds.press(); setVolume(state.volume + 0.1); };
+$('volDown').onclick = () => { sounds.press(); setVolume(state.volume - 0.1); };
+$('muteBtn').onclick = () => { sounds.press(); toggleMute(); };
 $('volume').oninput = e => setVolume(Number(e.target.value));
 // after a mouse or a finger, give the keyboard back to the TV
 let byPointer = false;
@@ -973,7 +1036,7 @@ document.querySelectorAll('.eras button').forEach(b => (b.onclick = () => setEra
 document.querySelectorAll('.modes button').forEach(b => (b.onclick = () => setMode(b.dataset.mode)));
 screen.addEventListener('dblclick', e => {
   // two quick taps on the power button are not a request for full screen
-  if (state.on && Date.now() - poweredAt > 700 && !e.target.closest('button')) toggleFull();
+  if (state.on && !reception.justFixed() && Date.now() - poweredAt > 700 && !e.target.closest('button')) toggleFull();
 });
 
 // wheel over the screen flips channels, like a remote

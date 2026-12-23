@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="tv.css">
 </head>
 <body class="era-70">
+  <div class="backdrop" aria-hidden="true"><div class="scene" id="scene"><div class="glow" id="glow"><i></i><i></i></div></div></div>
   <header class="top">
     <h1><span class="logo-ar">تلفزيون زمان</span><span class="logo-en">Zaman TV</span></h1>
     <div class="selectors">
@@ -40,6 +41,8 @@
               <canvas id="static" aria-hidden="true"></canvas>
               <div class="scanlines" aria-hidden="true"></div>
               <div class="glass" aria-hidden="true"></div>
+              <div class="between" id="between" hidden><b>نعود بعد قليل</b></div>
+              <div class="warm" aria-hidden="true"></div>
               <div class="osd" id="osd" aria-live="polite">
                 <div class="osd-ch" id="osdCh">01</div>
                 <div class="osd-title" id="osdTitle"></div>
@@ -53,6 +56,7 @@
                 <button class="power-big" id="powerBig" aria-label="تشغيل"></button>
                 <p>اضغط للتشغيل</p>
               </div>
+              <div class="dot" aria-hidden="true"></div>
             </div>
             <!-- the edge of the picture tube: a bulging opening drawn over the square-cut picture -->
             <svg class="mask" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
@@ -65,6 +69,8 @@
                 <path class="lip" d="M16 4.5Q200 -1 384 4.5Q394 5 395 16Q401 150 395 284Q394 295 384 295.5Q200 301 16 295.5Q6 295 5 284Q-1 150 5 16Q6 5 16 4.5Z"/>
               </g>
             </svg>
+            <!-- the sloped inner sides of the frame, and the light of the picture on them -->
+            <div class="spill" id="spill" aria-hidden="true"><i></i><i></i></div>
           </div>
           <div class="chin" aria-hidden="true"><b>ZAMAN</b><small></small></div>
         </div>

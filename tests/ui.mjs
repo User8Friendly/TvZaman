@@ -10,7 +10,7 @@ import { organise } from '../public/episodes.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = path.join(import.meta.dirname, '../public');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp' };
 let delay = 0, dataFails = false;
 const server = http.createServer(async (q, a) => {
   const p = new URL(q.url, 'http://x').pathname;
@@ -68,7 +68,8 @@ const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile:
 let failed = 0;
 // Checks run three at a time; one that changes how the server answers says it must be alone.
 const queue = [];
-const check = (name, run, alone) => (alone ? one(name, run) : void queue.push([name, run]));
+const only = process.argv[2]; // node tests/ui.mjs dial: just the checks with "dial" in their name
+const check = (name, run, alone) => only && !name.includes(only) ? undefined : (alone ? one(name, run) : void queue.push([name, run]));
 async function one(name, run) {
   try {
     const r = await run();
@@ -340,6 +341,81 @@ await check('sound refused: the mute button shows it and turns the sound on', as
   const a = await p.getAttribute('#muteBtn', 'aria-pressed');
   await p.evaluate(() => { fake.blockSound = false; }); await p.click('#muteBtn');
   return a === 'true' && await p.evaluate(() => !fake.player.m) && await p.getAttribute('#muteBtn', 'aria-pressed') === 'false';
+});
+// ---------- the room, the light and the moods of the set ----------
+await check('the room fills the page behind the set, which stands on its floor, in every decade and size', async () => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 2560, height: 1300 }, { width: 800, height: 1100 }, { width: 390, height: 844 }]) {
+    const p = await open('#70/MA/1', { viewport }); await ready(p);
+    for (const era of [70, 80, 90]) {
+      await p.click(`[data-era="${era}"]`); await p.waitForFunction(() => !document.getElementById('tv').getAnimations().length);
+      const r = await p.evaluate(() => {
+        const s = document.getElementById('scene').getBoundingClientRect(), t = document.getElementById('tv').getBoundingClientRect(), d = document.documentElement;
+        return { sides: s.left <= 0 && s.right >= d.clientWidth, feet: Math.abs(s.top + s.height * 1000 / 1450 - t.bottom) < 2, noScroll: d.scrollWidth <= d.clientWidth };
+      });
+      if (!r.sides || !r.feet || !r.noScroll) return [viewport, era, r];
+    }
+    await p.close();
+  }
+  return true;
+}, true); // alone: it is heavy to draw, or goes by the clock
+await check('the lamp is lit at night only', async () => {
+  const light = async h => { const p = await open('', { init: `Date.prototype.getHours = () => ${h}` }); return p.evaluate(() => document.documentElement.dataset.light); };
+  return await light(22) === 'night' && await light(6) === 'night' && await light(15) === 'day';
+});
+await check('the screen lights its frame and the room while it is on, in the colours of the clip', async () => {
+  const p = await open(); await ready(p);
+  const beam = () => p.evaluate(() => ['spill', 'glow'].map(id => Number(document.getElementById(id).style.getPropertyValue('--beam') || 0)));
+  const before = await beam();
+  await p.click('#powerBig'); await playing(p);
+  const on = await beam();
+  const id = await p.evaluate(() => fake.loads.at(-1).videoId);
+  await p.keyboard.press('p'); const off = await beam();
+  return before.every(b => !b) && on.every(b => b > 0.4) && off.every(b => !b) && !!id || [before, on, off];
+});
+await check('switching off: silent at once, a white dot, then dark', async () => {
+  const p = await open('#70/MA/1'); await ready(p);
+  await p.click('#power'); await playing(p);
+  await p.evaluate(() => addEventListener('animationstart', e => { if (e.animationName === 'dot') window.dotShown = true; }));
+  await p.click('#power');
+  const quiet = await p.evaluate(() => fake.player.m);
+  const dot = await p.waitForFunction(() => window.dotShown, null, { timeout: 5000 }).then(() => true, () => false);
+  await p.waitForFunction(() => !document.getElementById('screen').classList.contains('on'));
+  return quiet && dot || [quiet, dot];
+}, true); // alone: it is heavy to draw, or goes by the clock
+await check('between programmes the station card shows, and the next clip starts by itself', async () => {
+  const p = await open('#80/MA/1'); await ready(p);
+  await tick(p, 'ads').uncheck();
+  await p.click('#powerBig'); await playing(p);
+  const n = await loads(p);
+  await p.evaluate(() => fake.player.set(0));
+  const card = await p.isVisible('#between');
+  await playing(p);
+  return card && !await p.isVisible('#between') && await loads(p) === n + 1;
+});
+await check('adverts follow one another without the card', async () => {
+  const p = await open('#80/MA/1'); await ready(p);
+  await p.click('#allCategories'); await tick(p, 'ads').check();
+  await p.click('#powerBig'); await playing(p);
+  await p.evaluate(() => fake.player.set(0));
+  return !await p.isVisible('#between');
+});
+await check('bad reception comes rarely, and a slap on the set fixes it without touching the clip', async () => {
+  const p = await open('#70/MA/1'); await p.clock.install(); await ready(p);
+  await p.click('#powerBig'); await playing(p);
+  const rolling = () => p.evaluate(() => document.getElementById('screen').classList.contains('trouble'));
+  const n = await loads(p);
+  await p.clock.fastForward('17:00'); const early = await rolling();
+  await p.clock.fastForward('18:30'); const late = await rolling();
+  await p.locator('#screen').click(); const fixed = !await rolling();
+  return !early && late && fixed && await isOn(p) && await loads(p) === n || [early, late, fixed];
+});
+await check('bad reception passes by itself', async () => {
+  const p = await open('#70/MA/1'); await p.clock.install(); await ready(p);
+  await p.click('#powerBig'); await playing(p);
+  const rolling = () => p.evaluate(() => document.getElementById('screen').classList.contains('trouble'));
+  await p.clock.fastForward('35:30'); const a = await rolling();
+  await p.clock.fastForward('00:08');
+  return a && !await rolling();
 });
 await check('flagging with nothing on says why', async () => {
   const p = await open(); await ready(p);
