@@ -50,7 +50,7 @@
                 <small>NO SIGNAL</small>
               </div>
               <div class="offscreen" id="offscreen">
-                <button class="power-big" id="powerBig" aria-label="تشغيل">⏻</button>
+                <button class="power-big" id="powerBig" aria-label="تشغيل"></button>
                 <p>اضغط للتشغيل</p>
               </div>
             </div>
@@ -82,44 +82,22 @@
               <span class="cap">القناة</span>
               <button id="chUp" aria-label="القناة التالية">+</button>
             </div>
-            <button class="plate" id="channelName" title="دليل القنوات (G)"></button>
-          </div>
-
-          <div class="ctl ctl-country">
-            <div class="dial" id="countryDial"><button class="knob" id="countryKnob" aria-label="البلد التالي"></button></div>
-            <div class="rocker">
-              <button id="countryPrev" aria-label="البلد السابق">−</button>
-              <span class="cap">البلد</span>
-              <button id="countryNext" aria-label="البلد التالي">+</button>
-            </div>
-            <select class="plate" id="countrySelect" aria-label="اختر البلد"></select>
           </div>
 
           <div class="ctl ctl-volume">
-            <button class="mute" id="muteBtn" title="كتم الصوت (M)" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="waves" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+            <div class="dial" id="volumeDial"><button class="knob" id="volumeKnob" aria-label="رفع الصوت"></button></div>
             <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8" aria-label="الصوت">
             <div class="rocker">
               <button id="volDown" aria-label="خفض الصوت">−</button>
               <span class="cap">الصوت</span>
               <button id="volUp" aria-label="رفع الصوت">+</button>
             </div>
+            <button class="mute" id="muteBtn" title="كتم الصوت (M)" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="waves" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
           </div>
-
-          <nav class="modes" aria-label="نوع البث">
-            <button data-mode="retro" class="active" title="برامج وإعلانات ومسلسلات قديمة">زمان</button>
-            <button data-mode="live" title="القنوات العربية اليوم، بث مباشر">مباشر</button>
-          </nav>
 
           <div class="power-wrap">
             <span class="led" id="led"></span>
             <button id="power" class="power" title="تشغيل / إيقاف (P)" aria-label="تشغيل / إيقاف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 7a8 8 0 1 0 11 0"/></svg></button>
-          </div>
-
-          <div class="keys">
-            <button id="guideBtn" title="دليل القنوات (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>الدليل</span></button>
-            <button id="settingsBtn" title="اختر البلدان والفئات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>اختياراتي</span></button>
-            <button id="flagBtn" title="أبلغ عن هذا المقطع: سيعود للمراجعة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5c5-3 7 3 13 0v9c-6 3-8-3-13 0"/></svg><span>أبلغ</span></button>
-            <button id="fsBtn" title="ملء الشاشة (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>كبّر</span></button>
           </div>
           <div class="speaker" aria-hidden="true"></div>
         </div>
@@ -127,41 +105,40 @@
       <div class="legs" aria-hidden="true"><i></i><i></i></div>
     </div>
 
-    <aside class="guide settings" id="settings" hidden>
-      <div class="guide-head">
-        <h2>اختر ما تشاهده</h2>
-        <button id="settingsClose" aria-label="إغلاق">✕</button>
+    <aside class="program" id="program" aria-label="برنامج التلفزيون">
+      <nav class="modes" aria-label="نوع البث">
+        <button data-mode="retro" class="active">زمان</button>
+        <button data-mode="live">مباشر اليوم</button>
+      </nav>
+      <label class="country">البلد <select id="countrySelect"></select></label>
+      <div id="ticks">
+        <section>
+          <h2>ماذا تشاهد؟ <button id="allCategories" class="link"></button></h2>
+          <div class="checks" id="setCategories"></div>
+        </section>
+        <section>
+          <h2>اللغة <button id="allLanguages" class="link"></button></h2>
+          <div class="checks" id="setLanguages"></div>
+        </section>
       </div>
-      <div class="set-body">
-        <h3>البلدان <button id="allCountries" class="link">الكل</button></h3>
-        <div class="checks" id="setCountries"></div>
-        <h3>الفئات <button id="allCategories" class="link">الكل</button></h3>
-        <div class="checks" id="setCategories"></div>
-        <h3>لغة المقاطع <button id="allLanguages" class="link">الكل</button></h3>
-        <div class="checks" id="setLanguages"></div>
-        <p class="hint">أزرار البلد والقناة تمرّ فقط على ما اخترته. المجموعة التي لا تختار منها شيئًا تُعرض كلها.</p>
-        <p class="hint">لصاحب الموقع: <a href="admin.html">لوحة الإدارة · Admin panel</a> · <button id="addClips" class="link">＋ أضف مقاطع لهذه القناة</button></p>
+      <ol class="stations" id="stations" hidden></ol>
+      <div class="actions">
+        <button id="fsBtn" class="link" title="ملء الشاشة (F)">ملء الشاشة</button>
+        <button id="flagBtn" class="link" title="يعود المقطع إلى المراجعة">أبلغ عن هذا المقطع</button>
       </div>
-    </aside>
-
-    <aside class="guide" id="guide" hidden>
-      <div class="guide-head">
-        <h2 id="guideTitle">دليل القنوات</h2>
-        <button id="guideClose" aria-label="إغلاق">✕</button>
-      </div>
-      <ol id="guideList"></ol>
     </aside>
   </main>
 
   <footer class="foot">
     <p class="keys">
-      لوحة المفاتيح: ▲▼ للقنوات · ◀▶ للبلد · P تشغيل · M كتم · G الدليل · F ملء الشاشة
+      لوحة المفاتيح: ▲▼ للقنوات · ◀▶ للبلد · P تشغيل · M كتم · F ملء الشاشة
     </p>
     <p class="credits">
       برامج زمان مقاطع منشورة على YouTube، يُعثر عليها ويُحدَّث اختيارها تلقائيًا. البث المباشر من مشروع
       <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> ومن قنوات YouTube الرسمية، ويُحدَّث يوميًا.
       <span id="updated"></span>
     </p>
+    <p>لصاحب الموقع: <a href="admin.html">لوحة الإدارة</a> · <button id="addClips" class="link">أضف مقاطع</button></p>
   </footer>
 
   <script src="vendor/hls.min.js"></script>
