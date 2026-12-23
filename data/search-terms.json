@@ -3147,6 +3147,486 @@
    ],
    "dubbed": true,
    "classic": true
+  },
+  {
+   "q": "هايدي كرتون الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "هايدي"
+   ],
+   "not": [
+    "2015",
+    "فيلم"
+   ]
+  },
+  {
+   "q": "كرتون الكابتن رابح",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "الكابتن رابح",
+    "كابتن رابح"
+   ]
+  },
+  {
+   "q": "كرتون بشار النحلة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "بشار"
+   ],
+   "not": [
+    "الأسد",
+    "بن برد",
+    "جكر"
+   ]
+  },
+  {
+   "q": "كرتون فلونة الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "فلونة",
+    "فلونه"
+   ]
+  },
+  {
+   "q": "كرتون قرية التوت",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "قرية التوت"
+   ]
+  },
+  {
+   "q": "كرتون مدرسة الكونغ فو",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "مدرسة الكونغ فو",
+    "مدرسة الكونغفو"
+   ]
+  },
+  {
+   "q": "الماسة الزرقاء كرتون نادية",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "الماسة الزرقاء"
+   ]
+  },
+  {
+   "q": "كرتون فلة والأقزام السبعة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "فلة والأقزام",
+    "فلة والاقزام"
+   ]
+  },
+  {
+   "q": "كرتون لبنى السريعة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "لبنى السريعة"
+   ]
+  },
+  {
+   "q": "كرتون تاوتاو",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "تاوتاو",
+    "تاو تاو"
+   ]
+  },
+  {
+   "q": "كرتون داي الشجاع",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "داي الشجاع"
+   ]
+  },
+  {
+   "q": "كرتون الليث الأبيض",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "الليث الأبيض"
+   ]
+  },
+  {
+   "q": "كرتون هزيم الرعد",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "هزيم الرعد"
+   ]
+  },
+  {
+   "q": "كرتون روبن هود المدبلج الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "روبن هود"
+   ],
+   "not": [
+    "ديزني",
+    "فيلم",
+    "2018"
+   ]
+  },
+  {
+   "q": "كرتون الحديقة السرية",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "الحديقة السرية"
+   ]
+  },
+  {
+   "q": "كرتون ساندي بل",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "ساندي بل"
+   ]
+  },
+  {
+   "q": "كرتون ماروكو الصغيرة الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "ماروكو"
+   ]
+  },
+  {
+   "q": "كرتون الرمية الملتهبة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "الرمية الملتهبة"
+   ]
+  },
+  {
+   "q": "المحقق مونتانا كرتون",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "مونتانا"
+   ],
+   "not": [
+    "هانا",
+    "بيزنس"
+   ]
+  },
+  {
+   "q": "كرتون في جعبتي حكاية",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "في جعبتي حكاية"
+   ]
+  },
+  {
+   "q": "كرتون سنوبي مدبلج قديم",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "سنوبي"
+   ]
+  },
+  {
+   "q": "كرتون فولترون القديم مدبلج",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "فولترون"
+   ]
+  },
+  {
+   "q": "كرتون رامي الصياد الصغير",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "رامي الصياد",
+    "الصياد الصغير"
+   ]
+  },
+  {
+   "q": "كرتون فتاة المراعي",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "فتاة المراعي"
+   ]
+  },
+  {
+   "q": "المناهل برنامج",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "المناهل"
+   ]
+  },
+  {
+   "q": "Zorro série Guy Williams version française",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "Zorro"
+   ],
+   "dubbed": true
+  },
+  {
+   "q": "X-Files générique version française",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "X-Files",
+    "X Files",
+    "Aux frontières du réel"
+   ],
+   "dubbed": true
+  },
+  {
+   "q": "Buffy contre les vampires VF",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Buffy contre les vampires"
+   ],
+   "dubbed": true
+  },
+  {
+   "q": "La Femme Nikita série version française",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Nikita"
+   ],
+   "dubbed": true
+  },
+  {
+   "q": "C'est pas sorcier 1995",
+   "country": "MA",
+   "decade": "90",
+   "channel": "documentary",
+   "match": [
+    "c'est pas sorcier",
+    "c’est pas sorcier"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Le Bus magique dessin animé VF",
+   "country": "MA",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "Bus magique"
+   ]
+  },
+  {
+   "q": "Les Schtroumpfs dessin animé épisode",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Schtroumpf"
+   ],
+   "not": [
+    "2021",
+    "film"
+   ]
+  },
+  {
+   "q": "Lucky Luke dessin animé 1984",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Lucky Luke"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Pif et Hercule dessin animé 1989",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Pif et Hercule"
+   ]
+  },
+  {
+   "q": "Babar dessin animé 1989 français",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Babar"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Jeux sans frontières 1990",
+   "country": "MA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "Jeux sans frontières",
+    "jeux sans frontieres"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Guadalupe telenovela version française générique",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Guadalupe",
+    "Guadaloupe"
+   ],
+   "dubbed": true
+  },
+  {
+   "q": "برنامج شواهد من الماضي التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "شواهد من الماضي"
+   ]
+  },
+  {
+   "q": "أحمد الزايدي نشرة الأخبار التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "الزايدي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الصديق معنينو التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "معنينو"
+   ],
+   "dated": true
+  },
+  {
+   "q": "استوديو دوزيم 1990",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "استوديو دوزيم",
+    "ستوديو دوزيم",
+    "studio 2m"
+   ],
+   "dated": true
+  },
+  {
+   "q": "إشهار جودور المغرب قديم",
+   "country": "MA",
+   "decade": "90",
+   "channel": "ads",
+   "match": [
+    "جودور",
+    "judor"
+   ]
+  },
+  {
+   "q": "إشهار لاسيكون المغرب قديم",
+   "country": "MA",
+   "decade": "90",
+   "channel": "ads",
+   "match": [
+    "لاسيكون",
+    "la cigogne"
+   ]
+  },
+  {
+   "q": "إشهار بيمو المغرب قديم",
+   "country": "MA",
+   "decade": "90",
+   "channel": "ads",
+   "match": [
+    "بيمو",
+    "bimo",
+    "henry"
+   ],
+   "dated": true
+  },
+  {
+   "q": "إشهار تيد المغرب 1995",
+   "country": "MA",
+   "decade": "90",
+   "channel": "ads",
+   "match": [
+    "تيد",
+    "tide"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Cinestars 2M Bouchra Alami",
+   "country": "MA",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "cinestars",
+    "ciné stars",
+    "cine stars"
+   ]
+  },
+  {
+   "q": "محمد الصديقي نشرة الأخبار التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "محمد الصديقي"
+   ],
+   "dated": true
   }
  ]
 }
