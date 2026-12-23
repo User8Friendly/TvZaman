@@ -1,5 +1,5 @@
 {
- "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); not: skip a clip whose title contains these words; country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. dubbed: true = a series that aired in Morocco in French or Arabic: a clip needs a sign of the dub in its title (VF, version française, مدبلج), or must be its theme song. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
+ "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); not: skip a clip whose title contains these words; country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. dubbed: true = a series that aired in Morocco in French or Arabic: a clip needs a sign of the dub in its title (VF, version française, مدبلج), or must be its theme song. classic: true = an old cinema cartoon shown on TV later: the title must have a year before 1970. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
  "focus": [
   "MA"
  ],
@@ -3124,6 +3124,29 @@
     "الفن الأصيل"
    ],
    "dated": true
+  },
+  {
+   "q": "Popeye dessin animé version française",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Popeye",
+    "باباي"
+   ],
+   "dubbed": true
+  },
+  {
+   "q": "Mickey Mouse dessin animé ancien version française",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Mickey",
+    "ميكي ماوس"
+   ],
+   "dubbed": true,
+   "classic": true
   }
  ]
 }
