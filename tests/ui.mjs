@@ -143,6 +143,16 @@ await check('unticking what is on changes the clip; any other tick leaves it pla
   const after = await catsOf(p, 80, 'MA');
   return await loads(p) === n + 1 && !after.every(c => now.includes(c) || c === other) || [now, after];
 });
+await check('every country lists every category; those without clips are greyed out', async () => {
+  const p = await open('#80/MA/1'); await ready(p);
+  const names = () => p.locator('#setCategories label').allTextContents();
+  const a = await names(), full = !await p.isVisible('#noClips');
+  await p.selectOption('#countrySelect', { label: 'لبنان' });
+  const b = await names(), off = await p.locator('#setCategories input:disabled').count();
+  await p.click('#allCategories'); await p.click('#allCategories'); // clears and ticks only what can be ticked
+  const ticked = await p.locator('#setCategories input:checked').count();
+  return a.length >= 14 && a.join() === b.join() && full && off > 0 && ticked === b.length - off && await p.isVisible('#noClips') || [a, b, off, ticked];
+});
 await check('nothing ticked plays everything and says so', async () => {
   const p = await open('#80/MA/1'); await ready(p);
   await p.click('#allCategories'); await p.click('#powerBig'); await playing(p);

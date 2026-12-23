@@ -797,8 +797,17 @@ function renderProgram() {
   if (now && (now.offsetTop < ol.scrollTop || now.offsetTop + now.offsetHeight > ol.scrollTop + ol.clientHeight)) ol.scrollTop = now.offsetTop - ol.clientHeight / 2;
 }
 
+// Every category there is, in one fixed order, whatever the country on the dial has.
+let allCats = null;
+function everyCategory() {
+  if (!allCats) {
+    const lists = Object.values(state.retro).flat().map(c => c.cats).sort((a, b) => b.length - a.length);
+    allCats = [...new Map(lists.flat().map(x => [x.id, { id: x.id, name: x.name }])).values()];
+  }
+  return allCats;
+}
 const GROUPS = [
-  { off: 'offCategories', box: 'setCategories', all: 'allCategories', items: c => c.cats },
+  { off: 'offCategories', box: 'setCategories', all: 'allCategories', items: c => everyCategory().map(x => ({ ...x, empty: !c.cats.some(y => y.id === x.id) })) },
   { off: 'offLanguages', box: 'setLanguages', all: 'allLanguages', items: c => languagesOf(c).map(id => ({ id, name: LANGUAGES[id] })) },
 ];
 function renderTicks() {
@@ -806,8 +815,8 @@ function renderTicks() {
   if (!c) return;
   for (const g of GROUPS) {
     const items = g.items(c);
-    $(g.box).replaceChildren(...items.map(({ id, name }) => {
-      const input = Object.assign(document.createElement('input'), { type: 'checkbox', value: id, checked: !state[g.off].has(id) });
+    $(g.box).replaceChildren(...items.map(({ id, name, empty }) => {
+      const input = Object.assign(document.createElement('input'), { type: 'checkbox', value: id, checked: !empty && !state[g.off].has(id), disabled: !!empty });
       input.onchange = () => { input.checked ? state[g.off].delete(id) : state[g.off].add(id); ticksChanged(); };
       const label = document.createElement('label');
       label.append(input, Object.assign(document.createElement('span'), { textContent: name }));
@@ -815,11 +824,13 @@ function renderTicks() {
     }));
     $(g.box).closest('section').hidden = items.length < 2;
   }
+  $('noClips').hidden = !everyCategory().some(x => !c.cats.some(y => y.id === x.id));
+  $('noClips').textContent = `الفئات الباهتة: لا مقاطع لها بعد (${c.ar}، ${eraLabel()}).`;
   labelTicks();
 }
 function labelTicks() {
   for (const g of GROUPS) {
-    const boxes = [...$(g.box).querySelectorAll('input')];
+    const boxes = [...$(g.box).querySelectorAll('input:enabled')];
     $(g.all).textContent = boxes.every(i => i.checked) ? 'إلغاء الكل' : 'اختيار الكل';
     $(g.box).classList.toggle('none', !boxes.some(i => i.checked));
   }
@@ -851,7 +862,7 @@ document.addEventListener('click', () => { soundRefused = false; unmuteAuto(); }
 for (const g of GROUPS) {
   // ticks everything, or clears it when everything is ticked (to then pick just one or two)
   $(g.all).onclick = () => {
-    const boxes = [...$(g.box).querySelectorAll('input')];
+    const boxes = [...$(g.box).querySelectorAll('input:enabled')];
     const clear = boxes.every(i => i.checked);
     for (const i of boxes) { i.checked = !clear; clear ? state[g.off].add(i.value) : state[g.off].delete(i.value); }
     ticksChanged();
