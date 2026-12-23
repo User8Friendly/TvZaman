@@ -5812,6 +5812,592 @@
     "rtm"
    ],
    "dated": true
+  },
+  {
+   "q": "مسلسل بكيزة وزغلول الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "بكيزة وزغلول"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل رحلة المليون الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "رحلة المليون"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل غوايش الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "غوايش"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل أحلام الفتى الطائر الحلقة",
+   "country": "EG",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "أحلام الفتى الطائر",
+    "احلام الفتى الطائر"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل أبنائي الأعزاء شكرا الحلقة",
+   "country": "EG",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "أبنائي الأعزاء شكرا",
+    "ابنائي الاعزاء",
+    "أبنائي الأعزاء"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل عمر بن عبد العزيز الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "عمر بن عبد العزيز"
+   ],
+   "aired": [
+    "MA"
+   ],
+   "not": [
+    "2020",
+    "كرتون"
+   ]
+  },
+  {
+   "q": "مسلسل امرأة من زمن الحب الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "امرأة من زمن الحب",
+    "إمرأة من زمن الحب"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل ما زال النيل يجري الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "ما زال النيل يجري",
+    "مازال النيل يجري"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل أهالينا الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "أهالينا",
+    "اهالينا"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل العائلة محمود مرسي الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "العائلة محمود مرسي",
+    "مسلسل العائلة"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل خان الحرير الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "خان الحرير"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل حمام القيشاني الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "حمام القيشاني"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل الثريا الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الثريا"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل أحلام أبو الهنا الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "أحلام أبو الهنا",
+    "احلام أبو الهنا",
+    "أحلام ابو الهنا"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل أبو كامل الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "أبو كامل",
+    "ابو كامل"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "كرتون الفتى النبيل الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "الفتى النبيل"
+   ]
+  },
+  {
+   "q": "كرتون عبقور الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "عبقور"
+   ]
+  },
+  {
+   "q": "كرتون سيمبا الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "سيمبا"
+   ],
+   "not": [
+    "الأسد الملك",
+    "lion king",
+    "فيلم"
+   ]
+  },
+  {
+   "q": "كرتون دروب ريمي الحلقة",
+   "country": "XX",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "دروب ريمي"
+   ]
+  },
+  {
+   "q": "كرتون حول العالم في ثمانين يوما الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "حول العالم في ثمانين يوما",
+    "حول العالم في 80"
+   ]
+  },
+  {
+   "q": "كرتون القط فيليكس الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "القط فيليكس"
+   ]
+  },
+  {
+   "q": "Les Chevaliers du Zodiaque épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Les Chevaliers du Zodiaque",
+    "Chevaliers du Zodiaque"
+   ]
+  },
+  {
+   "q": "Nicky Larson épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Nicky Larson"
+   ],
+   "not": [
+    "film",
+    "2019"
+   ]
+  },
+  {
+   "q": "Juliette je t'aime épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Juliette je t'aime",
+    "Juliette je t’aime"
+   ]
+  },
+  {
+   "q": "Bouba le petit ourson épisode VF",
+   "country": "MA",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Bouba le petit ourson",
+    "Bouba"
+   ]
+  },
+  {
+   "q": "Clémentine dessin animé épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Clémentine dessin animé",
+    "Clémentine"
+   ]
+  },
+  {
+   "q": "Les Bisounours épisode VF",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "Les Bisounours",
+    "Bisounours"
+   ]
+  },
+  {
+   "q": "Tintin 1991 dessin animé épisode VF",
+   "country": "MA",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "Tintin 1991 dessin animé",
+    "Tintin"
+   ]
+  },
+  {
+   "q": "Hélène et les garçons épisode version française",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Hélène et les garçons"
+   ]
+  },
+  {
+   "q": "L'Agence tous risques épisode version française",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "L'Agence tous risques",
+    "Agence tous risques"
+   ]
+  },
+  {
+   "q": "K2000 épisode version française",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "K2000"
+   ]
+  },
+  {
+   "q": "MacGyver épisode version française",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "MacGyver"
+   ]
+  },
+  {
+   "q": "الثنائي الهناوات فكاهة",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "الهناوات"
+   ]
+  },
+  {
+   "q": "الثنائي السفاج ومهيول",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "السفاج",
+    "مهيول"
+   ]
+  },
+  {
+   "q": "محمد الخياري سكيتش قديم",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "الخياري"
+   ]
+  },
+  {
+   "q": "عبد الخالق فهيد سكيتش قديم",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "فهيد"
+   ]
+  },
+  {
+   "q": "مصطفى القدميري فكاهة",
+   "country": "MA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "القدميري"
+   ]
+  },
+  {
+   "q": "المغرب الجزائر 1979 تصفيات أولمبياد مباراة",
+   "country": "MA",
+   "decade": "70",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "الوداد",
+    "الرجاء",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المغرب النرويج كأس العالم 1998",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "الوداد",
+    "الرجاء",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المغرب اسكتلندا كأس العالم 1998",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "الوداد",
+    "الرجاء",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المغرب فرنسا كأس الحسن الثاني 1998",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "الوداد",
+    "الرجاء",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الرجاء البيضاوي 1989 كأس افريقيا",
+   "country": "MA",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "الوداد",
+    "الرجاء",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ديربي الوداد الرجاء 1996",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "الوداد",
+    "الرجاء",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "هشام أرازي 1998 تنس",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "أرازي",
+    "arazi"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سعيد عويطة 1987 رقم قياسي",
+   "country": "MA",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "عويطة",
+    "aouita"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سهرة رأس السنة التلفزة المغربية 1991",
+   "country": "MA",
+   "decade": "90",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "الوداد",
+    "الرجاء",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقة أضواء المدينة المغرب 1980",
+   "country": "MA",
+   "decade": "80",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "المغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "الوداد",
+    "الرجاء",
+    "2m",
+    "rtm"
+   ],
+   "dated": true
+  },
+  {
+   "q": "افتتاح مسجد الحسن الثاني 1993",
+   "country": "MA",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "الحسن الثاني"
+   ],
+   "dated": true
   }
  ]
 }
