@@ -338,6 +338,7 @@ function ticks() {
 const findClip = id => st.data.queue.find(v => v.id === id) || st.data.kept.find(v => v.id === id) || (st.pending[id] && { id, ...st.pending[id] });
 
 function renderBulk() {
+  st.bulkSure = '';
   const n = st.selected.size;
   $('actions').classList.toggle('bulk-on', n > 0);
   $('bulk').hidden = !n;
@@ -368,6 +369,17 @@ function bulk(keep) {
     return toast(st.selected.size ? `Kept ${n} as suggested; ${st.selected.size} have no suggestion, still ticked` : `Kept ${n}, each as suggested`);
   }
   if (keep && (!l.countries.length || !l.decades.length || !l.channels.length)) return toast('Tick at least one country, decade and category on the card');
+  // many clips are about to get the same boxes although the research files them elsewhere or says to skip them:
+  // ask for a second tap (easy to hit by mistake after "Select all")
+  if (keep && ids.length > 5 && st.tab === 'queue' && st.bulkSure !== ids.join()) {
+    const other = ids.map(findClip).filter(v => v && (v.ai?.skip || !lists(v).channels.some(c => l.channels.includes(c)))).length;
+    if (other) {
+      const as = l.channels.map(catName).join(', ');
+      st.bulkSure = ids.join();
+      $('bulkKeep').textContent = `Tap again: all ${ids.length} as ${as}`;
+      return toast(`${other} of these are not suggested as ${as}. Tap again to keep all ${ids.length} that way, or use "as suggested"`);
+    }
+  }
   for (const id of ids) {
     const v = findClip(id);
     if (!v) continue;
