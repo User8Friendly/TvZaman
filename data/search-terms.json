@@ -1,5 +1,5 @@
 {
- "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); not: skip a clip whose title contains these words; country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
+ "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); not: skip a clip whose title contains these words; country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. dubbed: true = a series that aired in Morocco in French or Arabic: a clip needs a sign of the dub in its title (VF, version française, مدبلج), or must be its theme song. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
  "focus": [
   "MA"
  ],
@@ -117,6 +117,9 @@
    "channel": "series",
    "match": [
     "الشهد والدموع"
+   ],
+   "aired": [
+    "MA"
    ]
   },
   {
@@ -2486,7 +2489,8 @@
     "دالاس",
     "dallas"
    ],
-   "dated": true
+   "dated": true,
+   "dubbed": true
   },
   {
    "q": "La petite maison dans la prairie",
@@ -2505,7 +2509,8 @@
    "match": [
     "xena"
    ],
-   "dated": true
+   "dated": true,
+   "dubbed": true
   },
   {
    "q": "السنافر كرتون قديم",
@@ -2655,7 +2660,8 @@
     "المرأة الآلية",
     "Bionic Woman"
    ],
-   "dated": true
+   "dated": true,
+   "dubbed": true
   },
   {
    "q": "Fantômette série",
@@ -2665,6 +2671,457 @@
    "match": [
     "Fantômette",
     "Fantomette"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كرتون ساندوكان",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "كرتون ساندوكان",
+    "ساندوكان الحلقة",
+    "ساندوكان اغنية البداية",
+    "ساندوكان الجزء"
+   ]
+  },
+  {
+   "q": "زينة ونحول كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "زينة ونحول"
+   ]
+  },
+  {
+   "q": "مغامرات سنان كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "مغامرات سنان",
+    "سنان الحلقة",
+    "كارتون سنان",
+    "كرتون سنان"
+   ]
+  },
+  {
+   "q": "كان يا ما كان الحياة كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "كان يا ما كان الحياة",
+    "كان يا مكان الحياة"
+   ]
+  },
+  {
+   "q": "Il était une fois la vie",
+   "country": "MA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "fois la vie",
+    "fois...la vie",
+    "fois… la vie",
+    "fois, la vie"
+   ],
+   "not": [
+    "karaoke"
+   ]
+  },
+  {
+   "q": "أقزام الغابة كرتون",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "أقزام الغابة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "توم وجيري القديم",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "توم وجيري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "لقاء الشواطئ التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "لقاء الشواطئ"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Club 2M enfants Maroc",
+   "country": "MA",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "Club 2M",
+    "نادي دوزيم"
+   ],
+   "dated": true
+  },
+  {
+   "q": "حدائق الأطفال التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "حدائق الأطفال",
+    "حصة الأطفال"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Ushuaïa le magazine de l'extrême",
+   "country": "MA",
+   "decade": "90",
+   "channel": "documentary",
+   "match": [
+    "Ushuaïa",
+    "Ushuaia"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Turbo M6 générique 1993",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "générique turbo",
+    "generique turbo",
+    "turbo m6",
+    "m6 turbo"
+   ],
+   "not": [
+    "reconstruction"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Espace Rock 2M Maroc",
+   "country": "MA",
+   "decade": "90",
+   "channel": "music",
+   "match": [
+    "Espace Rock"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Marimar version française",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Marimar",
+    "ماريمار"
+   ],
+   "dubbed": true
+  },
+  {
+   "q": "Rosa Salvaje version française",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Rosa Salvaje",
+    "Rosa Sauvage",
+    "الوردة المتوحشة",
+    "روزا المتوحشة"
+   ],
+   "dubbed": true
+  },
+  {
+   "q": "Morena Clara version française",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Morena Clara"
+   ],
+   "dubbed": true
+  },
+  {
+   "q": "Amour Gloire et Beauté générique français années 90",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Top Models",
+    "Amour Gloire et Beauté",
+    "Amour, Gloire et Beauté"
+   ],
+   "dated": true,
+   "dubbed": true
+  },
+  {
+   "q": "إدريس أوهاب نشرة الأخبار 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "أوهاب"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أنس بوسلامتي 2M 1989",
+   "country": "MA",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "بوسلامتي",
+    "Bouslamti"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Jingle pub 2M Maroc 1993",
+   "country": "MA",
+   "decade": "90",
+   "channel": "ads",
+   "match": [
+    "jingle pub 2m",
+    "2m jingle",
+    "jingle 2m",
+    "2m - jingle"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المسيرة القرآنية التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "المسيرة القرآنية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الدروس الحسنية الحسن الثاني",
+   "country": "MA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الدروس الحسنية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الكاميرا الخفية المغربية 1990",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "كاميرا خفية",
+    "الكاميرا الخفية",
+    "كاميرا كاشي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل سرب الحمام المغربي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "سرب الحمام"
+   ]
+  },
+  {
+   "q": "مسلسل العبابيد",
+   "country": "SY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "العبابيد"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "استوديو 5 عزيز شهال",
+   "country": "MA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "استوديو 5",
+    "ستوديو 5",
+    "استوديو رمضان",
+    "ستوديو رمضان",
+    "Studio 5"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير رمضان القناة الأولى المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير رمضان القناة الأولى",
+    "فوازير رمضان التلفزة المغربية",
+    "فوازير رمضان المغرب"
+   ],
+   "dated": true
+  },
+  {
+   "q": "محمد حسن الجندي التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "حسن الجندي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "العربي الدغمي تمثيلية التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "الدغمي"
+   ],
+   "not": [
+    "اذاعي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أمينة رشيد تمثيلية مغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "أمينة رشيد"
+   ],
+   "not": [
+    "اذاعي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "حبيبة المذكوري تمثيلية مغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "المذكوري",
+    "المدكوري"
+   ],
+   "not": [
+    "اذاعي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية القضية فيها إن",
+   "country": "MA",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "القضية فيها إن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فاطمة الوكيلي نشرة الأخبار",
+   "country": "MA",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "الوكيلي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فتيحة دانيال الأخبار التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "فتيحة دانيال",
+    "فتيحة دانييل"
+   ],
+   "dated": true
+  },
+  {
+   "q": "عزيز الفاضلي النشرة الجوية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "الفاضلي",
+    "الفاضيلي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "العالم القروي التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "العالم القروي",
+    "ركن الفلاح"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الأحد لكم التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "الأحد لكم"
+   ],
+   "dated": true
+  },
+  {
+   "q": "إشهار تنظيم الأسرة المغرب",
+   "country": "MA",
+   "decade": "90",
+   "channel": "ads",
+   "match": [
+    "اشهار تنظيم الاسرة",
+    "لولب الهلال"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الطرب الأندلسي التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الطرب الأندلسي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سهرة الفن الأصيل التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الفن الأصيل"
    ],
    "dated": true
   }

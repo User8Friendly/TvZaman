@@ -16,6 +16,10 @@
 //     A term with "dated": true (a show that ran for years) also needs a year or decade in the title.
 //     A term with "aired": ["MA"] is a foreign show that ran on Moroccan TV: it is searched with Morocco and
 //     its clips go to Morocco as well as to the show's own country.
+//     A term with "dubbed": true (a series that aired dubbed) needs a sign of the dub in the title, or a theme song.
+//  3c. Every clip is checked again over time, and videos that were removed or blocked drop out. With YT_API_KEY
+//     set, so do age-restricted videos and ones spoken in English (songs and themes excepted), and videos that
+//     probably carry ads go to the end of the review queue.
 //  4. data/blocklist.json removes any video or whole channel by hand.
 //  4b. data/ai-suggestions.json (written by scripts/classify-clips.mjs, or by Claude in a session) says which
 //     country a clip really belongs to, its decade and category, and why. It moves the clip to those
@@ -25,9 +29,9 @@
 //     where the owner keeps or skips each clip and puts it in a category on admin.html. Decisions are
 //     kept in data/reviews.json. Set "airUnreviewed": true there to also air clips not reviewed yet.
 //
-// With a YouTube Data API key in the YT_API_KEY environment variable, searches and channel uploads go
-// through the official API instead of reading YouTube's pages (a few searches per run, to stay within
-// the free daily quota). Without one, pages are read slowly, as before.
+// With a YouTube Data API key in the YT_API_KEY environment variable, clips are also checked for age limits,
+// spoken English and likely ads, and if YouTube refuses its pages, the run goes on through the official API
+// (a few searches per run, to stay within the free daily quota).
 //
 // YouTube allows only a few requests from one machine in a row, so each run does a small batch,
 // slowly, and stops as soon as YouTube pushes back. Every part is refreshed about once a week.
@@ -145,6 +149,10 @@ function aboutOtherCountry(title, code) {
   return !mine && Object.entries(COUNTRIES).some(([k, c]) => k !== code && names(c).some(n => title.includes(n)));
 }
 
+// A series that aired dubbed: the title must say so, or be the theme song (those aired as they were).
+const DUBBED = /(?<![a-z])vf(?![a-z])|version fran|french version|fran[cç]ais|doubl[ée]e? en|مدبلج|بالفرنسية/i;
+const THEME = /g[ée]n[ée]rique|th[eè]me|opening|closing|intro|soundtrack|song|chanson|entrada|شارة|جنريك|جينيريك|تتر|مقدمة|أغنية|اغنية/i;
+
 function acceptable(v) {
   if (COMMENTARY.test(v.title)) return false;
   if (v.secs && (v.secs < 15 || v.secs > 2.5 * 3600)) return false;
@@ -179,6 +187,17 @@ async function page(url) {
   clientVersion = /"INNERTUBE_CLIENT_VERSION":"([\d.]+)"/.exec(r.text)?.[1] || clientVersion;
   const m = /var ytInitialData\s*=\s*(\{.+?\});\s*<\/script>/s.exec(r.text);
   try { return m ? JSON.parse(m[1]) : null; } catch { return null; }
+}
+
+// With an API key, a page YouTube refuses is not the end of the run: the rest goes through the API.
+let pagesRefused = false;
+async function pageOr(url) {
+  try { return await page(url); } catch (e) {
+    if (!API_KEY || !(e instanceof Throttled)) throw e;
+    console.log(`YouTube pages refused (${e.message}); using the API for the rest of this run.`);
+    pagesRefused = true;
+    return null;
+  }
 }
 
 function* find(o, key) {
@@ -230,9 +249,10 @@ async function apiUploads(channelId) {
 }
 
 async function search(q) {
-  if (API_KEY) return apiSearch(q);
+  if (pagesRefused) return apiSearch(q);
   // sp=EgIQAQ== limits results to videos
-  const data = await page(`https://www.youtube.com/results?sp=EgIQAQ%253D%253D&search_query=${encodeURIComponent(q)}`);
+  const data = await pageOr(`https://www.youtube.com/results?sp=EgIQAQ%253D%253D&search_query=${encodeURIComponent(q)}`);
+  if (pagesRefused) return apiSearch(q);
   const out = [];
   for (const v of find(data, 'videoRenderer')) {
     if (!v.videoId || v.upcomingEventData || !v.lengthText) continue; // no length: live or upcoming
@@ -314,8 +334,9 @@ async function more(token) {
 // countries, so long archives are read past their newest videos (one slow request per page).
 const UPLOAD_PAGES = Number(arg('upload-pages', '6'));
 async function uploads(channelId, deep) {
-  if (API_KEY) return apiUploads(channelId);
-  let data = await page(`https://www.youtube.com/playlist?list=UU${channelId.slice(2)}`);
+  if (pagesRefused) return apiUploads(channelId);
+  let data = await pageOr(`https://www.youtube.com/playlist?list=UU${channelId.slice(2)}`);
+  if (pagesRefused) return apiUploads(channelId);
   const out = playlistVideos(data);
   for (let i = 1; deep && i < UPLOAD_PAGES; i++) {
     data = await more(nextToken(data));
@@ -336,7 +357,9 @@ async function resolveHandle(handle) {
   };
 }
 
-async function embeddable(ids) {
+// Which of these videos can be embedded. "unsure" collects those YouTube gave no clear answer for (a network
+// error, or too many requests), so a passing problem never drops a clip that worked before.
+async function embeddable(ids, unsure = new Set()) {
   const ok = new Set();
   let i = 0;
   await Promise.all(Array.from({ length: 6 }, async () => {
@@ -344,11 +367,45 @@ async function embeddable(ids) {
       const id = ids[i++];
       const r = await get(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${id}`);
       if (r.status === 200) ok.add(id);
+      else if (![400, 401, 403, 404].includes(r.status)) unsure.add(id);
       await sleep(150);
     }
   }));
   return ok;
 }
+
+// Videos get removed, blocked or age-restricted after they were found. Each run checks the ones not checked for
+// longest again; one that fails is off until a later check finds it playable.
+const RECHECK = Number(arg('recheck', '300'));
+const today = new Date().toISOString().slice(0, 10);
+async function recheck(known) {
+  const checks = (data.checks ||= {}); // id -> { at, age, ads, en }
+  const ids = Object.keys(known).sort((a, b) => (checks[a]?.at || '').localeCompare(checks[b]?.at || ''))
+    .filter(id => checks[id]?.at !== today).slice(0, API_KEY ? 5000 : RECHECK);
+  if (!ids.length) return;
+  if (!API_KEY) {
+    const unsure = new Set();
+    const ok = await embeddable(ids, unsure);
+    if (unsure.size > ids.length / 4) { console.log('recheck: YouTube is not answering well, trying again next run'); return; }
+    for (const id of ids) if (!unsure.has(id)) { known[id] = ok.has(id) && !checks[id]?.age; checks[id] = { ...checks[id], at: today }; }
+    return;
+  }
+  for (let i = 0; i < ids.length; i += 50) {
+    const chunk = ids.slice(i, i + 50);
+    let d;
+    try { d = await api('videos', { part: 'contentDetails,status,snippet', id: chunk.join(','), maxResults: 50 }); } catch (e) { console.log(`recheck stopped: ${e.message}`); return; }
+    const byId = new Map((d.items || []).map(x => [x.id, x]));
+    for (const id of chunk) {
+      const x = byId.get(id);
+      const age = x?.contentDetails?.contentRating?.ytRating === 'ytAgeRestricted';
+      known[id] = !!x && x.status?.embeddable !== false && !age;
+      // YouTube does not say which videos carry ads; ones claimed by a rights owner often do
+      checks[id] = { at: today, ...(age ? { age: true } : {}), ...(x?.contentDetails?.licensedContent ? { ads: true } : {}), ...(/^en/i.test(x?.snippet?.defaultAudioLanguage || '') ? { en: true } : {}) };
+    }
+  }
+}
+// spoken in English: aired only as a song or a theme, or if you kept it yourself
+const inEnglish = (v, cat) => data.checks?.[v.id]?.en && !['songs', 'music'].includes(cat) && !THEME.test(v.title);
 
 // ---------- state ----------
 const readJSON = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : d);
@@ -460,7 +517,7 @@ let done = 0;
 const todo = tasks();
 console.log(`${todo.length} parts due; doing up to ${BATCH}.`);
 for (const t of todo.slice(0, BATCH)) {
-  if (API_KEY && apiSearches >= API_SEARCHES && (t.kind === 'search' || t.kind === 'term')) continue; // next run
+  if (pagesRefused && apiSearches >= API_SEARCHES && (t.kind === 'search' || t.kind === 'term')) continue; // next run
   try {
     if (t.kind === 'seed') {
       const r = await resolveHandle(t.seed.handle);
@@ -516,6 +573,7 @@ const add = (decade, country, cat, v, rank) => {
   place(decade, country, cat, v, rank);
 };
 const place = (decade, country, cat, v, rank, fixed) => {
+  if (inEnglish(v, cat)) return;
   const a = ai[v.id];
   if (!a) return addRaw(decade, country, cat, v, rank);
   if (a.skip && a.conf === 'high') return addRaw(decade, country, cat, { ...v, hide: true }, rank);
@@ -527,6 +585,9 @@ const place = (decade, country, cat, v, rank, fixed) => {
     }
   }
 };
+
+const known = data.embeddable || {};
+await recheck(known);
 
 // search hits: only dated ones
 for (const [key, vids] of Object.entries(data.hits)) {
@@ -552,6 +613,7 @@ for (const term of terms) {
     if (!acceptable(v) || !words.some(w => plain(v.title).includes(w)) || (term.not || []).some(w => plain(v.title).includes(plain(w)))) continue;
     const ds = decadesOf(v.title);
     if (!ds || (term.dated && !ds.size)) continue;
+    if (term.dubbed && !DUBBED.test(v.title) && !THEME.test(v.title)) continue;
     const fromArchive = data.archives[v.channelId] ? 1 : 0;
     for (const d of ds.size ? ds : [term.decade]) add(d, term.country, term.channel, { ...v, via: term.q, aired: term.aired }, 2 + fromArchive + (d === term.decade ? 1 : 0));
   }
@@ -580,7 +642,6 @@ for (const [d, byCountry] of Object.entries(pool)) {
     }
   }
 }
-const known = data.embeddable || {};
 const unknown = [...new Set(Object.values(chosen).flatMap(x => Object.values(x).flatMap(y => Object.values(y).flat())).map(v => v.id))].filter(id => !(id in known));
 if (unknown.length) {
   const ok = await embeddable(unknown);
@@ -589,12 +650,12 @@ if (unknown.length) {
 data.embeddable = known;
 
 // the review queue: the best suggestions not yet kept or skipped, best first. Only the best 40 of each
-// channel air, but for the focus countries every clip found goes to the queue.
+// channel air, but for the focus countries (and the cartoons they share) every clip found goes to the queue.
 const forQueue = {};
 for (const [d, byCountry] of Object.entries(pool)) {
   for (const [c, byCat] of Object.entries(byCountry)) {
     for (const [cat, m] of Object.entries(byCat)) {
-      ((forQueue[d] ||= {})[c] ||= {})[cat] = FOCUS.has(c) ? [...m.values()] : chosen[d][c][cat];
+      ((forQueue[d] ||= {})[c] ||= {})[cat] = FOCUS.has(c) || (FOCUS.size && c === 'XX') ? [...m.values()] : chosen[d][c][cat];
     }
   }
 }
@@ -608,11 +669,11 @@ for (const [d, byCountry] of Object.entries(forQueue)) {
   for (const [c, byCat] of Object.entries(byCountry)) {
     for (const [cat, vids] of Object.entries(byCat)) {
       for (const v of vids) {
-        if (!known[v.id] || (queue.get(v.id)?.rank ?? -1) >= v.rank) continue;
+        if (!known[v.id] || (queue.get(v.id)?.rank ?? -Infinity) >= v.rank) continue;
         const a = ai[v.id];
         if (a?.skip && a.conf === 'high') continue; // research is sure it's not worth airing: not shown, not aired
         queue.set(v.id, {
-          id: v.id, title: v.title, secs: v.secs, uploader: v.channel, country: c, decade: d, channel: cat, rank: v.rank,
+          id: v.id, title: v.title, secs: v.secs, uploader: v.channel, country: c, decade: d, channel: cat, rank: v.rank - (data.checks?.[v.id]?.ads ? 10 : 0),
           ...(v.via ? { via: v.via } : {}),
           ...(a ? { ai: { c: a.c || [], d: a.d || [], k: a.k || [], conf: a.conf || 'low', why: a.why || '', skip: !!a.skip, ...(a.sure != null ? { sure: !!a.sure } : {}) } } : {}),
           lang: langOf(v.id, v.title),
