@@ -82,7 +82,7 @@ Pages is free for public repositories; a private repository needs a paid GitHub 
 
 ## Admin panel: review clips before they air
 
-`admin.html` (also linked at the bottom of the ⚙ panel) is where the owner judges what the hourly search found.
+`admin.html` (also linked at the bottom of the page) is where the owner judges what the hourly search found.
 Each suggestion shows with its guessed country, decade and category. Tick as many countries, decades and categories as you
 like (the clip airs in every combination), then press **Keep** (K) or **Skip** (S). Tick a
 category with 1–9 or type a new one (a new category becomes a new TV channel). The **Kept** tab lets you move or
@@ -99,7 +99,7 @@ the TV. Skipped clips never air either way.
 ### Languages, several clips at once, and intros
 
 - **Language.** Each clip has a language (Arabic, French or English), guessed from its title and fixed on the panel
-  with the عربي / FR / EN chips. The panel can filter by language, and viewers can untick languages under ⚙ on
+  with the عربي / FR / EN chips. The panel can filter by language, and viewers can untick languages on the card beside
   the TV.
 - **Several at once.** Tick clips in the list under the card, or press "Tick all shown by the filters", set the
   ticks on the card, then Keep or Skip them all together. Undo takes back the whole batch.
