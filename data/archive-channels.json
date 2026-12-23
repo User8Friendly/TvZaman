@@ -106,8 +106,106 @@
   },
   {
     "country": "MA",
-    "channelId": "UC3s6UFPP4zq9Xc7tIIBAt5g",
-    "name": "Muhammad Morocco",
+    "channelId": "UChigj41lqz6xz4nAYNgwimw",
+    "name": "Tv Moroccan التلفزة المغربية",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCMUv0WUx6gEBDybVlugu9zA",
+    "name": "TheCrank FilesTube",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UC_weoTCHPExntnyHDn8Wy8Q",
+    "name": "Histoire Nostalgique",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UC-Kz0xsGDix5LAkKzeXKuAw",
+    "name": "archives footages",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UC9pBbx5twWIz3sTOWnSYkRQ",
+    "name": "medbak01",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCajgfbfnzfDpu7yOsbPdQUg",
+    "name": "AXP",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCTLoiwt09hNldmUWHQDNNBA",
+    "name": "BG Archive",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCZde4sH6-LzaI-2WWU7Ef_Q",
+    "name": "الإبداع الفني المغربي",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCtFijZTiuiG1JBahG-4Lbow",
+    "name": "ُEL MAHJOUB RAJI ذكريات المحجوب الراجي",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCnvepnovUPXziTbGVDtfxyg",
+    "name": "وجدة الوطنية Oujda Watanya",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCpnXybfIpHss3-jxB0ANwyw",
+    "name": "أطلس أب أنفو_AtlasAbInfo",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCZe7tb3hlfE2ItXyzFuAQUw",
+    "name": "boussif online /بوسيف أونلاين",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCNqD7-3GC1hLDGA4yuBdasA",
+    "name": "AJIAL TVV",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCxvOrMdzK0eijB86YbWnW2w",
+    "name": "nass marrakech mokhtar",
+    "official": false,
+    "note": "Moroccan TV recordings, found by the name searches"
+  },
+  {
+    "country": "MA",
+    "channelId": "UCINTMOlGTUpZrX7BnfX-pyg",
+    "name": "Abdel Hamadan maghrebb",
     "official": false,
     "note": "Moroccan TV recordings, found by the name searches"
   }
