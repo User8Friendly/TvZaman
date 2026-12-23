@@ -58526,6 +58526,7359 @@
    "by": "claude",
    "at": "2026-12-23",
    "sure": true
+  },
+  "VE0njbiuSEA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BpeM-8OG-60": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "lIvdg7a9_0Y": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "gGHBFBv34tE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "XZ9w5DOSlHA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "NAGccFzQ3UI": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FhmwUr5qgIg": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "t4TgW8L1DhU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "YQldXQEbQJU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fH2ySXznCpo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "DvwqGLkfr7s": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ac5MGx37AmQ": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "DedeL_KxNWM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "R493jMGJzQk": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "m3v538MIZII": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "a2Yls6ZL7ww": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "KNXFDzjU7xQ": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "XOuPT0vQQtM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GUFOOMSdGkM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "tCSi7IB9xDE": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_08vUlVqb04": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "DZNtPtuNPJI": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "0VJv7J6geaY": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "NPKRyY4AIs4": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "tX8UM4nv-MQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4ilSGOJ7zoQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "3pK1oFb1RgU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5uJRliiS4Ck": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "1XvFcV98_XQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "cTdTeJBVgog": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5kpc1mo_GEk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aGhf9DI1b0s": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "YiCb57vaGX4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-EWIdztbvJ8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "PIdWH-7y8dc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4wVZp158lDY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "L4WPH-nrbjk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "uNU8X_Hg3Uw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fAELofrw4Ag": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7rarU21jQ5k": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9UNgVLNYbn8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wqGAvvVLkIA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ohQlcDCxwuk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "52SvGtmte3Q": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "M9sqXRznXwg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ZhwW-s-ripg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "gMXQa5lXuvE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "zV8tcAPEU4E": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "BGYJNCv8SPw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "zru_5mitdTI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "noYDnSogXCI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "v3XDpWKkWQc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "q-jNjnvv_aY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "uq0GFXlTdUs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "v8hEdL_BlOo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9RnAiHDCwtU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "eH_-thjbogE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "KzptSAlQnn8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mKridrAMeRk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "tOXL4i3rey4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "CLi7YA_GcjM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "k40jhLxuc78": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "yJPo9E8Vz7A": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "kMi5Xsu89WI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "sstEk7PVW90": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Yiz-bOks_Vk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "0Q0quIKKZsA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "8UuBwhMbia4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "F9G4yG4GYow": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hphOIGbzOww": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "F9J4iBzCpTA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "J1FqLGRlKFU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "O8mM3fghDBo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wGKi6Svc868": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "YlVGUDNbyXk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "g9oG-31e_fM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WbCXb95FeAQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "s3Ik3AsFCis": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ihrt3ChOXHA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_94uYMqupqk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "BBT1A2laWdQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "DN9I7XXyFks": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "weIur_rgWII": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UGUIi7T_8TI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "y_QsfkIbcrY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FXrtsqic-Zk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "6sibvjaojH8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "EcHdtr-TBFY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "0ykFr3Nup9U": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "69FhovIPJhw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "h1VwPgVt0oI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "2Nz0qeRDxWM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-sfzlD29YrY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "379A1GcpBxE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "iuV9hxaRcN0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-CJTUlkEGso": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "sIUAJYgHrQk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "6AqXihwzJ78": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "l5igWxSPDaI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "quArHp9hH9o": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "GDnK7D6nMkQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "taw2cr0qdoo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hbr6iM7iAk0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qW1xwD-dfPI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "TJatQjcE4fg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "2tEr3caNjhs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "-RzokXRby3g": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hpvpFr0mxL8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "6TGAhP2WtQ4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "BYylzrhSfFg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "m4qd1ZGEwxg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ZA9R632gUP4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "1tcZ8fUrDh8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MTbhcJPmvm4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "KSlm3qZhjwM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "JUMIWmiG1H8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "i1tcOq2K5jY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "oDphdnrQwR8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "TIGCr3onu30": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "VpFGsfraQT4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "g-kzJrpKr4Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "y4xUNPtxeCM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "cKDNJMUquqs": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Tw7b2wm30OI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aQoPOVIgxkU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GCM0NC3Ty0Y": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "6YaVLfoawyc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mYlfK3QiCTA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LlJdH3A49-Y": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "bjKn6gVWK5s": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "b0FbD_X35fY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "hwDg1dazJvM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "2Rrx7hlEQ0c": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "yiC5a4uWSHE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "99JVJYgvP9M": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "kkHAspJImI0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "51ijTXfUMzg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7B1dYimyMY4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5En8DngEXBU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "4deMEfemXQ4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EkAsL6eYJwk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "_fXpw8rZnNA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "mZzWkTiokkk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "UH4p3GsJ_vI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "kOWMDyJturE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "E8ghFOmgVLY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "bWmdK-xYcso": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JkuFY1dHi98": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "6MuPekDs1kE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "KgGTR3EvDiI": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "religious"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "RZ3Fi9_muls": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_keqiTwzGZU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "SrCuxpBWDrc": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "L0X794KogHo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "1naTqnz-A2k": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QCZus2tWD_w": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Ld1MyfI7mzQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "H3_aoGyUHGw": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_8ZJCyxhERc": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "-THt4ROELr8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "xzo1hAXf6wE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "2OpcVIWz4G0": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "9JiImSkA8qM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Coc-g1l3M2U": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "miAH5erVMTg": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "S6whg0eDxOA": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "KtlJTwUuZY8": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "9oCmqKDr03Q": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ugv_F1d_C1c": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "KTfKJy4bm_w": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UmUzgC_iUtU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LQhfGavBgGI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "r_aU-_mAFZ0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "70"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "sTxCTN1MgmM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LlzJNAVX4w4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MWEO2jnQU_A": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "igBVIOwDwBc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "b5PdiVHruiQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "U9wfV2dzxfA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "W6bcN3ZOWfs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "UrBAJdJWl1k": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "bdcwC-75dng": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "yjLFQVPjuKo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ja9IhI_-uA0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "kUFH0ROnOKg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fT7EToKJtmw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "joOZ1p3Ee7M": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "eaQlx3S0cw8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "NBf4dWXalRI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qa7Uf8gADuQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "gze61H_f8a4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "vdwZLhAPyLo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "m1mNkZP8GKs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MCU0R64K5AA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "VKJxqZboZ2E": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "uTXMARJGM1U": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "eTmvlZZcQtg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7mXm8K76_Jo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "8gO-kD9Oe-4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qkk6AzikuKY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "8pykesLyk7Q": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "oEbXWl2HFac": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "CTPqgVNgAhY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "jRWRvznq_ko": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "4s1EOUqbuuA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "IfJoiy_pMXw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "wm-Bci7JrH8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JYK0gug28Hg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "SYj_PgzTf5I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "HGUzWqkUOHg": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "HJALqcjrCbY": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "FTgzqUcCSQo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "rAS8kY_T_Xo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_AR8zBlYagI": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "E5u3nFQAaDQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "SmRltGDhzVs": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "eLfeWze_COA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "XBuR_jtCLJo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QvDmX8BRpqU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Dx5A2t93wYU": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "AjCwYW1fcqg": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "io9R262Ieao": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "CRcJRSnT_Vo": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wdiJXW9rytQ": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "70vSRo1pXlo": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "qPV9UQ_C3po": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aB7O-BU9Ytk": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EjEBPap4bzk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "By__G59zvis": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "cRUfvk3LblA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ffdtYGxW-lQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "HoIaiKz4Nlo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qWtyCF0Ijco": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "c3NXsVVX5Y0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "d2SBY4yc3c8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "nGk9VSuNwig": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "F57X9D7EQtI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "aKfLE0BPyu8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "WQmrZTutrZQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "E_kz3zpeYTM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "izFnsPpEzl4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fxPMVQHnQHI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "zEGe8yZz7UQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "-xcH-xHMpr4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "WoTHQH2tNLY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "japM897sVD0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "2B20VDfxk2U": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "NFOovQ2Z52w": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fcXSWgkSExg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "vQpRoTUyZD0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Zzg7MLyFYXc": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "_rnVWFHmw88": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "EWEVWGuu2xU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MjPNXTgj5UQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "rnHMyfN3EU4": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "C1SsyFSBnHs": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "h6pw147c4Yo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "x7XwAVMdfsQ": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "TtL39wqwiqk": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "SQ0mVVmUhK0": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "njU-4xKDztE": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "METSOtKg0qk": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "oewZwNBKNL0": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "a-Y4orRAlqU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "weIcyp6SlE4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "JqnW3Kmzsn4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "fMKAavcH1L8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "eQ_SNLCXj5k": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "rgiUI4ghHrk": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "CYHMV1Gp-Qc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ijtnTlhRths": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "BjNERjg06yU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MddWPHlf4c8": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "pozuRvWtERM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "RuO6CP0heo4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "CT8hO7Kzqnc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "KALKmrd4DpM": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "-y0zN4yh9mY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "S4tMGlU-IT8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "G2hkIr62Tfw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "eD45wofWeqs": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "5tC9vSluzUg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "KVS_6eWLjOU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "t7xL7dX7tfQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "8DLN5aLAGqI": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "5DvhJLXCKBs": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "gwkWfoq5Tl8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "mydRQhbulIQ": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "TCX4JCsCGuo": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JKj5mpANndA": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "NATsHGQZCoM": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Os9iGlY0CPU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IgQgY9m3OcI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "IYWapAC2ofA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BJCPKZ-U3PY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "THxGM7UWRCw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "WJW2PTA0aFI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MLwRz_ZyUOU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "pTB-_GkzC0w": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "vFpz_wpNVsY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "cW2bHu7Y-0k": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EIas1BZOzEQ": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wHtWUhATgS8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Q0BSbJ3uqa4": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "NVEutzQ0KJE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "D5eS-i91BIg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "ok7zpZFZGG4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "T-bsIoPoO_I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "QL1IfYg0Wlk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "movies"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "My0DighCOtM": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "IPV8w0QWBGA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "DyfQjHmuNho": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "yx2GuBpRmnc": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "5EWF2vCu-bM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "aCEH9MGtZSU": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "_o4oTidr44k": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xQJ4HYrM3Qc": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "83KA2oeFZSY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "TzTwtVBLse4": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qdC1dHGbd4U": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ohnKVwqwuEY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "NYHxNpcMjGw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "bL5pNXwUcGc": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "MfzTXTf6QuU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "HrbuDVYGIUk": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "ads"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EG6ruSxlvYE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "h7XtZJ7qNpY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "nVfWA1KBDaI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "WOG1EF8tonA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "6WDzFDWteZQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Jcw5mzpje4Y": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4-Sb-cPoiqA": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Sv_kmahvgMs": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JAuI332inQA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "z1ya-j7NDoo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "xMK44fzbgNg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ZM1kLPpwli0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "vu4b4LH5szw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "wwYIMxn8mUo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "1Vo7dEwJp3M": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Sn-MmVubfNQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Ritei6wJVRY": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ySwDiDwZLhY": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "kids"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "uzSwGquQ-G8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "g_trBRzyRtk": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "9-cGxtmXf60": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "16u2hX03cZ8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "51_uiQudMY8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "v3YMXNaBagA": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MlYFWIGTY1s": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Shd-8UBz7-w": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GarVTueW9hM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "3ucCnamW26g": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "JA1Id6POYg0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "nDvXBBbmw4A": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7u3L-htIswE": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "XHWqLarr5CU": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Erxedh0587s": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "BtQSqXaWzN8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "lzCND9NN_fM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "3EO1RuQ5d7Y": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qNOa-P9rfeI": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "iWtQwdkgqE0": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "aO6M6wp-BKQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "SgfoMWSdCz0": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Jn1Nql68frU": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "F9GAPNkZVpc": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "aQzPhWwzCHo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "iNPPxMMjvas": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "7cJEL025DtE": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "_t_iRcMoJyU": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EohDb3OaDgc": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "5P0EFGnQ0z8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "c8fRCQ6Eo-8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JTOsaPyKMto": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "t5j2k8e1n9k": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "fcyrOQMoGjM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "H6fD5yIEIzQ": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "quiz"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "8U8uE_zoRNU": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "oDZCAIxY2SI": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ZGKxUtf66ZY": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "EIKqC2aQgUw": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "9kFEGUnlsK0": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "yrGCEdAsXxM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Fv6CvIktIGk": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "nq9AIhfyKTE": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "LP8bs_OeHdM": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "JGKM_5YWGbo": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "news"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "sLVGcTB5kaI": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "dfeEuSs8iRA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "MxPFHnv119E": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "3s5wXFv7ADg": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "yFF4fNAMe_w": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "4bGOhsVqwQU": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "vjfzyyHZlMQ": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "7_nDiD1p5zU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "S0v8lQ6Tg80": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "bOBQ9JF6rag": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "y2pi6_ZcYHo": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "lfrNttZkMWU": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "g4J14ZZNo1I": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Q-p4CbiYsy4": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "hAxs4mV07KA": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "caO1ittXcxo": {
+   "c": [
+    "XX"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "cartoons"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "13GEbV-Owx8": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "medium",
+   "skip": false,
+   "why": "Not sure: cannot tell from the title that it is the full old version, or the channel usually carries ads",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Kd55iIlotuM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "cQUYF5vXcM8": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "-q8OUSonptA": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "tv"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "2xycil2qD6M": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "ZIQ6t6bkk5c": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "VcGhKh2M2Do": {
+   "c": [
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "sports"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the title gives the date",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "szz3lfAWxr4": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "_6C5oNK5mso": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "GBZM8T1uAas": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "E03L7eBfA4A": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "Dxfl9cGAloM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "qMzDe6K7pDM": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Second copy of something already on the list",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
+  },
+  "F9HDkJQSqTw": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "llK7-MwVQCk": {
+   "c": [
+    "EG",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "8n2KOPoMXzI": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "YSIOqpL-8go": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "DkrD20_7GGI": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "1df3gGzL3yM": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "90"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": false,
+   "why": "Sure: the series, film or cartoon was made before 2000",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": true
+  },
+  "Hl67fls_oDE": {
+   "c": [
+    "SY",
+    "MA"
+   ],
+   "d": [
+    "80"
+   ],
+   "k": [
+    "series"
+   ],
+   "conf": "high",
+   "skip": true,
+   "why": "Not the old broadcast itself (retelling, clip edit, other language or other version)",
+   "by": "claude",
+   "at": "2026-12-23",
+   "sure": false
   }
  }
 }
