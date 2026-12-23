@@ -24,7 +24,7 @@ const state = {
   channel: 0,
   on: false,
   era: saved.era || '70',
-  volume: saved.volume ?? 0.8,
+  volume: saved.volume >= 0.1 ? saved.volume : 0.8, // never start a visit silent
   muted: false,
   autoMuted: false, // the browser refused sound: playing muted until the first tap
   bad: new Set(saved.bad || []), // stream URLs that failed recently in this browser
@@ -108,10 +108,10 @@ function drawStatic() {
   ctx.fillRect(0, y, canvas.width, 40);
   requestAnimationFrame(drawStatic);
 }
-function staticOn() {
+function staticOn(hiss = true) {
   screen.classList.add('tuning');
   if (!staticRunning) { staticRunning = true; drawStatic(); }
-  noise.start();
+  if (hiss) noise.start();
 }
 function staticOff() {
   screen.classList.remove('tuning');
@@ -138,8 +138,11 @@ const noise = {
     src.connect(filter).connect(this.gain).connect(this.ac.destination);
     src.start();
   },
+  // a short burst: the snow may have to wait for the picture, the hiss doesn't
   start() {
     if (!this.gain || state.muted || !state.volume) return;
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.stop(), 500);
     this.gain.gain.setTargetAtTime(0.12 * state.volume, this.ac.currentTime, 0.02);
   },
   stop() {
@@ -185,9 +188,15 @@ const silent = () => state.muted || state.autoMuted || !state.volume;
 const soundHint = Object.assign(document.createElement('button'), { id: 'soundHint', className: 'sound-hint', textContent: '🔇 اضغط للصوت', hidden: true });
 screen.append(soundHint);
 // The browser refused to start with sound: play muted, say so, and turn the sound on at the next tap.
+let soundRefused = false; // known for sure, not just a guess because nothing started
 function playMuted(play) {
-  if (!silent()) { state.autoMuted = true; soundHint.hidden = false; syncSet(); }
+  if (!silent()) { state.autoMuted = true; soundHint.hidden = !soundRefused; syncSet(); }
   play();
+}
+// Muted on a guess, and the picture came: turn the sound on. A browser that does refuse it pauses the clip,
+// and then it goes on muted, with the note.
+function tryUnmute() {
+  if (state.autoMuted && !soundRefused) unmuteAuto();
 }
 let unmutedAt = 0;
 function unmuteAuto() {
@@ -231,6 +240,17 @@ function loadYouTubeAPI() {
   return ytReady;
 }
 
+// Is the connection fine right now? Fetches a small picture from YouTube and times it.
+async function internetFine(id) {
+  if (!navigator.onLine) return false;
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 1500);
+  try {
+    await fetch(`https://i.ytimg.com/vi/${id}/hqdefault.jpg?${Date.now()}`, { mode: 'no-cors', cache: 'no-store', signal: stop.signal });
+    return true;
+  } catch { return false; } finally { clearTimeout(timer); }
+}
+
 // Not playing and not loading either: the browser is refusing autoplay (a slow connection is still buffering)
 const stalled = p => ![YT.PlayerState.PLAYING, YT.PlayerState.BUFFERING].includes(p.getPlayerState?.());
 
@@ -255,11 +275,20 @@ function playYouTube(stream, token, useChannel) {
           if (silent()) e.target.mute();
           e.target.playVideo();
           // autoplay with sound refused: start muted so the picture still comes up
-          setTimeout(() => { if (!started && token === tuneToken && yt === e.target && stalled(yt)) playMuted(() => { yt.mute(); yt.playVideo(); }); }, 2500);
+          setTimeout(() => { if (!started && token === tuneToken && yt === e.target && stalled(yt)) playMuted(() => { yt.mute(); yt.playVideo(); }); }, 4000);
+        },
+        onAutoplayBlocked: e => {
+          if (silent() || token !== tuneToken) return;
+          soundRefused = true;
+          playMuted(() => { e.target.mute(); e.target.playVideo(); });
         },
         onStateChange: e => {
+          if (e.data === YT.PlayerState.PAUSED && started && Date.now() - unmutedAt < 2000) {
+            soundRefused = true;
+            playMuted(() => { e.target.mute(); e.target.playVideo(); });
+          }
           if (e.data === YT.PlayerState.PLAYING && !started && token === tuneToken) {
-            started = true; clearTimeout(timeout); resolve();
+            started = true; clearTimeout(timeout); resolve(); tryUnmute();
           }
         },
         onError: e => { clearTimeout(timeout); reject(new Error(`YouTube error ${e.data}`)); },
@@ -308,6 +337,7 @@ function ensureRetroPlayer() {
           onReady: () => resolve(retroPlayer),
           onStateChange: e => session?.onState(e.data),
           onError: e => session?.onError(e.data),
+          onAutoplayBlocked: () => session?.onBlocked(),
         },
       });
     }))]).catch(e => { retroReady = null; throw e; });
@@ -322,11 +352,18 @@ function stopRetro() {
   try { retroPlayer?.stopVideo(); } catch {}
 }
 
+// How long a clip may take to start before another one gets its place. Each skip in a row waits longer,
+// so a slow connection still ends up with a picture.
+const PATIENCE = [4000, 6000, 9000, 14000];
+const slowVideos = new Set(); // took too long since the page was opened: other clips go first
+
 function playRetro(ch, token) {
   let videos = ch.videos.filter(v => !state.badVideos.has(v.id));
   // every clip failed before: give them another chance rather than a channel that is dead for good
   if (!videos.length) { for (const v of ch.videos) state.badVideos.delete(v.id); videos = ch.videos; }
   if (!videos.length) return Promise.reject(new Error('no playable videos'));
+  const quick = videos.filter(v => !slowVideos.has(v.id));
+  if (quick.length) videos = quick;
   let { i, offset } = scheduleAt(videos);
 
   return ensureRetroPlayer().then(player => new Promise((resolve, reject) => {
@@ -337,18 +374,40 @@ function playRetro(ch, token) {
     let loads = 0;      // tells a late event of the previous clip from the current one's
     const marked = [];  // clips given up on since something last played
     const s = session = { watchdog: 0 };
-    const arm = (ms = 9000) => {
-      clearTimeout(s.watchdog);
-      s.watchdog = setTimeout(() => {
+    let slowRow = 0;    // clips skipped in a row for being slow
+    let waits = 0;      // rounds the current clip was given
+    let watch = 0;      // tells whether the wait a check belongs to is still on
+    const disarm = () => { clearTimeout(s.watchdog); watch++; };
+    // The clip isn't playing after a while: skip it if the connection is fine, else give it more time.
+    const arm = (ms = PATIENCE[Math.min(slowRow, PATIENCE.length - 1)]) => {
+      disarm();
+      const mine = watch;
+      s.watchdog = setTimeout(async () => {
         if (session !== s) return;
-        document.hidden ? arm(ms) : next(true); // stuck loading: skip, unless the page is in the background
+        if (document.hidden) return arm(ms);
+        // nothing even began to load: perhaps the browser refuses sound without saying so
+        if (!shown && !silent() && stalled(player)) {
+          playMuted(() => { player.mute(); player.playVideo(); });
+          return arm(1500);
+        }
+        const fine = await internetFine(videos[i].id);
+        if (session !== s || mine !== watch) return; // it started, or moved on, while checking
+        waits++;
+        if (waits < 5 && (!fine || videos.length === 1)) {
+          if (!fine && waits === 1) say('الإنترنت بطيء أو مقطوع، ننتظر الصورة');
+          return arm(ms);
+        }
+        slowVideos.add(videos[i].id);
+        slowRow++;
+        next(true);
       }, ms);
     };
-    const load = (startSeconds) => {
+    const load = (startSeconds, hiss) => {
       // keep YouTube's own screens (loading, errors, end cards) out of sight: snow until the picture runs
       $('ytRetro').hidden = true;
-      staticOn();
+      staticOn(hiss);
       shown = false;
+      waits = 0;
       loads++;
       nowPlaying = videos[i];
       player.setVolume(Math.round(state.volume * 100));
@@ -363,7 +422,7 @@ function playRetro(ch, token) {
         // only remember videos that are gone or not embeddable, not passing network trouble
         if ([100, 101, 150].includes(code)) { state.badVideos.add(videos[i].id); marked.push(videos[i].id); }
         if (++failures >= Math.min(15, videos.length)) {
-          clearTimeout(s.watchdog);
+          disarm();
           // so many in a row is trouble with YouTube, not with the clips: don't hold it against them
           for (const id of marked) state.badVideos.delete(id);
           noise.stop();
@@ -372,32 +431,36 @@ function playRetro(ch, token) {
         }
       }
       i = (i + 1) % videos.length; // the end of the playlist loops back to the start
-      load(videos[i].start || 0);
+      load(videos[i].start || 0, !failed);
     };
     s.onState = st => {
       if (session !== s) return;
       if (st === YT.PlayerState.PLAYING) {
-        clearTimeout(s.watchdog);
+        disarm();
         failures = 0;
+        slowRow = 0;
         marked.length = 0;
         if (shown) return; // back after a pause or a slow moment: nothing to announce
         const load = loads;
-        // keep the snow up a moment longer while YouTube's start-of-video title card shows
+        // keep the snow up a moment longer while the first frames settle
         setTimeout(() => {
           if (session !== s || load !== loads || retroPlayer.getPlayerState?.() !== YT.PlayerState.PLAYING) return;
           $('ytRetro').hidden = false;
           shown = true;
           if (!started) { started = true; resolve(); } else { staticOff(); showOSD(); }
-        }, 1200);
+          tryUnmute();
+        }, 450);
       } else if (st === YT.PlayerState.ENDED) {
         next(false);
       } else if (st === YT.PlayerState.BUFFERING && shown) {
-        arm(25000); // the picture froze: move on if it doesn't come back
+        arm(8000); // the picture froze: move on if it doesn't come back
       } else if (st === YT.PlayerState.PAUSED && shown) {
         // a TV has no pause: a call, headphones or the lock screen stopped it, so carry on
-        clearTimeout(s.watchdog);
-        if (Date.now() - unmutedAt < 2000) playMuted(() => { player.mute(); player.playVideo(); }); // sound refused again
-        else setTimeout(() => session === s && resume(), 400);
+        disarm();
+        if (Date.now() - unmutedAt < 2000) { // the browser does refuse sound
+          soundRefused = true;
+          playMuted(() => { player.mute(); player.playVideo(); });
+        } else setTimeout(() => session === s && resume(), 400);
       }
     };
     s.onError = code => next(true, code);
@@ -410,10 +473,12 @@ function playRetro(ch, token) {
       if (at < 0) videos.splice(i, 0, clip);
     };
     load(offset + (videos[i].start || 0));
-    // autoplay with sound refused: start muted so the picture still comes up
-    setTimeout(() => {
-      if (session === s && !started && stalled(player)) playMuted(() => { player.mute(); player.playVideo(); });
-    }, 2500);
+    s.onBlocked = () => {
+      if (session !== s || silent()) return;
+      soundRefused = true;
+      playMuted(() => { player.mute(); player.playVideo(); });
+      arm();
+    };
   }));
 }
 
@@ -610,6 +675,7 @@ function powerOff() {
   tuneToken++;
   clearTimeout(osdTimer);
   soundHint.hidden = true;
+  soundRefused = false;
   state.autoMuted = false; // the next switch-on is a tap, so sound may be allowed again
   screen.classList.add('turning-off');
   powerTimer = setTimeout(() => {
@@ -778,7 +844,7 @@ addEventListener('pointerdown', () => (byPointer = true), true);
 addEventListener('keydown', () => (byPointer = false), true);
 $('volume').addEventListener('pointerup', e => e.target.blur());
 // after the controls' own handlers, so a mute button sees the state the viewer saw
-document.addEventListener('click', unmuteAuto);
+document.addEventListener('click', () => { soundRefused = false; unmuteAuto(); });
 for (const g of GROUPS) {
   // ticks everything, or clears it when everything is ticked (to then pick just one or two)
   $(g.all).onclick = () => {
