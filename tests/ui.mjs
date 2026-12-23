@@ -4,6 +4,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { shortTitle } from '../public/titles.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = path.join(import.meta.dirname, '../public');
@@ -243,6 +244,29 @@ await check('iPhone: full screen works without the browser\'s own, and closes', 
   await p.click('.full-close');
   return box.width === 390 && box.height === 844 && !await p.evaluate(() => document.getElementById('screen').classList.contains('fill')) || box;
 });
+await check('the message on the screen is the channel number and a short title, nothing else', async () => {
+  const p = await open('#80/MA/3'); await ready(p);
+  await p.click('#powerBig'); await playing(p);
+  const text = (await p.locator('#osd').innerText()).split('\n').filter(Boolean);
+  return text.length === 2 && text[0] === '03' && text[1].length <= 60 || text;
+});
+await check('titles are cut down to what the clip is', async () => {
+  const wrong = Object.entries({
+    'مسلسل إخوة التراب ـ الموسم الأول ـ الحلقة 7 السابعة كاملة ـ Ikhowat Al Torab': 'إخوة التراب · الحلقة 7',
+    'مسلسل أرابيسك | الحلقة الثانية والعشرون | Arabesque Series': 'أرابيسك · الحلقة 22',
+    'ليالي الحلمية جـ3׃ الحلقة 24 من 30': 'ليالي الحلمية · الحلقة 24',
+    'ذكريات نشرة الأخبار للقناة الثانية 2M سنة 1995 مع الاعلامية فتيحة أحباباز': 'نشرة الأخبار للقناة الثانية 2M',
+    'إشهار نادر جدا لقهوة "Capriccio"  سنة 1999': 'إشهار لقهوة "Capriccio"',
+    'Abdelaziz Stati - El ghaba / عبد العزيز الستاتي': 'Abdelaziz Stati - El ghaba',
+    'Marimar 🌊 Episode 72 – Version Française': 'Marimar · Épisode 72',
+    'توم سوير 19': 'توم سوير 19',
+  }).filter(([long, short]) => shortTitle(long) !== short).map(([long]) => shortTitle(long));
+  // whatever the title, something is left of it, and it fits
+  const all = Object.values(filed.decades).flat().flatMap(c => c.channels.flatMap(ch => ch.videos.map(v => v.title)));
+  const bad = all.filter(t => { const s = shortTitle(t); return s.length < 2 || s.length > 60; });
+  return !wrong.length && !bad.length || [wrong, bad.slice(0, 3)];
+});
+
 // ---------- the sets' own controls ----------
 const osd = p => p.textContent('#osdCh');
 const mark = (p, dial, text) => p.locator(`#${dial} .mark`, { hasText: new RegExp(`^${text}$`) });
@@ -257,12 +281,12 @@ await check('70s dials: press a number, press the knob, turn it', async () => {
   await to(0); await p.mouse.down(); for (let d = 0; d <= 60; d += 4) await to(d);
   const during = await osd(p); await p.mouse.up(); const c = await osd(p);
   const once = await p.evaluate(() => fake.loads.length) === n + 1; // it tunes when let go, not at every click
-  return a === 'CH 09' && b === 'CH 10' && during === b && c === 'CH 12' && once || [a, b, during, c, once];
+  return a === '09' && b === '10' && during === b && c === '12' && once || [a, b, during, c, once];
 });
 await check('80s: a button for every channel, and it wakes the set', async () => {
   const p = await open('#80/MA/3'); await ready(p);
   await p.locator('#presets button').nth(5).click();
-  return await osd(p) === 'CH 06' && await p.locator('#presets button').count() === 12 && !await p.isVisible('#chUp') || osd(p);
+  return await osd(p) === '06' && await p.locator('#presets button').count() === 12 && !await p.isVisible('#chUp') || osd(p);
 });
 await check('70s volume dial: silent at 0, and the sound comes back', async () => {
   const p = await open('#70/MA/3'); await ready(p);

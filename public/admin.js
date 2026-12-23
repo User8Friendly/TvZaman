@@ -1,4 +1,4 @@
-// TvZaman admin panel: review the clips the hourly search suggests. Keep or skip each one and put it in
+// Zaman TV admin panel: review the clips the hourly search suggests. Keep or skip each one and put it in
 // categories (each category is a channel on the TV). A clip can go to several countries, decades and
 // categories at once: it airs in every combination. Decisions are kept in this browser until saved; saving
 // opens a filled-in "Review clips" issue on GitHub, which .github/workflows/review-clips.yml applies.
@@ -503,7 +503,7 @@ function decisionLines(head, fits) {
 function save() {
   const url = body => `https://github.com/${REPO}/issues/new?${new URLSearchParams({ title: `Review clips (${new Date().toISOString().slice(0, 10)})`, body })}`;
   const { body, included } = decisionLines(
-    'Saved from the TvZaman admin panel. Press Create to apply these decisions; nothing else is needed.\n\n',
+    'Saved from the Zaman TV admin panel. Press Create to apply these decisions; nothing else is needed.\n\n',
     text => url(text).length <= URL_LIMIT,
   );
   window.open(url(body), '_blank', 'noopener');
@@ -524,7 +524,7 @@ function save() {
 // The same decisions as text, all of them, to paste to Claude when GitHub won't let you sign in.
 // They stay here until the site has them.
 async function copy() {
-  const { body } = decisionLines('Please save these TvZaman panel decisions:\n\n', () => true);
+  const { body } = decisionLines('Please save these Zaman TV panel decisions:\n\n', () => true);
   try {
     await navigator.clipboard.writeText(body);
   } catch {
