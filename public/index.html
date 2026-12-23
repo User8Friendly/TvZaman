@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Cairo:wght@400;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tv.css">
 </head>
 <body class="era-70">
   <header class="top">
@@ -20,10 +21,6 @@
         <button data-era="80">الثمانينات</button>
         <button data-era="90">التسعينات</button>
       </nav>
-      <nav class="modes" aria-label="نوع البث">
-        <button data-mode="retro" class="active" title="برامج وإعلانات ومسلسلات قديمة">زمان</button>
-        <button data-mode="live" title="القنوات العربية اليوم، بث مباشر">مباشر</button>
-      </nav>
     </div>
   </header>
 
@@ -31,63 +28,99 @@
     <div class="tv" id="tv">
       <div class="antenna" aria-hidden="true"><i></i><i></i></div>
       <div class="cabinet">
+        <div class="grille grille-l" aria-hidden="true"></div>
         <div class="bezel">
-          <div class="screen" id="screen">
-            <video id="video" playsinline></video>
-            <div class="yt" id="yt" hidden></div>
-            <div class="yt" id="ytRetro" hidden></div>
-            <canvas id="static" aria-hidden="true"></canvas>
-            <div class="scanlines" aria-hidden="true"></div>
-            <div class="glass" aria-hidden="true"></div>
-            <div class="osd" id="osd" aria-live="polite">
-              <div class="osd-ch" id="osdCh">CH 01</div>
-              <div class="osd-name" id="osdName"></div>
-              <div class="osd-country" id="osdCountry"></div>
-              <div class="osd-title" id="osdTitle"></div>
+          <div class="tube">
+            <div class="screen" id="screen">
+              <video id="video" playsinline></video>
+              <div class="yt" id="yt" hidden></div>
+              <div class="yt" id="ytRetro" hidden></div>
+              <canvas id="static" aria-hidden="true"></canvas>
+              <div class="scanlines" aria-hidden="true"></div>
+              <div class="glass" aria-hidden="true"></div>
+              <div class="osd" id="osd" aria-live="polite">
+                <div class="osd-ch" id="osdCh">CH 01</div>
+                <div class="osd-name" id="osdName"></div>
+                <div class="osd-country" id="osdCountry"></div>
+                <div class="osd-title" id="osdTitle"></div>
+              </div>
+              <div class="volbar" id="volbar" aria-hidden="true"></div>
+              <div class="nosignal" id="nosignal" hidden>
+                <div>لا توجد إشارة</div>
+                <small>NO SIGNAL</small>
+              </div>
+              <div class="offscreen" id="offscreen">
+                <button class="power-big" id="powerBig" aria-label="تشغيل">⏻</button>
+                <p>اضغط للتشغيل</p>
+              </div>
             </div>
-            <div class="nosignal" id="nosignal" hidden>
-              <div>لا توجد إشارة</div>
-              <small>NO SIGNAL</small>
-            </div>
-            <div class="offscreen" id="offscreen">
-              <button class="power-big" id="powerBig" aria-label="تشغيل">⏻</button>
-              <p>اضغط للتشغيل</p>
-            </div>
+            <!-- the edge of the picture tube: a bulging opening drawn over the square-cut picture -->
+            <svg class="mask" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+              <g class="round">
+                <path class="edge" fill-rule="evenodd" d="M-2 -2H402V302H-2ZM36 8Q200 -1 364 8Q388 10 391 34Q401 150 391 266Q388 290 364 292Q200 301 36 292Q12 290 9 266Q-1 150 9 34Q12 10 36 8Z"/>
+                <path class="lip" d="M36 8Q200 -1 364 8Q388 10 391 34Q401 150 391 266Q388 290 364 292Q200 301 36 292Q12 290 9 266Q-1 150 9 34Q12 10 36 8Z"/>
+              </g>
+              <g class="flat">
+                <path class="edge" fill-rule="evenodd" d="M-2 -2H402V302H-2ZM16 4.5Q200 -1 384 4.5Q394 5 395 16Q401 150 395 284Q394 295 384 295.5Q200 301 16 295.5Q6 295 5 284Q-1 150 5 16Q6 5 16 4.5Z"/>
+                <path class="lip" d="M16 4.5Q200 -1 384 4.5Q394 5 395 16Q401 150 395 284Q394 295 384 295.5Q200 301 16 295.5Q6 295 5 284Q-1 150 5 16Q6 5 16 4.5Z"/>
+              </g>
+            </svg>
           </div>
+          <div class="chin" aria-hidden="true"><b>ZAMAN</b><small></small></div>
         </div>
+        <div class="grille grille-r" aria-hidden="true"></div>
 
-        <div class="panel">
-          <div class="brand">ZAMAN</div>
+        <div class="panel" id="panel">
+          <div class="brand" aria-hidden="true"><b>ZAMAN</b><small></small></div>
+          <div class="display" id="display" aria-hidden="true"></div>
 
-          <div class="knob-wrap">
-            <button class="knob" id="countryKnob" aria-label="البلد التالي"><span class="tick"></span></button>
-            <label>البلد</label>
-            <select id="countrySelect" aria-label="اختر البلد"></select>
+          <div class="ctl ctl-channel">
+            <div class="dial" id="channelDial"><button class="knob" id="channelKnob" aria-label="القناة التالية"></button></div>
+            <div class="presets" id="presets" role="group" aria-label="القنوات"></div>
+            <div class="rocker">
+              <button id="chDown" aria-label="القناة السابقة">−</button>
+              <span class="cap">القناة</span>
+              <button id="chUp" aria-label="القناة التالية">+</button>
+            </div>
+            <button class="plate" id="channelName" title="دليل القنوات (G)"></button>
           </div>
 
-          <div class="knob-wrap">
-            <button class="knob" id="channelKnob" aria-label="القناة التالية"><span class="tick"></span></button>
-            <label>القناة</label>
+          <div class="ctl ctl-country">
+            <div class="dial" id="countryDial"><button class="knob" id="countryKnob" aria-label="البلد التالي"></button></div>
             <div class="rocker">
-              <button id="chUp" aria-label="القناة التالية">▲</button>
-              <button id="chDown" aria-label="القناة السابقة">▼</button>
+              <button id="countryPrev" aria-label="البلد السابق">−</button>
+              <span class="cap">البلد</span>
+              <button id="countryNext" aria-label="البلد التالي">+</button>
+            </div>
+            <select class="plate" id="countrySelect" aria-label="اختر البلد"></select>
+          </div>
+
+          <div class="ctl ctl-volume">
+            <button class="mute" id="muteBtn" title="كتم الصوت (M)" aria-label="كتم الصوت" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="waves" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+            <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8" aria-label="الصوت">
+            <div class="rocker">
+              <button id="volDown" aria-label="خفض الصوت">−</button>
+              <span class="cap">الصوت</span>
+              <button id="volUp" aria-label="رفع الصوت">+</button>
             </div>
           </div>
 
-          <div class="knob-wrap small">
-            <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8" aria-label="الصوت">
-            <label>الصوت</label>
+          <nav class="modes" aria-label="نوع البث">
+            <button data-mode="retro" class="active" title="برامج وإعلانات ومسلسلات قديمة">زمان</button>
+            <button data-mode="live" title="القنوات العربية اليوم، بث مباشر">مباشر</button>
+          </nav>
+
+          <div class="power-wrap">
+            <span class="led" id="led"></span>
+            <button id="power" class="power" title="تشغيل / إيقاف (P)" aria-label="تشغيل / إيقاف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 7a8 8 0 1 0 11 0"/></svg></button>
           </div>
 
-          <div class="switches">
-            <button id="settingsBtn" title="اختر البلدان والفئات">⚙</button>
-            <button id="addBtn" title="أضف مقاطع لهذه القناة">＋</button>
-            <button id="flagBtn" title="أبلغ عن هذا المقطع: سيعود للمراجعة">⚑</button>
-            <button id="guideBtn" title="دليل القنوات (G)">☰</button>
-            <button id="fsBtn" title="ملء الشاشة (F)">⛶</button>
-            <button id="power" class="power" title="تشغيل / إيقاف">⏻</button>
+          <div class="keys">
+            <button id="guideBtn" title="دليل القنوات (G)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>الدليل</span></button>
+            <button id="settingsBtn" title="اختر البلدان والفئات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg><span>اختياراتي</span></button>
+            <button id="flagBtn" title="أبلغ عن هذا المقطع: سيعود للمراجعة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5c5-3 7 3 13 0v9c-6 3-8-3-13 0"/></svg><span>أبلغ</span></button>
+            <button id="fsBtn" title="ملء الشاشة (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>كبّر</span></button>
           </div>
-          <div class="led" id="led"></div>
           <div class="speaker" aria-hidden="true"></div>
         </div>
       </div>

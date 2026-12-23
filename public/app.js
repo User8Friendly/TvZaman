@@ -1,5 +1,7 @@
 // TvZaman: a retro TV for Arabic television, country by country.
 // "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
+import { createSet } from './tv.js';
+
 const $ = id => document.getElementById(id);
 const video = $('video');
 const screen = $('screen');
@@ -414,23 +416,31 @@ async function tune() {
 }
 
 // ---------- controls ----------
-let knobAngles = { country: 0, channel: 0 };
-function turnKnob(which, dir) {
-  knobAngles[which] += dir * 30;
-  $(which === 'country' ? 'countryKnob' : 'channelKnob').style.transform = `rotate(${knobAngles[which]}deg)`;
+// The TV set itself (tv.js) shows the state on its dials, preset buttons and display, and calls back
+// when one of them is used.
+const set = createSet({
+  setChannel: i => setChannel(i),
+  setCountry: i => setCountry(i),
+  toggleGuide: () => toggleGuide(),
+  clickSound: () => (state.on && !state.muted ? noise.ac : null),
+});
+function syncSet() {
+  const countries = lineup() || [];
+  set.update({
+    countries, country: state.country, channel: state.channel,
+    on: state.on, volume: state.volume, muted: state.muted || !!state.autoMuted,
+  });
 }
 
 function changeChannel(delta) {
   if (!lineup()) return;
   const n = lineup()[state.country].channels.length;
-  state.channel = (state.channel + delta + n) % n;
-  turnKnob('channel', delta);
-  tune();
+  setChannel((state.channel + delta + n) % n);
 }
 
 function setChannel(i) {
   state.channel = i;
-  turnKnob('channel', 1);
+  syncSet();
   tune();
 }
 
@@ -438,13 +448,13 @@ function changeCountry(delta) {
   if (!lineup()) return;
   const n = lineup().length;
   setCountry((state.country + delta + n) % n);
-  turnKnob('country', delta);
 }
 
 function setCountry(i) {
   state.country = i;
   state.channel = 0;
   $('countrySelect').value = String(i);
+  syncSet();
   tune();
 }
 
@@ -456,11 +466,13 @@ function powerOn() {
   screen.classList.add('on', 'turning-on');
   setTimeout(() => screen.classList.remove('turning-on'), 500);
   $('led').classList.add('on');
+  syncSet();
   tune();
 }
 
 function powerOff() {
   state.on = false;
+  syncSet();
   tuneToken++;
   clearTimeout(osdTimer);
   screen.classList.add('turning-off');
@@ -499,6 +511,7 @@ function relineup(code) {
     tuneToken++;
     stopPlayback();
     $('countrySelect').replaceChildren();
+    syncSet();
     if (state.on) { staticOn(); $('nosignal').hidden = false; }
     return;
   }
@@ -514,21 +527,28 @@ function fillCountries() {
   $('countrySelect').replaceChildren(...lineup().map((c, i) =>
     Object.assign(document.createElement('option'), { value: String(i), textContent: `${c.ar} (${c.channels.length})` })));
   $('countrySelect').value = String(state.country);
+  syncSet();
 }
 
 function setVolume(v) {
-  state.volume = v;
-  video.volume = v;
-  yt?.setVolume?.(Math.round(v * 100));
-  retroPlayer?.setVolume?.(Math.round(v * 100));
+  state.volume = Math.min(1, Math.max(0, Math.round(v * 20) / 20));
+  video.volume = state.volume;
+  yt?.setVolume?.(Math.round(state.volume * 100));
+  retroPlayer?.setVolume?.(Math.round(state.volume * 100));
+  if (state.muted) toggleMute(); // reaching for the volume means you want to hear it
+  syncSet();
+  set.showVolume();
   persist();
 }
 
 function toggleMute() {
-  state.muted = !state.muted;
+  state.muted = !(state.muted || state.autoMuted);
+  state.autoMuted = false;
   video.muted = state.muted;
   for (const p of [yt, retroPlayer]) if (p?.mute) state.muted ? p.mute() : p.unMute();
   if (state.muted) noise.stop();
+  syncSet();
+  set.showVolume();
 }
 
 function toggleGuide(force) {
@@ -575,10 +595,12 @@ $('powerBig').onclick = powerOn;
 $('power').onclick = () => (state.on ? powerOff() : powerOn());
 $('chUp').onclick = () => changeChannel(1);
 $('chDown').onclick = () => changeChannel(-1);
-$('channelKnob').onclick = () => changeChannel(1);
-$('countryKnob').onclick = () => changeCountry(1);
-$('countrySelect').onchange = e => { turnKnob('country', 1); setCountry(Number(e.target.value)); };
-$('volume').value = state.volume;
+$('countryNext').onclick = () => changeCountry(1);
+$('countryPrev').onclick = () => changeCountry(-1);
+$('countrySelect').onchange = e => setCountry(Number(e.target.value));
+$('volUp').onclick = () => setVolume(state.volume + 0.1);
+$('volDown').onclick = () => setVolume(state.volume - 0.1);
+$('muteBtn').onclick = toggleMute;
 $('volume').oninput = e => setVolume(Number(e.target.value));
 $('guideBtn').onclick = () => toggleGuide();
 
@@ -617,7 +639,7 @@ for (const [btn, set, which] of [['allCountries', 'offCountries'], ['allCategori
 
 // ＋ opens the "Add clips" form on GitHub, already filled in for what is on screen
 const CHANNEL_LABELS = { ads: 'ads إعلانات زمان', series: 'series مسلسلات', songs: 'songs أغاني زمان', tv: 'tv من أرشيف التلفزيون', cartoons: 'cartoons رسوم متحركة', news: 'news أخبار', sports: 'sports رياضة', movies: 'movies أفلام', theater: 'theater مسرح' };
-$('addBtn').onclick = () => {
+if ($('addBtn')) $('addBtn').onclick = () => {
   const q = new URLSearchParams({ template: 'add-clips.yml' });
   const c = state.mode === 'retro' ? lineup()?.[state.country] : null;
   if (c) {

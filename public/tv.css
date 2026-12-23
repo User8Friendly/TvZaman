@@ -1,0 +1,463 @@
+/* The TV set. One set of controls, three cabinets:
+     70s  walnut veneer box on legs, brushed-aluminium fascia, two rotary dials, sliding volume pot
+     80s  black moulded plastic with a carry handle, preset buttons with paper labels, LED channel number
+     90s  silver-grey stereo set, speakers either side, one row of small buttons under the screen
+   --w is the width of the set and --u one hundredth of it, so everything scales with the set.
+   #screen goes full page on iPhones (position: fixed), so its ancestors must not get a transform,
+   filter, containment or z-index while the set is at rest. */
+
+.tv {
+  --ratio: 1.56;
+  --w: min(1060px, 100vw - 48px, max(660px, (100vh - 138px) * var(--ratio)));
+  --u: calc(var(--w) / 100);
+  --cap: max(10px, calc(1.12 * var(--u)));
+  --ink: #221a12;
+  --hole: #0b0a09;
+  position: relative; width: var(--w); flex: none;
+}
+@supports (height: 100dvh) {
+  .tv { --w: min(1060px, 100vw - 48px, max(660px, (100dvh - 138px) * var(--ratio))); }
+}
+body.era-90 .tv { --ratio: 1.36; }
+@media (pointer: coarse) { .tv { --w: min(1060px, 100vw - 48px, max(800px, (100vh - 138px) * var(--ratio))); } } /* fingers need bigger buttons */
+.room { overflow-x: clip; } /* the shelf runs wall to wall */
+
+/* swapping the set when the decade changes */
+body.era-70 .tv { animation: set-70 .45s ease-out; }
+body.era-80 .tv { animation: set-80 .45s ease-out; }
+body.era-90 .tv { animation: set-90 .45s ease-out; }
+@keyframes set-70 { from { transform: translateX(-26px); opacity: 0; } }
+@keyframes set-80 { from { transform: translateY(18px); opacity: 0; } }
+@keyframes set-90 { from { transform: translateX(26px); opacity: 0; } }
+
+/* ---------- shared structure ---------- */
+.cabinet { position: relative; display: grid; direction: ltr; }
+.panel { direction: rtl; color: var(--ink); min-width: 0; }
+.panel button, .panel select { font: inherit; color: inherit; border: 0; margin: 0; padding: 0; background: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.panel button:focus-visible, .panel select:focus-visible, .panel input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.panel svg { width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+.bezel { position: relative; display: flex; flex-direction: column; justify-content: center; }
+.tube { position: relative; }
+.screen {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate;
+  background: #050605; border-radius: 9% / 11%;
+}
+body.era-90 .screen { border-radius: 4% / 5%; }
+.mask { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none; }
+.mask .edge { fill: var(--hole); }
+.mask .lip { fill: none; stroke: rgba(0, 0, 0, .55); stroke-width: 5; vector-effect: non-scaling-stroke; }
+.mask .flat, body.era-90 .mask .round { display: none; }
+body.era-90 .mask .flat { display: inline; }
+.screen:fullscreen { border-radius: 0; aspect-ratio: auto; }
+.screen.fill { border-radius: 0; }
+.screen:fullscreen ~ .mask, .screen.fill ~ .mask { display: none; }
+
+/* a real tube is grey-green glass when it is off, and the room shows in it */
+.offscreen { background: radial-gradient(ellipse at 50% 45%, #2b322e, #141815 62%, #070908); }
+.offscreen::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(104deg, transparent 12%, rgba(255, 255, 255, .075) 12.5% 25%, transparent 25.5% 28%, rgba(255, 255, 255, .05) 28.5% 36%, transparent 36.5%),
+    radial-gradient(ellipse 60% 34% at 50% 0, rgba(255, 255, 255, .13), transparent);
+}
+.offscreen > * { position: relative; }
+
+.knob, .power, .keys button, .rocker button, .mute, .presets button { cursor: pointer; }
+.cap { font-size: var(--cap); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.led { display: inline-block; }
+.brand b { font-family: 'Reem Kufi', sans-serif; letter-spacing: .22em; }
+.dial, .presets, .display, .chin, .grille, .speaker { display: none; }
+
+.volbar {
+  position: absolute; left: 9%; right: 9%; bottom: 11%; z-index: 4; opacity: 0; transition: opacity .25s; pointer-events: none;
+  direction: ltr; font: clamp(1.1rem, 3vw, 1.9rem)/1 'VT323', monospace; color: var(--osd); text-shadow: 0 0 6px var(--osd), 2px 2px 0 #000;
+}
+.volbar.show { opacity: 1; }
+.volbar div { display: flex; gap: 1.1%; margin-top: 6px; height: clamp(12px, 2.6vw, 22px); }
+.volbar i { flex: 1; background: color-mix(in srgb, var(--osd) 25%, transparent); height: 22%; align-self: center; }
+.volbar i.lit { background: var(--osd); height: 100%; box-shadow: 0 0 6px var(--osd); }
+
+/* the name plates: the country list and the channel name */
+.plate {
+  display: block; width: 100%; height: calc(2.7 * var(--u)); min-height: 24px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  text-align: center; text-align-last: center; appearance: none; -webkit-appearance: none; cursor: pointer; border-radius: 3px;
+  font-size: max(11px, calc(1.3 * var(--u))) !important; font-weight: 700 !important;
+}
+.plate option { color: #111; background: #fff; }
+
+/* faders */
+#volume { appearance: none; -webkit-appearance: none; direction: ltr; background: none; width: 100%; min-width: 0; height: 30px; margin: 0; cursor: pointer; }
+#volume::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--slot); box-shadow: inset 0 1px 3px #000, 0 1px 0 rgba(255, 255, 255, .25); }
+#volume::-moz-range-track { height: 6px; border-radius: 3px; background: var(--slot); box-shadow: inset 0 1px 3px #000, 0 1px 0 rgba(255, 255, 255, .25); }
+#volume::-webkit-slider-thumb { -webkit-appearance: none; width: 17px; height: 26px; margin-top: -10px; border: 0; border-radius: 3px; background: var(--thumb); box-shadow: 0 3px 5px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .22); }
+#volume::-moz-range-thumb { width: 17px; height: 26px; border: 0; border-radius: 3px; background: var(--thumb); box-shadow: 0 3px 5px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .22); }
+
+.ctl-volume { display: flex; align-items: center; gap: 8px; }
+.mute { flex: none; width: 34px; height: 30px; display: grid; place-items: center; border-radius: 4px; font-size: 13px !important; }
+.mute .cross, .mute[aria-pressed="true"] .waves { display: none; }
+.mute[aria-pressed="true"] .cross { display: inline; }
+
+/* ---------- 70s: walnut and aluminium ---------- */
+body.era-70 {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(255, 190, 110, .16), transparent 62%),
+    linear-gradient(rgba(25, 15, 9, .60), rgba(18, 10, 6, .84)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23764020'/%3E%3Cg fill='none' stroke-width='9'%3E%3Cg id='a'%3E%3Ccircle cx='60' cy='60' r='50' stroke='%23b4672a'/%3E%3Ccircle cx='60' cy='60' r='33' stroke='%23dc9a48'/%3E%3Ccircle cx='60' cy='60' r='15' stroke='%238e4b22'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 50% 0 / 96px;
+}
+.era-70 .cabinet {
+  grid-template-columns: 1fr calc(24 * var(--u));
+  padding: calc(2.3 * var(--u)); border-radius: calc(1.1 * var(--u));
+  background:
+    linear-gradient(180deg, rgba(255, 214, 160, .22), transparent 5%, transparent 90%, rgba(0, 0, 0, .45)),
+    linear-gradient(90deg, rgba(0, 0, 0, .28), transparent 3% 97%, rgba(0, 0, 0, .32)),
+    url(img/walnut.webp) 50% 40% / 100% 100%;
+  box-shadow:
+    0 calc(3 * var(--u)) calc(5 * var(--u)) rgba(0, 0, 0, .65),
+    inset 0 1px 1px rgba(255, 226, 180, .55), inset 0 -2px 3px rgba(0, 0, 0, .6);
+}
+/* the front sits a little inside the box, behind a thin chrome strip */
+.era-70 .bezel, .era-70 .panel { box-shadow: 0 0 0 2px #d9d4c8, 0 0 0 3px #6d675c, 0 0 0 5px rgba(0, 0, 0, .55), 0 0 12px 6px rgba(0, 0, 0, .35); }
+.era-70 .bezel {
+  --hole: #14110e;
+  padding: calc(2.2 * var(--u)) calc(2 * var(--u)); margin-right: 3px;
+  background: #14110e;
+}
+.era-70 .mask .lip { stroke: #57503f; stroke-width: 2.5; }
+.era-70 .panel {
+  --slot: #14110d; --thumb: linear-gradient(90deg, #17130f, #3e362d 46%, #f2e6cd 47% 53%, #3e362d 54%, #17130f);
+  display: flex; flex-flow: row wrap; align-content: space-between; gap: calc(.8 * var(--u)) calc(1.2 * var(--u)); padding: calc(1.2 * var(--u)) calc(1.6 * var(--u));
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, .38), transparent 30%, rgba(0, 0, 0, .14) 62%, rgba(255, 255, 255, .20)),
+    url(img/brushed.webp) 0 0 / 512px 256px, #b9b2a2;
+  background-blend-mode: normal, soft-light, normal;
+}
+.era-70 .brand { display: flex; justify-content: space-between; align-items: baseline; direction: ltr; font-size: calc(1.75 * var(--u)); border-bottom: 1px solid rgba(0, 0, 0, .45); box-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+.era-70 .brand small { font: italic 600 .62em Georgia, serif; }
+.era-70 .brand small::after { content: 'de luxe'; }
+.era-70 .panel > * { flex: 1 1 100%; }
+.era-70 .panel .modes { flex: 1 1 50%; }
+.era-70 .panel .power-wrap { flex: 0 0 auto; }
+.era-70 .ctl .rocker { display: contents; }
+.era-70 .ctl .rocker button { display: none; }
+.era-70 .ctl-channel, .era-70 .ctl-country { display: grid; justify-items: center; gap: calc(.5 * var(--u)); position: relative; }
+.era-70 .ctl-channel .cap, .era-70 .ctl-country .cap { position: absolute; top: 0; right: 0; }
+.era-70 .ctl-volume .cap { order: -1; }
+
+.era-70 .dial {
+  --d: calc(13 * var(--u));
+  display: block; position: relative; width: var(--d); height: var(--d); border-radius: 50%; touch-action: none; user-select: none; -webkit-user-select: none; direction: ltr;
+  background: radial-gradient(circle at 50% 42%, #2a2520, #15110e 70%);
+  box-shadow: 0 0 0 1px #000, 0 0 0 3px #dcd7cb, 0 0 0 4px #7d776b, 0 2px 3px 4px rgba(0, 0, 0, .35), inset 0 3px 8px #000;
+}
+.era-70 .mark {
+  --m: calc(var(--d) * .19);
+  position: absolute; left: calc(50% - var(--m) / 2); top: calc(50% - var(--m) / 2); width: var(--m); height: var(--m); border-radius: 50%;
+  transform: rotate(var(--at)) translateY(calc(var(--d) * -.415)) rotate(calc(var(--at) * -1));
+  font: 700 max(8.5px, calc(var(--d) * .082))/1 'Helvetica Neue', Arial, sans-serif !important; color: #d8cba9 !important;
+}
+.era-70 .dense .mark { font-size: max(8px, calc(var(--d) * .068)) !important; transform: rotate(var(--at)) translateY(calc(var(--d) * -.425)) rotate(calc(var(--at) * -1)); }
+.era-70 .mark.current { color: #ffb13d !important; text-shadow: 0 0 6px #ff9a1f; }
+.era-70 .mark:hover { color: #fff !important; }
+.era-70 .knob {
+  position: absolute; inset: 19%; border-radius: 50%; cursor: grab;
+  background: repeating-conic-gradient(#0c0a09 0 3deg, #4a443d 3deg 5deg, #1b1815 5deg 8deg); /* ribbed skirt */
+  box-shadow: 0 calc(var(--d) * .045) calc(var(--d) * .07) rgba(0, 0, 0, .85), 0 0 0 1px #000;
+  transform: rotate(var(--turn, 0deg)); transition: transform .22s cubic-bezier(.3, 1.7, .5, 1);
+}
+.era-70 .knob:active { cursor: grabbing; }
+.era-70 .knob::before { /* spun aluminium cap: the light stays put while the knob turns */
+  content: ''; position: absolute; inset: 11%; border-radius: 50%;
+  background: conic-gradient(from 20deg, #f4f1ea, #8b867c 11%, #ddd8cd 22%, #77726a 36%, #efebe2 50%, #8b867c 61%, #ddd8cd 72%, #77726a 86%, #f4f1ea);
+  box-shadow: 0 0 0 1px #2a2622, inset 0 0 0 1px rgba(255, 255, 255, .55), inset 0 0 6px rgba(0, 0, 0, .35);
+  transform: rotate(calc(var(--turn, 0deg) * -1)); transition: inherit;
+}
+.era-70 .knob::after { /* the pointer */
+  content: ''; position: absolute; left: calc(50% - 2px); top: 1%; width: 4px; height: 35%; border-radius: 2px;
+  background: linear-gradient(#ff9a2e, #d2491a); box-shadow: 0 0 0 1px rgba(0, 0, 0, .55);
+}
+.era-70 .panel .plate { background: linear-gradient(#efe3c4, #dccb9f); color: #2b1d10; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .55), 0 0 0 1px rgba(0, 0, 0, .5), 0 1px 0 1px rgba(255, 255, 255, .4); }
+
+/* piano keys */
+.era-70 .modes, .era-70 .keys { display: flex; border-radius: 3px; background: #0d0b09; padding: 2px; gap: 2px; box-shadow: 0 1px 0 rgba(255, 255, 255, .55); }
+.era-70 .modes button, .era-70 .keys button, .era-70 .mute {
+  flex: 1; min-width: 0; min-height: calc(3.1 * var(--u)); border-radius: 2px;
+  background: linear-gradient(#fffaf0, #e6dcc6 55%, #bcb098); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 3px rgba(80, 60, 30, .35);
+  font-size: var(--cap); font-weight: 700; color: #2b2118;
+}
+.era-70 .modes button.active { background: linear-gradient(#c8bb9f, #e3d8bf); box-shadow: inset 0 3px 5px rgba(0, 0, 0, .55); color: #a63208; }
+.era-70 .modes button:active, .era-70 .keys button:active, .era-70 .mute:active, .era-70 .mute[aria-pressed="true"] { background: linear-gradient(#b8ab90, #d9ceb6); box-shadow: inset 0 3px 5px rgba(0, 0, 0, .5); }
+.era-70 .mute { flex: none; box-shadow: 0 0 0 2px #0d0b09, inset 0 1px 0 #fff, inset 0 -3px 3px rgba(80, 60, 30, .35); }
+.keys button { display: grid !important; justify-items: center; align-content: center; gap: 2px; font-size: var(--cap); line-height: 1.1; }
+.keys button span { white-space: nowrap; font-weight: 700; font-size: max(9.5px, calc(.95 * var(--u))); }
+.era-70 .keys button { min-height: calc(4.6 * var(--u)); }
+
+.era-70 .power-wrap { display: flex; align-items: center; gap: 9px; }
+.era-70 .power {
+  width: calc(3.9 * var(--u)); height: calc(3.9 * var(--u)); border-radius: 50%; display: grid; place-items: center; font-size: calc(1.4 * var(--u)) !important; color: #3a2d20 !important;
+  background: conic-gradient(from 20deg, #fff, #99948a 12%, #e8e4db 25%, #87827a 38%, #fff 50%, #99948a 62%, #e8e4db 75%, #87827a 88%, #fff);
+  box-shadow: 0 0 0 2px #1a1613, 0 0 0 3px #e6e1d6, 0 3px 6px 2px rgba(0, 0, 0, .5);
+}
+.era-70 .power:active { box-shadow: 0 0 0 2px #1a1613, 0 0 0 3px #e6e1d6, inset 0 2px 5px rgba(0, 0, 0, .6); }
+.era-70 .led { width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a5603a, #45160a 70%); box-shadow: 0 0 0 2px #d9d4c8, 0 0 0 3px #5e584d; }
+.era-70 .led.on { background: radial-gradient(circle at 40% 35%, #fff2c4, #ff9a24 55%, #c84c06); box-shadow: 0 0 0 2px #d9d4c8, 0 0 0 3px #5e584d, 0 0 14px 4px rgba(255, 150, 40, .75); }
+.era-70 .speaker {
+  display: block; height: calc(2.6 * var(--u)); border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #14100d 0 4px, #6d6557 4px 5px, #cfc8b8 5px 7px, #8d8677 7px 8px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* rabbit ears: telescopic chrome rods on a bakelite foot */
+.antenna { position: absolute; left: 41%; top: 0; pointer-events: none; }
+.antenna i {
+  position: absolute; bottom: 6px; left: -3px; width: 6px; height: calc(8.6 * var(--u)); transform-origin: 50% 100%;
+  background:
+    linear-gradient(90deg, #777, #fff 40%, #666) 50% 100% / 6px 38% no-repeat,
+    linear-gradient(90deg, #777, #fff 40%, #666) 50% 45% / 4px 40% no-repeat,
+    linear-gradient(90deg, #888, #fff 40%, #777) 50% 0 / 2px 45% no-repeat;
+}
+.antenna i::before { content: ''; position: absolute; left: -1px; top: -6px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #777 75%); }
+.antenna i:first-child { transform: rotate(-52deg); }
+.antenna i:last-child { transform: rotate(44deg); }
+.antenna::after { content: ''; position: absolute; left: -34px; bottom: 0; width: 68px; height: 17px; border-radius: 34px 34px 3px 3px; background: radial-gradient(ellipse at 40% 15%, #6a625a, #1a1613 60%); }
+
+.legs { position: relative; }
+.era-70 .legs { display: flex; justify-content: space-between; padding: 0 11%; height: calc(4 * var(--u)); }
+.era-70 .legs::before { content: ''; position: absolute; left: 7%; right: 7%; top: 0; height: 32%; background: linear-gradient(#170c05, #3a2110); }
+.era-70 .legs i { position: relative; width: calc(2.4 * var(--u)); clip-path: polygon(0 0, 100% 0, 74% 100%, 26% 100%); background: linear-gradient(transparent 76%, #e8c678 76% 80%, #a57b2c 80%), linear-gradient(90deg, #2a1508, #8a5227 40%, #341a0b); }
+.era-70 .legs i:first-child { transform: skewX(14deg); }
+.era-70 .legs i:last-child { transform: skewX(-14deg); }
+
+/* ---------- 80s: black plastic ---------- */
+body.era-80 {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(120, 150, 255, .16), transparent 60%),
+    linear-gradient(rgba(12, 14, 28, .35), rgba(8, 9, 18, .8)),
+    repeating-linear-gradient(0deg, #39415f 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(90deg, #39415f 0 1px, #232a44 1px 44px);
+}
+.era-80 .cabinet {
+  --plastic: #26262a;
+  grid-template-columns: 1fr calc(28 * var(--u)); gap: calc(1.2 * var(--u));
+  padding: calc(1.7 * var(--u)); border-radius: calc(1.3 * var(--u)) calc(1.3 * var(--u)) calc(.8 * var(--u)) calc(.8 * var(--u));
+  background: url(img/grain.webp) 0 0 / 80px, linear-gradient(172deg, #4a4a50, #2a2a2e 12%, #1d1d20 80%, #121214);
+  box-shadow:
+    0 calc(1.6 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, .7), inset 0 2px 1px rgba(255, 255, 255, .28), inset 0 -3px 4px #000,
+    inset 2px 0 1px rgba(255, 255, 255, .08), inset -2px 0 2px rgba(0, 0, 0, .6);
+}
+.era-80 .bezel {
+  --hole: #0a0a0b;
+  padding: calc(2 * var(--u)) calc(2 * var(--u)) calc(.8 * var(--u)); border-radius: calc(.8 * var(--u));
+  background: #0a0a0b;
+  box-shadow: inset 0 0 0 1px #000, inset 0 4px 12px #000, 0 1px 0 rgba(255, 255, 255, .2), 0 0 0 2px #0c0c0d;
+}
+.era-80 .mask .lip { stroke: #2f2f34; stroke-width: 2; }
+.era-80 .chin { display: flex; justify-content: center; align-items: center; gap: 1em; direction: ltr; color: #d5d5da; font-size: calc(1.7 * var(--u)); padding-top: calc(.7 * var(--u)); line-height: 1.5; }
+.era-80 .chin b { font: 700 1em/1.3 'Helvetica Neue', Arial, sans-serif; letter-spacing: .3em; }
+.era-80 .chin small { width: 3.3em; height: .42em; background: linear-gradient(90deg, #e5383b 33%, #38b45a 33% 66%, #3174e0 66%); }
+.era-80 .panel {
+  --ink: #dcdce2; --slot: #050506; --thumb: linear-gradient(90deg, #55555c, #a7a7b0 44%, #ff4f4f 45% 55%, #a7a7b0 56%, #55555c);
+  display: flex; flex-flow: row wrap; align-content: space-between; gap: calc(1 * var(--u)); padding: calc(.4 * var(--u)) calc(.3 * var(--u));
+}
+.era-80 .panel > * { flex: 1 1 100%; }
+.era-80 .panel .modes { flex: 1 1 50%; }
+.era-80 .panel .power-wrap { flex: 0 0 auto; }
+.era-80 .brand { display: none; }
+.era-80 .display {
+  display: flex; justify-content: flex-end; align-items: center; gap: calc(.6 * var(--u)); direction: ltr; position: relative;
+  height: calc(5.6 * var(--u)); padding: 0 calc(1.2 * var(--u)); border-radius: 4px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .13), transparent 42%), #170304; box-shadow: inset 0 0 0 1px #000, inset 0 2px 8px #000, 0 1px 0 rgba(255, 255, 255, .22);
+}
+.era-80 .display::before { content: 'PROGRAM'; margin-right: auto; font: 700 calc(.95 * var(--u))/1 Arial, sans-serif; letter-spacing: .16em; color: #b9777a; }
+.era-80 .display svg { width: calc(2.2 * var(--u)); height: calc(3.96 * var(--u)); stroke: none; fill: #35090b; transform: skewX(-6deg); }
+.era-80 .display .lit { fill: #ff3527; filter: drop-shadow(0 0 2.5px #ff2a1c); }
+.era-80 .presets { display: grid; grid-template: repeat(8, calc(2.45 * var(--u))) / 1fr 1fr; gap: calc(.55 * var(--u)) calc(.7 * var(--u)); direction: rtl; } /* always 8 rows, so nothing moves when a country has fewer channels */
+.era-80 .presets button { display: grid; grid-template-columns: calc(2.5 * var(--u)) 1fr; align-items: center; gap: 5px; height: calc(2.45 * var(--u)); min-width: 0; }
+.era-80 .presets i { position: relative; height: 82%; border-radius: 2px; background: linear-gradient(#5b5b63, #2f2f34 60%, #1c1c1f); box-shadow: 0 2px 0 #000, 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .35); }
+.era-80 .presets i::after { content: ''; position: absolute; inset: 32% 26%; border-radius: 1px; background: #3f0d0d; }
+.era-80 .presets .current i { transform: translateY(1px); background: linear-gradient(#1c1c1f, #34343a); box-shadow: 0 0 0 1px #000, inset 0 2px 3px #000; }
+.era-80 .is-on .presets .current i::after { background: #ff3b2f; box-shadow: 0 0 7px 1px #ff3b2f; }
+.era-80 .presets span { /* the paper label you wrote yourself */
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; height: 100%; line-height: calc(2.45 * var(--u)); padding: 0 4px; border-radius: 1px;
+  background: linear-gradient(#f1ecdc, #dcd5c0); color: #1c2c66; font-weight: 700; font-size: max(9.5px, calc(1.08 * var(--u)));
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45);
+}
+.era-80 .presets button:not(.current) span { opacity: .82; }
+.era-80 .presets button:hover span { opacity: 1; }
+.era-80 #channelName, .era-90 #channelName { display: none; }
+.rocker { display: flex; align-items: center; justify-content: space-between; gap: 6px; direction: ltr; }
+.era-80 .rocker button {
+  width: calc(4 * var(--u)); height: calc(2.7 * var(--u)); border-radius: 3px; font: 700 calc(1.7 * var(--u))/1 Arial, sans-serif;
+  background: linear-gradient(#5e5e66, #313136 60%, #1e1e21); box-shadow: 0 2px 0 #000, 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.era-80 .panel button:active:not(.plate), .era-80 .mute[aria-pressed="true"] { transform: translateY(1px); filter: brightness(.8); }
+.era-80 .ctl-channel { display: grid; gap: calc(.9 * var(--u)); }
+.era-80 .ctl-country { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; align-items: center; }
+.era-80 .ctl-volume .rocker { order: -1; }
+.era-80 .ctl-volume .rocker button { display: none; }
+.era-80 .panel .plate { background: linear-gradient(#0c0c0e, #1a1a1d); color: #e9e9ee; box-shadow: inset 0 0 0 1px #000, 0 1px 0 rgba(255, 255, 255, .2); }
+.era-80 .keys, .era-80 .modes { display: flex; gap: 5px; }
+.era-80 .keys button, .era-80 .modes button, .era-80 .mute {
+  flex: 1; min-width: 0; min-height: calc(2.9 * var(--u)); border-radius: 3px; font-size: var(--cap); font-weight: 700;
+  background: linear-gradient(#4b4b52, #2b2b2f 60%, #1b1b1e); box-shadow: 0 2px 0 #000, 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+.era-80 .mute { flex: none; }
+.era-80 .keys button { min-height: calc(4.3 * var(--u)); }
+.era-80 .modes button.active { background: linear-gradient(#1c1c1f, #2f2f34); box-shadow: 0 0 0 1px #000, inset 0 2px 4px #000; color: #ff6a5c; }
+.era-80 .power-wrap { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.era-80 .power { width: calc(6 * var(--u)); height: calc(3.2 * var(--u)); border-radius: 3px; display: grid; place-items: center; font-size: calc(1.3 * var(--u)) !important; color: #fff !important; background: linear-gradient(#e2473f, #a51d18 60%, #7c100d); box-shadow: 0 3px 0 #2c0504, 0 0 0 1px #000, inset 0 1px 0 rgba(255, 255, 255, .45); }
+.era-80 .led { width: 9px; height: 9px; border-radius: 50%; background: #3f0d0d; box-shadow: 0 0 0 1px #000; }
+.era-80 .led.on { background: #ff4433; box-shadow: 0 0 0 1px #000, 0 0 9px 2px #ff3b2f; }
+.era-80 .speaker {
+  display: block; height: calc(3.2 * var(--u)); border-radius: 2px;
+  background: repeating-linear-gradient(0deg, #3c3c42 0 1px, #232327 1px 5px, #050506 5px 9px); box-shadow: inset 0 0 0 1px #000;
+}
+/* carry handle */
+.era-80 .cabinet::before {
+  content: ''; position: absolute; left: 22%; right: 22%; bottom: 100%; height: calc(2.6 * var(--u)); border: calc(1.15 * var(--u)) solid #2b2b2f; border-bottom: 0;
+  border-radius: calc(1.5 * var(--u)) calc(1.5 * var(--u)) 0 0; box-shadow: inset 0 2px 2px #000, 0 -1px 0 #66666d;
+}
+.era-80 .antenna { left: 85%; }
+.era-80 .antenna i { height: calc(7 * var(--u)); }
+.era-80 .antenna i:first-child { transform: rotate(-64deg); }
+.era-80 .antenna i:last-child, .era-80 .antenna::after, .era-90 .antenna { display: none; }
+
+/* 80s and 90s sets stand on a piece of furniture */
+.era-80 .legs, .era-90 .legs { height: calc(4 * var(--u)); display: flex; justify-content: space-between; padding: 0 9%; }
+.era-80 .legs i, .era-90 .legs i { width: calc(8 * var(--u)); height: calc(.9 * var(--u)); background: #0b0b0c; border-radius: 0 0 3px 3px; position: relative; }
+.era-80 .legs::before, .era-90 .legs::before {
+  content: ''; position: absolute; left: -100vw; right: -100vw; top: calc(.9 * var(--u)); bottom: 0;
+  background: linear-gradient(rgba(0, 0, 0, .5), transparent 60%), linear-gradient(rgba(255, 255, 255, .2) 0 1px, transparent 2px), url(img/walnut.webp) 50% 20% / 900px 500px;
+  filter: brightness(.62) saturate(.8); box-shadow: 0 6px 14px rgba(0, 0, 0, .55);
+}
+
+/* ---------- 90s: silver stereo ---------- */
+body.era-90 {
+  background:
+    radial-gradient(ellipse at 50% 36%, rgba(255, 244, 220, .16), transparent 62%),
+    url(img/grain.webp) 0 0 / 80px, linear-gradient(#4a5257, #2b3034);
+}
+.era-90 .cabinet {
+  grid-template-columns: calc(8.6 * var(--u)) 1fr calc(8.6 * var(--u)); column-gap: calc(1 * var(--u));
+  padding: calc(1.7 * var(--u)) calc(1.5 * var(--u)) 0; border-radius: calc(2.6 * var(--u)) calc(2.6 * var(--u)) calc(3.4 * var(--u)) calc(3.4 * var(--u)) / calc(1.8 * var(--u)) calc(1.8 * var(--u)) calc(2.6 * var(--u)) calc(2.6 * var(--u));
+  background: url(img/grain.webp) 0 0 / 80px, linear-gradient(90deg, rgba(0, 0, 0, .25), transparent 5% 95%, rgba(0, 0, 0, .28)), linear-gradient(178deg, #e3e6e8, #b9bdc1 14%, #a4a9ae 74%, #868b91);
+  box-shadow:
+    0 calc(1.6 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, .55), inset 0 2px 2px rgba(255, 255, 255, .85), inset 0 -4px 6px rgba(0, 0, 0, .35);
+}
+.era-90 .bezel {
+  --hole: #1b1c1e;
+  padding: calc(1.5 * var(--u)) calc(1.5 * var(--u)) calc(.5 * var(--u)); border-radius: calc(1.6 * var(--u)) calc(1.6 * var(--u)) calc(1 * var(--u)) calc(1 * var(--u));
+  background: #1b1c1e;
+  box-shadow: inset 0 3px 8px #000, 0 1px 0 rgba(255, 255, 255, .75), 0 0 0 1px #6b7075, 0 0 5px 2px rgba(0, 0, 0, .25);
+}
+.era-90 .mask .lip { stroke: #050505; stroke-width: 3; }
+.era-90 .chin { display: flex; justify-content: center; align-items: center; direction: ltr; color: #d3d7db; font-size: calc(1.5 * var(--u)); padding-top: calc(.4 * var(--u)); line-height: 1.4; }
+.era-90 .chin b { font: italic 800 1em/1.4 'Helvetica Neue', Arial, sans-serif; letter-spacing: .26em; }
+.era-90 .grille {
+  display: block; border-radius: calc(1.2 * var(--u)); position: relative;
+  background: radial-gradient(circle, #1a1b1d 32%, transparent 40%) 0 0 / calc(.72 * var(--u)) calc(.72 * var(--u)), linear-gradient(90deg, #8d9297, #b0b5b9 45%, #8b9095);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .55), 0 1px 0 rgba(255, 255, 255, .7);
+}
+.era-90 .grille-l::after, .era-90 .grille-r::after { content: 'STEREO'; position: absolute; left: 50%; bottom: 3%; translate: -50%; padding: 1px 5px; font: 700 calc(.85 * var(--u))/1.4 Arial, sans-serif; letter-spacing: .1em; color: #3b3f43; background: #b4b8bc; border-radius: 2px; }
+.era-90 .panel {
+  --ink: #2c3034; grid-column: 1 / -1; display: grid; align-items: center;
+  grid-template-columns: auto auto 1fr auto auto auto; gap: calc(1.5 * var(--u)); padding: calc(1.5 * var(--u)) calc(1.6 * var(--u)) calc(1.9 * var(--u));
+}
+.era-90 .brand, .era-90 #volume { display: none; }
+.era-90 .power-wrap { order: 0; } .era-90 .modes { order: 1; } .era-90 .ctl-country { order: 2; } .era-90 .ctl-channel { order: 3; } .era-90 .ctl-volume { order: 4; } .era-90 .keys { order: 5; }
+.era-90 .rocker button, .era-90 .keys button, .era-90 .modes button, .era-90 .mute {
+  border-radius: 999px; background: linear-gradient(#f3f5f6, #c3c7ca 50%, #9ca1a6);
+  box-shadow: 0 0 0 1px #6f7479, 0 2px 3px rgba(0, 0, 0, .4), inset 0 1px 0 #fff; font-weight: 700; font-size: var(--cap);
+}
+.era-90 .panel button:active, .era-90 .mute[aria-pressed="true"], .era-90 .modes button.active { background: linear-gradient(#8f949a, #b9bdc1); box-shadow: 0 0 0 1px #5e6368, inset 0 2px 4px rgba(0, 0, 0, .5); }
+.era-90 .rocker button { flex: none; width: calc(3.7 * var(--u)); height: calc(2.7 * var(--u)); font: 700 calc(1.7 * var(--u))/1 Arial, sans-serif; }
+.era-90 .rocker { gap: 4px; flex: 1; }
+.era-90 .ctl-country { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 7px; align-items: center; }
+.era-90 .panel .plate { background: #9fae9a linear-gradient(#93a28e, #a9b8a3); color: #1b241a; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .5), 0 1px 0 rgba(255, 255, 255, .8); } /* a small LCD window */
+.era-90 .modes { display: flex; gap: 5px; }
+.era-90 .modes button { padding: 0 .9em !important; height: calc(2.8 * var(--u)); }
+.era-90 .modes button.active { color: #0b3f9e; }
+.era-90 .mute { width: calc(3.7 * var(--u)); height: calc(2.7 * var(--u)); font-size: calc(1.1 * var(--u)) !important; }
+.era-90 .keys { display: grid; grid-template-columns: repeat(4, minmax(calc(4.7 * var(--u)), 1fr)); gap: 5px; }
+.era-90 .keys button { border-radius: calc(.9 * var(--u)); height: calc(4.2 * var(--u)); min-width: 0; }
+.era-90 .power-wrap { display: flex; align-items: center; gap: 9px; }
+.era-90 .power { width: calc(4.4 * var(--u)); height: calc(4.4 * var(--u)); border-radius: 50%; display: grid; place-items: center; font-size: calc(1.5 * var(--u)) !important; background: radial-gradient(circle at 40% 28%, #fff, #c0c4c8 45%, #898e93); box-shadow: 0 0 0 2px #70757a, 0 3px 5px 1px rgba(0, 0, 0, .4), inset 0 1px 0 #fff; }
+.era-90 .led { width: 14px; height: 5px; border-radius: 2px; background: #c22318; box-shadow: 0 0 0 1px #4d5155, 0 0 5px #ff3b2f; } /* standby red, green when on */
+.era-90 .led.on { background: #43e25a; box-shadow: 0 0 0 1px #4d5155, 0 0 7px #43e25a; }
+
+/* ---------- phones: the controls go under the screen ---------- */
+@media (max-width: 720px), (max-width: 900px) and (orientation: portrait) {
+  .room { padding: 4px 8px 22px; align-items: flex-start; }
+  .tv { --w: min(600px, 100vw - 16px); --cap: 11px; margin-top: 18px; }
+  .antenna { left: 50%; } .antenna i { height: 46px; } .antenna::after { left: -24px; width: 48px; height: 11px; }
+  .panel svg { width: 19px; height: 19px; }
+  .plate { height: 34px; font-size: 14px !important; }
+  .keys button span { font-size: 11px; }
+  .panel .mute { width: 44px; height: 40px; }
+  #volume { height: 40px; }
+
+  .era-70 .cabinet { grid-template-columns: 1fr; padding: 10px; border-radius: 7px; background-size: 100% 100%, 100% 100%, 260% 100%; }
+  .era-70 .bezel { margin: 0 0 4px; padding: 10px 8px; }
+  .era-70 .panel { display: grid; grid-template-columns: 1fr 1fr; gap: 11px 12px; padding: 12px 12px 13px; }
+  .era-70 .brand, .era-70 .speaker { display: none; }
+  .era-70 .dial { --d: min(38vw, 158px); }
+  .era-70 .mark { --m: calc(var(--d) * .2); font-size: calc(var(--d) * .078) !important; }
+  .era-70 .ctl-channel, .era-70 .ctl-country { gap: 9px; }
+  .era-70 .ctl-volume { grid-column: 1 / -1; }
+  .era-70 .modes button { min-height: 40px; font-size: 14px; }
+  .era-70 .power-wrap { justify-content: center; gap: 16px; }
+  .era-70 .power { width: 42px; height: 42px; font-size: 15px !important; }
+  .era-70 .keys { grid-column: 1 / -1; } .era-70 .keys button { min-height: 48px; }
+  .era-70 .legs { height: 24px; } .era-70 .legs i { width: 14px; }
+
+  .era-80 .tv { margin-top: 26px; }
+  .era-80 .cabinet { grid-template-columns: 1fr; padding: 9px; border-radius: 10px 10px 7px 7px; gap: 9px; }
+  .era-80 .cabinet::before { height: 17px; border-width: 7px; border-bottom: 0; border-radius: 10px 10px 0 0; }
+  .era-80 .bezel { padding: 9px 9px 4px; border-radius: 6px; }
+  .era-80 .chin { font-size: 11px; padding-top: 3px; }
+  .era-80 .panel { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; padding: 2px; align-items: center; }
+  .era-80 .display { height: 40px; padding: 0 9px; } .era-80 .display::before { display: none; }
+  .era-80 .display svg { width: 15px; height: 27px; } .era-80 .display { gap: 4px; justify-content: center; }
+  .era-80 .ctl-country { grid-column: 2 / -1; order: -1; } .era-80 .display { order: -2; }
+  .era-80 .rocker button { width: 40px; height: 36px; font-size: 19px; }
+  .era-80 .ctl-channel { grid-column: 1 / -1; gap: 10px; }
+  .era-80 .ctl-channel .rocker { display: none; } /* every channel already has its button */
+  .era-80 .presets { grid-template: none / repeat(3, 1fr); gap: 7px; }
+  .era-80 .presets button { grid-template-columns: 20px 1fr; height: 32px; gap: 4px; }
+  .era-80 .presets span { line-height: 32px; font-size: 11px; padding: 0 2px; }
+  .era-80 .ctl-volume { grid-column: 1 / -1; }
+  .era-80 .modes { grid-column: 1 / 4; } .era-80 .modes button { min-height: 40px; font-size: 14px; }
+  .era-80 .power { width: 52px; height: 40px; font-size: 14px !important; }
+  .era-80 .keys { grid-column: 1 / -1; } .era-80 .keys button { min-height: 46px; }
+  .era-80 .speaker { display: none; }
+  .era-80 .legs, .era-90 .legs { height: 24px; } .era-80 .legs::before, .era-90 .legs::before { top: 6px; } .era-80 .legs i, .era-90 .legs i { height: 6px; }
+
+  .era-90 .cabinet { grid-template-columns: 20px 1fr 20px; column-gap: 6px; padding: 9px 8px 0; border-radius: 16px 16px 22px 22px; }
+  .era-90 .grille { border-radius: 8px; background-size: 5px 5px, auto; } .era-90 .grille::after { display: none; }
+  .era-90 .bezel { padding: 8px 8px 3px; border-radius: 10px 10px 6px 6px; }
+  .era-90 .chin { font-size: 11px; padding-top: 2px; }
+  .era-90 .panel { grid-template-columns: 1fr 1fr; gap: 13px 16px; padding: 14px 8px 17px; }
+  .era-90 .ctl-country { grid-column: 1 / -1; order: -1; grid-template-columns: 1fr 1fr; }
+  .nosignal { place-content: end center; padding-bottom: 16%; }
+  .era-90 .ctl-volume { order: 0; } .era-90 .ctl-channel { order: 0; }
+  .era-90 .modes { order: 2; } .era-90 .power-wrap { order: 3; justify-content: center; gap: 14px; }
+  .era-90 .keys { grid-column: 1 / -1; }
+  .era-90 .rocker button { width: 48px; height: 38px; font-size: 19px; }
+  .era-90 .ctl-volume { gap: 6px; } .era-90 .ctl-volume .rocker button, .era-90 .panel .mute { width: 38px; height: 38px; }
+  .era-90 .modes button { flex: 1; height: 40px; font-size: 14px; }
+  .era-90 .power { width: 46px; height: 46px; font-size: 15px !important; }
+  .era-90 .keys button { height: 48px; border-radius: 12px; }
+}
+
+@media (max-width: 370px) {
+  .era-90 .panel { gap: 11px 8px; padding: 12px 2px 15px; }
+  .era-90 .rocker { gap: 2px; } .era-90 .ctl-volume { gap: 4px; }
+  .era-90 .rocker button { width: 40px; } .era-90 .ctl-volume .rocker button, .era-90 .panel .mute { width: 32px; height: 36px; }
+  .era-90 .rocker .cap { font-size: 10px; }
+  .era-90 .keys { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .tv { animation: none !important; }
+  .knob { transition: none !important; }
+}

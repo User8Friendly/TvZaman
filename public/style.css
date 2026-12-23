@@ -1,12 +1,6 @@
 :root {
   --wall: #2a1d14;
   --wall-2: #3a2818;
-  --cab-1: #7a4a24;
-  --cab-2: #4e2c12;
-  --cab-grain: rgba(0, 0, 0, .12);
-  --panel: #c9b48a;
-  --panel-ink: #3b2a17;
-  --bezel: #1b1612;
   --accent: #e0a040;
   --osd: #7dff8a;
   --text: #f3e6cf;
@@ -15,12 +9,6 @@
 body.era-80 {
   --wall: #1b2230;
   --wall-2: #26324a;
-  --cab-1: #3b3b3f;
-  --cab-2: #1e1e22;
-  --cab-grain: rgba(255, 255, 255, .03);
-  --panel: #2b2b30;
-  --panel-ink: #d6d6dc;
-  --bezel: #0d0d0f;
   --accent: #ff4f6d;
   --osd: #5ef0ff;
 }
@@ -28,12 +16,6 @@ body.era-80 {
 body.era-90 {
   --wall: #232629;
   --wall-2: #34383d;
-  --cab-1: #c9cdd2;
-  --cab-2: #8d939a;
-  --cab-grain: rgba(255, 255, 255, .08);
-  --panel: #b5bac0;
-  --panel-ink: #23272b;
-  --bezel: #2a2d31;
   --accent: #2f7bff;
   --osd: #39ff14;
 }
@@ -70,18 +52,17 @@ button { font: inherit; cursor: pointer; }
 .logo-en { font-family: 'VT323', monospace; font-size: 1.4rem; opacity: .7; letter-spacing: 2px; }
 
 .selectors { display: flex; gap: 14px; flex-wrap: wrap; }
-.eras, .modes { display: flex; gap: 6px; }
-.eras button, .modes button {
+.eras { display: flex; gap: 6px; }
+.eras button {
   background: rgba(0, 0, 0, .35);
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, .15);
   padding: 4px 14px;
   border-radius: 999px;
 }
-.eras button.active, .modes button.active { background: var(--accent); color: #111; border-color: transparent; }
-.modes button { font-family: 'Reem Kufi', sans-serif; }
+.eras button.active { background: var(--accent); color: #111; border-color: transparent; }
 
-/* ---------- TV ---------- */
+/* ---------- the room, and the picture on the tube (the set itself is in tv.css) ---------- */
 .room {
   flex: 1;
   display: flex;
@@ -90,64 +71,6 @@ button { font: inherit; cursor: pointer; }
   padding: 10px 16px 30px;
   position: relative;
 }
-
-.tv { position: relative; width: min(980px, 100%); }
-
-.antenna { position: absolute; left: 50%; top: -70px; width: 0; height: 80px; }
-.antenna i {
-  position: absolute; bottom: 0; width: 4px; height: 110px;
-  background: linear-gradient(#ddd, #777); border-radius: 2px; transform-origin: bottom center;
-}
-.antenna i:first-child { transform: rotate(-32deg); }
-.antenna i:last-child { transform: rotate(28deg); }
-.antenna::after {
-  content: ''; position: absolute; bottom: -12px; left: -28px; width: 56px; height: 24px;
-  border-radius: 28px 28px 4px 4px; background: #222;
-}
-body.era-90 .antenna { display: none; }
-
-.cabinet {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 170px;
-  gap: 18px;
-  padding: 26px;
-  border-radius: 26px;
-  background:
-    repeating-linear-gradient(100deg, var(--cab-grain) 0 3px, transparent 3px 11px),
-    linear-gradient(160deg, var(--cab-1), var(--cab-2));
-  box-shadow: 0 30px 60px rgba(0, 0, 0, .6), inset 0 2px 0 rgba(255, 255, 255, .15), inset 0 -4px 0 rgba(0, 0, 0, .3);
-  transition: background .6s;
-}
-/* the panel sits on the right of the screen, like most sets, even in an RTL page */
-.cabinet { direction: ltr; }
-.panel, .guide { direction: rtl; }
-
-body.era-90 .cabinet { border-radius: 18px 18px 30px 30px; }
-
-.legs { display: flex; justify-content: space-between; padding: 0 12%; height: 46px; }
-.legs i { width: 14px; background: linear-gradient(90deg, #2a1a0c, #5b3a1c); transform: skewX(-8deg); border-radius: 0 0 4px 4px; }
-.legs i:last-child { transform: skewX(8deg); }
-body.era-80 .legs, body.era-90 .legs { height: 20px; }
-body.era-80 .legs i, body.era-90 .legs i { width: 70px; background: #111; border-radius: 0 0 8px 8px; transform: none; }
-
-.bezel {
-  background: var(--bezel);
-  padding: 18px;
-  border-radius: 40px / 34px;
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .06), inset 0 8px 20px rgba(0, 0, 0, .8);
-}
-
-.screen {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: #050605;
-  border-radius: 48px / 40px;
-  box-shadow: inset 0 0 60px rgba(0, 0, 0, .9);
-  isolation: isolate;
-}
-body.era-90 .screen { border-radius: 26px / 22px; }
 
 .screen .yt, .screen .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .screen .yt { z-index: 1; pointer-events: none; filter: saturate(1.1) contrast(1.05); }
@@ -228,57 +151,6 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
   100% { transform: scale(1, 1); filter: brightness(1); }
 }
 
-/* ---------- control panel ---------- */
-.panel {
-  background: var(--panel);
-  color: var(--panel-ink);
-  border-radius: 14px;
-  padding: 14px 12px;
-  display: flex; flex-direction: column; align-items: center; gap: 16px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, .35);
-  transition: background .6s;
-}
-.brand { font-family: 'VT323', monospace; font-size: 1.6rem; letter-spacing: 4px; opacity: .8; }
-
-.knob-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
-.knob-wrap label { font-size: .8rem; font-weight: 700; }
-.knob {
-  width: 74px; height: 74px; border-radius: 50%; border: 0; position: relative;
-  background:
-    repeating-conic-gradient(from 0deg, rgba(0, 0, 0, .25) 0 4deg, transparent 4deg 12deg),
-    radial-gradient(circle at 35% 30%, #5a5a5a, #151515 70%);
-  box-shadow: 0 6px 10px rgba(0, 0, 0, .5), inset 0 2px 2px rgba(255, 255, 255, .2);
-  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
-}
-.knob .tick { position: absolute; top: 6px; left: 50%; width: 4px; height: 16px; margin-left: -2px; background: var(--accent); border-radius: 2px; }
-.knob:active { filter: brightness(1.2); }
-
-.panel select {
-  width: 100%; font: inherit; font-size: .85rem; padding: 3px 4px; border-radius: 6px;
-  background: rgba(0, 0, 0, .15); color: inherit; border: 1px solid rgba(0, 0, 0, .25);
-}
-.panel select option { color: #111; }
-
-.rocker { display: flex; gap: 6px; }
-.rocker button, .switches button {
-  width: 40px; height: 30px; border-radius: 6px; border: 0;
-  background: linear-gradient(#3a3a3a, #161616); color: #ddd;
-  box-shadow: 0 3px 0 #000, inset 0 1px 0 rgba(255, 255, 255, .2);
-}
-.rocker button:active, .switches button:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
-.switches { display: flex; gap: 6px; }
-.switches .power { color: var(--accent); }
-
-.knob-wrap.small input { width: 100%; accent-color: var(--accent); }
-
-.led { width: 10px; height: 10px; border-radius: 50%; background: #3a0b0b; box-shadow: inset 0 1px 2px #000; }
-.led.on { background: #ff3b2f; box-shadow: 0 0 10px #ff3b2f; }
-
-.speaker {
-  flex: 1; min-height: 60px; width: 100%; border-radius: 10px;
-  background: radial-gradient(circle, rgba(0, 0, 0, .55) 1.6px, transparent 2px) 0 0 / 9px 9px;
-}
-
 /* ---------- channel guide ---------- */
 .guide {
   position: fixed; top: 0; bottom: 0; right: 0; width: min(360px, 92vw); z-index: 20;
@@ -309,18 +181,6 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
 .foot p { margin: 4px 0; }
 .foot a { color: var(--accent); }
 
-/* fullscreen: the screen alone */
-.screen:fullscreen { border-radius: 0; aspect-ratio: auto; }
-
-@media (max-width: 720px) {
-  .cabinet { grid-template-columns: 1fr; padding: 14px; }
-  .panel { flex-direction: row; flex-wrap: wrap; justify-content: space-around; }
-  .knob-wrap { width: auto; }
-  .knob { width: 54px; height: 54px; }
-  .speaker, .brand { display: none; }
-  .antenna { display: none; }
-}
-
 /* keep the hidden attribute working on elements that set their own display */
 [hidden] { display: none !important; }
 /* the reusable YouTube player stays laid out while hidden, so it can load in the background */
@@ -334,4 +194,3 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
 .checks label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
 .checks input { accent-color: var(--accent); width: 18px; height: 18px; }
 .set-body .hint { opacity: .6; font-size: .8rem; margin-top: 16px; }
-.switches { flex-wrap: wrap; justify-content: center; }
