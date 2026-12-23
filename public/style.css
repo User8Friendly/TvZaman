@@ -1,21 +1,18 @@
 :root {
-  --wall: #2a1d14;
-  --wall-2: #3a2818;
+  --dark: #150c07; /* the page where the room ends */
   --accent: #e0a040;
   --osd: #7dff8a;
   --text: #f3e6cf;
 }
 
 body.era-80 {
-  --wall: #1b2230;
-  --wall-2: #26324a;
+  --dark: #0d0c0c;
   --accent: #ff4f6d;
   --osd: #5ef0ff;
 }
 
 body.era-90 {
-  --wall: #232629;
-  --wall-2: #34383d;
+  --dark: #14110d;
   --accent: #2f7bff;
   --osd: #39ff14;
 }
@@ -27,10 +24,8 @@ html, body { margin: 0; min-height: 100%; }
 body {
   font-family: 'Cairo', system-ui, sans-serif;
   color: var(--text);
-  background:
-    radial-gradient(ellipse at 50% 35%, rgba(255, 200, 120, .12), transparent 60%),
-    repeating-linear-gradient(90deg, var(--wall) 0 46px, var(--wall-2) 46px 48px);
-  transition: background .6s;
+  position: relative;
+  background: var(--dark);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -77,7 +72,7 @@ button { font: inherit; cursor: pointer; }
   .room .program { width: min(600px, 100%); }
 }
 @media (max-width: 720px) {
-  .room { padding: 4px 8px 22px; }
+  .room { padding: 4px 8px 22px; gap: 60px; } /* a bit of the room shows between the set and the card */
 }
 @media (pointer: coarse) { .program .checks label { min-height: 40px; } .program .link { padding: 8px 0; } }
 
@@ -137,20 +132,72 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
   color: #8a8a8a;
 }
 .offscreen p { margin: 8px 0 0; }
-/* power on/off */
+/* power on/off. The times go with WARM and DOT in app.js: a 70s set takes its time, a 90s one hardly any. */
+body { --warm: 2s; --dot: 1.5s; }
+body.era-80 { --warm: .9s; --dot: 1s; }
+body.era-90 { --warm: .5s; --dot: .65s; }
 .screen.on .offscreen { display: none; }
-.screen.turning-off > :not(.offscreen) { animation: crt-off .45s ease-in forwards; }
+.warm { position: absolute; inset: 0; z-index: 3; opacity: 0; pointer-events: none; background: radial-gradient(ellipse, #0a0d0b, #030403); }
+.screen.turning-on .warm { animation: warm-up var(--warm) linear; }
+@keyframes warm-up { 0%, 28% { opacity: 1; } 55% { opacity: .82; } 100% { opacity: 0; } }
+.screen.turning-off > :not(.offscreen, .dot) { animation: crt-off .45s ease-in forwards; }
 @keyframes crt-off {
   0% { transform: scale(1, 1); filter: brightness(1); }
   60% { transform: scale(1, .004); filter: brightness(4); }
   100% { transform: scale(0, .004); filter: brightness(8); }
 }
-.screen.turning-on > :not(.offscreen) { animation: crt-on .5s ease-out; }
+body:is(.era-80, .era-90) .screen.turning-on > :not(.offscreen, .warm, .dot, .osd) { animation: crt-on .5s ease-out; }
 @keyframes crt-on {
   0% { transform: scale(0, .004); filter: brightness(8); }
   40% { transform: scale(1, .004); filter: brightness(4); }
   100% { transform: scale(1, 1); filter: brightness(1); }
 }
+/* what is left of the picture: a white dot in the middle that takes a while to go */
+.dot { position: absolute; left: 50%; top: 50%; width: 9%; aspect-ratio: 1; margin: -4.5% 0 0 -4.5%; z-index: 6; opacity: 0; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, #fff 12%, rgba(214, 232, 255, .75) 22%, rgba(150, 190, 255, .18) 48%, transparent 70%); }
+.screen.turning-off .dot { animation: dot var(--dot) ease-out forwards; }
+@keyframes dot { 0%, 22% { opacity: 0; transform: scale(2.4); } 30% { opacity: 1; transform: scale(1); } 60% { opacity: .85; transform: scale(.55); } 100% { opacity: 0; transform: scale(.2); } }
+
+/* bad reception: the picture loses its hold and rolls upwards, with a little snow */
+.trouble #ytRetro { overflow: hidden; animation: lose-hold 1.25s linear infinite; }
+.trouble canvas { opacity: .2; }
+@keyframes lose-hold { 0% { transform: translateY(0) skewX(0); } 20% { transform: translateY(-12%) skewX(-3deg); } 50% { transform: translateY(-101%) skewX(-1deg); } 50.01% { transform: translateY(101%) skewX(2deg); } 100% { transform: translateY(0) skewX(0); } }
+
+/* between programmes: the station's card, painted in the 70s, typed by a machine in the 80s, rendered in the 90s */
+.between { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; container-type: inline-size; overflow: hidden; }
+.between b { position: relative; z-index: 1; font: 700 12cqw/1.3 'Reem Kufi', sans-serif; white-space: nowrap; }
+.era-70 .between { background: radial-gradient(ellipse, transparent 40%, rgba(60, 25, 5, .55)), repeating-conic-gradient(from 0deg at 50% 50%, #d9a441 0 11.25deg, #e9c98a 11.25deg 22.5deg); }
+.era-70 .between::before, .era-70 .between::after { content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 74cqw; aspect-ratio: 1; background: #7a2f16; clip-path: polygon(100% 50%, 86.6% 65.2%, 85.4% 85.4%, 65.2% 86.6%, 50% 100%, 34.8% 86.6%, 14.6% 85.4%, 13.4% 65.2%, 0 50%, 13.4% 34.8%, 14.6% 14.6%, 34.8% 13.4%, 50% 0, 65.2% 13.4%, 85.4% 14.6%, 86.6% 34.8%); }
+.era-70 .between::after { width: 69cqw; background: #f1dfb4; }
+.era-70 .between b { font-size: 9.4cqw; color: #7a2f16; }
+.era-80 .between { background: linear-gradient(#101a6e, #1f39b8 62%, #0c1246 62.5%, #1a2a8c); }
+.era-80 .between::before { content: ''; position: absolute; left: -10%; right: -10%; top: 62%; height: 38%; background: repeating-linear-gradient(90deg, transparent 0 7cqw, rgba(94, 240, 255, .8) 7cqw 7.5cqw), repeating-linear-gradient(transparent 0 4cqw, rgba(94, 240, 255, .8) 4cqw 4.4cqw); transform: perspective(30cqw) rotateX(48deg); transform-origin: 50% 0; }
+.era-80 .between b { bottom: 12cqw; color: #ffe95c; text-shadow: .5cqw .5cqw 0 #ff3d6e, 1cqw 1cqw 0 #a5147c, 1.5cqw 1.5cqw 0 #2b0a52; }
+.era-90 .between { background: radial-gradient(circle at 25% 20%, #58c7d8, transparent 55%), radial-gradient(circle at 80% 85%, #7a3fc0, transparent 60%), linear-gradient(120deg, #0d4a78, #14265f); }
+.era-90 .between::before { content: ''; position: absolute; width: 58cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff, #ffd76a 14%, #e08a1c 48%, #7a3206 80%); opacity: .92; box-shadow: 0 3cqw 6cqw rgba(0, 0, 0, .5); }
+.era-90 .between b { padding: 0 7cqw; background: linear-gradient(100deg, rgba(8, 20, 70, .92), rgba(30, 80, 160, .85)); color: #fff; font-size: 10cqw; box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, .5); border: solid rgba(255, 255, 255, .55); border-width: .4cqw 0; text-shadow: .3cqw .3cqw 0 #000; }
+
+/* ---------- the room (room.js puts it in its place) ---------- */
+.backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.scene { position: absolute; background: 0 0 / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 7% 86%, transparent); mask-image: linear-gradient(transparent, #000 7% 86%, transparent); }
+.backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .62), transparent 130px), linear-gradient(transparent calc(100% - 210px), rgba(0, 0, 0, .72) calc(100% - 100px)); }
+.era-70 .scene { background-image: url(img/room-70-day.webp); --lit: url(img/room-70-glow.webp); }
+.era-80 .scene { background-image: url(img/room-80-day.webp); --lit: url(img/room-80-glow.webp); }
+.era-90 .scene { background-image: url(img/room-90-day.webp); --lit: url(img/room-90-glow.webp); }
+[data-light=night] .era-70 .scene { background-image: url(img/room-70-night.webp); }
+[data-light=night] .era-80 .scene { background-image: url(img/room-80-night.webp); }
+[data-light=night] .era-90 .scene { background-image: url(img/room-90-night.webp); }
+/* what the screen lights up: a picture of that light alone is the mask, the clip's own colours shine through it */
+.glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: calc(var(--beam, 0) * .42); transition: opacity .18s; -webkit-mask: var(--lit) 0 0 / 100% 100%; mask: var(--lit) 0 0 / 100% 100%; }
+[data-light=night] .glow { opacity: calc(var(--beam, 0) * .95); }
+.glow i, .spill i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; background: 50% / 100% 135% #b9c6dc; background-blend-mode: hard-light; }
+.glow i { background-size: 260% 300%; filter: blur(24px); }
+.glow i.lit, .spill i.lit { opacity: 1; }
+/* a phone shows little of the room: one plain layer of light there, which costs it far less than the coloured one */
+@media (max-width: 720px) { .glow { -webkit-mask: none; mask: none; background: var(--lit) 0 0 / 100% 100%; } .glow i { display: none; } }
+[data-kind=snow] i { background-color: #c6cfdf; }
+.era-70 [data-kind=card] i { background-color: #d98a5c; }
+.era-80 [data-kind=card] i { background-color: #4a63ff; }
+.era-90 [data-kind=card] i { background-color: #6aa8ff; }
 
 /* ---------- the programme card: made of the same stuff as the set it stands beside ---------- */
 .program { position: relative; width: 298px; flex: none; padding: 16px 18px 14px; color: var(--p-ink); }
@@ -222,7 +269,7 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
 .era-90 .stations .current button { border-radius: 6px; }
 
 /* ---------- footer ---------- */
-.foot { text-align: center; font-size: .8rem; opacity: .75; padding: 0 16px 18px; }
+.foot { text-align: center; font-size: .8rem; opacity: .85; text-shadow: 0 1px 3px #000; padding: 0 16px 18px; }
 .foot p { margin: 4px 0; }
 .foot a { color: var(--accent); }
 @media (hover: none) { .foot .keys { display: none; } } /* no keyboard on a phone */

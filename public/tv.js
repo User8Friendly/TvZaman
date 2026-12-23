@@ -12,23 +12,8 @@ const el = (tag, props = {}, ...children) => {
   return e;
 };
 
-export function createSet({ setChannel, setVolume, clickSound }) {
+export function createSet({ setChannel, setVolume, press }) {
   const pageStart = (index, size) => Math.floor(index / size) * size;
-
-  // the clunk of a switch: a few milliseconds of filtered noise
-  function clunk() {
-    const ac = clickSound();
-    if (!ac) return;
-    const buf = ac.createBuffer(1, ac.sampleRate * 0.05, ac.sampleRate);
-    const d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.006));
-    const src = ac.createBufferSource();
-    const low = ac.createBiquadFilter();
-    const gain = ac.createGain();
-    src.buffer = buf; low.type = 'lowpass'; low.frequency.value = 1400; gain.gain.value = 0.5;
-    src.connect(low).connect(gain).connect(ac.destination);
-    src.start();
-  }
 
   // ---------- rotary dial ----------
   // The numbers are printed on the set and the knob's pointer turns to them. A dial has 12, 16 or 20
@@ -69,7 +54,7 @@ export function createSet({ setChannel, setVolume, clickSound }) {
     function go(i) {
       if (!count) return;
       const next = wrap(i);
-      clunk();
+      press();
       show(next);
       commit(next);
     }
@@ -92,7 +77,7 @@ export function createSet({ setChannel, setVolume, clickSound }) {
       if (Math.abs(drag.turned) > 9) drag.moved = true;
       const steps = Math.round(drag.turned / (360 / slots()));
       const at = wrap(drag.from + steps);
-      if (at !== drag.at) { drag.at = at; clunk(); show(at); if (stops) commit(at); }
+      if (at !== drag.at) { drag.at = at; press(); show(at); if (stops) commit(at); }
     });
     const release = e => {
       if (!drag || e.pointerId !== drag.id) return;
@@ -139,7 +124,7 @@ export function createSet({ setChannel, setVolume, clickSound }) {
         const b = el('button', { textContent: start + k + 1 });
         b.setAttribute('aria-label', `القناة ${start + k + 1}`);
         b.onclick = () => {
-          clunk();
+          press();
           if (!last.on) $('power').click(); // a preset wakes a sleeping set
           setChannel(start + k);
         };
