@@ -6398,6 +6398,1024 @@
     "الحسن الثاني"
    ],
    "dated": true
+  },
+  {
+   "q": "الرايس محمد الدمسيري",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الدمسيري",
+    "demsiri",
+    "damsiri"
+   ]
+  },
+  {
+   "q": "الرايس سعيد أشتوك",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "أشتوك",
+    "اشتوك",
+    "achtouk",
+    "achtok"
+   ]
+  },
+  {
+   "q": "الرايس الحاج بلعيد أمازيغي",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "الحاج بلعيد",
+    "belaid"
+   ]
+  },
+  {
+   "q": "حمو اليازيد أغنية أمازيغية",
+   "country": "MA",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "اليازيد",
+    "lyazid",
+    "elyazid"
+   ]
+  },
+  {
+   "q": "الرايسة رقية تالبنسيرت الدمسيرية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "رقية",
+    "talbensirt"
+   ]
+  },
+  {
+   "q": "إزنزارن إيكوت 1980",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "إزنزارن",
+    "ازنزارن",
+    "izenzaren"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مجموعة أودادن 1990",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "أودادن",
+    "اودادن",
+    "oudaden"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فاطمة تباعمرانت 1995",
+   "country": "MA",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "تباعمرانت",
+    "tabaamrant"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مجموعة أرشاش 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "أرشاش",
+    "ارشاش",
+    "archach"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الوليد ميمون أغنية ريفية 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "ميمون",
+    "mimoun"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أحواش 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "music",
+   "match": [
+    "أحواش",
+    "احواش",
+    "ahwach",
+    "ahouach"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أحيدوس موحى والحسين أشيبان 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "music",
+   "match": [
+    "أحيدوس",
+    "احيدوس",
+    "ahidous",
+    "أشيبان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سهرة أمازيغية التلفزة المغربية 1990",
+   "country": "MA",
+   "decade": "90",
+   "channel": "music",
+   "match": [
+    "أمازيغي",
+    "امازيغي",
+    "amazigh"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم أمازيغي قديم بوتفوناست",
+   "country": "MA",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "بوتفوناست",
+    "boutfounast"
+   ]
+  },
+  {
+   "q": "فيلم أمازيغي تامغارت ن وورغ",
+   "country": "MA",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "تامغارت",
+    "tamghart"
+   ]
+  },
+  {
+   "q": "عبد الكريم الرايس الموسيقى الأندلسية جوق البريهي",
+   "country": "MA",
+   "decade": "80",
+   "channel": "music",
+   "match": [
+    "الرايس",
+    "البريهي",
+    "rais"
+   ]
+  },
+  {
+   "q": "مولاي أحمد الوكيلي الآلة الأندلسية",
+   "country": "MA",
+   "decade": "70",
+   "channel": "music",
+   "match": [
+    "الوكيلي",
+    "loukili"
+   ]
+  },
+  {
+   "q": "الموسيقى الأندلسية المغربية 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "كناوة",
+    "gnawa"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الجوق الوطني المغربي 1978",
+   "country": "MA",
+   "decade": "70",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "كناوة",
+    "gnawa"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كناوة مغربية 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "كناوة",
+    "gnawa"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيديو كليب مغربي 1996",
+   "country": "MA",
+   "decade": "90",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "كناوة",
+    "gnawa"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سهرة طرب التلفزة المغربية 1975",
+   "country": "MA",
+   "decade": "70",
+   "channel": "music",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "كناوة",
+    "gnawa"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ المكي الناصري تفسير القرآن الإذاعة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "المكي الناصري",
+    "مكي الناصري"
+   ]
+  },
+  {
+   "q": "الشيخ عبد الرحمن بنموسى تلاوة",
+   "country": "MA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "بنموسى",
+    "بن موسى"
+   ]
+  },
+  {
+   "q": "عبد الباسط عبد الصمد في المغرب 1976",
+   "country": "MA",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "عبد الباسط"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ليلة القدر الحسن الثاني 1988",
+   "country": "MA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "ليلة القدر",
+    "الحسن الثاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "درس حسني رمضان 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الدروس الحسنية",
+    "درس حسني",
+    "الدرس الحسني",
+    "الحسنية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "صلاة العيد الحسن الثاني 1990",
+   "country": "MA",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "العيد",
+    "الحسن الثاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "تجويد القرآن التلفزة المغربية 1980",
+   "country": "MA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Documentaire Maroc 1970",
+   "country": "MA",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Documentaire Maroc 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Documentaire Maroc 1995 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Reportage INA Maroc 1975",
+   "country": "MA",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Casablanca 1980 reportage télévision",
+   "country": "MA",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Marrakech 1975 reportage télévision",
+   "country": "MA",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "وثائقي مغربي 1985 التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مهرجان الفنون الشعبية مراكش 1980",
+   "country": "MA",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Rallye du Maroc 1975",
+   "country": "MA",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Marathon des Sables 1990",
+   "country": "MA",
+   "decade": "90",
+   "channel": "documentary",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "casablanca",
+    "marrakech",
+    "مراكش",
+    "marathon des sables"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم مغربي الزفت 1984",
+   "country": "MA",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "فيلم الزفت",
+    "الفيلم المغربي الزفت",
+    "فيلم مغربي الزفت"
+   ]
+  },
+  {
+   "q": "فيلم مغربي غدا لن تتبدل الأرض 1975",
+   "country": "MA",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "فيلم غدا لن تتبدل الأرض",
+    "الفيلم المغربي غدا لن تتبدل الأرض",
+    "فيلم مغربي غدا لن تتبدل الأرض"
+   ]
+  },
+  {
+   "q": "فيلم مغربي رماد الزريبة 1976",
+   "country": "MA",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "فيلم رماد الزريبة",
+    "الفيلم المغربي رماد الزريبة",
+    "فيلم مغربي رماد الزريبة"
+   ]
+  },
+  {
+   "q": "فيلم مغربي القنفودي 1978",
+   "country": "MA",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "فيلم القنفودي",
+    "الفيلم المغربي القنفودي",
+    "فيلم مغربي القنفودي"
+   ]
+  },
+  {
+   "q": "فيلم مغربي الناعورة 1984",
+   "country": "MA",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "فيلم الناعورة",
+    "الفيلم المغربي الناعورة",
+    "فيلم مغربي الناعورة"
+   ]
+  },
+  {
+   "q": "فيلم مغربي عباس جوحا لم يمت 1986",
+   "country": "MA",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "فيلم عباس جوحا لم يمت",
+    "الفيلم المغربي عباس جوحا لم يمت",
+    "فيلم مغربي عباس جوحا لم يمت"
+   ]
+  },
+  {
+   "q": "فيلم مغربي بيضاوة 1998",
+   "country": "MA",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "فيلم بيضاوة",
+    "الفيلم المغربي بيضاوة",
+    "فيلم مغربي بيضاوة"
+   ]
+  },
+  {
+   "q": "فيلم مغربي زنقة القاهرة 1998",
+   "country": "MA",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "فيلم زنقة القاهرة",
+    "الفيلم المغربي زنقة القاهرة",
+    "فيلم مغربي زنقة القاهرة"
+   ]
+  },
+  {
+   "q": "فيلم الحدود دريد لحام كامل",
+   "country": "SY",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "فيلم الحدود"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "فيلم التقرير دريد لحام كامل",
+   "country": "SY",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "فيلم التقرير"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "فيلم كفرون دريد لحام كامل",
+   "country": "SY",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "فيلم كفرون"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "فيلم الرسالة 1976 النسخة العربية",
+   "country": "LB",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "فيلم الرسالة"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "L'île aux enfants Casimir 1975",
+   "country": "MA",
+   "decade": "70",
+   "channel": "kids",
+   "match": [
+    "casimir",
+    "île aux enfants"
+   ]
+  },
+  {
+   "q": "Téléchat 1983 épisode",
+   "country": "MA",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "téléchat",
+    "telechat"
+   ]
+  },
+  {
+   "q": "1 rue Sésame 1978",
+   "country": "MA",
+   "decade": "70",
+   "channel": "kids",
+   "match": [
+    "rue sésame"
+   ]
+  },
+  {
+   "q": "أناشيد الأطفال التلفزة المغربية 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرح العرائس المغربي 1980",
+   "country": "MA",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير فطوطة سمير غانم 1983",
+   "country": "EG",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فطوطة"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "فوازير عمو فؤاد فؤاد المهندس",
+   "country": "EG",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "عمو فؤاد"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "سباق المدن المغربي 1987 أكادير",
+   "country": "MA",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "سباق المدن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقة ثقافية التلفزة المغربية 1990",
+   "country": "MA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية مغربية 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية مغربية 1995",
+   "country": "MA",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية مغربية 1990 المسرح الوطني",
+   "country": "MA",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية أحمد الطيب العلج",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "العلج"
+   ]
+  },
+  {
+   "q": "مسرح اليوم ثريا جبران نركبو الهبال",
+   "country": "MA",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "نركبو الهبال",
+    "ثريا جبران"
+   ]
+  },
+  {
+   "q": "Générique Dallas version française",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "Dallas"
+   ]
+  },
+  {
+   "q": "Générique Starsky et Hutch version française",
+   "country": "MA",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "Starsky et Hutch"
+   ]
+  },
+  {
+   "q": "Générique Magnum version française",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "Magnum"
+   ]
+  },
+  {
+   "q": "Générique Dynastie version française",
+   "country": "MA",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "Dynastie"
+   ]
+  },
+  {
+   "q": "Générique Alerte à Malibu version française",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Alerte à Malibu"
+   ]
+  },
+  {
+   "q": "Générique Beverly Hills 90210 version française",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "Beverly Hills 90210"
+   ]
+  },
+  {
+   "q": "Générique Columbo version française",
+   "country": "MA",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "Columbo"
+   ]
+  },
+  {
+   "q": "Hassan II interview télévision française 1985",
+   "country": "MA",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "hassan",
+    "marche verte"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Journal télévisé RTM Maroc en français 1990",
+   "country": "MA",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "hassan",
+    "marche verte"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Marche verte 1975 reportage télévision française",
+   "country": "MA",
+   "decade": "70",
+   "channel": "news",
+   "match": [
+    "المغرب",
+    "مغربي",
+    "المغربية",
+    "maroc",
+    "morocco",
+    "التلفزة",
+    "rtm",
+    "2m",
+    "hassan",
+    "marche verte"
+   ],
+   "dated": true
   }
  ]
 }
