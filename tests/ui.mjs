@@ -20,7 +20,8 @@ const server = http.createServer(async (q, a) => {
 await new Promise(r => server.listen(0, r));
 const site = `http://localhost:${server.address().port}/`;
 
-// window.fake: { blockSound: refuse to play unless muted, error: YouTube error code, slow: ms to buffer }
+// window.fake: { blockSound: refuse to play unless muted (tellsBlock: and say so), error: YouTube error code,
+// slow: ms to buffer, slowLoads: which loads (1, 2...) hardly ever start }
 const fakeYouTube = `(() => {
   const S = { UNSTARTED: -1, ENDED: 0, PLAYING: 1, PAUSED: 2, BUFFERING: 3, CUED: 5 };
   class Player {
@@ -29,13 +30,14 @@ const fakeYouTube = `(() => {
     loadVideoById(x) { fake.loads.push(x); this.go(); }
     go() { clearTimeout(this.t); this.t = setTimeout(() => {
       if (fake.error) return this.o.events.onError({ data: fake.error });
-      if (fake.blockSound && !this.m) return this.set(-1);
-      this.set(3); this.t = setTimeout(() => this.set(1), fake.slow || 30);
+      if (fake.blockSound && !this.m) { this.set(-1); if (fake.tellsBlock) this.o.events.onAutoplayBlocked?.({ target: this }); return; }
+      const slow = fake.slowLoads?.includes(fake.loads.length) ? 60000 : fake.slow || 30;
+      this.set(3); this.t = setTimeout(() => this.set(1), slow);
     }, 30); }
     playVideo() { if (this.st !== 1) this.go(); }
     stopVideo() { clearTimeout(this.t); this.st = 5; }
     destroy() { this.f.remove(); }
-    mute() { this.m = true; } unMute() { this.m = false; } setVolume() {}
+    mute() { this.m = true; } unMute() { if (this.m && fake.blockSound && this.st === 1) this.set(2); this.m = false; } setVolume() {}
     getPlayerState() { return this.st; } getCurrentTime() { return 5; }
   }
   window.YT = { Player, PlayerState: S };
@@ -44,11 +46,11 @@ const fakeYouTube = `(() => {
 
 const browser = await chromium.launch();
 const errors = [];
-async function open(where = '', { fake = {}, init, ...options } = {}) {
+async function open(where = '', { fake = {}, init, offline, ...options } = {}) {
   const page = await (await browser.newContext(options)).newPage();
   page.on('pageerror', e => errors.push(e.message));
-  await page.route(u => u.origin !== new URL(site).origin, r => r.fulfill(
-    r.request().url().includes('iframe_api') ? { contentType: 'text/javascript', body: fakeYouTube } : { status: 200, contentType: 'text/css', body: '' }));
+  await page.route(u => u.origin !== new URL(site).origin, r => (offline && r.request().url().includes('ytimg') ? r.abort() : r.fulfill(
+    r.request().url().includes('iframe_api') ? { contentType: 'text/javascript', body: fakeYouTube } : { status: 200, contentType: 'text/css', body: '' })));
   await page.addInitScript(f => { window.fake = { loads: [], ...f }; window.opened = []; window.open = u => { opened.push(u); return null; }; }, fake);
   if (init) await page.addInitScript(init);
   await page.goto(site + where);
@@ -61,7 +63,10 @@ const isOn = p => p.evaluate(() => document.getElementById('screen').classList.c
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 
 let failed = 0;
-async function check(name, run) {
+// Checks run three at a time; one that changes how the server answers says it must be alone.
+const queue = [];
+const check = (name, run, alone) => (alone ? one(name, run) : void queue.push([name, run]));
+async function one(name, run) {
   try {
     const r = await run();
     if (r !== true) throw new Error(`got ${JSON.stringify(r)}`);
@@ -74,14 +79,14 @@ await check('switching on before the list has loaded still tunes in', async () =
   const p = await open();
   await p.click('#powerBig'); delay = 0;
   await playing(p); return p.evaluate(() => fake.loads.length > 0);
-});
+}, true);
 await check('a list that fails to load says so, and a press tries again', async () => {
   dataFails = true;
   const p = await open();
   await p.waitForFunction(() => document.querySelector('#offscreen p').textContent.includes('تعذّر'));
   dataFails = false;
   await p.click('#powerBig'); await ready(p); return true;
-});
+}, true);
 await check('off and straight back on keeps playing', async () => {
   const p = await open(); await ready(p);
   await p.click('#powerBig'); await playing(p);
@@ -168,7 +173,7 @@ await check('live: a list of stations in place of the ticks', async () => {
 await check('sound refused: plays muted, says so, and a tap turns it on', async () => {
   const p = await open('', { fake: { blockSound: true } }); await ready(p);
   await p.click('#powerBig'); await playing(p);
-  if (!await p.isVisible('#soundHint')) return 'no hint';
+  await p.waitForSelector('#soundHint', { state: 'visible', timeout: 3000 });
   await p.evaluate(() => { fake.blockSound = false; });
   await p.click('#soundHint');
   return !await p.isVisible('#soundHint') && await p.evaluate(() => !fake.player.m);
@@ -177,6 +182,39 @@ await check('a slow connection is not muted', async () => {
   const p = await open('', { fake: { slow: 4000 } }); await ready(p);
   await p.click('#powerBig'); await playing(p);
   return p.evaluate(() => !fake.player.m);
+});
+await check('sound refused and the browser says so: a muted picture right away', async () => {
+  const p = await open('', { fake: { blockSound: true, tellsBlock: true } }); await ready(p);
+  const t = Date.now();
+  await p.click('#powerBig'); await playing(p);
+  return Date.now() - t < 3000 && await p.isVisible('#soundHint') || Date.now() - t;
+});
+await check('a clip that takes too long is skipped when the connection is fine', async () => {
+  const p = await open('', { fake: { slowLoads: [1] } }); await ready(p);
+  const t = Date.now();
+  await p.click('#powerBig'); await playing(p);
+  const [n, muted, bad] = await p.evaluate(() => [fake.loads.length, fake.player.m, JSON.parse(localStorage['tvzaman:v1']).badVideos.length]);
+  return n === 2 && !muted && bad === 0 && Date.now() - t < 7000 || [n, muted, bad, Date.now() - t];
+});
+await check('with no connection to YouTube it waits for the same clip, and says why', async () => {
+  const p = await open('', { offline: true, fake: { slowLoads: [1] } }); await ready(p);
+  await p.click('#powerBig');
+  await p.waitForSelector('#say', { state: 'visible', timeout: 8000 });
+  await p.waitForTimeout(4500);
+  return await p.evaluate(() => fake.loads.length) === 1;
+});
+await check('the snow is short when the clip starts quickly', async () => {
+  const p = await open(); await ready(p);
+  await p.click('#powerBig'); await playing(p);
+  const t = Date.now(); await p.keyboard.press('ArrowUp');
+  await p.waitForFunction(() => document.getElementById('screen').classList.contains('tuning')).catch(() => {});
+  await playing(p);
+  return Date.now() - t < 1000 || Date.now() - t;
+});
+await check('a visit never starts silent', async () => {
+  const p = await open('#90/MA/1', { init: () => { localStorage['tvzaman:v1'] = JSON.stringify({ v: 2, volume: 0 }); } }); await ready(p);
+  await p.click('#powerBig'); await playing(p);
+  return await p.getAttribute('#muteBtn', 'aria-pressed') === 'false' && await p.evaluate(() => !fake.player.m);
 });
 await check('a paused picture carries on by itself', async () => {
   const p = await open(); await ready(p);
@@ -249,6 +287,7 @@ await check('the set carries only power, channel and volume', async () => {
 await check('sound refused: the mute button shows it and turns the sound on', async () => {
   const p = await open('#90/MA/1', { fake: { blockSound: true } }); await ready(p);
   await p.click('#powerBig'); await playing(p);
+  await p.waitForSelector('#soundHint', { state: 'visible', timeout: 3000 });
   const a = await p.getAttribute('#muteBtn', 'aria-pressed');
   await p.evaluate(() => { fake.blockSound = false; }); await p.click('#muteBtn');
   return a === 'true' && await p.evaluate(() => !fake.player.m) && await p.getAttribute('#muteBtn', 'aria-pressed') === 'false';
@@ -305,7 +344,8 @@ await check('panel: Later goes round at the end, ← goes back', async () => {
   const a = await t(); await p.keyboard.press('ArrowRight'); const b = await t(); await p.keyboard.press('ArrowLeft');
   return a !== b && a === await t();
 });
-await check('no script errors along the way', async () => (errors.length ? errors : true));
+await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(...queue.shift()); }));
+await check('no script errors along the way', async () => (errors.length ? errors : true), true);
 
 await browser.close();
 server.close();
