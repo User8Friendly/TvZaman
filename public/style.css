@@ -195,7 +195,7 @@ body:is(.era-80, .era-90) .screen.turning-on > :not(.offscreen, .warm, .dot, .os
 /* a phone shows little of the room: one plain layer of light there, which costs it far less than the coloured one */
 @media (max-width: 720px) { .glow { -webkit-mask: none; mask: none; background: var(--lit) 0 0 / 100% 100%; } .glow i { display: none; } }
 [data-kind=snow] i { background-color: #c6cfdf; }
-.era-70 [data-kind=card] i { background-color: #ffb870; }
+.era-70 [data-kind=card] i { background-color: #d98a5c; }
 .era-80 [data-kind=card] i { background-color: #4a63ff; }
 .era-90 [data-kind=card] i { background-color: #6aa8ff; }
 
