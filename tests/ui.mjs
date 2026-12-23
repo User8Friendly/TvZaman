@@ -181,6 +181,49 @@ await check('iPhone: full screen works without the browser\'s own, and closes', 
   await p.click('.full-close');
   return box.width === 390 && box.height === 844 && !await p.evaluate(() => document.getElementById('screen').classList.contains('fill')) || box;
 });
+// ---------- the sets' own controls ----------
+const osd = p => p.textContent('#osdCh');
+const mark = (p, dial, text) => p.locator(`#${dial} .mark`, { hasText: new RegExp(`^${text}$`) });
+await check('70s dials: press a number, press the knob, turn it', async () => {
+  const p = await open('#70/MA/ads'); await ready(p);
+  await p.click('#power'); await playing(p);
+  await mark(p, 'channelDial', 9).click(); const a = await osd(p);
+  await p.click('#channelKnob'); const b = await osd(p);
+  const r = await p.locator('#channelDial').boundingBox();
+  const to = deg => p.mouse.move(r.x + r.width / 2 + r.width * .3 * Math.sin(deg * Math.PI / 180), r.y + r.height / 2 - r.width * .3 * Math.cos(deg * Math.PI / 180));
+  const n = await p.evaluate(() => fake.loads.length);
+  await to(0); await p.mouse.down(); for (let d = 0; d <= 68; d += 4) await to(d);
+  const during = await osd(p); await p.mouse.up(); const c = await osd(p);
+  const once = await p.evaluate(() => fake.loads.length) === n + 1; // it tunes when let go, not at every click
+  await mark(p, 'countryDial', 'EG').click(); const d = await at(p);
+  return a === 'CH 09' && b === 'CH 10' && during === b && c === 'CH 13' && once && d.startsWith('#70/EG/') || [a, b, during, c, once, d];
+});
+await check('80s: a preset wakes the set, +/- step channel and country', async () => {
+  const p = await open('#80/MA/ads'); await ready(p);
+  await p.locator('#presets button').nth(5).click(); const a = await osd(p);
+  await p.click('#chDown'); const b = await osd(p);
+  const c = await at(p); await p.click('#countryNext'); const d = await at(p); await p.click('#countryPrev');
+  return a === 'CH 06' && b === 'CH 05' && c !== d && (await at(p)).startsWith('#80/MA/') || [a, b, c, d];
+});
+await check('mute button, and moving the volume brings the sound back', async () => {
+  const p = await open('#90/MA/ads'); await ready(p);
+  await p.click('#power'); await playing(p);
+  await p.click('#muteBtn'); const a = await p.evaluate(() => fake.player.m);
+  await p.click('#volDown'); const b = await p.evaluate(() => fake.player.m);
+  return a && !b && await p.getAttribute('#muteBtn', 'aria-pressed') === 'false' && await p.isVisible('#volbar.show');
+});
+await check('sound refused: the mute button shows it and turns the sound on', async () => {
+  const p = await open('', { fake: { blockSound: true } }); await ready(p);
+  await p.click('#powerBig'); await playing(p);
+  const a = await p.getAttribute('#muteBtn', 'aria-pressed');
+  await p.evaluate(() => { fake.blockSound = false; }); await p.click('#muteBtn');
+  return a === 'true' && await p.evaluate(() => !fake.player.m) && await p.getAttribute('#muteBtn', 'aria-pressed') === 'false';
+});
+await check('live switch on the set', async () => {
+  const p = await open('#70/MA/ads'); await ready(p);
+  await p.click('#power'); await p.click('[data-mode="live"]');
+  return (await at(p)).startsWith('#live/MA') || at(p);
+});
 await check('flagging with nothing on says why', async () => {
   const p = await open(); await ready(p);
   await p.click('#flagBtn'); return p.isVisible('#say');

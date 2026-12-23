@@ -1,5 +1,7 @@
 // TvZaman: a retro TV for Arabic television, country by country.
 // "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
+import { createSet } from './tv.js';
+
 const $ = id => document.getElementById(id);
 const video = $('video');
 const screen = $('screen');
@@ -175,7 +177,7 @@ const soundHint = Object.assign(document.createElement('button'), { id: 'soundHi
 screen.append(soundHint);
 // The browser refused to start with sound: play muted, say so, and turn the sound on at the next tap.
 function playMuted(play) {
-  if (!state.muted) { state.autoMuted = true; soundHint.hidden = false; }
+  if (!state.muted) { state.autoMuted = true; soundHint.hidden = false; syncSet(); }
   play();
 }
 let unmutedAt = 0;
@@ -184,6 +186,7 @@ function unmuteAuto() {
   state.autoMuted = false;
   unmutedAt = Date.now();
   soundHint.hidden = true;
+  syncSet();
   if (state.muted) return;
   video.muted = false;
   for (const p of [yt, retroPlayer]) p?.unMute?.();
@@ -522,23 +525,31 @@ async function tune() {
 }
 
 // ---------- controls ----------
-let knobAngles = { country: 0, channel: 0 };
-function turnKnob(which, dir) {
-  knobAngles[which] += dir * 30;
-  $(which === 'country' ? 'countryKnob' : 'channelKnob').style.transform = `rotate(${knobAngles[which]}deg)`;
+// The TV set itself (tv.js) shows the state on its dials, preset buttons and display, and calls back
+// when one of them is used.
+const set = createSet({
+  setChannel: i => setChannel(i),
+  setCountry: i => setCountry(i),
+  toggleGuide: () => toggleGuide(),
+  clickSound: () => (state.on && !state.muted ? noise.ac : null),
+});
+function syncSet() {
+  const countries = lineup() || [];
+  set.update({
+    countries, country: state.country, channel: state.channel,
+    on: state.on, volume: state.volume, muted: state.muted || !!state.autoMuted,
+  });
 }
 
 function changeChannel(delta) {
   if (!lineup()) return;
   const n = lineup()[state.country].channels.length;
-  state.channel = (state.channel + delta + n) % n;
-  turnKnob('channel', delta);
-  tune();
+  setChannel((state.channel + delta + n) % n);
 }
 
 function setChannel(i) {
   state.channel = i;
-  turnKnob('channel', 1);
+  syncSet();
   tune();
 }
 
@@ -546,7 +557,6 @@ function changeCountry(delta) {
   if (!lineup()) return;
   const n = lineup().length;
   setCountry((state.country + delta + n) % n);
-  turnKnob('country', delta);
 }
 
 function setCountry(i) {
@@ -554,6 +564,7 @@ function setCountry(i) {
   state.country = i;
   state.channel = channelIndex(lineup()[i].channels, id); // same kind of channel in the new country
   $('countrySelect').value = String(i);
+  syncSet();
   tune();
 }
 
@@ -571,11 +582,13 @@ function powerOn() {
   screen.classList.add('on', 'turning-on');
   setTimeout(() => screen.classList.remove('turning-on'), 500);
   $('led').classList.add('on');
+  syncSet();
   if (lineup()) tune(); else staticOn(); // still loading: boot() tunes in when the list is here
 }
 
 function powerOff() {
   state.on = false;
+  syncSet();
   tuneToken++;
   clearTimeout(osdTimer);
   soundHint.hidden = true;
@@ -617,6 +630,7 @@ function relineup({ code, id } = {}) {
     tuneToken++;
     stopPlayback();
     $('countrySelect').replaceChildren();
+    syncSet();
     if (state.on) { staticOn(); $('nosignal').hidden = false; }
     return;
   }
@@ -633,21 +647,28 @@ function fillCountries() {
   $('countrySelect').replaceChildren(...lineup().map((c, i) =>
     Object.assign(document.createElement('option'), { value: String(i), textContent: `${c.ar} (${c.channels.length})` })));
   $('countrySelect').value = String(state.country);
+  syncSet();
 }
 
 function setVolume(v) {
-  state.volume = v;
-  video.volume = v;
-  yt?.setVolume?.(Math.round(v * 100));
-  retroPlayer?.setVolume?.(Math.round(v * 100));
+  state.volume = Math.min(1, Math.max(0, Math.round(v * 20) / 20));
+  video.volume = state.volume;
+  yt?.setVolume?.(Math.round(state.volume * 100));
+  retroPlayer?.setVolume?.(Math.round(state.volume * 100));
+  if (state.muted) toggleMute(); // reaching for the volume means you want to hear it
+  syncSet();
+  set.showVolume();
   persist();
 }
 
 function toggleMute() {
+  if (state.autoMuted) { unmuteAuto(); set.showVolume(); return; }
   state.muted = !state.muted;
   video.muted = state.muted;
   for (const p of [yt, retroPlayer]) if (p?.mute) state.muted ? p.mute() : p.unMute();
   if (state.muted) noise.stop();
+  syncSet();
+  set.showVolume();
 }
 
 function toggleGuide(force) {
@@ -698,10 +719,12 @@ $('powerBig').onclick = powerOn;
 $('power').onclick = () => (state.on ? powerOff() : powerOn());
 $('chUp').onclick = () => changeChannel(1);
 $('chDown').onclick = () => changeChannel(-1);
-$('channelKnob').onclick = () => changeChannel(1);
-$('countryKnob').onclick = () => changeCountry(1);
-$('countrySelect').onchange = e => { turnKnob('country', 1); setCountry(Number(e.target.value)); if (byPointer) e.target.blur(); };
-$('volume').value = state.volume;
+$('countryNext').onclick = () => changeCountry(1);
+$('countryPrev').onclick = () => changeCountry(-1);
+$('countrySelect').onchange = e => { setCountry(Number(e.target.value)); if (byPointer) e.target.blur(); };
+$('volUp').onclick = () => setVolume(state.volume + 0.1);
+$('volDown').onclick = () => setVolume(state.volume - 0.1);
+$('muteBtn').onclick = toggleMute;
 $('volume').oninput = e => setVolume(Number(e.target.value));
 // after a mouse or a finger, give the keyboard back to the TV
 let byPointer = false;
