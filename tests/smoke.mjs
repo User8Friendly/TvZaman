@@ -25,7 +25,7 @@ for (let c = 0; c < countries.length; c++) {
   for (let n = 1; n <= perCountry; n++) {
     // tune by setting the select and stepping the channel
     await page.selectOption('#countrySelect', String(c));
-    for (let k = 1; k < n; k++) await page.keyboard.press('ArrowUp');
+    for (let k = 1; k < n; k++) await page.evaluate(() => document.getElementById('chUp').click());
     const t0 = Date.now();
     const res = await page.waitForFunction(() => {
       const v = document.getElementById('video');
