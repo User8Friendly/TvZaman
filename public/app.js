@@ -1,6 +1,7 @@
 // TvZaman: a retro TV for Arabic television, country by country.
 // "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
 import { createSet } from './tv.js';
+import { readCategories, buildChannels } from './mix.js';
 
 const $ = id => document.getElementById(id);
 const video = $('video');
@@ -15,10 +16,10 @@ const state = {
   live: null,   // data/channels.json
   retro: null,  // data/retro.json, normalised to { 70: [countries], 80: [...], 90: [...] }
   mode: saved.mode === 'live' ? 'live' : 'retro',
-  offCountries: new Set(saved.offCountries || []),
-  offCategories: new Set(saved.offCategories || []),
-  offLanguages: new Set(saved.offLanguages || []), // clip languages switched off: ar, fr, en
-  badVideos: new Set(saved.v === 2 ? saved.badVideos || [] : []),
+  // what the viewer unticked, so categories added later start out ticked (choices from before v3 meant something else)
+  offCategories: new Set(saved.v === 3 ? saved.offCategories : []),
+  offLanguages: new Set(saved.v === 3 ? saved.offLanguages : []), // clip languages: ar, fr, en
+  badVideos: new Set(saved.v >= 2 ? saved.badVideos || [] : []),
   country: 0,
   channel: 0,
   on: false,
@@ -32,42 +33,42 @@ const state = {
 const toArabicDigits = n => String(n).padStart(2, '0');
 
 // The countries (and their channels) the TV can tune to right now.
-function fullLineup() {
+function lineup() {
   if (state.mode === 'live') return state.live?.countries || null;
   return state.retro?.[state.era] || null;
 }
 
-// The viewer's ticks in the settings panel: unticked countries and categories are skipped by the knobs.
-// Stored as what is switched off, so countries and categories added later show up by default.
-// Zaman channels the viewer ticked, holding only clips in the languages they ticked.
-function retroChannels(channels, allCategories) {
-  const out = allCategories ? channels : channels.filter(ch => !state.offCategories.has(ch.id));
-  // no language ticked counts as every language
-  if (!state.offLanguages.size || Object.keys(LANGUAGES).every(l => state.offLanguages.has(l))) return out;
-  return out
-    .map(ch => ({ ...ch, videos: ch.videos.filter(v => [].concat(v.lang || 'ar').some(l => !state.offLanguages.has(l))) }))
-    .filter(ch => ch.videos.length);
+// The ticked part of a group. A group with nothing ticked counts as all ticked, not as a dead TV.
+function ticked(ids, off) {
+  const on = ids.filter(id => !off.has(id));
+  return new Set(on.length ? on : ids);
+}
+const langsOf = v => [].concat(v.lang || 'ar');
+const languagesOf = c => Object.keys(LANGUAGES).filter(l => c.cats.some(cat => cat.videos.some(v => langsOf(v).includes(l))));
+const LANGUAGES = { ar: 'العربية', fr: 'Français', en: 'English' };
+
+// The clips of a country that match the ticks, category by category.
+function chosen(c) {
+  const cats = ticked(c.cats.map(x => x.id), state.offCategories);
+  const langs = ticked(languagesOf(c), state.offLanguages);
+  const inCats = c.cats.filter(x => cats.has(x.id));
+  const out = inCats.map(x => ({ ...x, videos: x.videos.filter(v => langsOf(v).some(l => langs.has(l))) })).filter(x => x.videos.length);
+  return out.length ? out : inCats; // nothing in that language: better the wrong language than nothing
 }
 
-function lineup() {
-  const all = fullLineup();
-  if (!all) return null;
-  // a group with nothing ticked counts as all ticked, without touching the other groups
-  const ticked = all.filter(c => !state.offCountries.has(c.code));
-  const countries = ticked.length ? ticked : all;
-  const allCategories = countries.every(c => c.channels.every(ch => state.offCategories.has(ch.id)));
-  const out = countries
-    .map(c => (c.channels[0]?.videos ? { ...c, channels: retroChannels(c.channels, allCategories) } : c))
-    .filter(c => c.channels.length);
-  return out.length ? out : all; // nothing ticked: show everything rather than a dead set
+// A Zaman country's channels are a mix of what is ticked, worked out when asked for and kept until the ticks change.
+const mixes = new Map();
+function mixOf(c, era) {
+  const key = `${era}/${c.code}`;
+  if (!mixes.has(key)) mixes.set(key, buildChannels(chosen(c), key));
+  return mixes.get(key);
 }
 
 function persist() {
   const c = lineup()?.[state.country];
   const data = JSON.stringify({
-    v: 2,
+    v: 3,
     mode: state.mode,
-    offCountries: [...state.offCountries],
     offCategories: [...state.offCategories],
     offLanguages: [...state.offLanguages],
     badVideos: [...state.badVideos].slice(-500),
@@ -138,7 +139,7 @@ const noise = {
     src.start();
   },
   start() {
-    if (!this.gain || state.muted) return;
+    if (!this.gain || state.muted || !state.volume) return;
     this.gain.gain.setTargetAtTime(0.12 * state.volume, this.ac.currentTime, 0.02);
   },
   stop() {
@@ -153,12 +154,20 @@ function showOSD(sticky = false) {
   const c = lineup()[state.country];
   const ch = c.channels[state.channel];
   $('osdCh').textContent = `CH ${toArabicDigits(state.channel + 1)}`;
-  $('osdName').textContent = ch.nameAr && ch.nameAr.length < 28 ? `${ch.name} · ${ch.nameAr}` : ch.name;
+  $('osdName').textContent = ch.videos ? categoryNow()?.name || '' : ch.nameAr && ch.nameAr.length < 28 ? `${ch.name} · ${ch.nameAr}` : ch.name;
   $('osdCountry').textContent = state.mode === 'retro' ? `${c.ar} · ${eraLabel()}` : `${c.code} · ${c.ar}`;
   $('osdTitle').textContent = state.mode === 'retro' && nowPlaying ? nowPlaying.title : '';
   osd.classList.add('show');
   clearTimeout(osdTimer);
   if (!sticky) osdTimer = setTimeout(() => osd.classList.remove('show'), 4000);
+}
+
+// The category of the clip on screen: one of those ticked, when it has several.
+function categoryNow() {
+  const c = state.mode === 'retro' && nowPlaying && lineup()?.[state.country];
+  if (!c) return null;
+  const on = ticked(c.cats.map(x => x.id), state.offCategories);
+  return c.cats.find(x => x.id === (nowPlaying.cats.find(id => on.has(id)) || nowPlaying.cats[0]));
 }
 
 // ---------- messages and sound ----------
@@ -172,12 +181,12 @@ function say(text) {
   sayTimer = setTimeout(() => (t.hidden = true), 3500);
 }
 
-const silent = () => state.muted || state.autoMuted;
+const silent = () => state.muted || state.autoMuted || !state.volume;
 const soundHint = Object.assign(document.createElement('button'), { id: 'soundHint', className: 'sound-hint', textContent: '🔇 اضغط للصوت', hidden: true });
 screen.append(soundHint);
 // The browser refused to start with sound: play muted, say so, and turn the sound on at the next tap.
 function playMuted(play) {
-  if (!state.muted) { state.autoMuted = true; soundHint.hidden = false; syncSet(); }
+  if (!silent()) { state.autoMuted = true; soundHint.hidden = false; syncSet(); }
   play();
 }
 let unmutedAt = 0;
@@ -187,7 +196,7 @@ function unmuteAuto() {
   unmutedAt = Date.now();
   soundHint.hidden = true;
   syncSet();
-  if (state.muted) return;
+  if (silent()) return;
   video.muted = false;
   for (const p of [yt, retroPlayer]) p?.unMute?.();
 }
@@ -266,8 +275,11 @@ let nowPlaying = null;
 const eraLabel = () => ({ 70: 'السبعينات', 80: 'الثمانينات', 90: 'التسعينات' })[state.era];
 
 // A clip's start (v.start) skips an uploader's intro: the loop only counts the part after it.
+// On the clock a long clip counts for no more than SLOT seconds. Otherwise nearly every channel would be
+// showing the middle of a film or an episode at any moment, and hardly ever an advert or a song.
+const SLOT = 480;
 function scheduleAt(videos, when = Date.now()) {
-  const lens = videos.map(v => Math.max(10, (v.secs || 300) - (v.start || 0)));
+  const lens = videos.map(v => Math.min(SLOT, Math.max(10, (v.secs || 300) - (v.start || 0))));
   const total = lens.reduce((a, b) => a + b, 0);
   let t = Math.floor(when / 1000) % total;
   let i = 0;
@@ -389,6 +401,14 @@ function playRetro(ch, token) {
       }
     };
     s.onError = code => next(true, code);
+    // the ticks changed but the clip on screen is still wanted: let it finish, then carry on with the new mix
+    s.replace = list => {
+      const at = list.findIndex(v => v.id === videos[i].id);
+      const clip = videos[i];
+      videos = list.filter(v => v.id === clip.id || !state.badVideos.has(v.id));
+      i = at >= 0 ? videos.findIndex(v => v.id === clip.id) : scheduleAt(videos).i;
+      if (at < 0) videos.splice(i, 0, clip);
+    };
     load(offset + (videos[i].start || 0));
     // autoplay with sound refused: start muted so the picture still comes up
     setTimeout(() => {
@@ -444,23 +464,23 @@ function playStream(url, token) {
   });
 }
 
-// The address follows the channel, so it can be shared. Zaman channels go by name: numbers change as clips are added.
+// The address follows the channel, so it can be shared. 
 function setAddress() {
   const c = lineup()[state.country];
-  const where = state.mode === 'live' ? `live/${c.code}/${state.channel + 1}` : `${state.era}/${c.code}/${encodeURIComponent(c.channels[state.channel].id)}`;
+  const where = `${state.mode === 'live' ? 'live' : state.era}/${c.code}/${state.channel + 1}`;
   history.replaceState(null, '', `#${where}`);
 }
 
-// What is on air, to tell whether a change in the settings touches it.
+// What is on air, to tell whether a change of ticks touches it.
 let tuned = '';
 const tuneKey = () => {
   const c = lineup()[state.country], ch = c.channels[state.channel];
-  return [state.mode, state.mode === 'retro' && state.era, c.code, ch.id, ch.videos?.length].join();
+  return [state.mode, state.mode === 'retro' && state.era, c.code, ch.id].join();
 };
 
 async function tune() {
   if (!lineup()) return;
-  if (!state.on) { renderGuide(); setAddress(); persist(); return; } // the dials turn with the set off too
+  if (!state.on) { renderProgram(); setAddress(); persist(); return; } // the dials turn with the set off too
   const token = ++tuneToken;
   tuned = tuneKey();
   const c = lineup()[state.country];
@@ -472,7 +492,7 @@ async function tune() {
   showOSD(true);
   persist();
   setAddress();
-  renderGuide();
+  renderProgram();
 
   if (ch.videos) {
     try {
@@ -518,7 +538,7 @@ async function tune() {
   }
   // nothing worked: show "no signal" over the snow
   persist();
-  renderGuide();
+  renderProgram();
   $('nosignal').hidden = false;
   noise.stop();
   showOSD(true);
@@ -529,15 +549,13 @@ async function tune() {
 // when one of them is used.
 const set = createSet({
   setChannel: i => setChannel(i),
-  setCountry: i => setCountry(i),
-  toggleGuide: () => toggleGuide(),
+  setVolume: v => setVolume(v),
   clickSound: () => (state.on && !state.muted ? noise.ac : null),
 });
 function syncSet() {
-  const countries = lineup() || [];
   set.update({
-    countries, country: state.country, channel: state.channel,
-    on: state.on, volume: state.volume, muted: state.muted || !!state.autoMuted,
+    channels: lineup()?.[state.country]?.channels || [], channel: state.channel,
+    on: state.on, volume: state.volume, silent: silent(),
   });
 }
 
@@ -560,10 +578,10 @@ function changeCountry(delta) {
 }
 
 function setCountry(i) {
-  const { id } = here();
   state.country = i;
-  state.channel = channelIndex(lineup()[i].channels, id); // same kind of channel in the new country
+  state.channel = Math.min(state.channel, lineup()[i].channels.length - 1);
   $('countrySelect').value = String(i);
+  renderTicks();
   syncSet();
   tune();
 }
@@ -621,7 +639,7 @@ function setMode(mode) {
   persist();
 }
 
-// After the decade, mode or settings change: rebuild the country dial, stay on the same country and channel if they exist.
+// After the decade, mode or ticks change: rebuild the country list, stay on the same country and channel if they exist.
 function relineup({ code, id } = {}) {
   const countries = lineup();
   if (!countries?.length) {
@@ -638,80 +656,110 @@ function relineup({ code, id } = {}) {
   state.country = Math.max(0, ci);
   state.channel = channelIndex(countries[state.country].channels, id);
   fillCountries();
-  renderGuide();
-  // a tick in the settings that doesn't touch what is on air shouldn't interrupt it
-  if (!state.on || tuneKey() !== tuned) tune();
+  renderProgram();
+  if (!state.on || tuneKey() !== tuned) return tune();
+  if (state.mode !== 'retro' || !nowPlaying || !session?.replace) return;
+  // same channel, other ticks: only change the clip when it is one the viewer no longer wants
+  const c = countries[state.country];
+  if (chosen(c).some(cat => cat.videos.some(v => v.id === nowPlaying.id))) session.replace(c.channels[state.channel].videos);
+  else tune();
 }
 
 function fillCountries() {
   $('countrySelect').replaceChildren(...lineup().map((c, i) =>
-    Object.assign(document.createElement('option'), { value: String(i), textContent: `${c.ar} (${c.channels.length})` })));
+    Object.assign(document.createElement('option'), { value: String(i), textContent: c.ar })));
   $('countrySelect').value = String(state.country);
+  renderTicks();
   syncSet();
 }
 
-function setVolume(v) {
-  state.volume = Math.min(1, Math.max(0, Math.round(v * 20) / 20));
+function applySound() {
   video.volume = state.volume;
-  yt?.setVolume?.(Math.round(state.volume * 100));
-  retroPlayer?.setVolume?.(Math.round(state.volume * 100));
-  if (state.muted) toggleMute(); // reaching for the volume means you want to hear it
+  video.muted = silent();
+  for (const p of [yt, retroPlayer]) {
+    p?.setVolume?.(Math.round(state.volume * 100));
+    silent() ? p?.mute?.() : p?.unMute?.();
+  }
+  if (silent()) noise.stop();
   syncSet();
   set.showVolume();
+}
+
+// All the way down is silence, also on iPhones, where a page can mute a video but not turn it down.
+function setVolume(v) {
+  unmuteAuto();
+  state.volume = Math.min(1, Math.max(0, Math.round(v * 20) / 20));
+  state.muted = false; // reaching for the volume means you want to hear it
+  applySound();
   persist();
 }
 
 function toggleMute() {
-  if (state.autoMuted) { unmuteAuto(); set.showVolume(); return; }
-  state.muted = !state.muted;
-  video.muted = state.muted;
-  for (const p of [yt, retroPlayer]) if (p?.mute) state.muted ? p.mute() : p.unMute();
-  if (state.muted) noise.stop();
-  syncSet();
-  set.showVolume();
+  if (state.autoMuted) unmuteAuto();
+  else if (!state.volume && !state.muted) state.volume = 0.5;
+  else state.muted = !state.muted;
+  applySound();
 }
 
-function toggleGuide(force) {
-  const g = $('guide');
-  g.hidden = force === undefined ? !g.hidden : !force;
-  if (!g.hidden) $('settings').hidden = true;
-  if (!g.hidden) g.querySelector('.current')?.scrollIntoView({ block: 'center' });
-}
-
-function renderGuide() {
-  if (!lineup()) return;
-  const c = lineup()[state.country];
-  $('guideTitle').textContent = `قنوات ${c.ar} (${c.channels.length})`;
-  const ol = $('guideList');
-  ol.replaceChildren(...c.channels.map((ch, i) => {
+// ---------- the programme card beside the TV ----------
+// Zaman: tick what you want to watch. Live: the list of the country's stations.
+function renderProgram() {
+  const live = state.mode === 'live';
+  $('ticks').hidden = live;
+  $('stations').hidden = !live;
+  $('flagBtn').hidden = live;
+  if (!live || !lineup()) return $('stations').replaceChildren();
+  const ol = $('stations');
+  const scroll = ol.scrollTop;
+  ol.replaceChildren(...lineup()[state.country].channels.map((ch, i) => {
     const li = document.createElement('li');
     if (i === state.channel) li.className = 'current';
-    if (ch.streams?.every(s => s.url && state.bad.has(s.url))) li.classList.add('bad');
+    if (ch.streams.every(s => s.url && state.bad.has(s.url))) li.classList.add('bad');
     const b = document.createElement('button');
-    const num = document.createElement('span');
-    num.className = 'num'; num.textContent = toArabicDigits(i + 1);
-    let logo;
-    if (ch.logo) {
-      logo = document.createElement('img');
-      logo.src = ch.logo; logo.alt = ''; logo.loading = 'lazy'; logo.referrerPolicy = 'no-referrer';
-      logo.onerror = () => logo.replaceWith(Object.assign(document.createElement('span'), { className: 'nologo' }));
-    } else {
-      logo = Object.assign(document.createElement('span'), { className: 'nologo' });
-    }
-    const names = document.createElement('span');
-    names.className = 'names';
-    const name = document.createElement('b'); name.textContent = ch.name;
-    const sub = document.createElement('small');
-    sub.textContent = ch.videos ? `${ch.videos.length} مقطع · ${eraLabel()}` : [ch.streams[0]?.type === 'youtube' && '▶ YouTube', ch.nameAr, ...ch.categories].filter(Boolean).join(' · ');
-    names.append(name, sub);
-    b.append(num, logo, names);
-    b.onclick = () => {
-      if (state.on) setChannel(i); else { state.channel = i; powerOn(); }
-      if (matchMedia('(max-width: 720px)').matches) toggleGuide(false); // it covers the TV on a phone
-    };
+    const num = Object.assign(document.createElement('span'), { className: 'num', textContent: i + 1 });
+    const name = Object.assign(document.createElement('b'), { textContent: ch.nameAr || ch.name });
+    b.append(num, name);
+    b.onclick = () => { if (state.on) setChannel(i); else { state.channel = i; powerOn(); } };
     li.append(b);
     return li;
   }));
+  ol.scrollTop = scroll;
+  const now = ol.querySelector('.current');
+  if (now && (now.offsetTop < ol.scrollTop || now.offsetTop + now.offsetHeight > ol.scrollTop + ol.clientHeight)) ol.scrollTop = now.offsetTop - ol.clientHeight / 2;
+}
+
+const GROUPS = [
+  { off: 'offCategories', box: 'setCategories', all: 'allCategories', items: c => c.cats },
+  { off: 'offLanguages', box: 'setLanguages', all: 'allLanguages', items: c => languagesOf(c).map(id => ({ id, name: LANGUAGES[id] })) },
+];
+function renderTicks() {
+  const c = state.mode === 'retro' && lineup()?.[state.country];
+  if (!c) return;
+  for (const g of GROUPS) {
+    const items = g.items(c);
+    $(g.box).replaceChildren(...items.map(({ id, name }) => {
+      const input = Object.assign(document.createElement('input'), { type: 'checkbox', value: id, checked: !state[g.off].has(id) });
+      input.onchange = () => { input.checked ? state[g.off].delete(id) : state[g.off].add(id); ticksChanged(); };
+      const label = document.createElement('label');
+      label.append(input, Object.assign(document.createElement('span'), { textContent: name }));
+      return label;
+    }));
+    $(g.box).closest('section').hidden = items.length < 2;
+  }
+  labelTicks();
+}
+function labelTicks() {
+  for (const g of GROUPS) {
+    const boxes = [...$(g.box).querySelectorAll('input')];
+    $(g.all).textContent = boxes.every(i => i.checked) ? 'إلغاء الكل' : 'اختيار الكل';
+    $(g.box).classList.toggle('none', !boxes.some(i => i.checked));
+  }
+}
+function ticksChanged() {
+  mixes.clear();
+  labelTicks();
+  relineup(here());
+  persist();
 }
 
 // ---------- wiring ----------
@@ -719,8 +767,6 @@ $('powerBig').onclick = powerOn;
 $('power').onclick = () => (state.on ? powerOff() : powerOn());
 $('chUp').onclick = () => changeChannel(1);
 $('chDown').onclick = () => changeChannel(-1);
-$('countryNext').onclick = () => changeCountry(1);
-$('countryPrev').onclick = () => changeCountry(-1);
 $('countrySelect').onchange = e => { setCountry(Number(e.target.value)); if (byPointer) e.target.blur(); };
 $('volUp').onclick = () => setVolume(state.volume + 0.1);
 $('volDown').onclick = () => setVolume(state.volume - 0.1);
@@ -733,55 +779,13 @@ addEventListener('keydown', () => (byPointer = false), true);
 $('volume').addEventListener('pointerup', e => e.target.blur());
 // after the controls' own handlers, so a mute button sees the state the viewer saw
 document.addEventListener('click', unmuteAuto);
-$('guideBtn').onclick = () => toggleGuide();
-
-// ⚙ settings: tick the countries and categories you want
-function renderSettings() {
-  const countries = new Map();
-  const cats = new Map();
-  for (const list of [...Object.values(state.retro || {}), state.live?.countries || []]) {
-    for (const c of list) {
-      countries.set(c.code, c.ar);
-      if (c.channels[0]?.videos) for (const ch of c.channels) cats.set(ch.id, ch.name);
-    }
-  }
-  const box = (name, key, label) => {
-    const set = state[name];
-    const l = document.createElement('label');
-    const i = Object.assign(document.createElement('input'), { type: 'checkbox', value: key, checked: !set.has(key) });
-    i.onchange = () => {
-      const set = state[name];
-      const place = here();
-      i.checked ? set.delete(key) : set.add(key);
-      persist();
-      relineup(place);
-      allButtons();
-    };
-    l.append(i, document.createTextNode(label));
-    return l;
-  };
-  $('setCountries').replaceChildren(...[...countries].map(([code, ar]) => box('offCountries', code, ar)));
-  $('setCategories').replaceChildren(...[...cats].map(([id, ar]) => box('offCategories', id, ar)));
-  $('setLanguages').replaceChildren(...Object.entries(LANGUAGES).map(([id, name]) => box('offLanguages', id, name)));
-  allButtons();
-}
-// each group's button ticks everything, or clears it when everything is ticked (to then pick just one or two)
-const GROUPS = [['allCountries', 'offCountries', 'setCountries'], ['allCategories', 'offCategories', 'setCategories'], ['allLanguages', 'offLanguages', 'setLanguages']];
-function allButtons() {
-  for (const [btn, , box] of GROUPS) $(btn).textContent = $(box).querySelector('input:not(:checked)') ? 'الكل' : 'إلغاء الكل';
-}
-const LANGUAGES = { ar: 'العربية', fr: 'Français', en: 'English' };
-$('settingsBtn').onclick = () => { renderSettings(); $('settings').hidden = !$('settings').hidden; toggleGuide(false); };
-$('settingsClose').onclick = () => ($('settings').hidden = true);
-for (const [btn, set, box] of GROUPS) {
-  $(btn).onclick = () => {
-    const place = here();
-    const boxes = [...$(box).querySelectorAll('input')];
+for (const g of GROUPS) {
+  // ticks everything, or clears it when everything is ticked (to then pick just one or two)
+  $(g.all).onclick = () => {
+    const boxes = [...$(g.box).querySelectorAll('input')];
     const clear = boxes.every(i => i.checked);
-    state[set] = new Set(clear ? boxes.map(i => i.value) : []);
-    persist();
-    renderSettings();
-    relineup(place);
+    for (const i of boxes) { i.checked = !clear; clear ? state[g.off].add(i.value) : state[g.off].delete(i.value); }
+    ticksChanged();
   };
 }
 
@@ -793,17 +797,17 @@ function addClips() {
   if (c) {
     q.set('country', `${c.code} ${c.ar}`);
     q.set('decade', state.era);
-    const id = c.channels[state.channel]?.id;
+    const id = categoryNow()?.id;
     if (CHANNEL_LABELS[id]) q.set('channel', CHANNEL_LABELS[id]);
   }
   window.open(`https://github.com/User8Friendly/TvZaman/issues/new?${q}`, '_blank', 'noopener');
 }
-for (const b of [$('addBtn'), $('addClips')]) if (b) b.onclick = addClips;
+$('addClips').onclick = addClips;
 // ⚑ flags the clip on screen: it opens a "Flag clip" issue on GitHub, and the clip goes back to the
 // top of the review panel (a clip the owner flags also stops airing until reviewed)
 $('flagBtn').onclick = () => {
   const v = state.mode === 'retro' ? nowPlaying : null;
-  if (!v) return say(state.mode !== 'retro' ? 'الإبلاغ متاح لمقاطع زمان فقط' : state.on ? 'انتظر حتى يبدأ المقطع ثم أبلغ عنه' : 'شغّل التلفزيون أولًا، ثم أبلغ عن المقطع الظاهر');
+  if (!v) return say(state.on ? 'انتظر حتى يبدأ المقطع ثم أبلغ عنه' : 'شغّل التلفزيون أولًا، ثم أبلغ عن المقطع الظاهر');
   const c = lineup()?.[state.country];
   const body = [
     'اكتب سبب الإبلاغ بعد reason ثم اضغط Create. Write why after reason:, then press Create.',
@@ -811,7 +815,7 @@ $('flagBtn').onclick = () => {
     'reason: ',
     '',
     `flag: ${v.id}`,
-    `where: ${c?.code || ''} ${state.era} ${c?.channels[state.channel]?.id || ''}`,
+    `where: ${c?.code || ''} ${state.era} ${categoryNow()?.id || ''}`,
     `title: ${v.title || ''}`,
     `uploader: ${(v.channel || '').replace(/\s+/g, ' ').trim()}`,
     `https://youtu.be/${v.id}`,
@@ -819,7 +823,6 @@ $('flagBtn').onclick = () => {
   const q = new URLSearchParams({ title: `Flag clip: ${(v.title || v.id).slice(0, 80)}`, body });
   window.open(`https://github.com/User8Friendly/TvZaman/issues/new?${q}`, '_blank', 'noopener');
 };
-$('guideClose').onclick = () => toggleGuide(false);
 // Full screen. iPhones only allow it for videos of their own, so there the screen fills the page instead.
 const isFull = () => !!document.fullscreenElement || screen.classList.contains('fill');
 function fill(on) {
@@ -867,11 +870,11 @@ screen.addEventListener('wheel', e => {
 }, { passive: false });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { toggleGuide(false); $('settings').hidden = true; fill(false); return; }
+  if (e.key === 'Escape') { fill(false); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return; // the browser's own shortcuts: find, print...
-  if (e.target.matches('input, select, textarea')) return;
+  if (e.target.matches('input:not([type=checkbox]), select, textarea')) return;
   // a button reached with Tab keeps Space for itself
-  if (e.key === ' ' && e.target.matches('button:focus-visible, a:focus-visible')) return;
+  if (e.key === ' ' && e.target.matches('button:focus-visible, a:focus-visible, input')) return;
   // on an Arabic keyboard the same keys give Arabic letters: go by the key's place
   const k = /^Key/.test(e.code) && !/^[a-z]$/i.test(e.key) ? e.code[3].toLowerCase() : e.key.toLowerCase();
   if (e.repeat && !k.startsWith('arrow') && !k.startsWith('page')) return;
@@ -881,7 +884,6 @@ document.addEventListener('keydown', e => {
   else if (k === 'arrowleft') { e.preventDefault(); changeCountry(1); }   // RTL: left moves forward
   else if (k === 'arrowright') { e.preventDefault(); changeCountry(-1); }
   else if (k === 'm') toggleMute();
-  else if (k === 'g') toggleGuide();
   else if (k === 'f') toggleFull();
   else if (k === 'p' || k === ' ') { e.preventDefault(); state.on ? powerOff() : powerOn(); }
 });
@@ -890,16 +892,15 @@ document.addEventListener('keydown', e => {
 function normaliseRetro(data) {
   const out = {};
   for (const [decade, countries] of Object.entries(data.decades || {})) {
-    out[decade] = countries.map(c => ({
-      code: c.code,
-      ar: c.ar,
-      channels: c.channels.map(ch => ({ id: ch.id, name: ch.ar, nameAr: '', categories: [], logo: '', videos: ch.videos })),
-    }));
+    out[decade] = countries.map(c => {
+      const country = { code: c.code, ar: c.ar, cats: readCategories(c.channels) };
+      return Object.defineProperty(country, 'channels', { get: () => mixOf(country, decade) });
+    });
   }
   return out;
 }
 
-// The channel an address points at (#80/MA/songs, #80/MA/3 or #live/MA/3), when there is one.
+// The channel an address points at (#80/MA/3 or #live/MA/3), when there is one.
 function readAddress() {
   let parts;
   try { parts = decodeURIComponent(location.hash.slice(1)).split('/'); } catch { return {}; }
@@ -908,12 +909,7 @@ function readAddress() {
   else return {};
   return { code: parts[1], channel: parts[2] };
 }
-function findChannel(channels, want) {
-  const byId = channels.findIndex(ch => ch.id === want);
-  if (byId >= 0) return byId;
-  const n = Number(want) - 1;
-  return n >= 0 && n < channels.length ? n : 0;
-}
+const findChannel = (channels, want) => Math.max(0, channels.findIndex((_, i) => String(i + 1) === want));
 function markButtons() {
   document.body.className = `era-${state.era}`;
   document.querySelectorAll('.eras button').forEach(b => b.classList.toggle('active', b.dataset.era === state.era));
@@ -958,7 +954,7 @@ async function boot() {
     state.channel = hc ? findChannel(chans, hn) : channelIndex(chans, saved.channel);
   }
   fillCountries();
-  renderGuide();
+  renderProgram();
   if (state.on) tune(); // switched on while the list was loading
   // get YouTube ready before the first channel is tuned
   if (state.retro) ensureRetroPlayer().catch(() => {});

@@ -90,44 +90,80 @@ await check('off and straight back on keeps playing', async () => {
   if (!await isOn(p)) return 'went dark';
   await playing(p); return true;
 });
-await check('changing decade or country keeps the kind of channel', async () => {
-  const p = await open('#70/MA/songs'); await ready(p);
+// ---------- what to watch: the ticks beside the TV ----------
+const tick = (p, id) => p.locator(`#setCategories input[value="${id}"]`);
+const loads = p => p.evaluate(() => fake.loads.length);
+// the categories (as the site's data files them) of the clip that was loaded last
+const filed = JSON.parse(fs.readFileSync(path.join(root, 'data/retro.json')));
+const catsOf = async (p, decade, country) => {
+  const id = await p.evaluate(() => fake.loads.at(-1).videoId);
+  return filed.decades[decade].find(c => c.code === country).channels.filter(ch => ch.videos.some(v => v.id === id)).map(ch => ch.id);
+};
+await check('every category starts ticked, once, also for someone with choices from the old settings', async () => {
+  const p = await open('#80/MA', { init: () => { localStorage['tvzaman:v1'] = JSON.stringify({ v: 2, offCategories: ['ads', 'songs'], offCountries: ['MA'], offLanguages: ['fr'] }); } });
+  await ready(p);
+  const boxes = await p.locator('#setCategories label').evaluateAll(l => l.map(x => [x.textContent, x.querySelector('input').checked]));
+  return boxes.length > 8 && boxes.every(b => b[1]) && new Set(boxes.map(b => b[0])).size === boxes.length || boxes;
+});
+await check('with everything ticked, the channels show different kinds of programme', async () => {
+  const p = await open('#80/MA/1'); await ready(p);
+  await p.click('#powerBig');
+  const kinds = new Set();
+  for (let i = 1; i <= 12; i++) { await p.locator('#presets button').nth(i - 1).click(); await playing(p); for (const c of await catsOf(p, 80, 'MA')) kinds.add(c); }
+  return kinds.size >= 4 || [...kinds];
+});
+await check('ticking one or two categories: every channel plays only those', async () => {
+  const p = await open('#80/MA/1'); await ready(p);
+  await p.click('#allCategories'); await tick(p, 'ads').check(); await tick(p, 'songs').check();
   await p.click('#powerBig'); await playing(p);
+  for (let i = 0; i < 12; i++) {
+    const cats = await catsOf(p, 80, 'MA');
+    if (!cats.some(c => ['ads', 'songs', 'music'].includes(c))) return cats;
+    await p.keyboard.press('ArrowUp'); await playing(p);
+  }
+  await p.reload(); await ready(p);
+  return await p.locator('#setCategories input:checked').count() === 2;
+});
+await check('unticking what is on changes the clip; any other tick leaves it playing', async () => {
+  const p = await open('#80/MA/2'); await ready(p);
+  await p.click('#powerBig'); await playing(p);
+  const now = (await catsOf(p, 80, 'MA')).map(c => (c === 'music' ? 'songs' : c));
+  const other = ['ads', 'series', 'songs', 'news'].find(c => !now.includes(c));
+  const n = await loads(p);
+  await tick(p, other).uncheck(); await p.waitForTimeout(200);
+  if (await loads(p) !== n) return 'interrupted';
+  for (const c of now) await tick(p, c).uncheck();
+  await playing(p);
+  const after = await catsOf(p, 80, 'MA');
+  return await loads(p) === n + 1 && !after.every(c => now.includes(c) || c === other) || [now, after];
+});
+await check('nothing ticked plays everything and says so', async () => {
+  const p = await open('#80/MA/1'); await ready(p);
+  await p.click('#allCategories'); await p.click('#powerBig'); await playing(p);
+  const said = await p.evaluate(() => getComputedStyle(document.getElementById('setCategories'), '::after').content.length > 10);
+  await p.click('#allCategories');
+  return said && await p.locator('#setCategories input:not(:checked)').count() === 0;
+});
+await check('changing decade or country keeps the channel and the ticks', async () => {
+  const p = await open('#70/MA/4'); await ready(p);
+  await tick(p, 'songs').uncheck();
   await p.click('[data-era="80"]'); const a = await at(p);
   await p.selectOption('#countrySelect', '4'); const b = await at(p);
-  return a === '#80/MA/songs' && /^#80\/..\/songs$/.test(b) && !b.includes('MA') || [a, b];
+  return a === '#80/MA/4' && /^#80\/..\/4$/.test(b) && a !== b && !await tick(p, 'songs').isChecked() || [a, b];
 });
-await check('old numbered links still work, and a new address moves the TV', async () => {
-  const p = await open('#80/MA/3'); await ready(p);
+await check('a new address moves the TV', async () => {
+  const p = await open('#80/MA/songs'); await ready(p); // a link from before: the country still counts
   await p.click('#powerBig'); const a = await at(p);
-  await p.evaluate(() => { location.hash = '#90/EG/series'; }); await p.waitForTimeout(300);
+  await p.evaluate(() => { location.hash = '#90/EG/5'; }); await p.waitForTimeout(300);
   const b = await at(p);
-  return a === '#80/MA/ads' && b === '#90/EG/series' && await p.evaluate(() => document.body.className === 'era-90') || [a, b];
+  return a === '#80/MA/1' && b === '#90/EG/5' && await p.evaluate(() => document.body.className === 'era-90') || [a, b];
 });
-await check('the guide follows the country with the TV off', async () => {
-  const p = await open('#70/MA'); await ready(p);
-  await p.selectOption('#countrySelect', '4');
-  return p.evaluate(() => { const o = document.getElementById('countrySelect').selectedOptions[0].textContent; return document.getElementById('guideTitle').textContent.includes(o); });
-});
-await check('a settings tick that does not touch the channel leaves it playing', async () => {
-  const p = await open('#80/MA/songs'); await ready(p);
-  await p.click('#powerBig'); await playing(p);
-  await p.click('#settingsBtn');
-  const n = await p.evaluate(() => fake.loads.length);
-  await p.click('#setCountries label:nth-child(3)'); await p.click('#setCategories label:nth-child(1)');
-  await p.waitForTimeout(200);
-  return await p.evaluate(() => fake.loads.length) === n && await at(p) === '#80/MA/songs' || [n, await p.evaluate(() => fake.loads.length), await at(p)];
-});
-await check('clear all countries, pick one: only that one is left', async () => {
-  const p = await open('#80/MA/songs'); await ready(p);
-  await p.click('#settingsBtn'); await p.click('#allCountries'); await p.click('#setCountries label:nth-child(5)');
-  return await p.evaluate(() => document.getElementById('countrySelect').options.length) === 1;
-});
-await check('clearing one group leaves the other ticks alone', async () => {
-  const p = await open('#80/MA/songs'); await ready(p);
-  await p.click('#settingsBtn'); await p.click('#allCountries'); await p.click('#setCountries label:nth-child(5)');
-  await p.click('#allCategories'); await p.click('#allLanguages');
-  return await p.evaluate(() => document.getElementById('countrySelect').options.length) === 1;
+await check('live: a list of stations in place of the ticks', async () => {
+  const p = await open('#70/MA/1'); await ready(p);
+  await p.click('[data-mode="live"]');
+  const hidden = !await p.isVisible('#ticks') && !await p.isVisible('#flagBtn');
+  await p.click('#stations li:nth-child(2) button');
+  return hidden && await at(p) === '#live/MA/2' && await isOn(p) || at(p);
 });
 await check('sound refused: plays muted, says so, and a tap turns it on', async () => {
   const p = await open('', { fake: { blockSound: true } }); await ready(p);
@@ -149,30 +185,18 @@ await check('a paused picture carries on by itself', async () => {
   return p.evaluate(() => fake.player.st === 1);
 });
 await check('clips are not given up on for good when YouTube refuses everything', async () => {
-  const p = await open('#90/MA/quiz', { fake: { error: 150 } }); await ready(p);
+  const p = await open('#90/MA/3', { fake: { error: 150 } }); await ready(p);
   await p.click('#powerBig'); await p.waitForSelector('#nosignal:not([hidden])');
   await p.evaluate(() => { fake.error = 0; }); await p.click('#chUp'); await playing(p); await p.click('#chDown'); await playing(p);
-  return await at(p) === '#90/MA/quiz' && await p.evaluate(() => JSON.parse(localStorage['tvzaman:v1']).badVideos.length === 0);
+  return await at(p) === '#90/MA/3' && await p.evaluate(() => JSON.parse(localStorage['tvzaman:v1']).badVideos.length === 0);
 });
 await check('keys: Arabic layout works, Ctrl+P and Ctrl+F are the browser\'s', async () => {
   const p = await open(); await ready(p);
   await p.click('#powerBig');
   const key = o => p.evaluate(o => { const e = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...o }); document.body.dispatchEvent(e); return e.defaultPrevented; }, o);
   if (await key({ key: 'p', code: 'KeyP', ctrlKey: true }) || !await isOn(p)) return 'Ctrl+P taken';
-  await key({ key: 'ل', code: 'KeyG' });
-  return p.isVisible('#guide');
-});
-await check('Escape and opening one panel close the other', async () => {
-  const p = await open(); await ready(p);
-  await p.click('#settingsBtn'); await p.keyboard.press('g');
-  const one = await p.isVisible('#guide') && !await p.isVisible('#settings');
-  await p.keyboard.press('Escape');
-  return one && !await p.isVisible('#guide');
-});
-await check('phone: picking in the guide uncovers the TV', async () => {
-  const p = await open('', phone); await ready(p);
-  await p.click('#guideBtn'); await p.click('#guideList li:nth-child(2) button'); await playing(p);
-  return !await p.isVisible('#guide');
+  await key({ key: 'ح', code: 'KeyP' });
+  return p.evaluate(() => document.getElementById('screen').classList.contains('turning-off'));
 });
 await check('iPhone: full screen works without the browser\'s own, and closes', async () => {
   const p = await open('', { ...phone, init: () => { delete Element.prototype.requestFullscreen; } }); await ready(p);
@@ -185,44 +209,49 @@ await check('iPhone: full screen works without the browser\'s own, and closes', 
 const osd = p => p.textContent('#osdCh');
 const mark = (p, dial, text) => p.locator(`#${dial} .mark`, { hasText: new RegExp(`^${text}$`) });
 await check('70s dials: press a number, press the knob, turn it', async () => {
-  const p = await open('#70/MA/ads'); await ready(p);
+  const p = await open('#70/MA/3'); await ready(p);
   await p.click('#power'); await playing(p);
   await mark(p, 'channelDial', 9).click(); const a = await osd(p);
   await p.click('#channelKnob'); const b = await osd(p);
   const r = await p.locator('#channelDial').boundingBox();
   const to = deg => p.mouse.move(r.x + r.width / 2 + r.width * .3 * Math.sin(deg * Math.PI / 180), r.y + r.height / 2 - r.width * .3 * Math.cos(deg * Math.PI / 180));
   const n = await p.evaluate(() => fake.loads.length);
-  await to(0); await p.mouse.down(); for (let d = 0; d <= 68; d += 4) await to(d);
+  await to(0); await p.mouse.down(); for (let d = 0; d <= 60; d += 4) await to(d);
   const during = await osd(p); await p.mouse.up(); const c = await osd(p);
   const once = await p.evaluate(() => fake.loads.length) === n + 1; // it tunes when let go, not at every click
-  await mark(p, 'countryDial', 'EG').click(); const d = await at(p);
-  return a === 'CH 09' && b === 'CH 10' && during === b && c === 'CH 13' && once && d.startsWith('#70/EG/') || [a, b, during, c, once, d];
+  return a === 'CH 09' && b === 'CH 10' && during === b && c === 'CH 12' && once || [a, b, during, c, once];
 });
-await check('80s: a preset wakes the set, +/- step channel and country', async () => {
-  const p = await open('#80/MA/ads'); await ready(p);
-  await p.locator('#presets button').nth(5).click(); const a = await osd(p);
-  await p.click('#chDown'); const b = await osd(p);
-  const c = await at(p); await p.click('#countryNext'); const d = await at(p); await p.click('#countryPrev');
-  return a === 'CH 06' && b === 'CH 05' && c !== d && (await at(p)).startsWith('#80/MA/') || [a, b, c, d];
+await check('80s: a button for every channel, and it wakes the set', async () => {
+  const p = await open('#80/MA/3'); await ready(p);
+  await p.locator('#presets button').nth(5).click();
+  return await osd(p) === 'CH 06' && await p.locator('#presets button').count() === 12 && !await p.isVisible('#chUp') || osd(p);
 });
-await check('mute button, and moving the volume brings the sound back', async () => {
-  const p = await open('#90/MA/ads'); await ready(p);
+await check('70s volume dial: silent at 0, and the sound comes back', async () => {
+  const p = await open('#70/MA/3'); await ready(p);
+  await p.click('#power'); await playing(p);
+  await mark(p, 'volumeDial', 0).click(); const a = await p.evaluate(() => fake.player.m);
+  await mark(p, 'volumeDial', 6).click(); const b = await p.evaluate(() => fake.player.m);
+  return a && !b && await p.evaluate(() => JSON.parse(localStorage['tvzaman:v1']).volume) === 0.6;
+});
+await check('90s mute button, and moving the volume brings the sound back', async () => {
+  const p = await open('#90/MA/3'); await ready(p);
   await p.click('#power'); await playing(p);
   await p.click('#muteBtn'); const a = await p.evaluate(() => fake.player.m);
   await p.click('#volDown'); const b = await p.evaluate(() => fake.player.m);
   return a && !b && await p.getAttribute('#muteBtn', 'aria-pressed') === 'false' && await p.isVisible('#volbar.show');
 });
+await check('the set carries only power, channel and volume', async () => {
+  const p = await open('#70/MA/3'); await ready(p);
+  const ids = await p.locator('#panel :is(button, input, select)').evaluateAll(l => [...new Set(l.map(b => b.id || b.parentElement.id))]);
+  const real = ['channelKnob', 'channelDial', 'presets', 'chDown', 'chUp', 'volumeKnob', 'volumeDial', 'volume', 'volDown', 'volUp', 'muteBtn', 'power'];
+  return ids.every(id => real.includes(id)) || ids;
+});
 await check('sound refused: the mute button shows it and turns the sound on', async () => {
-  const p = await open('', { fake: { blockSound: true } }); await ready(p);
+  const p = await open('#90/MA/1', { fake: { blockSound: true } }); await ready(p);
   await p.click('#powerBig'); await playing(p);
   const a = await p.getAttribute('#muteBtn', 'aria-pressed');
   await p.evaluate(() => { fake.blockSound = false; }); await p.click('#muteBtn');
   return a === 'true' && await p.evaluate(() => !fake.player.m) && await p.getAttribute('#muteBtn', 'aria-pressed') === 'false';
-});
-await check('live switch on the set', async () => {
-  const p = await open('#70/MA/ads'); await ready(p);
-  await p.click('#power'); await p.click('[data-mode="live"]');
-  return (await at(p)).startsWith('#live/MA') || at(p);
 });
 await check('flagging with nothing on says why', async () => {
   const p = await open(); await ready(p);

@@ -68,9 +68,18 @@ button { font: inherit; cursor: pointer; }
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 28px;
   padding: 10px 16px 30px;
   position: relative;
 }
+@media (max-width: 1060px) { /* the card goes under the set */
+  .room { flex-direction: column; justify-content: flex-start; gap: 18px; }
+  .room .program { width: min(600px, 100%); }
+}
+@media (max-width: 720px) {
+  .room { padding: 4px 8px 22px; }
+}
+@media (pointer: coarse) { .program .checks label { min-height: 40px; } .program .link { padding: 8px 0; } }
 
 .screen .yt, .screen .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .screen .yt { z-index: 1; pointer-events: none; filter: saturate(1.1) contrast(1.05); }
@@ -130,12 +139,6 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
   color: #8a8a8a;
 }
 .offscreen p { margin: 8px 0 0; }
-.power-big {
-  width: 84px; height: 84px; border-radius: 50%; border: 2px solid #444; background: #111; color: var(--accent);
-  font-size: 2.4rem; box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 35%, transparent);
-}
-.power-big:hover { transform: scale(1.05); }
-
 /* power on/off */
 .screen.on .offscreen { display: none; }
 .screen.turning-off > :not(.offscreen) { animation: crt-off .45s ease-in forwards; }
@@ -151,50 +154,45 @@ body.era-70 .screen video { filter: saturate(.75) contrast(1.15) sepia(.25); }
   100% { transform: scale(1, 1); filter: brightness(1); }
 }
 
-/* ---------- channel guide ---------- */
-.guide {
-  position: fixed; top: 0; bottom: 0; right: 0; width: min(360px, 92vw); z-index: 20;
-  background: rgba(10, 10, 12, .94); backdrop-filter: blur(6px);
-  border-left: 2px solid var(--accent);
-  display: flex; flex-direction: column;
-  box-shadow: -10px 0 40px rgba(0, 0, 0, .6);
+/* ---------- the programme card: a page from a TV magazine, beside the set ---------- */
+.program {
+  position: relative; width: 298px; flex: none; padding: 16px 18px 14px; border-radius: 3px;
+  background: linear-gradient(100deg, rgba(120, 80, 30, .16), transparent 12%), #f1e8d2; color: #2a2118;
+  box-shadow: 0 1px 0 #fff inset, 0 14px 30px rgba(0, 0, 0, .5);
 }
-.guide-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
-.guide-head h2 { margin: 0; font-family: 'Reem Kufi', sans-serif; font-size: 1.2rem; color: var(--accent); }
-.guide-head button { background: none; border: 0; color: #fff; font-size: 1.2rem; }
-.guide ol { list-style: none; margin: 0; padding: 6px; overflow-y: auto; flex: 1; }
-.guide li button {
-  width: 100%; display: grid; grid-template-columns: 38px 44px 1fr; align-items: center; gap: 10px;
-  padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; color: #eee; text-align: right;
-}
-.guide li button:hover { background: rgba(255, 255, 255, .08); }
-.guide li.current button { background: color-mix(in srgb, var(--accent) 30%, transparent); }
-.guide li.bad button { opacity: .45; }
-.guide .num { font-family: 'VT323', monospace; font-size: 1.4rem; color: var(--osd); direction: ltr; }
-.guide img, .guide .nologo { width: 44px; height: 30px; object-fit: contain; background: rgba(255, 255, 255, .06); border-radius: 4px; }
-.guide .names { display: flex; flex-direction: column; line-height: 1.25; overflow: hidden; }
-.guide .names b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.guide .names small { opacity: .6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.program h2 { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #2a2118; font: 700 1.05rem 'Reem Kufi', sans-serif; }
+.program .link, .foot .link { background: none; border: 0; padding: 0; color: inherit; font: 700 .82rem 'Cairo', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+.program :focus-visible { outline: 2px solid #a63208; outline-offset: 2px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; margin: -16px -18px 12px; }
+.modes button { border: 0; padding: 9px 4px; background: #d8caa8; color: #5b4c38; font: 700 1rem 'Reem Kufi', sans-serif; }
+.modes button.active { background: none; color: #a63208; }
+.country { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.country select { flex: 1; min-width: 0; font: inherit; color: inherit; background: #fffaf0; border: 1px solid #8d7a5c; border-radius: 3px; padding: 5px 8px; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+#setLanguages { grid-template-columns: repeat(3, auto); }
+.checks label { display: flex; gap: 8px; align-items: center; min-height: 32px; cursor: pointer; font-size: .92rem; font-weight: 700; line-height: 1.2; }
+.checks input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #a63208; cursor: pointer; }
+.checks input:not(:checked) + span { opacity: .55; }
+.checks.none::after { content: 'لم تختر شيئًا، فالتلفزيون يعرض الكل.'; grid-column: 1 / -1; font-size: .82rem; color: #a63208; }
+.checks.none input:not(:checked) + span { opacity: 1; }
+.stations { list-style: none; margin: 12px 0 0; padding: 0; max-height: 380px; overflow-y: auto; position: relative; border-top: 2px solid #2a2118; }
+.stations button { display: grid; grid-template-columns: 30px 1fr; width: 100%; padding: 6px 4px; border: 0; border-bottom: 1px dotted #a8977a; background: none; color: inherit; text-align: right; }
+.stations button:hover { background: rgba(166, 50, 8, .08); }
+.stations b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stations .current button { background: #a63208; color: #fff; }
+.stations .bad button { opacity: .5; }
+.actions { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 9px; border-top: 1px solid rgba(42, 33, 24, .35); }
 
 /* ---------- footer ---------- */
 .foot { text-align: center; font-size: .8rem; opacity: .75; padding: 0 16px 18px; }
 .foot p { margin: 4px 0; }
-.foot a, .set-body a { color: var(--accent); }
+.foot a { color: var(--accent); }
 @media (hover: none) { .foot .keys { display: none; } } /* no keyboard on a phone */
 
 /* keep the hidden attribute working on elements that set their own display */
 [hidden] { display: none !important; }
 /* the reusable YouTube player stays laid out while hidden, so it can load in the background */
 #ytRetro[hidden] { display: block !important; visibility: hidden; }
-
-/* settings panel */
-.set-body { padding: 8px 16px 20px; overflow-y: auto; }
-.set-body h3 { font-family: 'Reem Kufi', sans-serif; font-size: 1rem; color: var(--accent); margin: 14px 0 8px; display: flex; justify-content: space-between; align-items: center; }
-.set-body .link { background: none; border: 1px solid rgba(255, 255, 255, .25); color: #ddd; border-radius: 999px; padding: 1px 10px; font-size: .8rem; }
-.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
-.checks label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
-.checks input { accent-color: var(--accent); width: 18px; height: 18px; }
-.set-body .hint { color: rgba(243, 230, 207, .7); font-size: .8rem; margin-top: 16px; }
 
 /* the browser refused sound: a note on the screen, one tap turns it on */
 .sound-hint {

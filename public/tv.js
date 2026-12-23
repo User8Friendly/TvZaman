@@ -1,8 +1,9 @@
-// The TV set: what its dials, preset buttons and displays show, and what happens when you use them.
+// The TV set: what its dials, buttons and displays show, and what happens when you use them. Only what a real
+// set had is on it: power, channel and volume. Everything about the site is on the card beside it.
 // It holds no state of its own about what is playing. app.js calls update() with that.
 //
-// 70s: two rotary dials with numbers printed around them. Turn the knob, or press a number.
-// 80s: a bank of preset buttons, one per channel, each with its paper label, and a red LED number.
+// 70s: two rotary dials, channel and volume. Turn the knob, or press a number printed around it.
+// 80s: a numbered button for every channel, a red LED number and a sliding volume control.
 // 90s: plain +/- buttons and the green on-screen volume bar.
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -11,7 +12,7 @@ const el = (tag, props = {}, ...children) => {
   return e;
 };
 
-export function createSet({ setChannel, setCountry, toggleGuide, clickSound }) {
+export function createSet({ setChannel, setVolume, clickSound }) {
   const pageStart = (index, size) => Math.floor(index / size) * size;
 
   // the clunk of a switch: a few milliseconds of filtered noise
@@ -31,15 +32,18 @@ export function createSet({ setChannel, setCountry, toggleGuide, clickSound }) {
 
   // ---------- rotary dial ----------
   // The numbers are printed on the set and the knob's pointer turns to them. A dial has 12, 16 or 20
-  // positions; a longer list is shown a page at a time, and the page follows the pointer.
-  function createDial(root, { label, commit }) {
+  // positions; a longer list is shown a page at a time, and the page follows the pointer. A volume dial
+  // stops at both ends (`stops`) and works while it turns, not when let go.
+  function createDial(root, { label, commit, stops }) {
     const knob = root.querySelector('.knob');
     let count = 0, index = 0, angle = 0, printed = '', textOf = String;
+    const wrap = i => (stops ? Math.min(count - 1, Math.max(0, i)) : ((i % count) + count) % count);
     const slots = () => (count <= 12 ? 12 : count <= 16 || count > 20 ? 16 : 20);
 
+    const place = k => (stops ? (k - (count - 1) / 2) * 30 : (k * 360) / slots());
     function point(i) {
-      const target = ((i % slots()) * 360) / slots();
-      angle += ((target - angle) % 360 + 540) % 360 - 180; // the short way round
+      const target = place(i % slots());
+      angle = stops ? target : angle + ((target - angle) % 360 + 540) % 360 - 180; // the short way round
       knob.style.setProperty('--turn', `${angle}deg`);
     }
     function print(i) {
@@ -53,7 +57,7 @@ export function createSet({ setChannel, setCountry, toggleGuide, clickSound }) {
         root.querySelectorAll('.mark').forEach(m => m.remove());
         root.append(...texts.map((text, k) => {
           const mark = el('button', { className: 'mark', textContent: text, tabIndex: -1 });
-          mark.style.setProperty('--at', `${(k * 360) / n}deg`);
+          mark.style.setProperty('--at', `${place(k)}deg`);
           mark.setAttribute('aria-label', `${label} ${text}`);
           mark.onclick = () => go(start + k);
           return mark;
@@ -64,7 +68,7 @@ export function createSet({ setChannel, setCountry, toggleGuide, clickSound }) {
     const show = i => { print(i); point(i); };
     function go(i) {
       if (!count) return;
-      const next = ((i % count) + count) % count;
+      const next = wrap(i);
       clunk();
       show(next);
       commit(next);
@@ -78,7 +82,7 @@ export function createSet({ setChannel, setCountry, toggleGuide, clickSound }) {
     };
     root.addEventListener('pointerdown', e => {
       if (e.button || !count) return;
-      drag = { id: e.pointerId, last: angleOf(e), turned: 0, at: index, moved: false };
+      drag = { id: e.pointerId, last: angleOf(e), turned: 0, from: index, at: index, moved: false };
     });
     addEventListener('pointermove', e => {
       if (!drag || e.pointerId !== drag.id) return;
@@ -87,8 +91,8 @@ export function createSet({ setChannel, setCountry, toggleGuide, clickSound }) {
       drag.last = a;
       if (Math.abs(drag.turned) > 9) drag.moved = true;
       const steps = Math.round(drag.turned / (360 / slots()));
-      const at = (((index + steps) % count) + count) % count;
-      if (at !== drag.at) { drag.at = at; clunk(); show(at); root.dispatchEvent(new CustomEvent('preview', { detail: at })); }
+      const at = wrap(drag.from + steps);
+      if (at !== drag.at) { drag.at = at; clunk(); show(at); if (stops) commit(at); }
     });
     const release = e => {
       if (!drag || e.pointerId !== drag.id) return;
@@ -120,19 +124,20 @@ export function createSet({ setChannel, setCountry, toggleGuide, clickSound }) {
   }
 
   const channelDial = createDial($('channelDial'), { label: 'القناة', commit: setChannel });
-  const countryDial = createDial($('countryDial'), { label: 'البلد', commit: setCountry });
+  const volumeDial = createDial($('volumeDial'), { label: 'الصوت', commit: i => setVolume(i / 10), stops: true });
 
   // ---------- 80s preset buttons ----------
-  const PRESETS = 16;
+  const PRESETS = 12;
   let presetKey = '';
   function updatePresets(channels, channel) {
     const start = pageStart(channel, PRESETS);
     const page = channels.slice(start, start + PRESETS);
-    const key = `${start}|${page.map(c => c.name)}`;
+    const key = `${start}|${page.length}`;
     if (key !== presetKey) {
       presetKey = key;
-      $('presets').replaceChildren(...page.map((c, k) => {
-        const b = el('button', { title: c.name }, el('i'), el('span', { textContent: c.name }));
+      $('presets').replaceChildren(...page.map((_, k) => {
+        const b = el('button', { textContent: start + k + 1 });
+        b.setAttribute('aria-label', `القناة ${start + k + 1}`);
         b.onclick = () => {
           clunk();
           if (!last.on) $('power').click(); // a preset wakes a sleeping set
@@ -164,32 +169,27 @@ export function createSet({ setChannel, setCountry, toggleGuide, clickSound }) {
     const bar = $('volbar');
     const lit = Math.round(last.volume * 20);
     bar.replaceChildren(
-      el('span', { textContent: last.muted ? 'MUTE' : 'VOLUME' }),
-      el('div', {}, ...Array.from({ length: 20 }, (_, i) => el('i', { className: !last.muted && i < lit ? 'lit' : '' }))),
+      el('span', { textContent: last.silent ? 'MUTE' : 'VOLUME' }),
+      el('div', {}, ...Array.from({ length: 20 }, (_, i) => el('i', { className: !last.silent && i < lit ? 'lit' : '' }))),
     );
     bar.classList.add('show');
     clearTimeout(volTimer);
     volTimer = setTimeout(() => bar.classList.remove('show'), 1800);
   }
 
-  $('channelName').onclick = toggleGuide;
-  $('channelDial').addEventListener('preview', e => { $('channelName').textContent = channelsNow()[e.detail]?.name || ''; });
-  $('countryDial').addEventListener('preview', e => { $('countrySelect').value = String(e.detail); });
-
-  let last = { countries: [], country: 0, channel: 0, on: false, volume: 0, muted: false };
-  const channelsNow = () => last.countries[last.country]?.channels || [];
+  let last = { channels: [], channel: 0, on: false, volume: 0, silent: false };
 
   function update(s) {
     last = s;
-    const channels = channelsNow();
+    const { channels } = s;
+    const volume = s.silent ? 0 : s.volume;
     channelDial.update(channels.length, s.channel, i => String(i + 1));
-    countryDial.update(s.countries.length, s.country, i => s.countries[i].code);
+    volumeDial.update(11, Math.round(volume * 10), String);
     updatePresets(channels, s.channel);
     updateDisplay(s.on && channels.length > 0, s.channel + 1);
-    $('channelName').textContent = channels[s.channel]?.name || '—';
-    $('volume').value = s.volume;
-    $('volume').style.setProperty('--level', `${s.volume * 100}%`);
-    $('muteBtn').setAttribute('aria-pressed', String(s.muted));
+    $('volume').value = volume;
+    $('muteBtn').setAttribute('aria-pressed', String(s.silent));
+    $('tv').classList.toggle('many', channels.length > PRESETS); // too many for the buttons: +/- appear too
     $('tv').classList.toggle('is-on', s.on);
   }
 
