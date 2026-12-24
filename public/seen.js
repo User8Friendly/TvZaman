@@ -1,0 +1,36 @@
+// Which clips this visitor has already watched, so that the mix shows something new. It is kept in their own
+// browser and sent nowhere. Series are not part of it: they keep their order and their hour (schedule.js).
+const KEY = 'tvzaman:seen';
+const MOST = 5000;             // clips remembered; the oldest are forgotten first
+const JUST_NOW = 15 * 60000;   // flipping back to a channel shows the clip that was on, not another
+
+export function createSeen(storage) {
+  let seen = new Map(); // clip id -> when, oldest first
+  try { seen = new Map(JSON.parse(storage().getItem(KEY)) || []); } catch {}
+  const save = () => { try { storage().setItem(KEY, JSON.stringify([...seen])); } catch {} };
+
+  return {
+    add(id, now = Date.now()) {
+      seen.delete(id);
+      seen.set(id, now);
+      while (seen.size > MOST) seen.delete(seen.keys().next().value);
+      save();
+    },
+    // The first clip from position i on that wasn't watched yet and passes `fits`, else the first unwatched one.
+    // back: the viewer is coming to the channel, so what they watched a moment ago may still be on.
+    // Once every clip was watched, the half watched longest ago comes round again.
+    pick(videos, i, { fits = () => true, back = false, now = Date.now() } = {}) {
+      const fresh = v => !seen.has(v.id) || (back && now - seen.get(v.id) < JUST_NOW);
+      const order = videos.map((_, k) => (i + k) % videos.length);
+      let open = order.filter(k => fresh(videos[k]));
+      if (!open.length) {
+        const ids = new Set(videos.map(v => v.id));
+        const watched = [...seen.keys()].filter(id => ids.has(id));
+        for (const id of watched.slice(0, Math.ceil(watched.length / 2))) seen.delete(id);
+        save();
+        open = order.filter(k => fresh(videos[k]));
+      }
+      return open.find(k => fits(videos[k])) ?? open[0];
+    },
+  };
+}

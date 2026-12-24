@@ -133,6 +133,28 @@ await check('ticking one or two categories: every channel plays only those', asy
   await p.reload(); await ready(p);
   return await p.locator('#setCategories input:checked').count() === 2;
 });
+await check('clips already watched are skipped, also after a reload; flipping back finds the same clip', async () => {
+  // at an hour when channel 1 has no series on, nor one starting soon
+  const cats = readCategories(filed.decades[90].find(c => c.code === 'MA').channels);
+  const [ch] = buildChannels(cats, '90/MA', organise([...new Set(cats.flatMap(c => c.videos))]));
+  let when = Date.UTC(2027, 0, 5);
+  while (ch.episodeAt(when) || ch.episodeAt(when + 1800000)) when += 600000;
+  const p = await open('#90/MA/1', { init: `{ const shift = ${when} - Date.now(), now = Date.now.bind(Date); window.later = 0; Date.now = () => now() + shift + window.later; }` });
+  const last = () => p.evaluate(() => fake.loads.at(-1).videoId);
+  await ready(p); await p.click('#powerBig'); await playing(p);
+  const played = [await last()];
+  for (let n = 2; n <= 4; n++) {
+    await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(n => fake.loads.length === n, n); await p.waitForTimeout(700);
+    played.push(await last());
+  }
+  if (new Set(played).size !== 4) return played;
+  if ((await p.evaluate(() => JSON.parse(localStorage['tvzaman:seen']).map(x => x[0]))).join() !== played.slice(0, 3).join()) return 'not remembered';
+  await p.keyboard.press('ArrowUp'); await playing(p); await p.keyboard.press('ArrowDown'); await playing(p);
+  if (await last() !== played[0]) return 'flipping back changed the clip';
+  await p.evaluate(() => { localStorage['tvzaman:seen'] = JSON.stringify(JSON.parse(localStorage['tvzaman:seen']).map(([id]) => [id, 0])); });
+  await p.reload(); await ready(p); await p.click('#powerBig'); await playing(p);
+  return !played.slice(0, 3).includes(await last()) || 'an old clip came back';
+});
 await check('a series is joined partway at its hour, then the mix carries on', async () => {
   const cats = readCategories(filed.decades[90].find(c => c.code === 'MA').channels);
   const channels = buildChannels(cats, '90/MA', organise([...new Set(cats.flatMap(c => c.videos))]));

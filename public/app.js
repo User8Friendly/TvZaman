@@ -7,6 +7,7 @@ import { createRoom } from './room.js';
 import { createReception } from './reception.js';
 import { readCategories, buildChannels } from './mix.js';
 import { organise } from './episodes.js';
+import { createSeen } from './seen.js';
 
 const $ = id => document.getElementById(id);
 
@@ -342,7 +343,10 @@ function playYouTube(stream, token, useChannel) {
 
 // ---------- Zaman mode: old TV from YouTube, broadcast-style ----------
 // Each channel is a loop of old clips. Where the loop is "now" depends on the clock, so like a real
-// broadcast you join a programme already in progress, and everyone sees the same thing at the same time.
+// broadcast you join a programme already in progress. Everyone gets the same loop, but each viewer skips the
+// clips they have already watched (seen.js).
+const seen = createSeen(() => localStorage);
+const WATCHED = 30000; // on screen this long, or to its end: the clip counts as watched
 let nowPlaying = null;
 const eraLabel = () => ({ 70: 'السبعينات', 80: 'الثمانينات', 90: 'التسعينات' })[state.era];
 
@@ -350,8 +354,9 @@ const eraLabel = () => ({ 70: 'السبعينات', 80: 'الثمانينات', 
 // On the clock a long clip counts for no more than SLOT seconds. Otherwise nearly every channel would be
 // showing the middle of a film or an episode at any moment, and hardly ever an advert or a song.
 const SLOT = 480;
+const airtime = v => Math.min(SLOT, Math.max(10, (v.secs || 300) - (v.start || 0)));
 function scheduleAt(videos, when = Date.now()) {
-  const lens = videos.map(v => Math.min(SLOT, Math.max(10, (v.secs || 300) - (v.start || 0))));
+  const lens = videos.map(airtime);
   const total = lens.reduce((a, b) => a + b, 0);
   let t = Math.floor(when / 1000) % total;
   let i = 0;
@@ -410,6 +415,13 @@ function playRetro(ch, token) {
   const quick = videos.filter(v => !slowVideos.has(v.id));
   if (quick.length) videos = quick;
   let { i, offset } = scheduleAt(videos);
+  // a channel of nothing but series keeps its order, so it repeats
+  if (!ch.inOrder) {
+    const k = seen.pick(videos, i, { back: true });
+    // as far into the other clip as the clock was into this one
+    if (k !== i) offset = Math.floor(offset * airtime(videos[k]) / airtime(videos[i]));
+    i = k;
+  }
   // An episode that is on now goes in front of the mix, and leaves the list again once it has been shown.
   const guests = new Set();
   let shownEpisode = null; // so that a late or broken episode isn't started over in the same turn
@@ -490,9 +502,10 @@ function playRetro(ch, token) {
       }
       // an episode is due soon: prefer clips that end by then
       const left = ch.untilEpisode?.(Date.now()) ?? Infinity;
-      for (let tries = 0; tries < 12 && (videos[i].secs || 0) - (videos[i].start || 0) > left + 300; tries++) i = (i + 1) % videos.length;
+      if (!ch.inOrder) i = seen.pick(videos, i, { fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
       return false;
     };
+    const watched = () => { if (!guests.has(videos[i])) seen.add(videos[i].id); };
     const isAd = v => v.cats?.includes('ads');
     const next = (failed, code) => {
       if (session !== s) return;
@@ -534,10 +547,12 @@ function playRetro(ch, token) {
           if (session !== s || load !== loads || retroPlayer.getPlayerState?.() !== YT.PlayerState.PLAYING) return;
           $('ytRetro').hidden = false;
           shown = true;
+          setTimeout(() => session === s && load === loads && watched(), WATCHED);
           if (!started) { started = true; resolve(); } else { staticOff(); showOSD(); }
           tryUnmute();
         }, 450);
       } else if (st === YT.PlayerState.ENDED) {
+        watched();
         next(false);
       } else if (st === YT.PlayerState.BUFFERING && shown) {
         arm(8000); // the picture froze: move on if it doesn't come back

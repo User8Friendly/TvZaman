@@ -85,7 +85,7 @@ export function buildChannels(cats, seed, plan) {
         for (const s of mine) videos.push(...(s.episodes[e] || []));
         if (others.length) videos.push(others[e % others.length]);
       }
-      return { id: String(k + 1), videos };
+      return { id: String(k + 1), videos, inOrder: true };
     });
   }
 
