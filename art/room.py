@@ -125,6 +125,31 @@ def curtain(x0,x1,y,z0,z1,m,folds,amp=.045):
 brass=mat('brass',(.78,.50,.19),.24,1,noise=90,bstr=.08,bdist=.002); silver=mat('silver',(.82,.81,.78),.16,1,noise=70,bstr=.06,bdist=.002)
 copperE=mat('eng',(.72,.40,.18),.3,1,bump='engraved.png',bstr=.6,bdist=.003,coord='Generated'); brassE=mat('engb',(.80,.56,.24),.28,1,bump='engraved.png',bstr=.6,bdist=.003,coord='Generated')
 glassM=mat('glass',(1,1,1),.02,trans=1); tea=mat('tea',(.62,.28,.05),.05,trans=.9); gold=mat('gold',(.85,.6,.2),.25,1); walnut=mat('walnut',img='walnut.png',scale=(.9,1.2),rough=.35,coat=.5,val=.8)
+# The set is K wide: the rooms are about 1.1 m to a unit, and a big set was 80 cm. The 70s set has a low cabinet under it.
+K,UP={'70':(.72,.23),'stand':(.72,.23),'80':(.70,0),'90':(.72,0)}[era]
+def stand():
+    x,y0,y1=.44,-.05,.36; dark=mat('gap',(.02,.013,.008),.6)
+    box(-x,x,y0,y1,UP-.02,UP,walnut,.004); box(-x+.004,x-.004,y0+.012,y1,UP-.165,UP-.15,walnut,.003)
+    for a in (-x+.004,x-.02): box(a,a+.016,y0+.012,y1,UP-.16,UP-.01,walnut,.003)
+    box(-x+.02,x-.02,y0+.05,y0+.06,UP-.15,UP-.02,dark,0)
+    for a,b,d in ((-x+.022,-.008,.022),(.008,x-.022,.022)): box(a,b,y0+d,y0+d+.012,UP-.148,UP-.022,walnut,.003)
+    for a in (-.035,.035): box(a-.004,a+.004,y0+.012,y0+.024,UP-.115,UP-.055,brass,.002)
+    for sx in (-1,1):
+        for y in (y0+.06,y1-.05): tube([(sx*(x-.07),y,UP-.16),(sx*(x-.055),y,.035),(sx*(x-.05),y,.0)],[.016,.011,.009],(0,0,0),walnut)
+def camera(z,shift_x,shift_y,wide):
+    cam=bpy.data.cameras.new('c'); cam.lens=36*3.2/wide; cam.sensor_width=36; cam.shift_x=shift_x; cam.shift_y=shift_y
+    o=bpy.data.objects.new('c',cam); o.location=(0,-3.2,z); o.rotation_euler=(math.pi/2,0,0); C.objects.link(o); S.camera=o
+def render(w,h):
+    r=S.render; r.engine='CYCLES'; r.resolution_x=w; r.resolution_y=h; r.resolution_percentage=pct; r.filepath=out; r.image_settings.file_format='PNG'
+    c=S.cycles; c.device='CPU'; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.max_bounces=7; c.transmission_bounces=6; c.caustics_refractive=False; c.caustics_reflective=False; c.sample_clamp_indirect=4
+    S.view_settings.view_transform='Standard' if glow else 'AgX'
+    if not glow: S.view_settings.look='AgX - Medium High Contrast'
+    if night: S.view_settings.exposure=.75
+    bpy.ops.render.render(write_still=True)
+if era=='stand': # the cabinet alone, to put into the Gulf's 70s photo (light.py): there the set is 340 of 1344 pixels wide, its feet 222 below the eye
+    stand(); u=340/K; w=S.world=bpy.data.worlds.new('w'); w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.8,.75,.7,1); w.node_tree.nodes['Background'].inputs[1].default_value=.35
+    area((-2.6,-2.2,1.6),(0,0,.1),1.4,75,(1,.95,.88)); area((0,-3.4,1.6),(0,0,.1),2.5,20,(1,.95,.9))
+    camera(UP+222/u,0,0,1344/u); S.render.film_transparent=True; render(2688,1512); sys.exit()
 W=.62 if era=='70' else .5 # how far behind the front of the set the wall is
 def wall(m,z0,z1,y=W,uv=lambda v,n:(v[0],v[2])): return obj('wall',[(-3.2,y,z0),(3.2,y,z0),(3.2,y,z1),(-3.2,y,z1)],[(0,1,2,3)],m,uv)
 # the rest of the room, out of sight: it only bounces light
@@ -220,22 +245,17 @@ else:
         fr=mat('frame',(.75,.50,.18),.35,1,noise=50,bstr=.5,bdist=.01)
         o=lathe([(.13,.0),(.135,.02),(.155,.03),(.175,.018),(.18,.0)],(.67,W-.004,.76),fr,96); o.rotation_euler=(math.pi/2,0,0); o=lathe([(0,.004),(.135,.004)],(.67,W-.004,.76),mat('mir',(.9,.9,.9),.02,1),64,sub=False); o.rotation_euler=(math.pi/2,0,0)
 # ---- the set itself, unseen, so that it casts its shadow and blocks the light
-hgt={'70':.62,'80':.62,'90':.73}[era]; z0=.04 if era=='70' else .009
-p=box(-.5,.5,0,.36,z0,hgt,mat('tv',(.05,.04,.035),.5),.01); p.visible_camera=False
+hgt={'70':.62,'80':.62,'90':.73}[era]; z0=UP+(.04*K if era=='70' else .009)
+if era=='70': stand()
+p=box(-.5*K,.5*K,0,.36,z0,UP+hgt*K,mat('tv',(.05,.04,.035),.5),.01); p.visible_camera=False
 # ---- light
 wd_=bpy.data.worlds.new('w'); S.world=wd_; wd_.use_nodes=True; bg=wd_.node_tree.nodes['Background']; bg.inputs[1].default_value=0
 if light=='day': area((-2.6,-2.4,1.5),(0,.2,.2),1.3,95,(1,.93,.82),1.5); area((0,-3.6,1.6),(0,.3,.3),2.5,26,(.82,.9,1))
 elif night: area((-2.8,-2.6,1.7),(0,.2,.2),1.6,17,(.46,.60,1)); area((0,-3.4,1.9),(0,.3,.2),2.5,{'70':20,'80':17,'90':12}[era],(1,.76,.52))
 else:
-    area((-.1,-.02,.38),(-.1,-2,.18),.7,26,(1,1,1),.5)            # the screen, lighting what is in front of it
-    for x in (-.51,.51): area((x,.20,.36),(x*3,.52,.40),.3,3.2,(1,1,1),.5)    # and its shine around the cabinet
-    area((0,.25,hgt+.02),(0,.52,1.3),.9,3.6,(1,1,1),.2)
+    top=UP+hgt*K
+    area((-.1*K,-.02,UP+.38*K),(-.1,-2,.18),.7*K,26,(1,1,1),.5*K)            # the screen, lighting what is in front of it
+    for x in (-.51*K,.51*K): area((x,.20,UP+.36*K),(x*3,.52,UP+.40*K),.3*K,3.2,(1,1,1),.5*K)    # and its shine around the cabinet
+    area((0,.25,top+.02),(0,.52,1.3),.9,3.6,(1,1,1),.2)
 # ---- camera
-cam=bpy.data.cameras.new('c'); cam.lens=36*3.2/2.4; cam.sensor_width=36; cam.shift_y=(.275-.55)/2.4; o=bpy.data.objects.new('c',cam); o.location=(0,-3.2,.55); o.rotation_euler=(math.pi/2,0,0); C.objects.link(o); S.camera=o
-cam.dof.use_dof=False
-r=S.render; r.engine='CYCLES'; r.resolution_x=2400; r.resolution_y=1450; r.resolution_percentage=pct; r.filepath=out; r.image_settings.file_format='PNG'
-c=S.cycles; c.device='CPU'; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.max_bounces=7; c.transmission_bounces=6; c.caustics_refractive=False; c.caustics_reflective=False; c.sample_clamp_indirect=4
-S.view_settings.view_transform='Standard' if glow else 'AgX'
-if not glow: S.view_settings.look='AgX - Medium High Contrast'
-if night: S.view_settings.exposure=.75
-bpy.ops.render.render(write_still=True)
+camera(.55,0,(.275-.55)/2.4,2.4); render(2400,1450)

@@ -19,6 +19,7 @@ shadow of the set, the night with the lamp lit and the light of the screen.
 
     pip install onnxruntime pillow numpy
     python art/enlarge.py real_esrgan_x2.onnx gulf-70 gulf-80 gulf-90
+    python art/textures.py && python art/room.py stand day 100 64 art/build/stand.png   # the cabinet under the 70s set
     python art/light.py gulf-70 gulf-80 gulf-90
 
 A photo by night, taken from the same spot, can replace the computed one: save it as `art/photos/gulf-80-night.jpg` and enlarge it too.
@@ -27,4 +28,5 @@ A photo by night, taken from the same spot, can replace the computed one: save i
 ## Where the set stands
 
 `--span`, `--mid` and `--feet` in `public/style.css` say how large the set is in each picture and where its feet are.
+The set must look its real size, 75 to 90 cm wide, next to the furniture, and always stand on something.
 Which countries share a region is in `public/room.js`.

@@ -8,9 +8,9 @@ import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 HERE=os.path.dirname(os.path.abspath(__file__)); H=756
 ROOMS={ # set: middle (once squeezed), feet, width, height; back: where wall and surface meet; front: the surface's front edge
- 'gulf-70':dict(set=(588,658,400,250),squeeze=(384,936,145),back=613,front=756,shade=[(1138,269),(1212,269),(1228,348),(1123,348)],window=[[(0,150),(40,165),(38,478),(0,486)],[(0,0),(52,0),(80,50),(78,95),(0,62)]],spots=(225,85,450,250)),
- 'gulf-80':dict(set=(706,572,570,356),squeeze=(415,913,-84),back=532,front=572,shade=[(1090,268),(1206,268),(1236,377),(1070,377)],window=[[(0,0),(4,0),(66,440),(70,756),(0,756)]]),
- 'gulf-90':dict(set=(598,626,430,316),squeeze=(382,896,82),back=588,front=632,shade=[(1106,347),(1188,347),(1224,443),(1072,443)],window=[[(0,190),(12,190),(52,560),(48,756),(0,756)]]),
+ 'gulf-70':dict(set=(615,622,340,212),stand=(208,731),squeeze=(384,936,90),back=613,front=756,shade=[(1138,269),(1212,269),(1228,348),(1123,348)],window=[[(0,150),(40,165),(38,478),(0,486)],[(0,0),(52,0),(80,50),(78,95),(0,62)]],spots=(225,85,450,250)),
+ 'gulf-80':dict(set=(664,572,480,300),back=532,front=572,shade=[(1090,268),(1206,268),(1236,377),(1070,377)],window=[[(0,0),(4,0),(66,440),(70,756),(0,756)]]),
+ 'gulf-90':dict(set=(584,626,395,290),squeeze=(382,896,110),back=588,front=632,shade=[(1106,347),(1188,347),(1224,443),(1072,443)],window=[[(0,190),(12,190),(52,560),(48,756),(0,756)]]),
 }
 def mask(shapes,blur=0):
     m=Image.new('L',(W,H)); d=ImageDraw.Draw(m)
@@ -30,10 +30,19 @@ for n in sys.argv[1:] or ROOMS:
     r=ROOMS[n]; x,f,w,h=r['set']; back,front=r['back'],r['front']
     a,b,cut=r.get('squeeze',(0,1344,0)); W=1344-cut
     yy,xx=np.mgrid[0:H,0:W].astype('float32')
+    x,f,w,h=r['set']; back,front=r['back'],r['front']
     load=lambda k:squeezed(Image.open(f'{HERE}/build/{n}{k}-big.png').convert('RGB'),a,b,cut)
-    img=load('')
+    def furnished(im): # a cabinet under the set, where the photo has none (python art/room.py stand day 100 64 art/build/stand.png)
+        if 'stand' not in r: return im
+        half,foot=r['stand']; k=im.width/W
+        dim=1-.8*mask([[(x-half+6,back+18),(x+half-6,back+18),(x+half-2,foot-4),(x-half+2,foot-4)]],7)-.12*mask([box(x-half,foot-6,x+half+18,foot+6)],6)
+        im=Image.fromarray(lit(im,dim)); s=Image.open(HERE+'/build/stand.png'); at=(round((x-672)*k),round((f-600)*k)) # it was drawn with the set's feet at 672, 600
+        im.paste(s.convert('RGB'),at,s.getchannel('A')); return im
+    img=furnished(load(''))
     wall=1/(1+np.exp(((yy-back)/2).clip(-50,50))); top=1-wall
-    contact=mask([box(x-w*.47,back+4,x+w*.47,f+2)],7)*top+mask([box(x-w*.42,f-5,x+w*.42,f+3)],2.5)*top
+    if 'stand' in r: # only the top of the cabinet lies under the set
+        lid=mask([box(x-r['stand'][0],f-26,x+r['stand'][0],f+20)]); contact=(mask([box(x-w*.45,f-24,x+w*.45,f+2)],5)*.8+mask([box(x-w*.42,f-4,x+w*.42,f+2)],2))*lid
+    else: contact=mask([box(x-w*.47,back+4,x+w*.47,f+2)],7)*top+mask([box(x-w*.42,f-5,x+w*.42,f+3)],2.5)*top
     def shadow(dx,wide,deep): # the set's shadow, on the wall behind it and on what it stands on
         s=mask([box(x-w*.5+dx,f-h*.96,x+w*.5+dx,back+30)],wide)*wall*deep
         return (1-s)*(1-contact.clip(0,1)*.72)
@@ -57,7 +66,7 @@ for n in sys.argv[1:] or ROOMS:
     warm=lit(base,lamp*dark,(1,.76,.47)).astype('uint16'); cold=lit(base,cool*dark,(.72,.85,1.2))
     ngt=(warm+cold).clip(0,255).astype('uint8')
     p2=f'{HERE}/build/{n}-night-big.png'
-    if os.path.exists(p2): ngt=lit(load('-night'),shadow(-34,24,.5))
+    if os.path.exists(p2): ngt=lit(furnished(load('-night')),shadow(-34,24,.5))
     save(ngt,'night')
     # ---- the light of the screen: it faces the viewer, so it falls on what stands beside and in front of the set
     albedo=(np.asarray(img.convert('L').resize((W,H),Image.BOX),'float32')/255)**.9
