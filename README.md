@@ -19,7 +19,7 @@ The URL keeps your place (`#80/MA/3` is the 80s, Morocco, channel 3), so a chann
 **The first country** (`public/visitor.js`): a link that names a country wins, then the country the visitor last picked.
 Otherwise it follows the browser's time zone, with nothing sent to an outside service. Outside the TV's countries it is
 the Arab country with the most migrants there, by the UN's 2024 figures (`public/abroad.js`, one line per country, easy
-to correct). A country with fewer than 100 clips of its own gives way to Morocco.
+to correct), or Morocco when there are no figures.
 
 The decade buttons swap the whole set, and each set is worked the way it was then (`public/tv.css`, `public/tv.js`).
 Only controls a real set had are on it: power, channel and volume.

@@ -172,7 +172,7 @@ const countryNow = p => p.evaluate(() => document.getElementById('countrySelect'
 await check('a first visit starts on the country that fits the time zone', async () => {
   const want = { 'Africa/Casablanca': 'المغرب', 'Africa/El_Aaiun': 'المغرب', 'Africa/Cairo': 'مصر', 'Asia/Kuwait': 'الكويت', 'Asia/Hebron': 'فلسطين',
     'Europe/Madrid': 'المغرب', 'Europe/Paris': 'الجزائر', 'Europe/Berlin': 'سوريا', 'America/Detroit': 'العراق',
-    'Africa/Nouakchott': 'المغرب', 'Africa/Dakar': 'المغرب', 'Asia/Ulaanbaatar': 'المغرب', UTC: 'المغرب' }; // too few clips, no figures, no place
+    'Africa/Nouakchott': 'موريتانيا', 'Africa/Dakar': 'موريتانيا', 'Asia/Ulaanbaatar': 'المغرب', UTC: 'المغرب' }; // no figures, no place
   const got = {};
   for (const timezoneId of Object.keys(want)) { const p = await open('', { timezoneId }); await ready(p); got[timezoneId] = await countryNow(p); await p.context().close(); }
   return JSON.stringify(got) === JSON.stringify(want) || got;

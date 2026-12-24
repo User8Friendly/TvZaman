@@ -1094,7 +1094,7 @@ async function boot() {
 
   const countries = lineup();
   // the address, then the viewer's own choice, then the country that fits where they are
-  const ci = [hc, state.picked, firstCountry(state.retro), USUAL].map(code => countries.findIndex(c => c.code === code)).find(i => i >= 0) ?? -1;
+  const ci = [hc, state.picked, firstCountry(), USUAL].map(code => countries.findIndex(c => c.code === code)).find(i => i >= 0) ?? -1;
   if (ci >= 0) {
     state.country = ci;
     const chans = countries[ci].channels;
