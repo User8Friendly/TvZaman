@@ -1,5 +1,10 @@
 {
   "about": "Videos or whole YouTube channels to keep out of Zaman mode. Add a video id (the part after watch?v=) to videos, or a channel id (starts with UC) to channels.",
   "videos": [],
-  "channels": []
+  "channels": [
+    "UCh5lxJy6RT-QQnMkBbkVnpw"
+  ],
+  "why": {
+    "UCh5lxJy6RT-QQnMkBbkVnpw": "Nostalgia Channel Maroc ☆ قناة الجيل الذهبي. Declined by the owner on 2026-12-24: added intros and outros, watermarks, a clip shown inside a drawn TV"
+  }
 }
