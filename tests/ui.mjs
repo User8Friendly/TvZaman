@@ -439,6 +439,23 @@ await check('the room fills the page behind the set, which stands on its floor, 
   }
   return true;
 }, true); // alone: it is heavy to draw, or goes by the clock
+await check('Gulf countries get their own rooms, others the Moroccan ones, and the set stands on its spot in each', async () => {
+  for (const options of [{ viewport: { width: 1920, height: 1080 } }, { viewport: { width: 1366, height: 768 } }, { viewport: { width: 2560, height: 1080 } }, phone]) {
+    const p = await open('#80/KW/1', options); await ready(p);
+    for (const [era, country, picture] of [['80', 'KW', 'room-gulf-80'], ['70', 'YE', 'room-gulf-70'], ['90', 'SA', 'room-gulf-90'], ['80', 'MA', 'room-80']]) {
+      await p.evaluate(h => { location.hash = h; }, `${era}/${country}/1`);
+      await p.waitForTimeout(100);
+      await p.evaluate(() => Promise.all(document.getElementById('tv').getAnimations().map(a => a.finished))); // the set slides in
+      const r = await p.evaluate(() => {
+        const scene = document.getElementById('scene'), css = getComputedStyle(scene), v = k => Number(css.getPropertyValue(`--${k}`));
+        const a = scene.getBoundingClientRect(), tv = document.getElementById('tv').getBoundingClientRect();
+        return { image: css.backgroundImage, x: a.left + a.width * v('mid') - tv.left - tv.width / 2, y: a.top + a.height * v('feet') - tv.bottom, bare: a.left > 1 || a.right < document.documentElement.clientWidth - 1 };
+      });
+      if (!r.image.includes(`/${picture}-`) || Math.abs(r.x) > 2 || Math.abs(r.y) > 2 || r.bare) return [era, country, options.viewport.width, r];
+    }
+  }
+  return true;
+});
 await check('the lamp is lit at night only', async () => {
   const light = async h => { const p = await open('', { init: `Date.prototype.getHours = () => ${h}` }); return p.evaluate(() => document.documentElement.dataset.light); };
   return await light(22) === 'night' && await light(6) === 'night' && await light(15) === 'day';
