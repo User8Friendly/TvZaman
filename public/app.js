@@ -6,6 +6,7 @@ import { createSounds } from './sounds.js';
 import { createRoom } from './room.js';
 import { createReception } from './reception.js';
 import { readCategories, buildChannels } from './mix.js';
+import { organise } from './episodes.js';
 
 const $ = id => document.getElementById(id);
 
@@ -67,11 +68,18 @@ function chosen(c) {
   return out.length ? out : inCats; // nothing in that language: better the wrong language than nothing
 }
 
+// Its series in order, and the clips uploaded twice: read from the titles once, whatever is ticked.
+const plans = new Map();
+function planOf(c) {
+  if (!plans.has(c)) plans.set(c, organise([...new Set(c.cats.flatMap(x => x.videos))]));
+  return plans.get(c);
+}
+
 // A Zaman country's channels are a mix of what is ticked, worked out when asked for and kept until the ticks change.
 const mixes = new Map();
 function mixOf(c, era) {
   const key = `${era}/${c.code}`;
-  if (!mixes.has(key)) mixes.set(key, buildChannels(chosen(c), key));
+  if (!mixes.has(key)) mixes.set(key, buildChannels(chosen(c), key, planOf(c)));
   return mixes.get(key);
 }
 
@@ -402,6 +410,22 @@ function playRetro(ch, token) {
   const quick = videos.filter(v => !slowVideos.has(v.id));
   if (quick.length) videos = quick;
   let { i, offset } = scheduleAt(videos);
+  // An episode that is on now goes in front of the mix, and leaves the list again once it has been shown.
+  const guests = new Set();
+  let shownEpisode = null; // so that a late or broken episode isn't started over in the same turn
+  const invite = () => {
+    const e = ch.episodeAt?.(Date.now());
+    if (!e || e.id === shownEpisode || e.videos.some(v => state.badVideos.has(v.id))) return null;
+    shownEpisode = e.id;
+    return e;
+  };
+  const episode = invite();
+  if (episode) {
+    const rest = episode.videos.slice(episode.i);
+    rest.forEach(v => guests.add(v));
+    videos = [...videos.slice(0, i), ...rest, ...videos.slice(i)];
+    offset = episode.offset;
+  }
 
   return ensureRetroPlayer().then(player => new Promise((resolve, reject) => {
     if (token !== tuneToken) return reject(new Error('stale'));
@@ -452,6 +476,23 @@ function playRetro(ch, token) {
       player.loadVideoById({ videoId: videos[i].id, startSeconds });
       arm();
     };
+    // Moves on to the next clip; true when it is the next part of the same episode.
+    const advance = () => {
+      if (guests.delete(videos[i])) videos.splice(i, 1); else i++;
+      i %= videos.length; // the end of the playlist loops back to the start
+      if (guests.has(videos[i])) return true;
+      const e = invite();
+      if (e) {
+        // it began while something else was finishing: show it from its beginning
+        e.videos.forEach(v => guests.add(v));
+        videos.splice(i, 0, ...e.videos);
+        return false;
+      }
+      // an episode is due soon: prefer clips that end by then
+      const left = ch.untilEpisode?.(Date.now()) ?? Infinity;
+      for (let tries = 0; tries < 12 && (videos[i].secs || 0) - (videos[i].start || 0) > left + 300; tries++) i = (i + 1) % videos.length;
+      return false;
+    };
     const isAd = v => v.cats?.includes('ads');
     const next = (failed, code) => {
       if (session !== s) return;
@@ -470,8 +511,8 @@ function playRetro(ch, token) {
           return;
         }
       }
-      i = (i + 1) % videos.length; // the end of the playlist loops back to the start
-      if (failed || (isAd(before) && isAd(videos[i]))) return load(videos[i].start || 0, !failed); // adverts follow one another
+      const sameEpisode = advance();
+      if (failed || sameEpisode || (isAd(before) && isAd(videos[i]))) return load(videos[i].start || 0, !failed); // adverts follow one another
       // a programme is over: the station's card, long enough to be read, while the next one gets ready
       $('ytRetro').hidden = true;
       shown = false;
@@ -511,12 +552,14 @@ function playRetro(ch, token) {
     };
     s.onError = code => next(true, code);
     // the ticks changed but the clip on screen is still wanted: let it finish, then carry on with the new mix
-    s.replace = list => {
+    s.replace = to => {
+      ch = to;
+      const list = to.videos;
       const at = list.findIndex(v => v.id === videos[i].id);
       const clip = videos[i];
       videos = list.filter(v => v.id === clip.id || !state.badVideos.has(v.id));
       i = at >= 0 ? videos.findIndex(v => v.id === clip.id) : scheduleAt(videos).i;
-      if (at < 0) videos.splice(i, 0, clip);
+      if (at < 0) { videos.splice(i, 0, clip); guests.add(clip); }
     };
     load(offset + (videos[i].start || 0));
     s.onBlocked = () => {
@@ -796,7 +839,7 @@ function relineup({ code, id } = {}) {
   if (state.mode !== 'retro' || !nowPlaying || !session?.replace) return;
   // same channel, other ticks: only change the clip when it is one the viewer no longer wants
   const c = countries[state.country];
-  if (chosen(c).some(cat => cat.videos.some(v => v.id === nowPlaying.id))) session.replace(c.channels[state.channel].videos);
+  if (chosen(c).some(cat => cat.videos.some(v => v.id === nowPlaying.id))) session.replace(c.channels[state.channel]);
   else tune();
 }
 

@@ -10,8 +10,8 @@ const TENS = { عشر: 10, عشرة: 10, العشرون: 20, العشرين: 20,
 const plain = w => w.replace(/[أإآ]/g, 'ا').replace(/ه$/, 'ة').replace(/^و(?=ال)/, '');
 
 // the words after "الحلقة": "7 السابعة", "الثالثة والعشرون", "رقم 5", "05 من 17", "الأخيرة"
-function episodeNumber(text) {
-  const words = text.split(/[\s:()،,]+/).filter(Boolean);
+export function episodeNumber(text) {
+  const words = text.split(/[\s:()،,.]+/).filter(Boolean);
   let used = 0, n = 0, digits = 0, last = false;
   for (const raw of words) {
     const w = plain(raw);

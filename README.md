@@ -35,6 +35,13 @@ don't want) and the clip languages. In live mode the card lists the country's st
 bit of everything that is ticked. Each category gets regular turns whatever its size, so thousands of cartoons don't
 drown the adverts. The order is the same for everyone and follows the clock, like a broadcast.
 
+**Series** (`public/episodes.js`, `public/schedule.js`): the season and episode are read from each clip's title. A series
+with two episodes or more leaves the mix and gets a home, one channel and one hour, where it shows an episode a day
+in order, repeated twelve hours later. Changing to that channel lands partway through, as with any programme. When
+only series are ticked they air one after another, still in order. Second uploads of the same thing are not aired: the
+same episode at about the same length, or nearly the same title and the same length. Nothing is deleted: all of this is worked out in the browser from
+`data/retro.json`, so new clips find their place by themselves. `node tests/schedule.mjs` checks it.
+
 **The feel of the set**
 
 - The tube warms up slowly in the 70s and quickly in the 90s. Switched off, the picture shrinks to a white dot.
