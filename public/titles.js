@@ -11,7 +11,7 @@ const plain = w => w.replace(/[أإآ]/g, 'ا').replace(/ه$/, 'ة').replace(/^�
 
 // the words after "الحلقة": "7 السابعة", "الثالثة والعشرون", "رقم 5", "05 من 17", "الأخيرة"
 export function episodeNumber(text) {
-  const words = text.split(/[\s:()،,]+/).filter(Boolean);
+  const words = text.split(/[\s:()،,.]+/).filter(Boolean);
   let used = 0, n = 0, digits = 0, last = false;
   for (const raw of words) {
     const w = plain(raw);

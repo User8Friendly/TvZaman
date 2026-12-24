@@ -16,6 +16,7 @@ assert.deepEqual(read('الحلقة 27 من الكابتن ماجد الجزء �
 assert.deepEqual(read('المسلسل اللبناني بالفصحى(اللعبة) ح1 بطولة جورج شهلوب 1977'), ['اللعبة', 1, 1]);
 assert.deepEqual(read('Dessin animé - Popeye le Marin - S02E06 - Deux visages'), ['Popeye le Marin', 2, 6]);
 assert.deepEqual(read('المسلسل النادر/حالة خاصة❤️الحلقةالحادية عشر1985'), ['حالة خاصة', 1, 11]);
+assert.deepEqual(read('برنامج حروف لعام 1415 من تقديم ماجد الشبل الحلقة الحادية عشر.'), ['حروف لعام 1415', 1, 11]);
 assert.equal(readEpisode('مسرحية الحلقة فيها وفيها كاملة 1976'), null);
 assert.equal(readEpisode('إشهار زبدة لابريري سنة 1998'), null);
 
