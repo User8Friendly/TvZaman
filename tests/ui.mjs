@@ -433,7 +433,9 @@ await check('flagging with nothing on says why', async () => {
 });
 
 // ---------- admin panel ----------
-const panel = async o => { const p = await open('admin.html', o); await p.waitForFunction(() => /to review/.test(document.getElementById('stats').textContent)); return p; };
+const panel = async o => { const p = await open('admin.html', o); await p.waitForFunction(() => /to review/.test(document.getElementById('stats').textContent));
+  await p.selectOption('#fAi', 'any'); // the default list is empty once every sure clip is reviewed
+  return p; };
 const store = p => p.evaluate(() => JSON.parse(localStorage['tvzaman:review:v1']));
 await check('panel: the Kept tab lists the kept clips', async () => {
   const p = await panel(); await p.click('[data-tab=kept]');
