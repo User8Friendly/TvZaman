@@ -1,5 +1,6 @@
 // Zaman TV: a retro TV for Arabic television, country by country.
 // "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
+import { openReport, REPORT_URL } from './report.js';
 import { firstCountry, USUAL } from './visitor.js';
 import { createSet } from './tv.js';
 import { createSounds } from './sounds.js';
@@ -903,7 +904,7 @@ function renderProgram() {
   const live = state.mode === 'live';
   $('ticks').hidden = live;
   $('stations').hidden = !live;
-  $('flagBtn').hidden = live;
+  $('flagBtn').hidden = live || !reportUrl;
   // the decades choose old clips; hidden in place, so the TV doesn't jump under the finger
   document.querySelector('.eras').style.visibility = live ? 'hidden' : '';
   if (!live || !lineup()) return $('stations').replaceChildren();
@@ -998,25 +999,17 @@ for (const g of GROUPS) {
   };
 }
 
-// ⚑ flags the clip on screen: it opens a "Flag clip" issue on GitHub, and the clip goes back to the
-// top of the review panel (a clip the owner flags also stops airing until reviewed)
+// The report form, for the clip on screen. window.REPORT_URL is for trying it out against a test address.
+const reportUrl = window.REPORT_URL || REPORT_URL;
 $('flagBtn').onclick = () => {
   const v = state.mode === 'retro' ? nowPlaying : null;
   if (!v) return say(state.on ? 'انتظر حتى يبدأ المقطع ثم أبلغ عنه' : 'شغّل التلفزيون أولًا، ثم أبلغ عن المقطع الظاهر');
-  const c = lineup()?.[state.country];
-  const body = [
-    'اكتب سبب الإبلاغ بعد reason ثم اضغط Create. Write why after reason:, then press Create.',
-    '',
-    'reason: ',
-    '',
-    `flag: ${v.id}`,
-    `where: ${c?.code || ''} ${state.era} ${categoryNow()?.id || ''}`,
-    `title: ${v.title || ''}`,
-    `uploader: ${(v.channel || '').replace(/\s+/g, ' ').trim()}`,
-    `https://youtu.be/${v.id}`,
-  ].join('\n');
-  const q = new URLSearchParams({ title: `Flag clip: ${(v.title || v.id).slice(0, 80)}`, body });
-  window.open(`https://github.com/User8Friendly/TvZaman/issues/new?${q}`, '_blank', 'noopener');
+  openReport({
+    clip: v.id,
+    where: `${lineup()?.[state.country]?.code || ''} ${state.era} ${categoryNow()?.id || ''}`,
+    title: v.title || '',
+    uploader: (v.channel || '').replace(/\s+/g, ' ').trim(),
+  }, say, reportUrl);
 };
 // Full screen. iPhones only allow it for videos of their own, so there the screen fills the page instead.
 const isFull = () => !!document.fullscreenElement || screen.classList.contains('fill');
@@ -1065,6 +1058,7 @@ screen.addEventListener('wheel', e => {
 }, { passive: false });
 
 document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]')) return; // typing in the report form
   if (e.key === 'Escape') { fill(false); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return; // the browser's own shortcuts: find, print...
   if (e.target.matches('input:not([type=checkbox]), select, textarea')) return;

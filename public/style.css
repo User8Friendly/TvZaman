@@ -340,3 +340,23 @@ html.filled { overflow: hidden; }
 @media (hover: none) { .screen:fullscreen .full-close { display: block; } }
 .screen:fullscreen { touch-action: none; }
 .top { position: relative; z-index: 1; } /* the antenna must not cover the decade buttons */
+
+/* ---------- report form ---------- */
+.report { width: min(400px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 0; border: 1px solid rgba(255, 255, 255, .18); border-radius: 14px; background: #1c1712; color: #f3e6cf; box-shadow: 0 20px 60px #000; }
+.report::backdrop { background: rgba(0, 0, 0, .65); }
+.report form { padding: 18px 20px 20px; }
+.report h2 { margin: 0; font: 700 1.25rem 'Reem Kufi', sans-serif; color: #e0a040; }
+.report .clip { margin: 2px 0 12px; opacity: .75; font-size: .9rem; overflow-wrap: anywhere; }
+.report fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+.report legend { font-weight: 700; padding: 0; margin-bottom: 4px; }
+.report fieldset label { display: flex; gap: 10px; align-items: center; padding: 6px 0; cursor: pointer; }
+.report input[type=radio] { width: 18px; height: 18px; flex: none; margin: 0; accent-color: #e0a040; }
+.report .field { display: block; font-size: .9rem; margin-bottom: 10px; }
+/* 16px: below that an iPhone zooms the page when the field is tapped */
+.report textarea, .report .field input { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: 16px 'Cairo', sans-serif; color: inherit; background: #0f0c09; border: 1px solid rgba(255, 255, 255, .25); border-radius: 8px; resize: vertical; }
+.report .trap { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.report .problem { margin: 0 0 10px; color: #ff9b83; font-weight: 700; }
+.report .buttons { display: flex; gap: 10px; }
+.report .buttons button { flex: 1; padding: 9px; border-radius: 8px; font-weight: 700; border: 1px solid rgba(255, 255, 255, .25); background: none; color: inherit; }
+.report .buttons .send { background: #e0a040; border-color: #e0a040; color: #1b140c; }
+.report .buttons button:disabled { opacity: .5; }
