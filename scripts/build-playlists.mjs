@@ -270,7 +270,6 @@ async function main() {
 
   const data = {
     generated: new Date().toISOString(),
-    source: 'https://github.com/iptv-org/iptv',
     checked: CHECK,
     countries,
   };
