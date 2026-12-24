@@ -282,10 +282,11 @@ body.era-90 .mask .flat { display: inline; }
   mask: var(--open) 50% / var(--cut) var(--cut) no-repeat, linear-gradient(#000 0 0); mask-composite: exclude;
 }
 body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M16 4.5Q200 -1 384 4.5Q394 5 395 16Q401 150 395 284Q394 295 384 295.5Q200 301 16 295.5Q6 295 5 284Q-1 150 5 16Q6 5 16 4.5Z'/%3E%3C/svg%3E"); }
-.spill i { inset: -3%; filter: blur(calc(1.1 * var(--u))) saturate(1.5) brightness(1.25); }
+/* only a breath of colour: plastic gives back mostly the brightness of a picture, hardly its tint */
+.spill i { inset: -6%; background-blend-mode: normal; filter: blur(calc(2.4 * var(--u))) saturate(.4) brightness(1.1); }
 .spill::before { content: ''; position: absolute; inset: 0; z-index: 1; background: conic-gradient(rgba(0, 0, 0, .45) 53deg, #000 53.3deg, rgba(0, 0, 0, .22) 54deg 126deg, #000 126.7deg, transparent 127.2deg 232.8deg, #000 233.3deg, rgba(0, 0, 0, .22) 234deg 306deg, #000 306.7deg, rgba(0, 0, 0, .45) 307deg); opacity: .8; }
 .spill::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 calc(var(--rim) * 1.1) calc(var(--rim) * .2) rgba(0, 0, 0, .8); } /* the light dies away from the glass */
-.spill i.lit { opacity: calc(var(--beam, 0) * .55); transition: opacity .18s; }
+.spill i.lit { opacity: calc(var(--beam, 0) * .42); transition: opacity .7s; }
 .era-70 .bezel { --rim: calc(2.5 * var(--u)); --side-top: #0d0b09; --side-l: #1d1915; --side-r: #1d1915; --side-bottom: #302a22; }
 .era-80 .bezel { --rim: calc(2 * var(--u)); --side-top: #08080a; --side-l: #161618; --side-r: #161618; --side-bottom: #26262a; }
 .era-90 .bezel { --rim: calc(1.5 * var(--u)); --side-top: #101113; --side-l: #212326; --side-r: #212326; --side-bottom: #34373b; }

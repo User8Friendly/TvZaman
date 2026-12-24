@@ -234,7 +234,7 @@ body:is(.era-80, .era-90) .screen.turning-on > :not(.offscreen, .warm, .dot, .os
 .glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: calc(var(--beam, 0) * .42); transition: opacity .18s; -webkit-mask: var(--lit) 0 0 / 100% 100%; mask: var(--lit) 0 0 / 100% 100%; }
 [data-light=night] .glow { opacity: calc(var(--beam, 0) * .95); }
 .glow i, .spill i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; background: 50% / 100% 135% #b9c6dc; background-blend-mode: hard-light; }
-.glow i { background-size: 260% 300%; filter: blur(24px); }
+.glow i { background-size: 260% 300%; filter: blur(24px) saturate(.6); }
 .glow i.lit, .spill i.lit { opacity: 1; }
 /* a phone shows little of the room: one plain layer of light there, which costs it far less than the coloured one */
 @media (max-width: 720px) { .glow { -webkit-mask: none; mask: none; background: var(--lit) 0 0 / 100% 100%; } .glow i { display: none; } }
