@@ -200,16 +200,30 @@ body:is(.era-80, .era-90) .screen.turning-on > :not(.offscreen, .warm, .dot, .os
 
 /* ---------- the room (room.js puts it in its place) ---------- */
 .backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.scene { --span: 3.333; --mid: .5; --feet: .69; --ratio: .6042; position: absolute; background: 0 0 / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 7% 86%, transparent); mask-image: linear-gradient(transparent, #000 7% 86%, transparent); }
+.scene { --ratio: .5625; position: absolute; background: 0 0 / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 7% 92%, transparent); mask-image: linear-gradient(transparent, #000 7% 92%, transparent); }
 .backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .62), transparent 130px), linear-gradient(transparent calc(100% - 210px), rgba(0, 0, 0, .8) calc(100% - 100px)); }
-.era-70 .scene { --feet: .531; background-image: url(img/room-70-day.webp); --lit: url(img/room-70-glow.webp); }
-.era-80 .scene { --span: 3.429; background-image: url(img/room-80-day.webp); --lit: url(img/room-80-glow.webp); }
-.era-90 .scene { background-image: url(img/room-90-day.webp); --lit: url(img/room-90-glow.webp); }
-[data-light=night] .era-70 .scene { background-image: url(img/room-70-night.webp); }
-[data-light=night] .era-80 .scene { background-image: url(img/room-80-night.webp); }
-[data-light=night] .era-90 .scene { background-image: url(img/room-90-night.webp); }
+/* the Maghreb */
+.era-70 .scene { --span: 4.135; --mid: 0.5015; --feet: 0.6138; background-image: url(img/room-maghreb-70-day.webp); --lit: url(img/room-maghreb-70-glow.webp); }
+[data-light=night] .era-70 .scene { background-image: url(img/room-maghreb-70-night.webp); }
+.era-80 .scene { --span: 3.953; --mid: 0.4702; --feet: 0.5979; background-image: url(img/room-maghreb-80-day.webp); --lit: url(img/room-maghreb-80-glow.webp); }
+[data-light=night] .era-80 .scene { background-image: url(img/room-maghreb-80-night.webp); }
+.era-90 .scene { --span: 4.073; --mid: 0.4866; --feet: 0.6071; background-image: url(img/room-maghreb-90-day.webp); --lit: url(img/room-maghreb-90-glow.webp); }
+[data-light=night] .era-90 .scene { background-image: url(img/room-maghreb-90-night.webp); }
+/* Egypt and Sudan */
+[data-region=egypt] .era-70 .scene { --span: 4.135; --mid: 0.5000; --feet: 0.6111; background-image: url(img/room-egypt-70-day.webp); --lit: url(img/room-egypt-70-glow.webp); }
+[data-region=egypt][data-light=night] .era-70 .scene { background-image: url(img/room-egypt-70-night.webp); }
+[data-region=egypt] .era-80 .scene { --span: 3.84; --mid: 0.4762; --feet: 0.6349; background-image: url(img/room-egypt-80-day.webp); --lit: url(img/room-egypt-80-glow.webp); }
+[data-region=egypt][data-light=night] .era-80 .scene { background-image: url(img/room-egypt-80-night.webp); }
+[data-region=egypt] .era-90 .scene { --span: 3.953; --mid: 0.4866; --feet: 0.6190; background-image: url(img/room-egypt-90-day.webp); --lit: url(img/room-egypt-90-glow.webp); }
+[data-region=egypt][data-light=night] .era-90 .scene { background-image: url(img/room-egypt-90-night.webp); }
+/* the Levant and Iraq */
+[data-region=levant] .era-70 .scene { --span: 4.135; --mid: 0.5007; --feet: 0.6019; background-image: url(img/room-levant-70-day.webp); --lit: url(img/room-levant-70-glow.webp); }
+[data-region=levant][data-light=night] .era-70 .scene { background-image: url(img/room-levant-70-night.webp); }
+[data-region=levant] .era-80 .scene { --span: 3.953; --mid: 0.4628; --feet: 0.6045; background-image: url(img/room-levant-80-day.webp); --lit: url(img/room-levant-80-glow.webp); }
+[data-region=levant][data-light=night] .era-80 .scene { background-image: url(img/room-levant-80-night.webp); }
+[data-region=levant] .era-90 .scene { --span: 4.174; --mid: 0.5022; --feet: 0.6190; background-image: url(img/room-levant-90-day.webp); --lit: url(img/room-levant-90-glow.webp); }
+[data-region=levant][data-light=night] .era-90 .scene { background-image: url(img/room-levant-90-night.webp); }
 /* the Gulf and Yemen */
-[data-region=gulf] .scene { -webkit-mask-image: linear-gradient(transparent, #000 7% 92%, transparent); mask-image: linear-gradient(transparent, #000 7% 92%, transparent); }
 [data-region=gulf] .era-70 .scene { --span: 3.688; --ratio: 0.6029; --mid: 0.4904; --feet: 0.8228; background-image: url(img/room-gulf-70-day.webp); --lit: url(img/room-gulf-70-glow.webp); }
 [data-region=gulf][data-light=night] .era-70 .scene { background-image: url(img/room-gulf-70-night.webp); }
 [data-region=gulf] .era-80 .scene { --span: 2.800; --ratio: 0.5625; --mid: 0.4940; --feet: 0.7566; background-image: url(img/room-gulf-80-day.webp); --lit: url(img/room-gulf-80-glow.webp); }

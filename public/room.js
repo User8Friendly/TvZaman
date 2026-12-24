@@ -1,9 +1,13 @@
 // The room the set stands in, and the light its screen throws: on the wall, the furniture and the sloped
 // inner sides of its own frame. The room is a picture for each decade, one by day and one with the lamp on,
-// placed so that the set stands on its floor or sideboard. Countries of one region share their rooms; a region
-// without rooms of its own gets the Moroccan ones. (How they were made: art/README.md.)
+// placed so that the set stands on its floor or sideboard. Countries of one region share their rooms.
+// (How they were made: art/README.md.)
 const $ = id => document.getElementById(id);
-const REGION = Object.fromEntries(['SA', 'KW', 'AE', 'QA', 'BH', 'OM', 'YE'].map(code => [code, 'gulf']));
+const REGION = Object.fromEntries(Object.entries({
+  gulf: ['SA', 'KW', 'AE', 'QA', 'BH', 'OM', 'YE'],
+  egypt: ['EG', 'SD'],
+  levant: ['LB', 'SY', 'JO', 'PS', 'IQ'],
+}).flatMap(([region, codes]) => codes.map(code => [code, region])));
 
 export function createRoom() {
   const tv = $('tv'), scene = $('scene');
