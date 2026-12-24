@@ -1,5 +1,6 @@
 // Zaman TV: a retro TV for Arabic television, country by country.
 // "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
+import { firstCountry, USUAL } from './visitor.js';
 import { createSet } from './tv.js';
 import { createSounds } from './sounds.js';
 import { createRoom } from './room.js';
@@ -29,6 +30,8 @@ const state = {
   offLanguages: new Set(saved.v === 3 ? saved.offLanguages : []), // clip languages: ar, ber (Amazigh), fr, en
   badVideos: new Set(saved.v >= 2 ? saved.badVideos || [] : []),
   country: 0,
+  // the country the viewer chose, if any. Before this was kept, any country but the usual one was a choice
+  picked: saved.picked !== undefined ? saved.picked : saved.country !== USUAL && saved.country || null,
   channel: 0,
   on: false,
   era: saved.era || '70',
@@ -83,6 +86,7 @@ function persist() {
     era: state.era,
     volume: state.volume,
     country: c?.code,
+    picked: state.picked,
     channel: c?.channels[state.channel]?.id,
     bad: [...state.bad].slice(-300),
   });
@@ -688,6 +692,7 @@ function changeCountry(delta) {
 
 function setCountry(i) {
   state.country = i;
+  state.picked = lineup()[i].code;
   state.channel = Math.min(state.channel, lineup()[i].channels.length - 1);
   $('countrySelect').value = String(i);
   renderTicks();
@@ -1088,7 +1093,8 @@ async function boot() {
   markButtons();
 
   const countries = lineup();
-  const ci = countries.findIndex(c => c.code === (hc || saved.country || 'MA')); // Morocco for a first visit
+  // the address, then the viewer's own choice, then the country that fits where they are
+  const ci = [hc, state.picked, firstCountry(), USUAL].map(code => countries.findIndex(c => c.code === code)).find(i => i >= 0) ?? -1;
   if (ci >= 0) {
     state.country = ci;
     const chans = countries[ci].channels;
