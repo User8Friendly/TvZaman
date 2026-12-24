@@ -207,12 +207,12 @@ body:is(.era-80, .era-90) .screen.turning-on > :not(.offscreen, .warm, .dot, .os
 [data-light=night] .era-80 .scene { background-image: url(img/room-80-night.webp); }
 [data-light=night] .era-90 .scene { background-image: url(img/room-90-night.webp); }
 /* the Gulf and Yemen */
-[data-region=gulf] .scene { --span: 2.489; --ratio: .5625; -webkit-mask-image: linear-gradient(transparent, #000 7% 92%, transparent); mask-image: linear-gradient(transparent, #000 7% 92%, transparent); }
-[data-region=gulf] .era-70 .scene { --mid: 0.4911; --feet: 0.8704; background-image: url(img/room-gulf-70-day.webp); --lit: url(img/room-gulf-70-glow.webp); }
+[data-region=gulf] .scene { -webkit-mask-image: linear-gradient(transparent, #000 7% 92%, transparent); mask-image: linear-gradient(transparent, #000 7% 92%, transparent); }
+[data-region=gulf] .era-70 .scene { --span: 2.998; --ratio: 0.6305; --mid: 0.4904; --feet: 0.8704; background-image: url(img/room-gulf-70-day.webp); --lit: url(img/room-gulf-70-glow.webp); }
 [data-region=gulf][data-light=night] .era-70 .scene { background-image: url(img/room-gulf-70-night.webp); }
-[data-region=gulf] .era-80 .scene { --mid: 0.4836; --feet: 0.7566; background-image: url(img/room-gulf-80-day.webp); --lit: url(img/room-gulf-80-glow.webp); }
+[data-region=gulf] .era-80 .scene { --span: 2.505; --ratio: 0.5294; --mid: 0.4944; --feet: 0.7566; background-image: url(img/room-gulf-80-day.webp); --lit: url(img/room-gulf-80-glow.webp); }
 [data-region=gulf][data-light=night] .era-80 .scene { background-image: url(img/room-gulf-80-night.webp); }
-[data-region=gulf] .era-90 .scene { --mid: 0.4777; --feet: 0.8280; background-image: url(img/room-gulf-90-day.webp); --lit: url(img/room-gulf-90-glow.webp); }
+[data-region=gulf] .era-90 .scene { --span: 2.935; --ratio: 0.5990; --mid: 0.4739; --feet: 0.8280; background-image: url(img/room-gulf-90-day.webp); --lit: url(img/room-gulf-90-glow.webp); }
 [data-region=gulf][data-light=night] .era-90 .scene { background-image: url(img/room-gulf-90-night.webp); }
 /* what the screen lights up: a picture of that light alone is the mask, the clip's own colours shine through it */
 .glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: calc(var(--beam, 0) * .42); transition: opacity .18s; -webkit-mask: var(--lit) 0 0 / 100% 100%; mask: var(--lit) 0 0 / 100% 100%; }
