@@ -110,7 +110,7 @@ Pages is free for public repositories; a private repository needs a paid GitHub 
 
 ## Admin panel: review clips before they air
 
-`admin.html` (also linked at the bottom of the page) is where the owner judges what the hourly search found.
+`admin.html` (not linked from the public page) is where the owner judges what the hourly search found.
 Each suggestion shows with its guessed country, decade and category. Tick as many countries, decades and categories as you
 like (the clip airs in every combination), then press **Keep** (K) or **Skip** (S). Tick a
 category with 1–9 or type a new one (a new category becomes a new TV channel). The **Kept** tab lets you move or

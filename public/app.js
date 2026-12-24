@@ -998,22 +998,6 @@ for (const g of GROUPS) {
   };
 }
 
-// ＋ opens the "Add clips" form on GitHub, already filled in for what is on screen
-const CHANNEL_LABELS = { ads: 'ads إعلانات زمان', series: 'series مسلسلات', songs: 'songs أغاني زمان', tv: 'tv من أرشيف التلفزيون', cartoons: 'cartoons رسوم متحركة', news: 'news أخبار', sports: 'sports رياضة', movies: 'movies أفلام', theater: 'theater مسرح' };
-function addClips() {
-  const q = new URLSearchParams({ template: 'add-clips.yml' });
-  const c = state.mode === 'retro' ? lineup()?.[state.country] : null;
-  if (c) {
-    q.set('country', `${c.code} ${c.ar}`);
-    q.set('decade', state.era);
-    const id = categoryNow()?.id;
-    if (CHANNEL_LABELS[id]) q.set('channel', CHANNEL_LABELS[id]);
-  }
-  window.open(`https://github.com/User8Friendly/TvZaman/issues/new?${q}`, '_blank', 'noopener');
-}
-$('addClips').onclick = addClips;
-// the owner's links are only for a browser that has opened the admin panel
-try { $('ownerLinks').hidden = !localStorage.getItem('tvzaman:review:v1'); } catch {}
 // ⚑ flags the clip on screen: it opens a "Flag clip" issue on GitHub, and the clip goes back to the
 // top of the review panel (a clip the owner flags also stops airing until reviewed)
 $('flagBtn').onclick = () => {

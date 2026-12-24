@@ -522,11 +522,11 @@ await check('flagging with nothing on says why', async () => {
   await p.click('#flagBtn'); return p.isVisible('#say');
 });
 
-await check('visitors see nothing about sources or running the site; the owner keeps the links', async () => {
-  const p = await open(); await ready(p);
+await check('the public page says nothing about sources or running the site, not even in its code', async () => {
+  const p = await open('', { init: () => { localStorage['tvzaman:review:v1'] = '{}'; } }); await ready(p);
   const text = await p.evaluate(() => document.body.innerText);
-  const owner = await open('', { init: () => { localStorage['tvzaman:review:v1'] = '{}'; } }); await ready(owner);
-  return !/youtube|iptv|github|آخر تحديث|لوحة الإدارة/i.test(text) && await owner.isVisible('#addClips') || text;
+  const html = await p.content();
+  return !/youtube|iptv|github|آخر تحديث/i.test(text) && !/admin|الإدارة|iptv/i.test(html) || text;
 });
 
 // ---------- admin panel ----------
