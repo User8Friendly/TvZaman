@@ -10,8 +10,9 @@
   --ratio: 1.6;
   --card: 326px; /* the programme card beside the set, and its gap */
   --high: 100vh;
+  --most: clamp(560px, 42vw, 800px); /* a set of a real size leaves the room in sight */
   --side: 21vw; /* room to see the room */
-  --w: min(960px, 100vw - 48px - var(--side) - var(--card), max(var(--least, 620px), (var(--high) - 138px) * var(--ratio)));
+  --w: min(var(--most), 100vw - 48px - var(--side) - var(--card), max(var(--least, 620px), (var(--high) - 138px) * var(--ratio)));
   --u: calc(var(--w) / 100);
   --cap: max(10px, calc(1.12 * var(--u)));
   --ink: #221a12;
@@ -20,7 +21,7 @@
 }
 @supports (height: 100dvh) { .tv { --high: 100dvh; } }
 body.era-90 .tv { --ratio: 1.36; }
-@media (max-width: 1060px) { .tv { --card: 0px; --side: 0px; } }
+@media (max-width: 1060px) { .tv { --card: 0px; --side: 0px; --most: 800px; } }
 @media (pointer: coarse) { .tv { --least: 760px; } } /* fingers need bigger buttons */
 
 /* swapping the set when the decade changes */

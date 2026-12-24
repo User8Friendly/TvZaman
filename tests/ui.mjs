@@ -430,8 +430,8 @@ await check('the room fills the page behind the set, which stands on its floor, 
     for (const era of [70, 80, 90]) {
       await p.click(`[data-era="${era}"]`); await p.waitForFunction(() => !document.getElementById('tv').getAnimations().length);
       const r = await p.evaluate(() => {
-        const s = document.getElementById('scene').getBoundingClientRect(), t = document.getElementById('tv').getBoundingClientRect(), d = document.documentElement;
-        return { sides: s.left <= 0 && s.right >= d.clientWidth, feet: Math.abs(s.top + s.height * 1000 / 1450 - t.bottom) < 2, noScroll: d.scrollWidth <= d.clientWidth };
+        const s = document.getElementById('scene').getBoundingClientRect(), t = document.getElementById('tv').getBoundingClientRect(), d = document.documentElement, feet = Number(getComputedStyle(document.getElementById('scene')).getPropertyValue('--feet'));
+        return { sides: s.left <= 0 && s.right >= d.clientWidth, feet: Math.abs(s.top + s.height * feet - t.bottom) < 2, noScroll: d.scrollWidth <= d.clientWidth };
       });
       if (!r.sides || !r.feet || !r.noScroll) return [viewport, era, r];
     }
