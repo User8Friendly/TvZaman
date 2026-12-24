@@ -183,6 +183,31 @@ await check('changing decade or country keeps the channel and the ticks', async 
   await p.selectOption('#countrySelect', '4'); const b = await at(p);
   return a === '#80/MA/4' && /^#80\/..\/4$/.test(b) && a !== b && !await tick(p, 'songs').isChecked() || [a, b];
 });
+const countryNow = p => p.evaluate(() => document.getElementById('countrySelect').selectedOptions[0].textContent);
+await check('a first visit starts on the country that fits the time zone', async () => {
+  const want = { 'Africa/Casablanca': 'المغرب', 'Africa/El_Aaiun': 'المغرب', 'Africa/Cairo': 'مصر', 'Asia/Kuwait': 'الكويت', 'Asia/Hebron': 'فلسطين',
+    'Europe/Madrid': 'المغرب', 'Europe/Paris': 'الجزائر', 'Europe/Berlin': 'سوريا', 'America/Detroit': 'العراق',
+    'Africa/Nouakchott': 'موريتانيا', 'Africa/Dakar': 'موريتانيا', 'Asia/Ulaanbaatar': 'المغرب', UTC: 'المغرب' }; // no figures, no place
+  const got = {};
+  for (const timezoneId of Object.keys(want)) { const p = await open('', { timezoneId }); await ready(p); got[timezoneId] = await countryNow(p); await p.context().close(); }
+  return JSON.stringify(got) === JSON.stringify(want) || got;
+});
+await check('the country a visitor picks is kept; a link wins but is not a pick', async () => {
+  const p = await open('', { timezoneId: 'Europe/Berlin' }); await ready(p);
+  const visit = async where => { await p.goto('about:blank'); await p.goto(site + where); await ready(p); return countryNow(p); };
+  await p.click('#powerBig'); await playing(p);
+  const got = [await visit('#80/EG/2')];
+  await p.click('#powerBig'); await playing(p);
+  got.push(await visit(''));
+  await p.selectOption('#countrySelect', { label: 'المغرب' });
+  got.push(await visit(''), await visit('#80/EG/2'), await visit(''));
+  return got.join() === 'مصر,سوريا,المغرب,مصر,المغرب' || got;
+});
+await check('a country chosen before picks were kept still counts', async () => {
+  const was = country => open('', { timezoneId: 'Europe/Berlin', init: `localStorage['tvzaman:v1'] = '{"v":3,"country":"${country}"}'` });
+  const a = await was('LB'), b = await was('MA'); await ready(a); await ready(b);
+  return await countryNow(a) === 'لبنان' && await countryNow(b) === 'سوريا' || [await countryNow(a), await countryNow(b)];
+});
 await check('a new address moves the TV', async () => {
   const p = await open('#80/MA/songs'); await ready(p); // a link from before: the country still counts
   await p.click('#powerBig'); const a = await at(p);
@@ -423,7 +448,9 @@ await check('flagging with nothing on says why', async () => {
 });
 
 // ---------- admin panel ----------
-const panel = async o => { const p = await open('admin.html', o); await p.waitForFunction(() => /to review/.test(document.getElementById('stats').textContent)); return p; };
+const panel = async o => { const p = await open('admin.html', o); await p.waitForFunction(() => /to review/.test(document.getElementById('stats').textContent));
+  await p.selectOption('#fAi', 'any'); // the default list is empty once every sure clip is reviewed
+  return p; };
 const store = p => p.evaluate(() => JSON.parse(localStorage['tvzaman:review:v1']));
 await check('panel: the Kept tab lists the kept clips', async () => {
   const p = await panel(); await p.click('[data-tab=kept]');
