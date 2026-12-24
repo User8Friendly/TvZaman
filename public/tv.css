@@ -335,23 +335,41 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .era-90 .led { width: 14px; height: 5px; border-radius: 2px; background: #c22318; box-shadow: 0 0 0 1px #4d5155, 0 0 5px #ff3b2f; } /* standby red, green when on */
 .era-90 .led.on { background: #43e25a; box-shadow: 0 0 0 1px #4d5155, 0 0 7px #43e25a; }
 
-/* ---------- phones: the controls go under the screen ---------- */
+/* ---------- phones: the front moves under the screen ----------
+   A portable of the time, seen from the front: small controls grouped at one side and a speaker beside them. Nothing is
+   stretched to fill the width. --k is the set's width in 374ths (an iPhone), so the front keeps its proportions.
+   Small buttons reach further than they look: their ::after takes the finger. */
 @media (max-width: 720px), (max-width: 900px) and (orientation: portrait) {
-  .tv { --w: min(600px, 100vw - 16px); --cap: 12px; margin-top: 18px; }
+  .tv { --w: min(600px, 100vw - 16px); --k: calc(var(--w) / 374); --cap: max(9px, calc(10 * var(--k))); margin-top: 18px; }
   .era-70 .antenna { left: 50%; } .antenna i { height: 46px; } .antenna::after { left: -24px; width: 48px; height: 11px; }
-  .panel svg { width: 19px; height: 19px; }
-  #volume { height: 40px; }
-  .speaker { display: none !important; }
+  .panel .power, .panel .mute, .era-90 .rocker button { position: relative; }
+  .panel .power::after, .panel .mute::after, .era-90 .rocker button::after { content: ''; position: absolute; inset: calc(-9 * var(--k)) calc(-3 * var(--k)); }
 
   .era-70 .cabinet { grid-template-columns: 1fr; padding: 10px; border-radius: 7px; background-size: 100% 100%, 100% 100%, 260% 100%; }
   .era-70 .bezel { --rim: 9px; margin: 0 0 4px; padding: 10px; }
-  .era-70 .panel { flex-direction: row; justify-content: space-between; direction: ltr; padding: 12px 14px 9px; gap: 8px; }
-  .era-70 .brand { display: none; }
-  .era-70 .ctl { gap: 6px; }
-  .era-70 .ctl-volume { order: 3; } .era-70 .power-wrap { order: 2; flex-direction: column-reverse; gap: 16px; }
-  .era-70 .dial { --d: min(35vw, 50vw - 62px, 158px); }
-  .era-70 .mark { --m: calc(var(--d) * .22); font-size: calc(var(--d) * .085) !important; }
-  .era-70 .power { width: 44px; height: 44px; font-size: 15px !important; }
+  .era-70 .panel {
+    display: grid; grid-template: 'speaker volume channel' 1fr 'brand power channel' auto / 1fr auto auto; direction: ltr;
+    gap: calc(8 * var(--k)) calc(15 * var(--k)); padding: calc(11 * var(--k)) calc(13 * var(--k)) calc(9 * var(--k));
+  }
+  .era-70 .speaker { grid-area: speaker; align-self: stretch; }
+  .era-70 .brand { grid-area: brand; align-self: center; border: 0; box-shadow: none; font-size: calc(11 * var(--k)); }
+  .era-70 .ctl { gap: calc(5 * var(--k)); }
+  .era-70 .ctl-channel { grid-area: channel; } .era-70 .ctl-volume { grid-area: volume; }
+  .era-70 .power-wrap { grid-area: power; justify-content: center; gap: calc(9 * var(--k)); }
+  /* the tuner: numbers printed on the metal around a big knob */
+  .era-70 .dial { --d: calc(122 * var(--k)); background: none; box-shadow: none; }
+  .era-70 .mark { --m: calc(var(--d) * .22); transform: rotate(var(--at)) translateY(calc(var(--d) * -.43)) rotate(calc(var(--at) * -1)); font-size: max(9px, calc(var(--d) * .092)) !important; color: #2a2119 !important; }
+  .era-70 .mark.current { color: #a52c08 !important; text-shadow: none; }
+  .era-70 .knob { inset: 17%; }
+  .era-70 .knob::after { left: calc(50% - 1.5px); width: 3px; }
+  /* the volume: a small knob with a scale of plain strokes */
+  .era-70 #volumeDial { --d: calc(56 * var(--k)); }
+  .era-70 #volumeDial::before { content: ''; position: absolute; inset: calc(-7 * var(--k)); }
+  .era-70 #volumeDial .knob { inset: 15%; }
+  .era-70 #volumeDial .mark { font-size: 0 !important; transform: rotate(var(--at)) translateY(calc(var(--d) * -.45)); }
+  .era-70 #volumeDial .mark::before { content: ''; position: absolute; left: calc(50% - .75px); top: 25%; width: 1.5px; height: 50%; background: #2a2119; }
+  .era-70 .power { width: calc(24 * var(--k)); height: calc(24 * var(--k)); font-size: calc(8.5 * var(--k)) !important; }
+  .era-70 .led { width: calc(7 * var(--k)); height: calc(7 * var(--k)); }
   .era-70 .legs { height: 24px; } .era-70 .legs i { width: 14px; }
 
   .era-80 .tv { margin-top: 26px; }
@@ -359,26 +377,42 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   .era-80 .cabinet::before { height: 17px; border-width: 7px; border-bottom: 0; border-radius: 10px 10px 0 0; }
   .era-80 .bezel { --rim: 9px; padding: 9px 9px 4px; border-radius: 6px; }
   .era-80 .chin { font-size: 11px; padding-top: 10px; }
-  .era-80 .panel { display: grid; grid-template-columns: 72px 1fr auto; gap: 11px 12px; padding: 2px 2px 5px; align-items: center; }
-  .era-80 .display { height: 42px; padding: 0; gap: 4px; justify-content: center; } .era-80 .display::before { display: none; }
-  .era-80 .display svg { width: 16px; height: 29px; }
-  .era-80 .ctl-channel { grid-column: 1 / -1; grid-row: 2; gap: 9px; }
+  .era-80 .panel {
+    display: grid; grid-template: 'speaker display power' auto 'speaker keys keys' 1fr 'volume keys keys' auto / 1fr auto auto; direction: ltr;
+    gap: calc(9 * var(--k)) calc(14 * var(--k)); padding: calc(3 * var(--k)) calc(5 * var(--k)) calc(7 * var(--k)); align-items: center;
+  }
+  .era-80 .speaker { grid-area: speaker; align-self: stretch; }
+  .era-80 .display { grid-area: display; justify-self: start; height: calc(31 * var(--k)); padding: 0 calc(8 * var(--k)); gap: calc(3 * var(--k)); }
+  .era-80 .display::before { margin-right: calc(7 * var(--k)); font-size: calc(6.5 * var(--k)); }
+  .era-80 .display svg { width: calc(12 * var(--k)); height: calc(21.6 * var(--k)); }
+  .era-80 .power-wrap { grid-area: power; justify-content: flex-end; gap: calc(9 * var(--k)); }
+  .era-80 .power { width: calc(38 * var(--k)); height: calc(23 * var(--k)); font-size: calc(8.5 * var(--k)) !important; }
+  .era-80 .led { width: calc(6 * var(--k)); height: calc(6 * var(--k)); }
+  .era-80 .ctl-channel { grid-area: keys; gap: calc(8 * var(--k)); }
   .era-80 .ctl-channel .rocker { display: none; } .era-80 .many .ctl-channel .rocker { display: flex; }
-  .era-80 .rocker button { width: 64px; height: 38px; font-size: 19px; }
-  .era-80 .presets { grid-template-columns: repeat(6, 1fr); gap: 9px 7px; }
-  .era-80 .presets button { height: 44px; font-size: 16px; padding-top: 8px !important; }
-  .era-80 .power { width: 52px; height: 40px; font-size: 14px !important; }
+  .era-80 .rocker button { width: calc(48 * var(--k)); height: calc(24 * var(--k)); font-size: calc(13 * var(--k)); }
+  .era-80 .presets { grid-template-columns: repeat(6, calc(29 * var(--k))); gap: calc(8 * var(--k)) calc(4 * var(--k)); }
+  .era-80 .presets button { height: calc(33 * var(--k)); border-radius: 2px; font-size: max(9px, calc(11 * var(--k))); padding-top: calc(8 * var(--k)) !important; }
+  .era-80 .presets button::before { left: 34%; right: 34%; height: 2px; }
+  .era-80 .presets button::after { content: ''; position: absolute; inset: calc(-4 * var(--k)) calc(-2 * var(--k)); }
+  .era-80 .ctl-volume { grid-area: volume; gap: calc(8 * var(--k)); }
+  .era-80 #volume::-webkit-slider-runnable-track { height: 4px; }
+  .era-80 #volume::-webkit-slider-thumb { width: calc(11 * var(--k)); height: calc(20 * var(--k)); margin-top: calc(2px - 10 * var(--k)); }
 
-  .era-90 .cabinet { grid-template-columns: 20px 1fr 20px; column-gap: 6px; padding: 9px 8px 0; border-radius: 16px 16px 22px 22px; }
-  .era-90 .grille { border-radius: 8px; background-size: 5px 5px, auto; } .era-90 .grille::after { display: none; }
+  .era-90 .cabinet { grid-template-columns: calc(24 * var(--k)) 1fr calc(24 * var(--k)); column-gap: 6px; padding: 9px 8px 0; border-radius: 16px 16px 22px 22px; }
+  .era-90 .grille { border-radius: 8px; background-size: 4px 4px, auto; } .era-90 .grille::after { display: none; }
   .era-90 .bezel { --rim: 8px; padding: 8px 8px 3px; border-radius: 10px 10px 6px 6px; }
   .era-90 .chin { font-size: 11px; padding-top: 9px; }
-  .era-90 .panel { flex-wrap: wrap; gap: 12px 10px; padding: 14px 8px 17px; }
-  .era-90 .ctl-channel { order: 0; } .era-90 .ctl-volume { order: 1; display: contents; }
-  .era-90 .ctl-volume .rocker { order: 1; } .era-90 .mute { order: 2; } .era-90 .power-wrap { order: 3; flex-direction: row-reverse; gap: 14px; }
-  .era-90 .rocker { gap: 7px; }
-  .era-90 .rocker button, .era-90 .mute { width: min(13.5vw, 56px); height: 40px; font-size: 19px !important; }
-  .era-90 .power { width: 46px; height: 46px; font-size: 15px !important; }
+  /* one row of small buttons, each pair under its printed name */
+  .era-90 .panel { align-items: end; padding: calc(9 * var(--k)) calc(30 * var(--k)) calc(15 * var(--k)); }
+  .era-90 .rocker { display: grid; grid-template-columns: auto auto; gap: calc(5 * var(--k)) calc(6 * var(--k)); }
+  .era-90 .rocker .cap { grid-area: 1 / 1 / 2 / 3; text-align: center; }
+  .era-90 .ctl-volume { align-items: end; gap: calc(10 * var(--k)); }
+  .era-90 .rocker button, .era-90 .mute { width: calc(33 * var(--k)); height: calc(19 * var(--k)); font-size: calc(13 * var(--k)) !important; }
+  .era-90 .mute { font-size: calc(9 * var(--k)) !important; }
+  .era-90 .power-wrap { gap: calc(8 * var(--k)); }
+  .era-90 .power { width: calc(31 * var(--k)); height: calc(31 * var(--k)); font-size: calc(10.5 * var(--k)) !important; }
+  .era-90 .led { width: calc(10 * var(--k)); height: 4px; }
 
   .era-80 .legs, .era-90 .legs { height: 6px; }
   .nosignal { place-content: end center; padding-bottom: 16%; }

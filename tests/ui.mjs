@@ -338,6 +338,22 @@ await check('90s mute button, and moving the volume brings the sound back', asyn
   await p.click('#volDown'); const b = await p.evaluate(() => fake.player.m);
   return a && !b && await p.getAttribute('#muteBtn', 'aria-pressed') === 'false' && await p.isVisible('#volbar.show');
 });
+await check('phone: the small controls answer a finger that lands just beside them, in every decade', async () => {
+  const p = await open('#70/MA/3', phone); await ready(p);
+  const near = async (sel, dx, dy) => { const r = await p.locator(sel).boundingBox(); await p.touchscreen.tap(r.x + r.width * dx, r.y + r.height * dy); };
+  const volume = () => p.evaluate(() => JSON.parse(localStorage['tvzaman:v1']).volume);
+  await near('#power', .5, -.25); await playing(p);
+  await near('#channelKnob', .5, .5); const a = await osd(p);
+  const v = await volume(); await near('#volumeKnob', .5, .5); const louder = await volume() > v || [v, await volume()];
+  await p.click('[data-era="80"]'); await playing(p);
+  await near('#presets button:nth-child(7)', .5, -.08); const b = await osd(p);
+  await p.click('[data-era="90"]'); await playing(p);
+  const c = await osd(p); await near('#chUp', .5, 1.4); const d = await osd(p);
+  await near('#muteBtn', .5, -.4); const muted = await p.getAttribute('#muteBtn', 'aria-pressed');
+  await near('#power', .5, 1.2);
+  await p.waitForFunction(() => !document.getElementById('screen').classList.contains('on'), null, { timeout: 3000 }); // it takes a moment to go dark
+  return a === '04' && louder === true && b === '07' && +d === +c % 12 + 1 && muted === 'true' || [a, louder, b, c, d, muted];
+});
 await check('the set carries only power, channel and volume', async () => {
   const p = await open('#70/MA/3'); await ready(p);
   const ids = await p.locator('#panel :is(button, input, select)').evaluateAll(l => [...new Set(l.map(b => b.id || b.parentElement.id))]);
