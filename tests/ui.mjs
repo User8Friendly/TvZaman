@@ -517,8 +517,53 @@ await check('bad reception passes by itself', async () => {
   await p.clock.fastForward('00:08');
   return a && !await rolling();
 });
+// ---------- the report form, sent to the real worker with a pretend mailbox ----------
+const { default: worker } = await import('../worker/report.js');
+const reporting = { init: () => { window.REPORT_URL = 'https://report.test/'; } };
+async function mailbox(p, broken) {
+  const mails = [];
+  const env = { REPORT_TO: 'owner@example.com', REPORT_FROM: 'site@example.com', EMAIL: { send: async m => { if (broken) throw new Error('down'); mails.push(m); } } };
+  await p.route('https://report.test/', async route => {
+    const q = route.request();
+    const a = await worker.fetch(new Request(q.url(), { method: q.method(), headers: { ...q.headers(), origin: 'https://zamantv.com' }, body: q.postData() ?? undefined }), env);
+    await route.fulfill({ status: a.status, headers: { ...Object.fromEntries(a.headers), 'access-control-allow-origin': '*' }, body: await a.text() });
+  });
+  return mails;
+}
+await check('report: a visitor fills in the form and the owner gets an email about that clip', async () => {
+  const p = await open('#80/MA/1', { ...reporting, ...phone }); const mails = await mailbox(p); await ready(p);
+  await p.click('#powerBig'); await playing(p);
+  const id = await p.evaluate(() => fake.loads.at(-1).videoId);
+  await p.click('#flagBtn'); await p.click('.report [value="wrong"]');
+  await p.fill('.report textarea', 'this is not from Morocco, pmf'); await p.fill('.report [type=email]', 'viewer@example.com');
+  await p.click('.report .send'); await p.waitForSelector('#say', { state: 'visible' });
+  const m = mails[0];
+  return mails.length === 1 && m.to === 'owner@example.com' && m.replyTo === 'viewer@example.com' && m.text.includes(`youtu.be/${id}`) && m.text.includes('not from Morocco') &&
+    await isOn(p) && !await p.isVisible('.report') && await p.evaluate(() => opened.length === 0) || mails;
+});
+await check('report: when it cannot be sent it says so and keeps what was written', async () => {
+  const p = await open('#80/MA/1', reporting); await mailbox(p, true); await ready(p);
+  await p.click('#powerBig'); await playing(p);
+  await p.click('#flagBtn'); await p.click('.report [value="other"]'); await p.fill('.report textarea', 'hello');
+  await p.click('.report .send'); await p.waitForSelector('.report .problem', { state: 'visible' });
+  return await p.inputValue('.report textarea') === 'hello';
+});
+await check('report: without an address for reports there is no button', async () => {
+  const p = await open(); await ready(p); return !await p.isVisible('#flagBtn') || await p.evaluate(() => import('./report.js').then(m => !!m.REPORT_URL));
+});
+await check('report worker: refuses other sites, robots, floods and nonsense', async () => {
+  const sent = [];
+  const env = { REPORT_TO: 'o@example.com', REPORT_FROM: 's@example.com', EMAIL: { send: async m => sent.push(m) } };
+  const good = { clip: 'abcdefghijk', reason: 'broken', title: 'x\r\nBcc: a@b.c' };
+  const post = (body, origin = 'https://zamantv.com', e = env) => worker.fetch(new Request('https://w/', { method: 'POST', headers: { origin }, body: typeof body === 'string' ? body : JSON.stringify(body) }), e).then(r => r.status);
+  const got = [await post(good, 'https://evil.example'), await post({ ...good, website: 'spam' }), await post({ ...good, clip: 'nope' }), await post({ ...good, reason: 'toString' }), await post('{'), await post('null'), await post('x'.repeat(6000)),
+    await post(good, undefined, { ...env, LIMIT: { limit: async () => ({ success: false }) } })];
+  const before = sent.length;
+  const ok = await post(good);
+  return got.join() === '403,200,400,400,400,400,413,429' && before === 0 && ok === 200 && sent.length === 1 && !/[\r\n]/.test(sent[0].subject) || [got, before, ok];
+});
 await check('flagging with nothing on says why', async () => {
-  const p = await open(); await ready(p);
+  const p = await open('', reporting); await ready(p);
   await p.click('#flagBtn'); return p.isVisible('#say');
 });
 

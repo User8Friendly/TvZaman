@@ -173,12 +173,16 @@ pages, the run goes on through the API. The key stays inside the free daily quot
 
 ## Flagging a clip
 
-The ⚑ button on the TV flags the clip on screen. It opens a "Flag clip" issue on GitHub (a GitHub
-account is needed), with the clip filled in and a line for the reason. The `Flag clip` workflow
-(`scripts/apply-flags.mjs`) saves it in `flagged` in `data/reviews.json`, and the clip goes back to the
-top of the review panel with the reason, even if it was kept (pick "⚑ Flagged" in the research filter to
-see only those). A visitor's flag leaves the clip on the air; a clip the owner flags stops airing until
-it is kept or skipped again on the panel, which settles the flag.
+A visitor presses "report this clip" under the TV and fills in a short form. `worker/report.js`, a small
+Cloudflare Worker, checks it and emails it to the owner. The email holds a link that opens the owner's own
+"Flag clip" issue: the `Flag clip` workflow (`scripts/apply-flags.mjs`) saves it in `flagged` in
+`data/reviews.json`, the clip stops airing, and it goes to the top of the review panel with the reason (pick
+"⚑ Flagged" in the research filter to see only those) until it is kept or skipped again.
+
+To set the worker up: add the domain to Cloudflare Email Service, verify the owner's address as a destination,
+then in `worker/` run `npx wrangler deploy` and `npx wrangler secret put` for `REPORT_TO` (the owner's address)
+and `REPORT_FROM` (an address on the domain). Put the worker's address in `REPORT_URL` in `public/report.js`.
+While that is empty, the report button is hidden.
 
 For the focus countries, every clip found goes to the review queue (only the best 40 of each channel air
 unreviewed), and long archive channels are read past their newest 100 videos (`--upload-pages`, default 6).
