@@ -904,6 +904,8 @@ function renderProgram() {
   $('ticks').hidden = live;
   $('stations').hidden = !live;
   $('flagBtn').hidden = live;
+  // the decades choose old clips; hidden in place, so the TV doesn't jump under the finger
+  document.querySelector('.eras').style.visibility = live ? 'hidden' : '';
   if (!live || !lineup()) return $('stations').replaceChildren();
   const ol = $('stations');
   const scroll = ol.scrollTop;
@@ -1010,6 +1012,8 @@ function addClips() {
   window.open(`https://github.com/User8Friendly/TvZaman/issues/new?${q}`, '_blank', 'noopener');
 }
 $('addClips').onclick = addClips;
+// the owner's links are only for a browser that has opened the admin panel
+try { $('ownerLinks').hidden = !localStorage.getItem('tvzaman:review:v1'); } catch {}
 // ⚑ flags the clip on screen: it opens a "Flag clip" issue on GitHub, and the clip goes back to the
 // top of the review panel (a clip the owner flags also stops airing until reviewed)
 $('flagBtn').onclick = () => {
@@ -1166,9 +1170,6 @@ async function boot() {
   if (state.on) tune(); // switched on while the list was loading
   // get YouTube ready before the first channel is tuned
   if (state.retro) ensureRetroPlayer().catch(() => {});
-
-  const d = new Date((state.mode === 'live' ? live : retro || live).generated);
-  $('updated').textContent = `آخر تحديث: ${d.toLocaleDateString('ar', { day: 'numeric', month: 'long', year: 'numeric' })}`;
 }
 
 boot();

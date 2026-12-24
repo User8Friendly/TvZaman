@@ -240,9 +240,11 @@ await check('a new address moves the TV', async () => {
 await check('live: a list of stations in place of the ticks', async () => {
   const p = await open('#70/MA/1'); await ready(p);
   await p.click('[data-mode="live"]');
-  const hidden = !await p.isVisible('#ticks') && !await p.isVisible('#flagBtn');
+  const hidden = !await p.isVisible('#ticks') && !await p.isVisible('#flagBtn') && !await p.isVisible('.eras');
   await p.click('#stations li:nth-child(2) button');
-  return hidden && await at(p) === '#live/MA/2' && await isOn(p) || at(p);
+  const live = await at(p) === '#live/MA/2' && await isOn(p);
+  await p.click('[data-mode="retro"]');
+  return hidden && live && await p.isVisible('.eras') && (await at(p)).startsWith('#70/MA/') || at(p);
 });
 await check('sound refused: plays muted, says so, and a tap turns it on', async () => {
   const p = await open('', { fake: { blockSound: true } }); await ready(p);
@@ -518,6 +520,13 @@ await check('bad reception passes by itself', async () => {
 await check('flagging with nothing on says why', async () => {
   const p = await open(); await ready(p);
   await p.click('#flagBtn'); return p.isVisible('#say');
+});
+
+await check('visitors see nothing about sources or running the site; the owner keeps the links', async () => {
+  const p = await open(); await ready(p);
+  const text = await p.evaluate(() => document.body.innerText);
+  const owner = await open('', { init: () => { localStorage['tvzaman:review:v1'] = '{}'; } }); await ready(owner);
+  return !/youtube|iptv|github|آخر تحديث|لوحة الإدارة/i.test(text) && await owner.isVisible('#addClips') || text;
 });
 
 // ---------- admin panel ----------
