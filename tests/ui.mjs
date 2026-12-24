@@ -439,10 +439,10 @@ await check('the room fills the page behind the set, which stands on its floor, 
   }
   return true;
 }, true); // alone: it is heavy to draw, or goes by the clock
-await check('Gulf countries get their own rooms, others the Moroccan ones, and the set stands on its spot in each', async () => {
+await check('each region gets its own rooms, and the set stands on its spot in every one', async () => {
   for (const options of [{ viewport: { width: 1920, height: 1080 } }, { viewport: { width: 1366, height: 768 } }, { viewport: { width: 2560, height: 1080 } }, phone]) {
     const p = await open('#80/KW/1', options); await ready(p);
-    for (const [era, country, picture] of [['80', 'KW', 'room-gulf-80'], ['70', 'YE', 'room-gulf-70'], ['90', 'SA', 'room-gulf-90'], ['80', 'MA', 'room-80']]) {
+    for (const [era, country, picture] of [['KW', 'gulf'], ['YE', 'gulf'], ['EG', 'egypt'], ['IQ', 'levant'], ['MA', 'maghreb'], ['MR', 'maghreb']].flatMap(([country, region]) => ['70', '80', '90'].map(era => [era, country, `room-${region}-${era}`]))) {
       await p.evaluate(h => { location.hash = h; }, `${era}/${country}/1`);
       await p.waitForTimeout(100);
       await p.evaluate(() => Promise.all(document.getElementById('tv').getAnimations().map(a => a.finished))); // the set slides in
