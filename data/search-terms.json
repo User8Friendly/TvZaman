@@ -11805,6 +11805,1339 @@
     "الاردن"
    ],
    "dated": true
+  },
+  {
+   "q": "محجوبة بنت الميداح",
+   "country": "MR",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "محجوبة"
+   ]
+  },
+  {
+   "q": "النعمة بنت اشويخ",
+   "country": "MR",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "النعمة"
+   ]
+  },
+  {
+   "q": "منينة بنت أعلي",
+   "country": "MR",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "منينة"
+   ]
+  },
+  {
+   "q": "عليا بنت اعمر تيشيت",
+   "country": "MR",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "عليا",
+    "عليه"
+   ]
+  },
+  {
+   "q": "نورة بنت سيمالي",
+   "country": "MR",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "سيمالي",
+    "سيمال"
+   ]
+  },
+  {
+   "q": "سيد أحمد ولد أحمد زيدان",
+   "country": "MR",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "زيدان"
+   ]
+  },
+  {
+   "q": "تقرة بنت الميداح",
+   "country": "MR",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "بنت الميداح"
+   ]
+  },
+  {
+   "q": "Malouma Mint Meidah concert",
+   "country": "MR",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "Malouma",
+    "Maalouma"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritanie musique maure 1975",
+   "country": "MR",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "mauritan",
+    "maure"
+   ],
+   "dated": true
+  },
+  {
+   "q": "طرب حساني قديم الثمانينات",
+   "country": "MR",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "حساني",
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سهرة موسيقية التلفزة الموريتانية التسعينات",
+   "country": "MR",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أغنية موريتانية وطنية 1975",
+   "country": "MR",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "انقلاب 1978 موريتانيا",
+   "country": "MR",
+   "decade": "70",
+   "channel": "news",
+   "match": [
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "محمد خونه ولد هيدالة",
+   "country": "MR",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "هيدالة",
+    "هيداله"
+   ]
+  },
+  {
+   "q": "موريتانيا حرب الصحراء 1977",
+   "country": "MR",
+   "decade": "70",
+   "channel": "news",
+   "match": [
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "زيارة القذافي موريتانيا 1981",
+   "country": "MR",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "انتخابات موريتانيا 1992",
+   "country": "MR",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Moktar Ould Daddah 1975 interview",
+   "country": "MR",
+   "decade": "70",
+   "channel": "news",
+   "match": [
+    "Daddah"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritanie 1978 coup d'état",
+   "country": "MR",
+   "decade": "70",
+   "channel": "news",
+   "match": [
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritanie Sahara guerre 1977 reportage",
+   "country": "MR",
+   "decade": "70",
+   "channel": "news",
+   "match": [
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Sénégal Mauritanie 1989",
+   "country": "MR",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Ould Taya Mauritanie 1992",
+   "country": "MR",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "Taya",
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritania 1978 AP archive",
+   "country": "MR",
+   "decade": "70",
+   "channel": "news",
+   "match": [
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritania 1995 news",
+   "country": "MR",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritanie sécheresse 1973",
+   "country": "MR",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "train du désert Mauritanie 1980",
+   "country": "MR",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Zouerate Miferma 1970",
+   "country": "MR",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "Zou",
+    "Miferma",
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Nouadhibou 1970",
+   "country": "MR",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "Nouadhibou",
+    "Port-Etienne"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Chinguetti Mauritanie 1975",
+   "country": "MR",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "Chinguetti",
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Oualata Mauritanie 1980",
+   "country": "MR",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "Oualata",
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Théodore Monod Mauritanie 1988",
+   "country": "MR",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "Monod"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritanie nomades 1970 film",
+   "country": "MR",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritanie années 90",
+   "country": "MR",
+   "decade": "90",
+   "channel": "documentary",
+   "match": [
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "نواكشوط الثمانينات",
+   "country": "MR",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "نواكشوط"
+   ],
+   "dated": true
+  },
+  {
+   "q": "نواكشوط 1995",
+   "country": "MR",
+   "decade": "90",
+   "channel": "documentary",
+   "match": [
+    "نواكشوط"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Imraguen Mauritanie pêche 1975",
+   "country": "MR",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "Imraguen",
+    "mauritan"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Octobre Abderrahmane Sissako 1993",
+   "country": "MR",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "Sissako"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Nationalité immigré Sidney Sokhona 1975",
+   "country": "MR",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "Sokhona"
+   ]
+  },
+  {
+   "q": "West Indies Med Hondo 1979",
+   "country": "MR",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "Hondo",
+    "West Indies"
+   ]
+  },
+  {
+   "q": "Les bicots-nègres vos voisins Med Hondo",
+   "country": "MR",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "Hondo",
+    "bicots"
+   ]
+  },
+  {
+   "q": "Paris Dakar 1983 Mauritanie",
+   "country": "MR",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "dakar"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Paris Dakar 1990 Mauritanie",
+   "country": "MR",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "dakar"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Paris Dakar 1996 Mauritanie Atar",
+   "country": "MR",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "dakar"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المغرب موريتانيا 1978 مباراة",
+   "country": "MR",
+   "decade": "70",
+   "channel": "sports",
+   "match": [
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ محمد سالم ولد عدود",
+   "country": "MR",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "عدود"
+   ]
+  },
+  {
+   "q": "الشيخ بداه ولد البوصيري",
+   "country": "MR",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "بداه"
+   ]
+  },
+  {
+   "q": "تلاوة موريتانيا قديم 1990",
+   "country": "MR",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقات رمضان التلفزة الموريتانية التسعينات",
+   "country": "MR",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "موريتان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "حديث الشعراوي سورة البقرة 1980",
+   "country": "EG",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الشعراوي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج نور على نور أحمد فراج الشعراوي",
+   "country": "EG",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "نور على نور"
+   ]
+  },
+  {
+   "q": "حديث الروح التلفزيون المصري",
+   "country": "EG",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "حديث الروح"
+   ]
+  },
+  {
+   "q": "ندوة للرأي التلفزيون المصري",
+   "country": "EG",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "ندوة للرأي",
+    "ندوة للراي"
+   ]
+  },
+  {
+   "q": "نصر الدين طوبار ابتهالات تلفزيون",
+   "country": "EG",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "طوبار"
+   ]
+  },
+  {
+   "q": "الشيخ عبد الباسط عبد الصمد 1985 تلفزيون",
+   "country": "EG",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "عبد الباسط",
+    "عبدالباسط"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ مصطفى إسماعيل تلاوة 1977",
+   "country": "EG",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "مصطفى إسماعيل",
+    "مصطفى اسماعيل"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ الحصري تلاوة 1975 فيديو",
+   "country": "EG",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "الحصري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ محمود علي البنا 1980",
+   "country": "EG",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "البنا"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ الشحات محمد أنور 1990",
+   "country": "EG",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الشحات"
+   ],
+   "dated": true
+  },
+  {
+   "q": "قرآن الفجر التلفزيون المصري 1990",
+   "country": "EG",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الفجر",
+    "الجمعة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل على هامش السيرة",
+   "country": "EG",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "هامش السيرة"
+   ]
+  },
+  {
+   "q": "مسلسل محمد رسول الله الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "محمد رسول الله"
+   ]
+  },
+  {
+   "q": "مسلسل لا إله إلا الله الحلقة",
+   "country": "EG",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "لا إله إلا الله",
+    "لا اله الا الله"
+   ]
+  },
+  {
+   "q": "مسلسل القضاء في الإسلام الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "القضاء في الإسلام",
+    "القضاء في الاسلام"
+   ]
+  },
+  {
+   "q": "مسلسل عمر بن عبد العزيز نور الشريف",
+   "country": "EG",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "عمر بن عبد"
+   ]
+  },
+  {
+   "q": "مسلسل أبو حنيفة النعمان محمود ياسين",
+   "country": "EG",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "حنيفة"
+   ]
+  },
+  {
+   "q": "مسلسل الوعد الحق الحلقة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الوعد الحق"
+   ]
+  },
+  {
+   "q": "خطبة عرفة 1985",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "عرفة",
+    "عرفات"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الحج 1975 مكة",
+   "country": "SA",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "الحج",
+    "مكة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الحج 1985 التلفزيون السعودي",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الحج",
+    "مكة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ علي الحذيفي صلاة 1985",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الحذيفي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ عبدالله الخليفي تراويح الحرم",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الخليفي"
+   ]
+  },
+  {
+   "q": "الشيخ علي جابر الحرم المكي 1981",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "علي جابر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ليلة 27 رمضان الحرم المكي 1990",
+   "country": "SA",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الحرم",
+    "مكة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "صلاة العيد الحرم المكي 1995",
+   "country": "SA",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الحرم",
+    "مكة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الحرم النبوي 1980",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "النبوي",
+    "المدينة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ ابن باز 1990 تلفزيون",
+   "country": "SA",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "ابن باز",
+    "بن باز"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ محمد أيوب الحرم النبوي 1990",
+   "country": "SA",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "أيوب",
+    "ايوب"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mecca 1979 hajj film",
+   "country": "SA",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "mecca",
+    "hajj",
+    "makkah"
+   ],
+   "dated": true
+  },
+  {
+   "q": "هدي الإسلام يوسف القرضاوي تلفزيون قطر",
+   "country": "QA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "القرضاوي"
+   ]
+  },
+  {
+   "q": "تلفزيون قطر رمضان 1985 أذان",
+   "country": "QA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "قطر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ أحمد القطان خطبة 1985",
+   "country": "KW",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "القطان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أدعية رمضان تلفزيون الكويت 1980",
+   "country": "KW",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الكويت"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ابتهالات تلفزيون الكويت قديم",
+   "country": "KW",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "ابتهال"
+   ]
+  },
+  {
+   "q": "الشيخ أحمد الكبيسي التسعينات تلفزيون دبي",
+   "country": "AE",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الكبيسي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "رمضان تلفزيون أبوظبي 1985 دعاء",
+   "country": "AE",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "أبوظبي",
+    "ابوظبي",
+    "الإمارات"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أذان تلفزيون البحرين قديم",
+   "country": "BH",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "البحرين"
+   ]
+  },
+  {
+   "q": "رمضان تلفزيون البحرين 1985 دعاء",
+   "country": "BH",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "البحرين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سؤال أهل الذكر الشيخ الخليلي قديم",
+   "country": "OM",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الخليلي"
+   ]
+  },
+  {
+   "q": "الشيخ أحمد الخليلي 1990",
+   "country": "OM",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الخليلي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أذان تلفزيون سلطنة عمان قديم",
+   "country": "OM",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "عمان",
+    "عُمان"
+   ]
+  },
+  {
+   "q": "الشيخ عبدالمجيد الزنداني 1985",
+   "country": "YE",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الزنداني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "القاضي محمد إسماعيل العمراني تلفزيون صنعاء",
+   "country": "YE",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "العمراني"
+   ]
+  },
+  {
+   "q": "موشحات دينية يمنية قديمة تلفزيون صنعاء",
+   "country": "YE",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "موشح",
+    "يمني"
+   ]
+  },
+  {
+   "q": "المناقب النبوية بغداد الثمانينات",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "مناقب",
+    "المولد"
+   ],
+   "dated": true
+  },
+  {
+   "q": "عبد الستار الطيار تلفزيون العراق",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الطيار"
+   ]
+  },
+  {
+   "q": "الشيخ أحمد الوائلي 1980",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الوائلي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المولد النبوي بغداد 1985",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "المولد",
+    "بغداد"
+   ],
+   "dated": true
+  },
+  {
+   "q": "علاء الدين القيسي تلاوة تلفزيون العراق",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "القيسي"
+   ]
+  },
+  {
+   "q": "الشيخ محمد سعيد رمضان البوطي 1985",
+   "country": "SY",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "البوطي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "دراسات قرآنية البوطي التلفزيون السوري",
+   "country": "SY",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "البوطي"
+   ]
+  },
+  {
+   "q": "صبري مدلل انشاد حلب",
+   "country": "SY",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "مدلل"
+   ]
+  },
+  {
+   "q": "المولد النبوي الجامع الأموي 1990",
+   "country": "SY",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الأموي",
+    "الاموي",
+    "المولد"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ أحمد كفتارو 1990",
+   "country": "SY",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "كفتارو"
+   ],
+   "dated": true
+  },
+  {
+   "q": "رابطة المنشدين مسجد زيد التلفزيون السوري",
+   "country": "SY",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "المنشدين"
+   ]
+  },
+  {
+   "q": "زيارة البابا يوحنا بولس الثاني لبنان 1997",
+   "country": "LB",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "البابا",
+    "Pope",
+    "Pape"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ماجدة الرومي ترانيم الميلاد",
+   "country": "LB",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "ماجدة"
+   ]
+  },
+  {
+   "q": "قداس الميلاد تلفزيون لبنان 1985",
+   "country": "LB",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "قداس",
+    "الميلاد"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المفتي حسن خالد 1985",
+   "country": "LB",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "حسن خالد"
+   ],
+   "dated": true
+  },
+  {
+   "q": "خطبة الجمعة التلفزيون الأردني 1990",
+   "country": "JO",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الأردن",
+    "الاردن",
+    "أردني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ نوح القضاة تلفزيون الأردن قديم",
+   "country": "JO",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "القضاة"
+   ]
+  },
+  {
+   "q": "أذان التلفزيون الأردني القديم",
+   "country": "JO",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الأردن",
+    "الاردن",
+    "أردني"
+   ]
+  },
+  {
+   "q": "ليلة القدر المسجد الأقصى 1996",
+   "country": "PS",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الأقصى",
+    "الاقصى",
+    "القدس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "عيد الميلاد بيت لحم 1995",
+   "country": "PS",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "بيت لحم",
+    "Bethlehem"
+   ],
+   "dated": true
+  },
+  {
+   "q": "خطبة الجمعة الأقصى 1995",
+   "country": "PS",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الأقصى",
+    "الاقصى"
+   ],
+   "dated": true
+  },
+  {
+   "q": "القدس 1985 المسجد الأقصى",
+   "country": "PS",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الأقصى",
+    "الاقصى",
+    "القدس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Al Aqsa Jerusalem 1975",
+   "country": "PS",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "aqsa",
+    "jerusalem"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المولد النبوي طرابلس ليبيا 1985",
+   "country": "LY",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "المولد",
+    "ليبيا"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المالوف والموشحات الليبية المولد حسن عريبي",
+   "country": "LY",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "عريبي"
+   ]
+  },
+  {
+   "q": "القذافي يؤم الصلاة 1980",
+   "country": "LY",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "القذافي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الحضرة فاضل الجزيري 1992",
+   "country": "TN",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الحضرة"
+   ]
+  },
+  {
+   "q": "المولد النبوي القيروان 1985",
+   "country": "TN",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "القيروان",
+    "المولد"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سلامية تونس 1985",
+   "country": "TN",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "سلامية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ محمد الحبيب بلخوجة",
+   "country": "TN",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "بلخوجة"
+   ]
+  },
+  {
+   "q": "ذكر ومدائح التلفزة التونسية رمضان 1990",
+   "country": "TN",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "تونس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ عبد الرحمن الجيلالي التلفزيون الجزائري",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الجيلالي"
+   ]
+  },
+  {
+   "q": "الشيخ أحمد حماني",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "حماني"
+   ]
+  },
+  {
+   "q": "الشيخ الغزالي قسنطينة 1985",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الغزالي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المولد النبوي الجزائر 1985",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الجزائر",
+    "المولد"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أذان التلفزيون الجزائري قديم",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الجزائر"
+   ]
+  },
+  {
+   "q": "الشيخ عبدالرحيم البرعي مديح 1990",
+   "country": "SD",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "البرعي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المولد النبوي أم درمان 1985",
+   "country": "SD",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "المولد",
+    "درمان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مدائح نبوية تلفزيون السودان الثمانينات",
+   "country": "SD",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "مدائح",
+    "مديح",
+    "السودان"
+   ],
+   "dated": true
   }
  ]
 }
