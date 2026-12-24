@@ -110,6 +110,7 @@ function here() {
 const channelIndex = (channels, id) => Math.max(0, channels.findIndex(ch => ch.id === id));
 
 const room = createRoom();
+room.show(state.picked);
 
 // ---------- static noise ----------
 const ctx = canvas.getContext('2d');
@@ -723,6 +724,7 @@ const set = createSet({
   press: () => sounds.press(),
 });
 function syncSet() {
+  room.show(here().code);
   set.update({
     channels: lineup()?.[state.country]?.channels || [], channel: state.channel,
     on: state.on, volume: state.volume, silent: silent(),
@@ -820,6 +822,7 @@ function setEra(era) {
   state.era = era;
   document.body.className = `era-${era}`;
   document.querySelectorAll('.eras button').forEach(b => b.classList.toggle('active', b.dataset.era === era));
+  room.show(place.code);
   if (state.mode === 'retro') relineup(place);
   persist();
 }

@@ -1,25 +1,28 @@
 // The room the set stands in, and the light its screen throws: on the wall, the furniture and the sloped
 // inner sides of its own frame. The room is a picture for each decade, one by day and one with the lamp on,
-// placed so that the set stands on its floor or sideboard. (How they were made: art/room.py.)
+// placed so that the set stands on its floor or sideboard. Countries of one region share their rooms; a region
+// without rooms of its own gets the Moroccan ones. (How they were made: art/README.md.)
 const $ = id => document.getElementById(id);
-const RATIO = 1450 / 2400;  // of the pictures
-const FEET = 1000 / 1450;   // how far down the picture the set stands
-const SPAN = 2.4;           // the picture is this many sets wide
+const REGION = Object.fromEntries(['SA', 'KW', 'AE', 'QA', 'BH', 'OM', 'YE'].map(code => [code, 'gulf']));
 
 export function createRoom() {
   const tv = $('tv'), scene = $('scene');
 
+  // Where the set stands in the picture is written beside each picture in style.css:
+  // --span: the picture is this many sets wide; --mid and --feet: the set's middle and feet, across and down it.
   function place() {
+    const css = getComputedStyle(scene);
+    const [span, mid, feet, ratio] = ['span', 'mid', 'feet', 'ratio'].map(k => Number(css.getPropertyValue(`--${k}`)));
     let x = 0, y = 0;
     for (let e = tv; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
     const w = tv.offsetWidth, page = document.documentElement.clientWidth;
     x += w / 2; y += tv.offsetHeight;
     // wide enough to reach both sides of the page, and tall enough to reach its top (the picture's top edge fades out)
-    const width = Math.ceil(Math.max(w * SPAN, 2 * Math.max(x, page - x), y / (FEET * RATIO) * 1.12));
+    const width = Math.ceil(Math.max(w * span, x / mid, (page - x) / (1 - mid), y / (feet * ratio) * 1.12));
     scene.style.width = `${width}px`;
-    scene.style.height = `${width * RATIO}px`;
-    scene.style.left = `${Math.round(x - width / 2)}px`;
-    scene.style.top = `${Math.round(y - width * RATIO * FEET)}px`;
+    scene.style.height = `${width * ratio}px`;
+    scene.style.left = `${Math.round(x - width * mid)}px`;
+    scene.style.top = `${Math.round(y - width * ratio * feet)}px`;
   }
   const watch = new ResizeObserver(place);
   watch.observe(tv);
@@ -74,6 +77,11 @@ export function createRoom() {
   }
 
   return {
+    // the room of the country on the dial, for the decade the page is showing
+    show(code) {
+      document.documentElement.dataset.region = REGION[code] || 'maghreb';
+      place();
+    },
     // what the screen shows: 'off', 'snow', 'card' or 'picture' (with the clip's id, when there is one)
     light(kind, id = null) {
       for (const { box } of lights) box.dataset.kind = kind;

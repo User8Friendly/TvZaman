@@ -67,6 +67,12 @@ button { font: inherit; cursor: pointer; }
   padding: 10px 16px 30px;
   position: relative;
 }
+@media (min-width: 1061px) { /* a bit more of the room shows on the set's free side, where the lamp and the coffee are */
+  .room { justify-content: flex-start; gap: 0; }
+  .room .program { margin-inline-start: 28px; }
+  .room::before { content: ''; flex: 2 1 0; }
+  .room::after { content: ''; flex: 1 1 0; }
+}
 @media (max-width: 1060px) { /* the card goes under the set */
   .room { flex-direction: column; justify-content: flex-start; gap: 18px; }
   .room .program { width: min(600px, 100%); }
@@ -192,14 +198,22 @@ body:is(.era-80, .era-90) .screen.turning-on > :not(.offscreen, .warm, .dot, .os
 
 /* ---------- the room (room.js puts it in its place) ---------- */
 .backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.scene { position: absolute; background: 0 0 / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 7% 86%, transparent); mask-image: linear-gradient(transparent, #000 7% 86%, transparent); }
-.backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .62), transparent 130px), linear-gradient(transparent calc(100% - 210px), rgba(0, 0, 0, .72) calc(100% - 100px)); }
+.scene { --span: 2.4; --mid: .5; --feet: .69; --ratio: .6042; position: absolute; background: 0 0 / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 7% 86%, transparent); mask-image: linear-gradient(transparent, #000 7% 86%, transparent); }
+.backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .62), transparent 130px), linear-gradient(transparent calc(100% - 210px), rgba(0, 0, 0, .8) calc(100% - 100px)); }
 .era-70 .scene { background-image: url(img/room-70-day.webp); --lit: url(img/room-70-glow.webp); }
 .era-80 .scene { background-image: url(img/room-80-day.webp); --lit: url(img/room-80-glow.webp); }
 .era-90 .scene { background-image: url(img/room-90-day.webp); --lit: url(img/room-90-glow.webp); }
 [data-light=night] .era-70 .scene { background-image: url(img/room-70-night.webp); }
 [data-light=night] .era-80 .scene { background-image: url(img/room-80-night.webp); }
 [data-light=night] .era-90 .scene { background-image: url(img/room-90-night.webp); }
+/* the Gulf and Yemen */
+[data-region=gulf] .scene { -webkit-mask-image: linear-gradient(transparent, #000 7% 92%, transparent); mask-image: linear-gradient(transparent, #000 7% 92%, transparent); }
+[data-region=gulf] .era-70 .scene { --span: 2.998; --ratio: 0.6305; --mid: 0.4904; --feet: 0.8704; background-image: url(img/room-gulf-70-day.webp); --lit: url(img/room-gulf-70-glow.webp); }
+[data-region=gulf][data-light=night] .era-70 .scene { background-image: url(img/room-gulf-70-night.webp); }
+[data-region=gulf] .era-80 .scene { --span: 2.505; --ratio: 0.5294; --mid: 0.4944; --feet: 0.7566; background-image: url(img/room-gulf-80-day.webp); --lit: url(img/room-gulf-80-glow.webp); }
+[data-region=gulf][data-light=night] .era-80 .scene { background-image: url(img/room-gulf-80-night.webp); }
+[data-region=gulf] .era-90 .scene { --span: 2.935; --ratio: 0.5990; --mid: 0.4739; --feet: 0.8280; background-image: url(img/room-gulf-90-day.webp); --lit: url(img/room-gulf-90-glow.webp); }
+[data-region=gulf][data-light=night] .era-90 .scene { background-image: url(img/room-gulf-90-night.webp); }
 /* what the screen lights up: a picture of that light alone is the mask, the clip's own colours shine through it */
 .glow { position: absolute; inset: 0; mix-blend-mode: screen; opacity: calc(var(--beam, 0) * .42); transition: opacity .18s; -webkit-mask: var(--lit) 0 0 / 100% 100%; mask: var(--lit) 0 0 / 100% 100%; }
 [data-light=night] .glow { opacity: calc(var(--beam, 0) * .95); }

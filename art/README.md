@@ -1,6 +1,6 @@
 # The rooms behind the TV
 
-The Moroccan living rooms in `public/img/room-*.webp` are 3D models, drawn by code and rendered with Blender.
+The Moroccan living rooms, `public/img/room-70-*.webp` to `room-90-*.webp`, are 3D models, drawn by code and rendered with Blender.
 For each decade there is a picture by day, one at night with the lamp lit, and one of the light the screen alone throws.
 
     pip install bpy pillow numpy        # Blender as a Python package, needs Python 3.13
@@ -12,4 +12,19 @@ For each decade there is a picture by day, one at night with the lamp lit, and o
     done
     python art/pack.py
 
-`public/room.js` relies on where the set stands in the picture (1000 of 1450 down) and on its size (1/2.4 of the width).
+## The rooms of the other regions
+
+These start as pictures made with Gemini, kept in `art/photos`. They are doubled in size, and `light.py` then adds the
+shadow of the set, the night with the lamp lit and the light of the screen.
+
+    pip install onnxruntime pillow numpy
+    python art/enlarge.py real_esrgan_x2.onnx gulf-70 gulf-80 gulf-90
+    python art/light.py gulf-70 gulf-80 gulf-90
+
+A photo by night, taken from the same spot, can replace the computed one: save it as `art/photos/gulf-80-night.jpg` and enlarge it too.
+`enlarge.py` then writes `gulf-80-night-big.png`, which `light.py` picks up.
+
+## Where the set stands
+
+`--span`, `--mid` and `--feet` in `public/style.css` say how large the set is in each picture and where its feet are.
+Which countries share a region is in `public/room.js`.

@@ -1,0 +1,73 @@
+# Turns an enlarged room photo (art/build/<room>-big.png) into the site's three pictures: by day, at night with the
+# lamp lit, and the light the screen alone throws. If there is a photo by night (art/build/<room>-night-big.png), it is used.
+# Places are in pixels of the 1344x756 photo. The set's size must suit the furniture: a big set was about 80 to 110 cm wide,
+# a Gulf coffee pot 35 cm tall. squeeze: narrows the empty wall between two columns by so many pixels, so that the
+# furniture stands right beside a set of that size (below 0: widens it). The middle and feet that style.css needs are printed.
+import os,sys
+import numpy as np
+from PIL import Image,ImageDraw,ImageFilter
+HERE=os.path.dirname(os.path.abspath(__file__)); H=756
+ROOMS={ # set: middle (once squeezed), feet, width, height; back: where wall and surface meet; front: the surface's front edge
+ 'gulf-70':dict(set=(588,658,400,250),squeeze=(384,936,145),back=613,front=756,shade=[(1138,269),(1212,269),(1228,348),(1123,348)],window=[[(0,150),(40,165),(38,478),(0,486)],[(0,0),(52,0),(80,50),(78,95),(0,62)]],spots=(225,85,450,250)),
+ 'gulf-80':dict(set=(706,572,570,356),squeeze=(415,913,-84),back=532,front=572,shade=[(1090,268),(1206,268),(1236,377),(1070,377)],window=[[(0,0),(4,0),(66,440),(70,756),(0,756)]]),
+ 'gulf-90':dict(set=(598,626,430,316),squeeze=(382,896,82),back=588,front=632,shade=[(1106,347),(1188,347),(1224,443),(1072,443)],window=[[(0,190),(12,190),(52,560),(48,756),(0,756)]]),
+}
+def mask(shapes,blur=0):
+    m=Image.new('L',(W,H)); d=ImageDraw.Draw(m)
+    for s in shapes: d.polygon(s,fill=255)
+    return np.asarray(m.filter(ImageFilter.GaussianBlur(blur)) if blur else m,'float32')/255
+def box(x0,y0,x1,y1): return [(x0,y0),(x1,y0),(x1,y1),(x0,y1)]
+def squeezed(im,a,b,cut): # in enlarged pixels
+    k=im.width/1344; a,b,cut=(round(v*k) for v in (a,b,cut)); out=Image.new('RGB',(im.width-cut,im.height))
+    out.paste(im.crop((0,0,a,im.height)),(0,0)); out.paste(im.crop((b,0,im.width,im.height)),(b-cut,0))
+    out.paste(im.crop((a,0,b,im.height)).resize((b-a-cut,im.height),Image.LANCZOS),(a,0)); return out
+def big(a,size): return np.asarray(Image.fromarray((a.clip(0,2)*127.5).astype('uint8')).resize(size,Image.BICUBIC),'float32')/127.5
+def lit(img,light,tint=(1,1,1)): # img uint8, light in photo pixels
+    l=big(light,img.size); a=np.asarray(img); out=np.empty_like(a)
+    for c in range(3): out[...,c]=(a[...,c]*(l*tint[c])).clip(0,255)
+    return out
+for n in sys.argv[1:] or ROOMS:
+    r=ROOMS[n]; x,f,w,h=r['set']; back,front=r['back'],r['front']
+    a,b,cut=r.get('squeeze',(0,1344,0)); W=1344-cut
+    yy,xx=np.mgrid[0:H,0:W].astype('float32')
+    load=lambda k:squeezed(Image.open(f'{HERE}/build/{n}{k}-big.png').convert('RGB'),a,b,cut)
+    img=load('')
+    wall=1/(1+np.exp(((yy-back)/2).clip(-50,50))); top=1-wall
+    contact=mask([box(x-w*.47,back+4,x+w*.47,f+2)],7)*top+mask([box(x-w*.42,f-5,x+w*.42,f+3)],2.5)*top
+    def shadow(dx,wide,deep): # the set's shadow, on the wall behind it and on what it stands on
+        s=mask([box(x-w*.5+dx,f-h*.96,x+w*.5+dx,back+30)],wide)*wall*deep
+        return (1-s)*(1-contact.clip(0,1)*.72)
+    save=lambda a,k:Image.fromarray(a).save(f'{HERE}/../public/img/room-{n}-{k}.webp',quality=80,method=5)
+    save(lit(img,.82*shadow(26,20,.42)),'day')
+    # ---- night
+    p=[(q[0]-cut,q[1]) for q in r['shade']]; lx=sum(q[0] for q in p)/4; ly=sum(q[1] for q in p)/4; sh=p[2][1]-p[0][1]
+    dx,dy=(xx-lx),(yy-ly); d=np.hypot(dx,dy)
+    updown=np.abs(dy)/(d+1)
+    pool=1/(1+(d/290)**2)*(.5+.75*updown**1.5)
+    shade=mask([p],1.5)
+    glass=mask(r['window'],2)
+    lamp=(1.25*pool+.05)*shadow(-34,24,.6)
+    lamp=lamp*(1-shade)+shade*(1.42-.5*np.abs(dy)/sh)
+    cool=.11*(1-shade)
+    base=img
+    if 'spots' in r: # colours the sun threw on the wall
+        x0,y0,x1,y1=r['spots']; m=Image.fromarray((mask([box(x0,y0,x1,y1)],25)*255).astype('uint8')).resize(img.size)
+        base=Image.composite(Image.merge('RGB',[Image.blend(img.convert('L'),c,.12) for c in img.split()]),img,m)
+    dark=1-glass*.93
+    warm=lit(base,lamp*dark,(1,.76,.47)).astype('uint16'); cold=lit(base,cool*dark,(.72,.85,1.2))
+    ngt=(warm+cold).clip(0,255).astype('uint8')
+    p2=f'{HERE}/build/{n}-night-big.png'
+    if os.path.exists(p2): ngt=lit(load('-night'),shadow(-34,24,.5))
+    save(ngt,'night')
+    # ---- the light of the screen: it faces the viewer, so it falls on what stands beside and in front of the set
+    albedo=(np.asarray(img.convert('L').resize((W,H),Image.BOX),'float32')/255)**.9
+    ox=np.maximum(np.abs(xx-x)-w/2,0); oy=np.maximum(f-h-yy,0); far=np.hypot(ox,oy)
+    onwall=.5/(1+(far/150)**2)*wall
+    ontop=top*(yy<front+8)*np.exp(-ox/170)*(.55+.6*((yy-f)/60).clip(-.5,1))
+    below=top*(yy>=front+8)*.16*np.exp(-ox/300)
+    if front==H: ontop=top*np.exp(-ox/210)*(.35+1.1*((yy-f)/40).clip(-.3,1))*np.exp(-((yy-f).clip(0)/130)); below=0
+    behind=mask([box(x-w*.48,f-h*.95,x+w*.48,f)],10)
+    g=(albedo*(onwall+ontop+below)*(1-behind*.95)).clip(0,1)
+    g=Image.fromarray((g*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.6)).resize((1200,round(1200*H/W)),Image.LANCZOS)
+    Image.merge('RGBA',[Image.new('L',g.size,255)]*3+[g]).save(f'{HERE}/../public/img/room-{n}-glow.webp',quality=60,alpha_quality=85,method=5)
+    print(f'{n}: --span: {W/w:.3f}; --ratio: {H/W:.4f}; --mid: {x/W:.4f}; --feet: {f/H:.4f};')
