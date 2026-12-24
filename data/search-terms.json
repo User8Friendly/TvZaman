@@ -13138,6 +13138,1012 @@
     "السودان"
    ],
    "dated": true
+  },
+  {
+   "q": "بنك المعلومات عمر الخطيب",
+   "country": "AE",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "بنك المعلومات"
+   ]
+  },
+  {
+   "q": "مسابقات رمضان تلفزيون دبي 1990",
+   "country": "AE",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق",
+    "فوازير"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير تلفزيون الإمارات التسعينات",
+   "country": "AE",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سين جيم شريف العلمي",
+   "country": "KW",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "سين جيم",
+    "سين وجيم",
+    "شريف العلمي"
+   ]
+  },
+  {
+   "q": "مسابقات تلفزيون الكويت 1995",
+   "country": "KW",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير هدى حسين تلفزيون الكويت",
+   "country": "KW",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "فوازير سعاد عبدالله الكويت",
+   "country": "KW",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "منكم وإليكم والسلام عليكم",
+   "country": "SY",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "منكم",
+    "السلام عليكم"
+   ]
+  },
+  {
+   "q": "فوازير رمضان سورية التسعينات",
+   "country": "SY",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "مسابقات التلفزيون السوري 1990",
+   "country": "SY",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج المميزون رياض شرارة 1985",
+   "country": "LB",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "المميزون",
+    "المميّزون"
+   ]
+  },
+  {
+   "q": "برنامج مسابقات تلفزيون لبنان السبعينات",
+   "country": "LB",
+   "decade": "70",
+   "channel": "quiz",
+   "match": [
+    "مسابق",
+    "لبنان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "LBC game show 1995",
+   "country": "LB",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "LBC"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سيمون أسمر استوديو الفن 1974",
+   "country": "LB",
+   "decade": "70",
+   "channel": "quiz",
+   "match": [
+    "ستوديو الفن",
+    "استديو الفن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج مسابقات عمر الخطيب التلفزيون الأردني",
+   "country": "JO",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "عمر الخطيب"
+   ]
+  },
+  {
+   "q": "فوازير رمضان التلفزيون الأردني",
+   "country": "JO",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "المناهل مسابقة الطلاب التلفزيون الأردني 1990",
+   "country": "JO",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقات رمضان تلفزيون العراق 1988",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "مسابق",
+    "فوازير",
+    "حزورات"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج مسابقات تلفزيون العراق التسعينات",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق",
+    "برنامج"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير رمضان تلفزيون الشباب العراق",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "سباق المشاهدين",
+   "country": "SA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "سباق المشاهدين"
+   ]
+  },
+  {
+   "q": "فوازير رمضان التلفزيون السعودي 1990",
+   "country": "SA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقة رمضان القناة السعودية الأولى 1415",
+   "country": "SA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج مسابقات المدارس التلفزيون السعودي",
+   "country": "SA",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "مسابق"
+   ]
+  },
+  {
+   "q": "فوازير رمضان تلفزيون عمان",
+   "country": "OM",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "مسابقات رمضان تلفزيون سلطنة عمان 1990",
+   "country": "OM",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق",
+    "فوازير"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقات علاء الدين البحرين",
+   "country": "BH",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "علاء الدين"
+   ]
+  },
+  {
+   "q": "فوازير رمضان تلفزيون البحرين 1985",
+   "country": "BH",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير",
+    "مسابق"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير رمضان تلفزيون قطر 1985",
+   "country": "QA",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ],
+   "dated": true
+  },
+  {
+   "q": "بنك المعلومات تلفزيون قطر",
+   "country": "QA",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "بنك المعلومات"
+   ]
+  },
+  {
+   "q": "مسابقة تلفزيون قطر 1990",
+   "country": "QA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق",
+    "قطر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقات رمضان تلفزيون صنعاء",
+   "country": "YE",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق"
+   ]
+  },
+  {
+   "q": "فوازير رمضان اليمن قديم",
+   "country": "YE",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "فوازير تلفزيون عدن",
+   "country": "YE",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "مسابقات رمضان تلفزيون السودان",
+   "country": "SD",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "مسابق"
+   ]
+  },
+  {
+   "q": "فوازير رمضان السودان قديم",
+   "country": "SD",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "منافسات المدارس تلفزيون السودان 1990",
+   "country": "SD",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "السودان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير رمضان ليبيا قديم",
+   "country": "LY",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "مسابقات رمضان التلفزيون الليبي 1990",
+   "country": "LY",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق",
+    "فوازير"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير رمضان التلفزة التونسية",
+   "country": "TN",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "نجيب الخطاب منوعة مسابقات",
+   "country": "TN",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "نجيب الخطاب"
+   ]
+  },
+  {
+   "q": "مسابقة التلفزة التونسية 1985",
+   "country": "TN",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "مسابق",
+    "تونس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج سباق المدن تونس",
+   "country": "TN",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "سباق",
+    "المدن"
+   ]
+  },
+  {
+   "q": "مسابقة رمضان التلفزيون الجزائري 1992",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "مسابق",
+    "رمضان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير رمضان التلفزيون الجزائري",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير",
+    "لغز"
+   ]
+  },
+  {
+   "q": "حصة ألعاب التلفزيون الجزائري الثمانينات",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "حصة",
+    "ألعاب"
+   ],
+   "dated": true
+  },
+  {
+   "q": "émission jeu RTA Algérie 1985",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "RTA",
+    "ENTV",
+    "Algéri"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير رمضان تلفزيون فلسطين",
+   "country": "PS",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "مسابقة المدارس تلفزيون فلسطين 1998",
+   "country": "PS",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فلسطين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير شريهان حول العالم",
+   "country": "EG",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "فوازير صورة وفزورة ثلاثي أضواء المسرح",
+   "country": "EG",
+   "decade": "70",
+   "channel": "quiz",
+   "match": [
+    "فوازير",
+    "فزورة",
+    "فزوره"
+   ]
+  },
+  {
+   "q": "حكاوي وفوازير جدو عبده",
+   "country": "EG",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "جدو عبده"
+   ]
+  },
+  {
+   "q": "برنامج سباق مع الثواني طارق علام",
+   "country": "EG",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "الثواني"
+   ]
+  },
+  {
+   "q": "برنامج فكر ثواني واكسب دقائق",
+   "country": "EG",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فكر ثواني",
+    "ثواني"
+   ]
+  },
+  {
+   "q": "كرتون بكار 1998",
+   "country": "EG",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "بكار"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كرتون ظاظا وجرجير",
+   "country": "EG",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "ظاظا",
+    "ظظا"
+   ]
+  },
+  {
+   "q": "كرتون كاني وماني القديم",
+   "country": "EG",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "كاني"
+   ]
+  },
+  {
+   "q": "قصص الأنبياء رسوم متحركة زينب زمزم",
+   "country": "EG",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "زينب زمزم",
+    "قصص الأنبياء"
+   ]
+  },
+  {
+   "q": "رسوم متحركة مصرية قديمة الثمانينات",
+   "country": "EG",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "متحركة",
+    "كرتون"
+   ],
+   "dated": true
+  },
+  {
+   "q": "إعلانات كرتون الأخوان مهيب",
+   "country": "EG",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "مهيب"
+   ]
+  },
+  {
+   "q": "فيلم الأميرة والنهر كرتون عراقي",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "الأميرة والنهر",
+    "الاميرة والنهر"
+   ]
+  },
+  {
+   "q": "رسوم متحركة عراقية قديمة",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "عراقي"
+   ]
+  },
+  {
+   "q": "كرتون تلفزيون العراق 1985",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "كرتون",
+    "كارتون"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كرتون سلامات الكويت",
+   "country": "KW",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "سلامات"
+   ]
+  },
+  {
+   "q": "كرتون كويتي قديم الثمانينات",
+   "country": "KW",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "كويت"
+   ],
+   "dated": true
+  },
+  {
+   "q": "رسوم متحركة جزائرية محمد أرام",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "أرام",
+    "ارام",
+    "آرام"
+   ]
+  },
+  {
+   "q": "dessin animé algérien Mohamed Aram",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "Aram"
+   ]
+  },
+  {
+   "q": "كرتون جزائري قديم",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "جزائري"
+   ]
+  },
+  {
+   "q": "dessin animé algérien 1985",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "algér"
+   ],
+   "dated": true
+  },
+  {
+   "q": "رسوم متحركة تونسية قديمة",
+   "country": "TN",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "تونس"
+   ]
+  },
+  {
+   "q": "dessin animé tunisien 1990",
+   "country": "TN",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "tunis"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كرتون سوري قديم التلفزيون السوري",
+   "country": "SY",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "سوري"
+   ]
+  },
+  {
+   "q": "كرتون الجرة سوري",
+   "country": "SY",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "الجرة"
+   ]
+  },
+  {
+   "q": "كرتون التلفزيون الأردني القديم",
+   "country": "JO",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "الأردن",
+    "الاردن",
+    "أردني"
+   ]
+  },
+  {
+   "q": "كرتون التلفزيون السعودي 1985",
+   "country": "SA",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "كرتون",
+    "كارتون"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كرتون القناة الأولى السعودية التسعينات",
+   "country": "SA",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "كرتون",
+    "كارتون"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كرتون تلفزيون لبنان 1985",
+   "country": "LB",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "كرتون",
+    "لبنان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كرتون مخلص صديق الحيوان الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "مخلص"
+   ]
+  },
+  {
+   "q": "كرتون البؤساء مدبلج الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "البؤساء"
+   ]
+  },
+  {
+   "q": "كرتون جازورا الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "جازورا"
+   ]
+  },
+  {
+   "q": "كرتون زورو مدبلج الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "زورو"
+   ]
+  },
+  {
+   "q": "كرتون أحلى الأيام الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "أحلى الأيام",
+    "احلى الايام"
+   ]
+  },
+  {
+   "q": "كرتون السهم الناري الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "السهم الناري"
+   ]
+  },
+  {
+   "q": "كرتون سلاحف النينجا مدبلج القديم الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "النينجا"
+   ]
+  },
+  {
+   "q": "كرتون هاكلبري فين مدبلج الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "هاكل",
+    "فين"
+   ]
+  },
+  {
+   "q": "كرتون مغامرات توم سوير الحلقة 1",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "توم سوير"
+   ]
+  },
+  {
+   "q": "كرتون كعبول الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "كعبول"
+   ]
+  },
+  {
+   "q": "كرتون الشجعان الثلاثة الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "الشجعان"
+   ]
+  },
+  {
+   "q": "كرتون بابار فيل مدبلج الحلقة",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "بابار"
+   ]
+  },
+  {
+   "q": "كرتون الأمير الصغير مدبلج قديم",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "الأمير الصغير",
+    "الامير الصغير"
+   ]
+  },
+  {
+   "q": "كرتون حكايات ألف ليلة وليلة مدبلج قديم",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "ألف ليلة",
+    "الف ليلة"
+   ]
+  },
+  {
+   "q": "كرتون نقار الخشب مدبلج قديم",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "نقار"
+   ]
+  },
+  {
+   "q": "كرتون كابتن فيوتشر مدبلج",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "فيوتشر",
+    "الفضاء"
+   ]
+  },
+  {
+   "q": "كرتون المحاربون الأقوياء ترانسفورمرز مدبلج قديم",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "ترانسفورم",
+    "المتحول"
+   ]
+  },
+  {
+   "q": "كرتون سيلفر هوكس مدبلج",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "صقور الفضاء",
+    "سيلفر"
+   ]
+  },
+  {
+   "q": "كرتون ثندر كاتس مدبلج عربي",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "ثندر",
+    "القطط"
+   ]
+  },
+  {
+   "q": "كرتون جي آي جو مدبلج عربي",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "جي اي جو",
+    "جو"
+   ]
+  },
+  {
+   "q": "كرتون كيبتن بلانيت مدبلج عربي",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "كابتن بلانيت",
+    "بلانيت"
+   ]
+  },
+  {
+   "q": "كرتون السندباد البحري 1975 الحلقة 1",
+   "country": "XX",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "سندباد",
+    "السندباد"
+   ]
+  },
+  {
+   "q": "كرتون هكذا كانت الحياة قصص الشعوب الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "الشعوب"
+   ]
+  },
+  {
+   "q": "كرتون مغامرات ريمي بابا فيتاليس",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "ريمي"
+   ]
+  },
+  {
+   "q": "كرتون رحلة عنابة الحلقة",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "عنابة"
+   ]
+  },
+  {
+   "q": "كرتون فرقة العدالة قديم مدبلج",
+   "country": "XX",
+   "decade": "80",
+   "channel": "cartoons",
+   "match": [
+    "العدالة"
+   ]
   }
  ]
 }
