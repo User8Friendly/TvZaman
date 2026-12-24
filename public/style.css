@@ -78,9 +78,23 @@ button { font: inherit; cursor: pointer; }
 
 .screen .yt, .screen .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .screen .yt { z-index: 1; pointer-events: none; filter: saturate(1.1) contrast(1.05); }
-/* the old-clip player is drawn larger than the screen and centred, so the tube's edge crops the
-   player's corners (YouTube logo, buttons) along with a little of the picture */
-#ytRetro iframe { inset: -14% -14%; width: 128%; height: 128%; }
+/* YouTube's logo has a fixed size: it reaches up to 96px from the player's bottom and 126px from its right side.
+   So the player is longer than the screen by --out at each end, and the logo falls outside. That costs no picture:
+   a clip as wide as the player only gets black bars there. In full screen on its side it is wider instead.
+   Old clips are also drawn --crop larger all round, which hides the ragged edges of old tapes. */
+.screen .yt { --crop: 0%; --out: 110px; }
+.screen #ytRetro { --crop: 14%; }
+.screen .yt iframe {
+  left: calc(-1 * var(--crop)); width: calc(100% + 2 * var(--crop));
+  top: calc(-1 * var(--crop) - var(--out)); height: calc(100% + 2 * var(--crop) + 2 * var(--out));
+}
+@media (orientation: landscape) {
+  .screen:is(.fill, :fullscreen) .yt { --out: 140px; }
+  .screen:is(.fill, :fullscreen) .yt iframe {
+    left: calc(-1 * var(--crop) - var(--out)); width: calc(100% + 2 * var(--crop) + 2 * var(--out));
+    top: calc(-1 * var(--crop)); height: calc(100% + 2 * var(--crop));
+  }
+}
 body.era-70 .screen .yt { filter: saturate(.7) contrast(1.15) sepia(.3); }
 body.era-80 .screen .yt { filter: saturate(.9) contrast(1.1) sepia(.12); }
 .screen canvas { z-index: 1; }
@@ -215,7 +229,6 @@ body:is(.era-80, .era-90) .screen.turning-on > :not(.offscreen, .warm, .dot, .os
 }
 .country option { color: #111; background: #fff; }
 .checks { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
-#setLanguages { grid-template-columns: repeat(3, auto); }
 .checks label { display: flex; gap: 8px; align-items: center; min-height: 32px; cursor: pointer; font-size: .92rem; font-weight: 700; line-height: 1.2; }
 .checks input { flex: none; appearance: none; -webkit-appearance: none; display: grid; place-items: center; width: 20px; height: 20px; margin: 0; cursor: pointer; border-radius: var(--p-box-round); background: var(--p-box); box-shadow: inset 0 1px 4px rgba(0, 0, 0, .75), 0 1px 0 var(--p-edge); }
 .checks input:checked::before { content: ''; width: 14px; height: 14px; background: var(--p-tick); clip-path: polygon(10% 52%, 24% 38%, 42% 57%, 78% 14%, 93% 27%, 43% 86%); }

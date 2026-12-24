@@ -280,6 +280,24 @@ await check('iPhone: full screen works without the browser\'s own, and closes', 
   await p.click('.full-close');
   return box.width === 390 && box.height === 844 && !await p.evaluate(() => document.getElementById('screen').classList.contains('fill')) || box;
 });
+await check('YouTube\'s logo falls outside the screen, on every device and in full screen', async () => {
+  for (const [width, height, full] of [[320, 568], [390, 844], [768, 1024], [1440, 900], [390, 844, 1], [844, 390, 1], [667, 375, 1], [1180, 820, 1], [1920, 1080, 1]]) {
+    const p = await open('#70/MA/1', { viewport: { width, height } }); await ready(p);
+    const seen = await p.evaluate(full => {
+      const screen = document.getElementById('screen'), s = () => screen.getBoundingClientRect();
+      if (full) screen.classList.add('fill');
+      return ['yt', 'ytRetro'].map(id => {
+        const host = document.getElementById(id), f = document.createElement('iframe');
+        host.hidden = false; host.append(f);
+        const r = f.getBoundingClientRect(), out = { below: r.bottom - s().bottom, right: r.right - s().right, gap: r.left > s().left || r.top > s().top };
+        f.remove(); return out;
+      });
+    }, full);
+    if (!seen.every(o => (o.below > 96 || o.right > 126) && !o.gap)) return [width, height, full, seen]; // where YouTube's own stylesheet puts it
+    await p.close();
+  }
+  return true;
+});
 await check('the message on the screen is the channel number and a short title, nothing else', async () => {
   const p = await open('#80/MA/3'); await ready(p);
   await p.click('#powerBig'); await playing(p);
@@ -337,6 +355,22 @@ await check('90s mute button, and moving the volume brings the sound back', asyn
   await p.click('#muteBtn'); const a = await p.evaluate(() => fake.player.m);
   await p.click('#volDown'); const b = await p.evaluate(() => fake.player.m);
   return a && !b && await p.getAttribute('#muteBtn', 'aria-pressed') === 'false' && await p.isVisible('#volbar.show');
+});
+await check('phone: the small controls answer a finger that lands just beside them, in every decade', async () => {
+  const p = await open('#70/MA/3', phone); await ready(p);
+  const near = async (sel, dx, dy) => { const r = await p.locator(sel).boundingBox(); await p.touchscreen.tap(r.x + r.width * dx, r.y + r.height * dy); };
+  const volume = () => p.evaluate(() => JSON.parse(localStorage['tvzaman:v1']).volume);
+  await near('#power', .5, -.25); await playing(p);
+  await near('#channelKnob', .5, .5); const a = await osd(p);
+  const v = await volume(); await near('#volumeKnob', .5, .5); const louder = await volume() > v || [v, await volume()];
+  await p.click('[data-era="80"]'); await playing(p);
+  await near('#presets button:nth-child(7)', .5, -.08); const b = await osd(p);
+  await p.click('[data-era="90"]'); await playing(p);
+  const c = await osd(p); await near('#chUp', .5, 1.4); const d = await osd(p);
+  await near('#muteBtn', .5, -.4); const muted = await p.getAttribute('#muteBtn', 'aria-pressed');
+  await near('#power', .5, 1.2);
+  await p.waitForFunction(() => !document.getElementById('screen').classList.contains('on'), null, { timeout: 3000 }); // it takes a moment to go dark
+  return a === '04' && louder === true && b === '07' && +d === +c % 12 + 1 && muted === 'true' || [a, louder, b, c, d, muted];
 });
 await check('the set carries only power, channel and volume', async () => {
   const p = await open('#70/MA/3'); await ready(p);
