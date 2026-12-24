@@ -1,8 +1,6 @@
 {
  "about": "Names to search YouTube for, besides years and decades: singers, series, plays, films, shows and cartoons. q is the search; match lists words a clip's title must contain (default: q); not: skip a clip whose title contains these words; country (XX = every country), decade (70, 80 or 90) and channel are the starting guess you can change on the review page. dated: true = the show ran for years, so a clip also needs a year or decade in its title. dubbed: true = a series that aired in Morocco in French or Arabic: a clip needs a sign of the dub in its title (VF, version française, مدبلج), or must be its theme song. classic: true = an old cinema cartoon shown on TV later: the title must have a year before 1970. aired: countries whose TV showed a foreign series, so its clips go there too. Add, edit or remove lines freely: each is searched about once a week. focus: only these countries are searched for now (plus cartoons shared by every country); empty = all countries.",
- "focus": [
-  "MA"
- ],
+ "focus": [],
  "terms": [
   {
    "q": "عبد الحليم حافظ حفلة",
@@ -7414,6 +7412,4397 @@
     "2m",
     "hassan",
     "marche verte"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المعلومة بنت الميداح",
+   "country": "MR",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "المعلومة"
+   ]
+  },
+  {
+   "q": "ديمي بنت آبه",
+   "country": "MR",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "ديمي"
+   ]
+  },
+  {
+   "q": "سيداتي ولد آبه",
+   "country": "MR",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "سيداتي"
+   ]
+  },
+  {
+   "q": "الخليفة ولد أيده",
+   "country": "MR",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الخليفة"
+   ]
+  },
+  {
+   "q": "سدوم ولد أيده",
+   "country": "MR",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "سدوم"
+   ]
+  },
+  {
+   "q": "لبابة بنت الميداح",
+   "country": "MR",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "لبابة"
+   ]
+  },
+  {
+   "q": "محمد ولد حمباره",
+   "country": "MR",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "حمبار"
+   ]
+  },
+  {
+   "q": "كرمي بنت آبه",
+   "country": "MR",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "كرمي"
+   ]
+  },
+  {
+   "q": "أغاني موريتانية من أرشيف التلفزة",
+   "country": "MR",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "موريتاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Dimi Mint Abba",
+   "country": "MR",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "Dimi"
+   ]
+  },
+  {
+   "q": "مسلسل موريتاني قديم",
+   "country": "MR",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "موريتاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "وجوه من خشب موريتانيا",
+   "country": "MR",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "وجوه من خشب"
+   ]
+  },
+  {
+   "q": "سكتش موريتاني قديم التسعينات",
+   "country": "MR",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "موريتاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية موريتانية قديمة",
+   "country": "MR",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "موريتاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "نشرة أخبار التلفزة الموريتانية 1995",
+   "country": "MR",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "موريتاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "المختار ولد داداه خطاب 1975",
+   "country": "MR",
+   "decade": "70",
+   "channel": "news",
+   "match": [
+    "داداه"
+   ]
+  },
+  {
+   "q": "معاوية ولد الطايع 1990",
+   "country": "MR",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "الطايع"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritanie journal télévisé 1978 INA",
+   "country": "MR",
+   "decade": "70",
+   "channel": "news",
+   "match": [
+    "Mauritanie"
+   ],
+   "dated": true
+  },
+  {
+   "q": "وثائقي موريتانيا 1970",
+   "country": "MR",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "موريتانيا"
+   ],
+   "dated": true
+  },
+  {
+   "q": "نواكشوط السبعينات",
+   "country": "MR",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "نواكشوط"
+   ],
+   "dated": true
+  },
+  {
+   "q": "شنقيط وثائقي قديم 1985",
+   "country": "MR",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "شنقيط"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritanie années 80 documentaire",
+   "country": "MR",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "Mauritanie"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Nouakchott 1975",
+   "country": "MR",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "Nouakchott"
+   ],
+   "dated": true
+  },
+  {
+   "q": "رالي باريس داكار موريتانيا 1988",
+   "country": "MR",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "داكار",
+    "Dakar"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مباراة منتخب موريتانيا 1995",
+   "country": "MR",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "موريتانيا"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Mauritanie football 1989",
+   "country": "MR",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "Mauritanie"
+   ],
+   "dated": true
+  },
+  {
+   "q": "محاضرة موريتانيا 1995 الشيخ",
+   "country": "MR",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "موريتاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "صلاة العيد نواكشوط 1990",
+   "country": "MR",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "نواكشوط"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم موريتاني قديم",
+   "country": "MR",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "موريتاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Soleil O Med Hondo",
+   "country": "MR",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "Soleil O",
+    "Soleil Ô"
+   ]
+  },
+  {
+   "q": "Sarraounia Med Hondo",
+   "country": "MR",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "Sarraounia"
+   ]
+  },
+  {
+   "q": "محمد حسن ليبيا قديم",
+   "country": "LY",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "محمد حسن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أحمد فكرون",
+   "country": "LY",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "فكرون"
+   ]
+  },
+  {
+   "q": "ناصر المزداوي",
+   "country": "LY",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "المزداوي"
+   ]
+  },
+  {
+   "q": "محمد صدقي مطرب ليبي",
+   "country": "LY",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "محمد صدقي"
+   ]
+  },
+  {
+   "q": "سلام قدري",
+   "country": "LY",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "سلام قدري"
+   ]
+  },
+  {
+   "q": "خالد سعيد ليبيا اغنية",
+   "country": "LY",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "خالد سعيد"
+   ]
+  },
+  {
+   "q": "حسن عريبي مالوف",
+   "country": "LY",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "عريبي"
+   ]
+  },
+  {
+   "q": "علي الشعالية",
+   "country": "LY",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "الشعالية"
+   ]
+  },
+  {
+   "q": "محمود كريم ليبيا",
+   "country": "LY",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "محمود كريم"
+   ]
+  },
+  {
+   "q": "يوسف الغرياني قزقيزة",
+   "country": "LY",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "قزقيزة"
+   ]
+  },
+  {
+   "q": "مسلسل ليبي كوميدي قديم التسعينات",
+   "country": "LY",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "ليبي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "اسكتش ليبي قديم الثمانينات",
+   "country": "LY",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "ليبي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية ليبية قديمة",
+   "country": "LY",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "ليبي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية شكسبير في ليبيا",
+   "country": "LY",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "شكسبير في ليبيا"
+   ]
+  },
+  {
+   "q": "المسرح الوطني طرابلس مسرحية 1985",
+   "country": "LY",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "مسرحية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم الشظية ليبيا",
+   "country": "LY",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "الشظية"
+   ]
+  },
+  {
+   "q": "فيلم معركة تاقرفت",
+   "country": "LY",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "تاقرفت"
+   ]
+  },
+  {
+   "q": "فيلم أسد الصحراء عمر المختار مدبلج",
+   "country": "LY",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "عمر المختار",
+    "أسد الصحراء"
+   ]
+  },
+  {
+   "q": "مسلسل ليبي قديم الثمانينات",
+   "country": "LY",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "ليبي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل ليبي التسعينات",
+   "country": "LY",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "ليبي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج أطفال ليبي قديم",
+   "country": "LY",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "ليبي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقات تلفزيون الجماهيرية التسعينات",
+   "country": "LY",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "الجماهيرية",
+    "ليبي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كأس أفريقيا ليبيا 1982",
+   "country": "LY",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "ليبيا"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الأهلي طرابلس 1984",
+   "country": "LY",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "الأهلي",
+    "الاهلي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "طرابلس الغرب 1975 فيلم",
+   "country": "LY",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "طرابلس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "بنغازي 1970 وثائقي",
+   "country": "LY",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "بنغازي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "اعلانات ليبية قديمة",
+   "country": "LY",
+   "decade": "90",
+   "channel": "ads",
+   "match": [
+    "ليبي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "قرآن الشيخ الدوكالي العالم",
+   "country": "LY",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الدوكالي"
+   ]
+  },
+  {
+   "q": "أيوب طارش",
+   "country": "YE",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "ايوب طارش",
+    "أيوب طارش"
+   ],
+   "dated": true
+  },
+  {
+   "q": "محمد مرشد ناجي",
+   "country": "YE",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "مرشد ناجي"
+   ]
+  },
+  {
+   "q": "أحمد السنيدار",
+   "country": "YE",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "السنيدار"
+   ]
+  },
+  {
+   "q": "علي الآنسي",
+   "country": "YE",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "الآنسي",
+    "الانسي"
+   ]
+  },
+  {
+   "q": "فيصل علوي حفلة",
+   "country": "YE",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "فيصل علوي"
+   ]
+  },
+  {
+   "q": "محمد سعد عبدالله",
+   "country": "YE",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "محمد سعد"
+   ]
+  },
+  {
+   "q": "كرامة مرسال",
+   "country": "YE",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "مرسال"
+   ]
+  },
+  {
+   "q": "أحمد بن أحمد قاسم",
+   "country": "YE",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "احمد قاسم",
+    "أحمد قاسم"
+   ]
+  },
+  {
+   "q": "تقية الطويلية",
+   "country": "YE",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الطويلية"
+   ]
+  },
+  {
+   "q": "مسلسل حكايات دحباش",
+   "country": "YE",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "دحباش"
+   ]
+  },
+  {
+   "q": "آدم سيف دحباش",
+   "country": "YE",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "دحباش"
+   ]
+  },
+  {
+   "q": "مسلسل الفجر اليمني",
+   "country": "YE",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "الفجر"
+   ]
+  },
+  {
+   "q": "مسلسل يمني قديم التسعينات",
+   "country": "YE",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "يمني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية يمنية قديمة عدن",
+   "country": "YE",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "مسرحية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ماما نجيبة برنامج الأطفال اليمن",
+   "country": "YE",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "ماما نجيبة"
+   ]
+  },
+  {
+   "q": "برنامج أطفال يمني قديم",
+   "country": "YE",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "يمن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فرسان الميدان يحيى علاو",
+   "country": "YE",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "علاو",
+    "فرسان الميدان"
+   ]
+  },
+  {
+   "q": "برنامج صور من بلادي اليمن",
+   "country": "YE",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "صور من بلادي"
+   ]
+  },
+  {
+   "q": "صنعاء 1975 فيلم",
+   "country": "YE",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "صنعاء"
+   ],
+   "dated": true
+  },
+  {
+   "q": "عدن 1970 فيلم",
+   "country": "YE",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "عدن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "القارئ محمد حسين القريطي",
+   "country": "YE",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "القريطي"
+   ]
+  },
+  {
+   "q": "القارئ محمد حسين عامر",
+   "country": "YE",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "محمد حسين عامر"
+   ]
+  },
+  {
+   "q": "نشرة أخبار تلفزيون عدن 1985",
+   "country": "YE",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "عدن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "إعلان الوحدة اليمنية 22 مايو 1990",
+   "country": "YE",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "الوحدة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "منتخب اليمن 1990 مباراة",
+   "country": "YE",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "اليمن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "اعلانات يمنية قديمة",
+   "country": "YE",
+   "decade": "90",
+   "channel": "ads",
+   "match": [
+    "يمن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل مقالب غوار الحلقة",
+   "country": "SY",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "مقالب غوار"
+   ]
+  },
+  {
+   "q": "مسلسل حمام الهنا الحلقة",
+   "country": "SY",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "حمام الهنا"
+   ]
+  },
+  {
+   "q": "مسلسل ملح وسكر دريد لحام",
+   "country": "SY",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "ملح وسكر"
+   ]
+  },
+  {
+   "q": "مسلسل وين الغلط دريد لحام",
+   "country": "SY",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "وين الغلط"
+   ]
+  },
+  {
+   "q": "مسلسل وادي المسك الحلقة",
+   "country": "SY",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "وادي المسك"
+   ]
+  },
+  {
+   "q": "مرايا 1988 ياسر العظمة",
+   "country": "SY",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "مرايا"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل عودة غوار الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "عودة غوار"
+   ]
+  },
+  {
+   "q": "مسلسل بطل من هذا الزمان",
+   "country": "SY",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "بطل من هذا الزمان"
+   ]
+  },
+  {
+   "q": "مسرحية ضيعة تشرين",
+   "country": "SY",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "ضيعة تشرين"
+   ]
+  },
+  {
+   "q": "مسرحية غربة دريد لحام",
+   "country": "SY",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "غربة"
+   ]
+  },
+  {
+   "q": "مسرحية كاسك يا وطن",
+   "country": "SY",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "كاسك يا وطن"
+   ]
+  },
+  {
+   "q": "مسرحية شقائق النعمان دريد لحام",
+   "country": "SY",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "شقائق النعمان"
+   ]
+  },
+  {
+   "q": "مسرحية سورية قديمة الاخوين قنوع",
+   "country": "SY",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "قنوع"
+   ]
+  },
+  {
+   "q": "فيلم رجال تحت الشمس المخدوعون",
+   "country": "SY",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "المخدوعون",
+    "رجال تحت الشمس"
+   ]
+  },
+  {
+   "q": "فيلم أحلام المدينة محمد ملص",
+   "country": "SY",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "أحلام المدينة"
+   ]
+  },
+  {
+   "q": "فيلم ليالي ابن آوى",
+   "country": "SY",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "ابن آوى",
+    "ابن اوى"
+   ]
+  },
+  {
+   "q": "فيلم نجوم النهار",
+   "country": "SY",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "نجوم النهار"
+   ]
+  },
+  {
+   "q": "فيلم رسائل شفهية",
+   "country": "SY",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "رسائل شفهية"
+   ]
+  },
+  {
+   "q": "فيلم الكومبارس نبيل المالح",
+   "country": "SY",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "الكومبارس"
+   ]
+  },
+  {
+   "q": "فيلم اللص الظريف دريد لحام",
+   "country": "SY",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "اللص الظريف"
+   ]
+  },
+  {
+   "q": "فيلم امبراطورية غوار",
+   "country": "SY",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "إمبراطورية غوار",
+    "امبراطورية غوار"
+   ]
+  },
+  {
+   "q": "فيلم بقايا صور",
+   "country": "SY",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "بقايا صور"
+   ]
+  },
+  {
+   "q": "مسلسل كان يا ما كان سوري الحلقة",
+   "country": "SY",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "كان ياما كان",
+    "كان يا ما كان"
+   ]
+  },
+  {
+   "q": "برنامج أطفال التلفزيون السوري قديم",
+   "country": "SY",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "سوري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "طلائع البعث مهرجان 1985",
+   "country": "SY",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "طلائع"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج مسابقات التلفزيون السوري القديم",
+   "country": "SY",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "سوري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "توفيق المنجد انشاد",
+   "country": "SY",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "توفيق المنجد"
+   ]
+  },
+  {
+   "q": "سليمان داود انشاد",
+   "country": "SY",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "سليمان داود"
+   ]
+  },
+  {
+   "q": "حمزة شكور",
+   "country": "SY",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "حمزة شكور"
+   ]
+  },
+  {
+   "q": "دورة المتوسط اللاذقية 1987",
+   "country": "SY",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "اللاذقية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "منتخب سوريا 1985 مباراة",
+   "country": "SY",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "سوريا"
+   ],
+   "dated": true
+  },
+  {
+   "q": "غادة شعاع 1996",
+   "country": "SY",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "شعاع"
+   ]
+  },
+  {
+   "q": "نشرة أخبار التلفزيون السوري 1985",
+   "country": "SY",
+   "decade": "80",
+   "channel": "news",
+   "match": [
+    "سوري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "اعلانات سورية قديمة سيرونيكس",
+   "country": "SY",
+   "decade": "80",
+   "channel": "ads",
+   "match": [
+    "سيرونيكس"
+   ]
+  },
+  {
+   "q": "دعايات سورية قديمة الثمانينات",
+   "country": "SY",
+   "decade": "80",
+   "channel": "ads",
+   "match": [
+    "سوري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "دمشق 1975 فيلم وثائقي",
+   "country": "SY",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "دمشق"
+   ],
+   "dated": true
+  },
+  {
+   "q": "صباح فخري حفلة",
+   "country": "SY",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "صباح فخري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فهد بلان",
+   "country": "SY",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "فهد بلان"
+   ]
+  },
+  {
+   "q": "موفق بهجت",
+   "country": "SY",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "موفق بهجت"
+   ]
+  },
+  {
+   "q": "رفيق سبيعي أغنية",
+   "country": "SY",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "سبيعي"
+   ]
+  },
+  {
+   "q": "فرقة العاشقين حفلة 1983",
+   "country": "PS",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "العاشقين"
+   ]
+  },
+  {
+   "q": "أغاني الثورة الفلسطينية 1982",
+   "country": "PS",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الثورة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل عز الدين القسام الحلقة",
+   "country": "PS",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "القسام"
+   ]
+  },
+  {
+   "q": "مسلسل بأم عيني الحلقة",
+   "country": "PS",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "بأم عيني",
+    "بام عيني"
+   ]
+  },
+  {
+   "q": "فيلم عرس الجليل",
+   "country": "PS",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "عرس الجليل"
+   ]
+  },
+  {
+   "q": "فيلم عائد إلى حيفا 1982",
+   "country": "PS",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "عائد إلى حيفا",
+    "عائد الى حيفا"
+   ]
+  },
+  {
+   "q": "فيلم حيفا رشيد مشهراوي",
+   "country": "PS",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "حيفا"
+   ]
+  },
+  {
+   "q": "فيلم الذاكرة الخصبة",
+   "country": "PS",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "الذاكرة الخصبة"
+   ]
+  },
+  {
+   "q": "فيلم كفر قاسم برهان علوية",
+   "country": "PS",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "كفر قاسم"
+   ]
+  },
+  {
+   "q": "فيلم سجل اختفاء ايليا سليمان",
+   "country": "PS",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "سجل اختفاء"
+   ]
+  },
+  {
+   "q": "شارع سمسم فلسطين 1998",
+   "country": "PS",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "شارع سمسم"
+   ]
+  },
+  {
+   "q": "برنامج أطفال تلفزيون فلسطين التسعينات",
+   "country": "PS",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "فلسطين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "نشرة أخبار تلفزيون فلسطين 1996",
+   "country": "PS",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "فلسطين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الانتفاضة 1988 وثائقي",
+   "country": "PS",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "الانتفاضة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "غزة 1975 فيلم",
+   "country": "PS",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "غزة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "القدس 1970 فيلم",
+   "country": "PS",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "القدس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "منتخب فلسطين 1999 الدورة العربية",
+   "country": "PS",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "فلسطين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "صلاة الجمعة المسجد الأقصى 1990",
+   "country": "PS",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الأقصى",
+    "الاقصى"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية فلسطينية قديمة الحكواتي",
+   "country": "PS",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "مسرحية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "اعلانات تلفزيون فلسطين 1997",
+   "country": "PS",
+   "decade": "90",
+   "channel": "ads",
+   "match": [
+    "فلسطين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقات رمضان تلفزيون فلسطين التسعينات",
+   "country": "PS",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فلسطين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أمي تراكي",
+   "country": "TN",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "تراكي"
+   ]
+  },
+  {
+   "q": "الحاج كلوف",
+   "country": "TN",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "كلوف"
+   ]
+  },
+  {
+   "q": "المكي وزكية لمين النهدي",
+   "country": "TN",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "المكي وزكية"
+   ]
+  },
+  {
+   "q": "كمال التواتي",
+   "country": "TN",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "التواتي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية المارشال الحمروني",
+   "country": "TN",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "المارشال"
+   ]
+  },
+  {
+   "q": "مسرحية غسالة النوادر",
+   "country": "TN",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "غسالة النوادر"
+   ]
+  },
+  {
+   "q": "مسرحية الكريطة",
+   "country": "TN",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "الكريطة"
+   ]
+  },
+  {
+   "q": "مسرحية عرب فاضل الجعايبي",
+   "country": "TN",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "مسرحية عرب"
+   ]
+  },
+  {
+   "q": "مسلسل الدوار تونسي",
+   "country": "TN",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الدوار"
+   ]
+  },
+  {
+   "q": "مسلسل غادة تونسي",
+   "country": "TN",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "غادة"
+   ]
+  },
+  {
+   "q": "مسلسل العاصفة تونسي",
+   "country": "TN",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "العاصفة"
+   ]
+  },
+  {
+   "q": "مسلسل ليام كيف الريح",
+   "country": "TN",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "كيف الريح"
+   ]
+  },
+  {
+   "q": "مسلسل عنبر الليل تونسي",
+   "country": "TN",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "عنبر الليل"
+   ]
+  },
+  {
+   "q": "مسلسل الحصاد تونسي",
+   "country": "TN",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الحصاد"
+   ]
+  },
+  {
+   "q": "مسلسل الخطاب عالباب الحلقة",
+   "country": "TN",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الخطاب"
+   ]
+  },
+  {
+   "q": "مسلسل قمرة سيدي المحروس",
+   "country": "TN",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "المحروس"
+   ]
+  },
+  {
+   "q": "فيلم عصفور السطح حلفاوين",
+   "country": "TN",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "عصفور سطح",
+    "عصفور السطح",
+    "Halfaouine"
+   ]
+  },
+  {
+   "q": "فيلم صمت القصور",
+   "country": "TN",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "صمت القصور"
+   ]
+  },
+  {
+   "q": "فيلم ريح السد",
+   "country": "TN",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "ريح السد"
+   ]
+  },
+  {
+   "q": "فيلم صفايح ذهب",
+   "country": "TN",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "صفايح"
+   ]
+  },
+  {
+   "q": "فيلم عزيزة تونس 1980",
+   "country": "TN",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "عزيزة"
+   ]
+  },
+  {
+   "q": "فيلم شيشخان",
+   "country": "TN",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "شيشخان"
+   ]
+  },
+  {
+   "q": "فيلم السفراء ناصر القطاري",
+   "country": "TN",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "السفراء"
+   ]
+  },
+  {
+   "q": "برنامج أطفال تلفزة تونسية قديم",
+   "country": "TN",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "تونس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "émission enfants RTT Tunisie années 80",
+   "country": "TN",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "Tunisie"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج ألعاب التلفزة التونسية التسعينات",
+   "country": "TN",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "تونس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ علي البراق",
+   "country": "TN",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "البراق"
+   ]
+  },
+  {
+   "q": "مدحة سلامية تونس قديم",
+   "country": "TN",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "سلامية"
+   ]
+  },
+  {
+   "q": "تونس المكسيك 1978",
+   "country": "TN",
+   "decade": "70",
+   "channel": "sports",
+   "match": [
+    "1978"
+   ]
+  },
+  {
+   "q": "الترجي الافريقي 1985 دربي",
+   "country": "TN",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "الترجي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "تونس 1975 فيلم وثائقي",
+   "country": "TN",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "تونس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الهادي الجويني",
+   "country": "TN",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "الجويني"
+   ]
+  },
+  {
+   "q": "نعمة تونس اغنية قديمة",
+   "country": "TN",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "نعمة"
+   ]
+  },
+  {
+   "q": "علية التونسية حفلة",
+   "country": "TN",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "علية"
+   ]
+  },
+  {
+   "q": "صلاح مصباح",
+   "country": "TN",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "صلاح مصباح"
+   ]
+  },
+  {
+   "q": "كاميرا خفية حاج رحيم",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "رحيم"
+   ]
+  },
+  {
+   "q": "ثلاثي بلا حدود سكاتش",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "بلا حدود"
+   ]
+  },
+  {
+   "q": "ثلاثي الأمجاد سكاتش",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "الأمجاد",
+    "الامجاد"
+   ]
+  },
+  {
+   "q": "بوبقرة حسن الحسني",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "بوبقرة"
+   ]
+  },
+  {
+   "q": "سكاتش جزائري قديم الثمانينات",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "سكاتش",
+    "sketch",
+    "سكتش"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية الأجواد علولة",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "الأجواد",
+    "الاجواد"
+   ]
+  },
+  {
+   "q": "مسرحية اللثام علولة",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "اللثام"
+   ]
+  },
+  {
+   "q": "مسرحية الشهداء يعودون هذا الأسبوع",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "الشهداء يعودون"
+   ]
+  },
+  {
+   "q": "مسرحية بابور غرق",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "بابور غرق"
+   ]
+  },
+  {
+   "q": "مسرحية قالوا العرب قالوا",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "قالوا العرب"
+   ]
+  },
+  {
+   "q": "مسلسل الحريق مصطفى بديع",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "الحريق"
+   ]
+  },
+  {
+   "q": "مسلسل المصير الجزائري",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "المصير"
+   ]
+  },
+  {
+   "q": "مسلسل جزائري قديم التسعينات",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "جزائري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم وقائع سنين الجمر",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "سنين الجمر"
+   ]
+  },
+  {
+   "q": "فيلم عمر قتلاتو",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "قتلاتو",
+    "Gatlato"
+   ]
+  },
+  {
+   "q": "فيلم كرنفال في دشرة",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "دشرة"
+   ]
+  },
+  {
+   "q": "فيلم حسان طاكسي",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "طاكسي"
+   ]
+  },
+  {
+   "q": "فيلم حسان طيرو",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "طيرو"
+   ]
+  },
+  {
+   "q": "فيلم الأفيون والعصا",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "الأفيون والعصا",
+    "الافيون والعصا"
+   ]
+  },
+  {
+   "q": "فيلم الطاكسي المخفي",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "المخفي"
+   ]
+  },
+  {
+   "q": "فيلم مغامرات بطل مرزاق علواش",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "مغامرات بطل"
+   ]
+  },
+  {
+   "q": "فيلم الصورة جزائري قديم",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "جزائري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الحديقة الساحرة حصة أطفال",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "الحديقة الساحرة"
+   ]
+  },
+  {
+   "q": "حصة أطفال التلفزيون الجزائري قديم",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "جزائري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "حصة بين الثانويات",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "بين الثانويات"
+   ]
+  },
+  {
+   "q": "حصة خاتم سليمان الجزائر",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "خاتم سليمان"
+   ]
+  },
+  {
+   "q": "حصة مسابقات التلفزيون الجزائري التسعينات",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "جزائري"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الشيخ محمد الغزالي حديث الاثنين الجزائر",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الغزالي"
+   ]
+  },
+  {
+   "q": "ملتقى الفكر الإسلامي الجزائر 1985",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "ملتقى الفكر"
+   ]
+  },
+  {
+   "q": "الهاشمي قروابي",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "قروابي"
+   ]
+  },
+  {
+   "q": "الحاج محمد العنقى",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "العنقى",
+    "العنقاء"
+   ]
+  },
+  {
+   "q": "نورة الجزائرية اغنية",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "نورة"
+   ]
+  },
+  {
+   "q": "Idir A Vava Inouva",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "Vava"
+   ]
+  },
+  {
+   "q": "Lounis Ait Menguellet 1985",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "Menguellet"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Matoub Lounes concert 1990",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "Matoub"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الجزائر 1975 فيلم وثائقي",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "الجزائر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Alger années 70 reportage INA",
+   "country": "DZ",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "Alger"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الجزائر ألمانيا 1982",
+   "country": "DZ",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "1982"
+   ]
+  },
+  {
+   "q": "الجزائر نيجيريا 1990 نهائي",
+   "country": "DZ",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "1990"
+   ]
+  },
+  {
+   "q": "محمد وردي",
+   "country": "SD",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "وردي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "محمد الأمين السودان",
+   "country": "SD",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "محمد الأمين",
+    "محمد الامين"
+   ]
+  },
+  {
+   "q": "مصطفى سيد أحمد",
+   "country": "SD",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "مصطفى سيد"
+   ]
+  },
+  {
+   "q": "عثمان حسين السودان",
+   "country": "SD",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "عثمان حسين"
+   ]
+  },
+  {
+   "q": "إبراهيم عوض",
+   "country": "SD",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "ابراهيم عوض",
+    "إبراهيم عوض"
+   ]
+  },
+  {
+   "q": "سيد خليفة",
+   "country": "SD",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "سيد خليفة"
+   ]
+  },
+  {
+   "q": "حنان بلوبلو",
+   "country": "SD",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "بلوبلو"
+   ]
+  },
+  {
+   "q": "عبد الكريم الكابلي",
+   "country": "SD",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الكابلي"
+   ]
+  },
+  {
+   "q": "مسلسل الدهباية سوداني",
+   "country": "SD",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الدهباية"
+   ]
+  },
+  {
+   "q": "مسلسل الشاهد والضحية",
+   "country": "SD",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الشاهد والضحية"
+   ]
+  },
+  {
+   "q": "مسلسل سوداني قديم",
+   "country": "SD",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "سوداني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية خطوبة سهير",
+   "country": "SD",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "خطوبة سهير"
+   ]
+  },
+  {
+   "q": "مسرحية نبتة حبيبتي",
+   "country": "SD",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "نبتة حبيبتي"
+   ]
+  },
+  {
+   "q": "مسرحية نقابة المنافقين",
+   "country": "SD",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "نقابة المنافقين"
+   ]
+  },
+  {
+   "q": "الفاضل سعيد مسرحية",
+   "country": "SD",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "الفاضل سعيد"
+   ]
+  },
+  {
+   "q": "أبو قبورة محمود سراج",
+   "country": "SD",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "قبورة"
+   ]
+  },
+  {
+   "q": "فكاهة سودانية قديمة التلفزيون",
+   "country": "SD",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "سوداني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم تاجوج سوداني",
+   "country": "SD",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "تاجوج"
+   ]
+  },
+  {
+   "q": "فيلم عرس الزين",
+   "country": "SD",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "عرس الزين"
+   ]
+  },
+  {
+   "q": "فيلم بركة الشيخ سوداني",
+   "country": "SD",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "بركة الشيخ"
+   ]
+  },
+  {
+   "q": "فيلم آمال وأحلام سوداني",
+   "country": "SD",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "آمال وأحلام",
+    "امال واحلام"
+   ]
+  },
+  {
+   "q": "جنة الأطفال تلفزيون السودان",
+   "country": "SD",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "جنة الأطفال",
+    "جنة الاطفال"
+   ]
+  },
+  {
+   "q": "فرسان في الميدان السودان",
+   "country": "SD",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فرسان في الميدان"
+   ]
+  },
+  {
+   "q": "برنامج صور شعبية السودان",
+   "country": "SD",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "صور شعبية"
+   ]
+  },
+  {
+   "q": "الخرطوم 1975 فيلم",
+   "country": "SD",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "الخرطوم"
+   ],
+   "dated": true
+  },
+  {
+   "q": "عبدالله الطيب تفسير القرآن",
+   "country": "SD",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "عبدالله الطيب",
+    "عبد الله الطيب"
+   ]
+  },
+  {
+   "q": "صديق أحمد حمدون",
+   "country": "SD",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "حمدون"
+   ]
+  },
+  {
+   "q": "أولاد حاج الماحي مدائح",
+   "country": "SD",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الماحي"
+   ]
+  },
+  {
+   "q": "هلال مريخ 1987",
+   "country": "SD",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "هلال",
+    "مريخ"
+   ],
+   "dated": true
+  },
+  {
+   "q": "السودان غانا كأس أفريقيا 1970",
+   "country": "SD",
+   "decade": "70",
+   "channel": "sports",
+   "match": [
+    "1970"
+   ]
+  },
+  {
+   "q": "اعلانات تلفزيون السودان القديمة",
+   "country": "SD",
+   "decade": "80",
+   "channel": "ads",
+   "match": [
+    "سودان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية سك على بناتك",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "سك على بناتك"
+   ]
+  },
+  {
+   "q": "مسرحية المتزوجون",
+   "country": "EG",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "المتزوجون"
+   ]
+  },
+  {
+   "q": "مسرحية ريا وسكينة شادية",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "ريا وسكينة"
+   ]
+  },
+  {
+   "q": "مسرحية الزعيم عادل إمام",
+   "country": "EG",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "الزعيم"
+   ]
+  },
+  {
+   "q": "مسرحية هالة حبيبتي",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "هالة حبيبتي"
+   ]
+  },
+  {
+   "q": "مسرحية أهلا يا دكتور",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "يا دكتور"
+   ]
+  },
+  {
+   "q": "مسرحية إنها حقا عائلة محترمة",
+   "country": "EG",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "عائلة محترمة"
+   ]
+  },
+  {
+   "q": "مسرحية علشان خاطر عيونك",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "خاطر عيونك"
+   ]
+  },
+  {
+   "q": "مسرحية تخاريف محمد صبحي",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "تخاريف"
+   ]
+  },
+  {
+   "q": "مسرحية الجوكر محمد صبحي",
+   "country": "EG",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "الجوكر"
+   ]
+  },
+  {
+   "q": "مسرحية وجهة نظر محمد صبحي",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "وجهة نظر"
+   ]
+  },
+  {
+   "q": "مسرحية ماما أمريكا",
+   "country": "EG",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "ماما أمريكا",
+    "ماما امريكا"
+   ]
+  },
+  {
+   "q": "مسرحية فارس وبني خيبان",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "بني خيبان"
+   ]
+  },
+  {
+   "q": "مسرحية جوز ولوز",
+   "country": "EG",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "جوز ولوز"
+   ]
+  },
+  {
+   "q": "الكاميرا الخفية فؤاد المهندس",
+   "country": "EG",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "الكاميرا الخفية"
+   ]
+  },
+  {
+   "q": "الكاميرا الخفية إبراهيم نصر",
+   "country": "EG",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "ابراهيم نصر",
+    "إبراهيم نصر"
+   ]
+  },
+  {
+   "q": "مسلسل حكاية ميزو الحلقة",
+   "country": "EG",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "ميزو"
+   ]
+  },
+  {
+   "q": "مسلسل هو وهي أحمد زكي سعاد حسني",
+   "country": "EG",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "هو وهي"
+   ]
+  },
+  {
+   "q": "برنامج فطوطة سمير غانم",
+   "country": "EG",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "فطوطة"
+   ]
+  },
+  {
+   "q": "سينما الأطفال ماما عفاف",
+   "country": "EG",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "ماما عفاف"
+   ]
+  },
+  {
+   "q": "بقلظ ماما نجوى",
+   "country": "EG",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "بقلظ"
+   ]
+  },
+  {
+   "q": "برنامج عروستي أطفال قديم",
+   "country": "EG",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "عروستي"
+   ]
+  },
+  {
+   "q": "عمو فؤاد رايح يصطاد",
+   "country": "EG",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "عمو فؤاد"
+   ]
+  },
+  {
+   "q": "أغنية ذهب الليل محمد فوزي التلفزيون",
+   "country": "EG",
+   "decade": "70",
+   "channel": "kids",
+   "match": [
+    "ذهب الليل"
+   ]
+  },
+  {
+   "q": "كوكي كاك أغاني أطفال التلفزيون المصري",
+   "country": "EG",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "كوكي كاك"
+   ]
+  },
+  {
+   "q": "كلام من ذهب طارق علام",
+   "country": "EG",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "كلام من ذهب"
+   ]
+  },
+  {
+   "q": "برنامج من غير كلام",
+   "country": "EG",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "من غير كلام"
+   ]
+  },
+  {
+   "q": "فوازير الأم 1980 نيللي",
+   "country": "EG",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فوازير جيهان نصر",
+   "country": "EG",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "جيهان نصر"
+   ]
+  },
+  {
+   "q": "فوازير المناسبات يحيى الفخراني صابرين",
+   "country": "EG",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "المناسبات",
+    "صابرين"
+   ]
+  },
+  {
+   "q": "العلم والإيمان مصطفى محمود",
+   "country": "EG",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "العلم والإيمان",
+    "العلم والايمان"
+   ]
+  },
+  {
+   "q": "عالم الحيوان محمود سلطان",
+   "country": "EG",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "عالم الحيوان"
+   ]
+  },
+  {
+   "q": "عالم البحار حامد جوهر",
+   "country": "EG",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "عالم البحار"
+   ]
+  },
+  {
+   "q": "حكاوي القهاوي سامية الإتربي",
+   "country": "EG",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "حكاوي القهاوي"
+   ]
+  },
+  {
+   "q": "النادي الدولي سمير صبري",
+   "country": "EG",
+   "decade": "70",
+   "channel": "tv",
+   "match": [
+    "النادي الدولي"
+   ]
+  },
+  {
+   "q": "نادي السينما درية شرف الدين",
+   "country": "EG",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "نادي السينما"
+   ]
+  },
+  {
+   "q": "برنامج زووم سلمى الشماع",
+   "country": "EG",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "زووم"
+   ]
+  },
+  {
+   "q": "فيلم خلي بالك من زوزو كامل",
+   "country": "EG",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "زوزو"
+   ]
+  },
+  {
+   "q": "فيلم إمبراطورية ميم كامل",
+   "country": "EG",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "امبراطورية ميم",
+    "إمبراطورية ميم"
+   ]
+  },
+  {
+   "q": "فيلم الكيت كات كامل",
+   "country": "EG",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "الكيت كات"
+   ]
+  },
+  {
+   "q": "فيلم البريء أحمد زكي كامل",
+   "country": "EG",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "البريء",
+    "البرئ"
+   ]
+  },
+  {
+   "q": "فيلم أفواه وأرانب كامل",
+   "country": "EG",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "وأرانب",
+    "وارانب"
+   ]
+  },
+  {
+   "q": "فيلم زوجة رجل مهم كامل",
+   "country": "EG",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "رجل مهم"
+   ]
+  },
+  {
+   "q": "فيلم اللعب مع الكبار كامل",
+   "country": "EG",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "اللعب مع الكبار"
+   ]
+  },
+  {
+   "q": "فيلم سواق الأتوبيس كامل",
+   "country": "EG",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "الأتوبيس",
+    "الاتوبيس"
+   ]
+  },
+  {
+   "q": "فيلم الكرنك كامل",
+   "country": "EG",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "الكرنك"
+   ]
+  },
+  {
+   "q": "خواطر الشعراوي 1985",
+   "country": "EG",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الشعراوي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سيد النقشبندي ابتهالات",
+   "country": "EG",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "النقشبندي"
+   ]
+  },
+  {
+   "q": "الأهلي والزمالك 1985",
+   "country": "EG",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "الأهلي",
+    "الاهلي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مصر هولندا 1990",
+   "country": "EG",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "1990"
+   ]
+  },
+  {
+   "q": "طاش ما طاش 1 حلقات 1993",
+   "country": "SA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "طاش"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل سعودي كوميدي قديم الثمانينات",
+   "country": "SA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "سعودي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية تحت الكراسي",
+   "country": "SA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "تحت الكراسي"
+   ]
+  },
+  {
+   "q": "مسرحية قطار الحظ",
+   "country": "SA",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "قطار الحظ"
+   ]
+  },
+  {
+   "q": "مسرحية سعودية قديمة",
+   "country": "SA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "مسرحية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج حروف ماجد الشبل",
+   "country": "SA",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "حروف"
+   ]
+  },
+  {
+   "q": "مسابقات التلفزيون السعودي الثمانينات",
+   "country": "SA",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "سعودي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج أطفال التلفزيون السعودي قديم",
+   "country": "SA",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "سعودي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "افتح يا سمسم حلقة 1980",
+   "country": "SA",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "افتح يا سمسم"
+   ]
+  },
+  {
+   "q": "على مائدة الإفطار علي الطنطاوي",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الطنطاوي"
+   ]
+  },
+  {
+   "q": "نور وهداية الطنطاوي",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "نور وهداية"
+   ]
+  },
+  {
+   "q": "صلاة التراويح الحرم المكي 1985",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الحرم",
+    "التراويح"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أذان الحرم المكي 1980",
+   "country": "SA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "أذان",
+    "اذان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم سعودي قديم عبدالله المحيسن",
+   "country": "SA",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "المحيسن"
+   ]
+  },
+  {
+   "q": "الرياض 1975 فيلم",
+   "country": "SA",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "الرياض"
+   ],
+   "dated": true
+  },
+  {
+   "q": "جدة السبعينات فيلم",
+   "country": "SA",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "جدة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية بيت وخمس بيبان",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "خمس بيبان"
+   ]
+  },
+  {
+   "q": "مسرحية الخيط والعصفور",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "الخيط والعصفور"
+   ]
+  },
+  {
+   "q": "مسرحية أطراف المدينة",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "أطراف المدينة",
+    "اطراف المدينة"
+   ]
+  },
+  {
+   "q": "مسرحية المحطة عراقية",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "المحطة"
+   ]
+  },
+  {
+   "q": "مسرحية الدبخانة",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "الدبخانة"
+   ]
+  },
+  {
+   "q": "مسرحية النخلة والجيران",
+   "country": "IQ",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "النخلة والجيران"
+   ]
+  },
+  {
+   "q": "تحت موس الحلاق",
+   "country": "IQ",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "موس الحلاق"
+   ]
+  },
+  {
+   "q": "برنامج كاريكاتير العراقي",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "كاريكاتير"
+   ]
+  },
+  {
+   "q": "مسلسل عالم الست وهيبة",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "وهيبة"
+   ]
+  },
+  {
+   "q": "فيلم المسألة الكبرى",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "المسألة الكبرى",
+    "المسالة الكبرى"
+   ]
+  },
+  {
+   "q": "فيلم القادسية عراقي",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "القادسية"
+   ]
+  },
+  {
+   "q": "فيلم الأسوار عراقي",
+   "country": "IQ",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "الأسوار",
+    "الاسوار"
+   ]
+  },
+  {
+   "q": "فيلم عمارة 13 عراقي",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "عمارة"
+   ]
+  },
+  {
+   "q": "فيلم حب في بغداد",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "حب في بغداد"
+   ]
+  },
+  {
+   "q": "فيلم ستة على ستة عراقي",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "ستة على ستة"
+   ]
+  },
+  {
+   "q": "فيلم الملك غازي",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "الملك غازي"
+   ]
+  },
+  {
+   "q": "فيلم الظامئون",
+   "country": "IQ",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "الظامئون"
+   ]
+  },
+  {
+   "q": "فيلم المنعطف عراقي",
+   "country": "IQ",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "المنعطف"
+   ]
+  },
+  {
+   "q": "سينما الأطفال نسرين جورج",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "نسرين جورج"
+   ]
+  },
+  {
+   "q": "برنامج أطفال تلفزيون العراق الثمانينات",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "عراق"
+   ],
+   "dated": true
+  },
+  {
+   "q": "حزورات رمضان تلفزيون العراق",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "حزور"
+   ]
+  },
+  {
+   "q": "فوازير عراقية قديمة",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "العلم للجميع كامل الدباغ",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "العلم للجميع"
+   ]
+  },
+  {
+   "q": "بغداد 1975 فيلم",
+   "country": "IQ",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "بغداد"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الرياضة في أسبوع مؤيد البدري",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "البدري",
+    "الرياضة في"
+   ]
+  },
+  {
+   "q": "عدسة الفن خيرية حبيب",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "عدسة الفن"
+   ]
+  },
+  {
+   "q": "حافظ خليل إسماعيل تلاوة",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "خليل اسماعيل",
+    "خليل إسماعيل"
+   ]
+  },
+  {
+   "q": "مسلسل نادية العراقي الحلقة",
+   "country": "IQ",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "نادية"
+   ]
+  },
+  {
+   "q": "مسلسل ذئاب الليل الحلقة",
+   "country": "IQ",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "ذئاب الليل"
+   ]
+  },
+  {
+   "q": "مسلسل فتاة في العشرين الحلقة",
+   "country": "IQ",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "فتاة في العشرين"
+   ]
+  },
+  {
+   "q": "أبو ملحم",
+   "country": "LB",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "ابو ملحم",
+    "أبو ملحم"
+   ]
+  },
+  {
+   "q": "برنامج اس ال شي",
+   "country": "LB",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "S.L.CHI",
+    "SL CHI",
+    "اس ال شي",
+    "إس إل شي"
+   ]
+  },
+  {
+   "q": "شوشو مسرح قديم",
+   "country": "LB",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "شوشو"
+   ]
+  },
+  {
+   "q": "مسرحية ميس الريم فيروز",
+   "country": "LB",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "ميس الريم"
+   ]
+  },
+  {
+   "q": "مسرحية لولو فيروز",
+   "country": "LB",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "لولو"
+   ]
+  },
+  {
+   "q": "مسرحية بترا فيروز",
+   "country": "LB",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "بترا"
+   ]
+  },
+  {
+   "q": "مسرحية ناس من ورق",
+   "country": "LB",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "ناس من ورق"
+   ]
+  },
+  {
+   "q": "مسرحية بالنسبة لبكرا شو",
+   "country": "LB",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "لبكرا شو"
+   ]
+  },
+  {
+   "q": "مسرحية فيلم أميركي طويل",
+   "country": "LB",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "أميركي طويل",
+    "امريكي طويل"
+   ]
+  },
+  {
+   "q": "مسرحية نزل السرور",
+   "country": "LB",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "نزل السرور"
+   ]
+  },
+  {
+   "q": "مسرحية شي فاشل",
+   "country": "LB",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "شي فاشل"
+   ]
+  },
+  {
+   "q": "مسرحية آخ يا بلدنا",
+   "country": "LB",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "يا بلدنا"
+   ]
+  },
+  {
+   "q": "كركلا مسرحية 1985",
+   "country": "LB",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "كركلا"
+   ]
+  },
+  {
+   "q": "ليلة حظ LBC",
+   "country": "LB",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "ليلة حظ"
+   ]
+  },
+  {
+   "q": "المميزون رياض شرارة",
+   "country": "LB",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "المميزون",
+    "رياض شرارة"
+   ]
+  },
+  {
+   "q": "ميني ستوديو ام تي في",
+   "country": "LB",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "ميني ستوديو",
+    "Mini Studio"
+   ]
+  },
+  {
+   "q": "برنامج أطفال تلفزيون لبنان قديم",
+   "country": "LB",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "لبنان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم بيروت الغربية 1998",
+   "country": "LB",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "بيروت الغربية",
+    "West Beirut"
+   ]
+  },
+  {
+   "q": "فيلم سيدتي الجميلة لبناني قديم",
+   "country": "LB",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "لبناني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيلم حروب صغيرة مارون بغدادي",
+   "country": "LB",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "حروب صغيرة"
+   ]
+  },
+  {
+   "q": "مسلسل عشرة عبيد زغار",
+   "country": "LB",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "عشرة عبيد"
+   ]
+  },
+  {
+   "q": "مسلسل المعلمة والأستاذ",
+   "country": "LB",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "المعلمة والأستاذ",
+    "المعلمة والاستاذ"
+   ]
+  },
+  {
+   "q": "مسلسل الدنيا هيك",
+   "country": "LB",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "الدنيا هيك"
+   ]
+  },
+  {
+   "q": "مسلسل نساء في العاصفة",
+   "country": "LB",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "نساء في العاصفة"
+   ]
+  },
+  {
+   "q": "الحكمة بطولة آسيا 1999",
+   "country": "LB",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "الحكمة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "كأس آسيا لبنان كرة القدم 1996",
+   "country": "LB",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "لبنان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "بيروت 1974 فيلم",
+   "country": "LB",
+   "decade": "70",
+   "channel": "documentary",
+   "match": [
+    "بيروت"
+   ],
+   "dated": true
+  },
+  {
+   "q": "بيروت 1982 وثائقي",
+   "country": "LB",
+   "decade": "80",
+   "channel": "documentary",
+   "match": [
+    "بيروت"
+   ],
+   "dated": true
+  },
+  {
+   "q": "فيروز الجمعة العظيمة تراتيل",
+   "country": "LB",
+   "decade": "70",
+   "channel": "religious",
+   "match": [
+    "الجمعة",
+    "تراتيل"
+   ]
+  },
+  {
+   "q": "مسرحية عزوبي السالمية",
+   "country": "KW",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "عزوبي السالمية"
+   ]
+  },
+  {
+   "q": "مسرحية ضحية بيت العز",
+   "country": "KW",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "بيت العز"
+   ]
+  },
+  {
+   "q": "مسرحية فرسان المناخ",
+   "country": "KW",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "فرسان المناخ"
+   ]
+  },
+  {
+   "q": "مسرحية حامي الديار",
+   "country": "KW",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "حامي الديار"
+   ]
+  },
+  {
+   "q": "مسرحية سيف العرب",
+   "country": "KW",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "سيف العرب"
+   ]
+  },
+  {
+   "q": "مسرحية انتخبوا أم علي",
+   "country": "KW",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "أم علي",
+    "ام علي"
+   ]
+  },
+  {
+   "q": "مسرحية دقت الساعة",
+   "country": "KW",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "دقت الساعة"
+   ]
+  },
+  {
+   "q": "مسرحية السندباد البحري هدى حسين",
+   "country": "KW",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "السندباد"
+   ]
+  },
+  {
+   "q": "مسرحية ليلى والذئب هدى حسين",
+   "country": "KW",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "ليلى والذيب",
+    "ليلى والذئب"
+   ]
+  },
+  {
+   "q": "ماما أنيسة تلفزيون الكويت",
+   "country": "KW",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "ماما أنيسة",
+    "ماما انيسة"
+   ]
+  },
+  {
+   "q": "مسرحية البساط السحري",
+   "country": "KW",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "البساط السحري"
+   ]
+  },
+  {
+   "q": "فيلم بس يا بحر",
+   "country": "KW",
+   "decade": "70",
+   "channel": "movies",
+   "match": [
+    "بس يا بحر"
+   ]
+  },
+  {
+   "q": "فوازير رمضان تلفزيون الكويت",
+   "country": "KW",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "مسابقات تلفزيون الكويت الثمانينات",
+   "country": "KW",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "مسابق"
+   ],
+   "dated": true
+  },
+  {
+   "q": "تلاوة تلفزيون الكويت 1985",
+   "country": "KW",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "الكويت"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل رقية وسبيكة الحلقة",
+   "country": "KW",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "رقية وسبيكة"
+   ]
+  },
+  {
+   "q": "مسلسل درس خصوصي الحلقة",
+   "country": "KW",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "درس خصوصي"
+   ]
+  },
+  {
+   "q": "مسلسل الأقدار الحلقة الكويتي",
+   "country": "KW",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "الأقدار",
+    "الاقدار"
+   ]
+  },
+  {
+   "q": "مسلسل إلى أبي وأمي مع التحية",
+   "country": "KW",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "مع التحية"
+   ]
+  },
+  {
+   "q": "مسلسل على الدنيا السلام الحلقة",
+   "country": "KW",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "الدنيا السلام"
+   ]
+  },
+  {
+   "q": "مسلسل البيت العود الحلقة",
+   "country": "BH",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "البيت العود"
+   ]
+  },
+  {
+   "q": "مسلسل فرجان لول الحلقة",
+   "country": "BH",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "فرجان لول"
+   ]
+  },
+  {
+   "q": "مسلسل سعدون الحلقة",
+   "country": "BH",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "سعدون"
+   ]
+  },
+  {
+   "q": "مسلسل ملفى الأياويد",
+   "country": "BH",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "ملفى"
+   ]
+  },
+  {
+   "q": "فيلم الحاجز بسام الذوادي",
+   "country": "BH",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "الحاجز"
+   ]
+  },
+  {
+   "q": "مسرحية بحرينية قديمة",
+   "country": "BH",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "بحرين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية مسرح أوال البحرين",
+   "country": "BH",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "أوال",
+    "اوال"
+   ]
+  },
+  {
+   "q": "أحمد الجميري",
+   "country": "BH",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "الجميري"
+   ]
+  },
+  {
+   "q": "خالد الشيخ حفلة",
+   "country": "BH",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "خالد الشيخ"
+   ]
+  },
+  {
+   "q": "إبراهيم حبيب البحرين",
+   "country": "BH",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "ابراهيم حبيب",
+    "إبراهيم حبيب"
+   ]
+  },
+  {
+   "q": "محمد زويد",
+   "country": "BH",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "زويد"
+   ]
+  },
+  {
+   "q": "فوازير تلفزيون البحرين",
+   "country": "BH",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "فوازير"
+   ]
+  },
+  {
+   "q": "مسابقات تلفزيون البحرين 1990",
+   "country": "BH",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "البحرين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "منتخب البحرين 1986 كأس الخليج",
+   "country": "BH",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "البحرين"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل فايز التوش",
+   "country": "QA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "التوش"
+   ]
+  },
+  {
+   "q": "غانم السليطي قديم",
+   "country": "QA",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "السليطي"
+   ]
+  },
+  {
+   "q": "مسرحية المتراشقون",
+   "country": "QA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "المتراشقون"
+   ]
+  },
+  {
+   "q": "مسرحية عنتر وأبلة",
+   "country": "QA",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "عنتر"
+   ]
+  },
+  {
+   "q": "مسرحية أم الزين قطر",
+   "country": "QA",
+   "decade": "70",
+   "channel": "theater",
+   "match": [
+    "الزين"
+   ]
+  },
+  {
+   "q": "مسرحية قطرية قديمة",
+   "country": "QA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "قطر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "علي عبدالستار",
+   "country": "QA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "عبدالستار",
+    "عبد الستار"
+   ]
+  },
+  {
+   "q": "فرج عبدالكريم",
+   "country": "QA",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "فرج عبدالكريم",
+    "فرج عبد الكريم"
+   ]
+  },
+  {
+   "q": "مسابقات رمضان تلفزيون قطر",
+   "country": "QA",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "قطر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج أطفال تلفزيون قطر",
+   "country": "QA",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "قطر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "منتخب قطر كأس العالم للشباب 1981",
+   "country": "QA",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "1981"
+   ]
+  },
+  {
+   "q": "كأس الخليج 1992 قطر",
+   "country": "QA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "1992"
+   ]
+  },
+  {
+   "q": "مسلسل اشحفان القطو",
+   "country": "AE",
+   "decade": "70",
+   "channel": "comedy",
+   "match": [
+    "شحفان"
+   ]
+  },
+  {
+   "q": "مسلسل حاير طاير الحلقة",
+   "country": "AE",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "حاير طاير"
+   ]
+  },
+  {
+   "q": "مسرحية إماراتية قديمة",
+   "country": "AE",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "مسرحية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية هالشكل يا زعفران",
+   "country": "AE",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "زعفران"
+   ]
+  },
+  {
+   "q": "مسرح الشارقة الوطني مسرحية 1985",
+   "country": "AE",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "مسرحية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ميحد حمد",
+   "country": "AE",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "ميحد"
+   ]
+  },
+  {
+   "q": "جابر جاسم",
+   "country": "AE",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "جابر جاسم"
+   ]
+  },
+  {
+   "q": "علي بن روغه",
+   "country": "AE",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "روغة",
+    "روغه"
+   ]
+  },
+  {
+   "q": "عبدالله بالخير",
+   "country": "AE",
+   "decade": "90",
+   "channel": "songs",
+   "match": [
+    "بالخير"
+   ]
+  },
+  {
+   "q": "الإمارات كأس العالم 1990",
+   "country": "AE",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "1990"
+   ]
+  },
+  {
+   "q": "نهائي كأس آسيا 1996 الإمارات السعودية",
+   "country": "AE",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "1996"
+   ]
+  },
+  {
+   "q": "فيلم عابر سبيل إماراتي",
+   "country": "AE",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "عابر سبيل"
+   ]
+  },
+  {
+   "q": "مسلسل إماراتي قديم",
+   "country": "AE",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "امارات",
+    "إمارات"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج أطفال تلفزيون دبي الثمانينات",
+   "country": "AE",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "دبي",
+    "أبوظبي",
+    "الإمارات"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسابقة القرآن دبي 1999",
+   "country": "AE",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "دبي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أذان المغرب تلفزيون أبوظبي قديم",
+   "country": "AE",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "أذان",
+    "اذان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل الشايب خلف",
+   "country": "OM",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "الشايب خلف"
+   ]
+  },
+  {
+   "q": "مسلسل عماني كوميدي قديم",
+   "country": "OM",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "عمان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية عمانية قديمة",
+   "country": "OM",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "عمان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "منتخب عمان كأس الخليج 1984",
+   "country": "OM",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "عمان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "سالم بن علي سعيد",
+   "country": "OM",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "علي سعيد"
+   ]
+  },
+  {
+   "q": "حكم عايل",
+   "country": "OM",
+   "decade": "80",
+   "channel": "songs",
+   "match": [
+    "عايل"
+   ]
+  },
+  {
+   "q": "سالم محاد",
+   "country": "OM",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "محاد"
+   ]
+  },
+  {
+   "q": "مسلسل عماني قديم الحلقة",
+   "country": "OM",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "عماني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج أطفال تلفزيون سلطنة عمان",
+   "country": "OM",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "عمان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل حارة أبو عواد الحلقة",
+   "country": "JO",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "أبو عواد",
+    "ابو عواد"
+   ]
+  },
+  {
+   "q": "مسلسل العلم نور الأردني",
+   "country": "JO",
+   "decade": "80",
+   "channel": "comedy",
+   "match": [
+    "العلم نور"
+   ]
+  },
+  {
+   "q": "هشام يانس ونبيل صوالحة مسرحية",
+   "country": "JO",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "صوالحة",
+    "يانس"
+   ]
+  },
+  {
+   "q": "مسرحية مواطن حسب الطلب",
+   "country": "JO",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "حسب الطلب"
+   ]
+  },
+  {
+   "q": "برنامج المناهل الحلقة",
+   "country": "JO",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "المناهل"
+   ]
+  },
+  {
+   "q": "مسلسل راس غليص الحلقة",
+   "country": "JO",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "غليص"
+   ]
+  },
+  {
+   "q": "مسلسل نمر العدوان قديم",
+   "country": "JO",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "نمر العدوان"
+   ]
+  },
+  {
+   "q": "مسلسل الكف والمخرز",
+   "country": "JO",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الكف والمخرز"
+   ]
+  },
+  {
+   "q": "مسلسل قرية بلا سقوف",
+   "country": "JO",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "قرية بلا سقوف"
+   ]
+  },
+  {
+   "q": "توفيق النمري",
+   "country": "JO",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "النمري"
+   ]
+  },
+  {
+   "q": "سميرة توفيق حفلة",
+   "country": "JO",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "سميرة توفيق"
+   ]
+  },
+  {
+   "q": "عبده موسى ربابة",
+   "country": "JO",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "عبده موسى"
+   ]
+  },
+  {
+   "q": "سلوى العاص",
+   "country": "JO",
+   "decade": "70",
+   "channel": "songs",
+   "match": [
+    "سلوى"
+   ]
+  },
+  {
+   "q": "برنامج فكر واربح",
+   "country": "JO",
+   "decade": "80",
+   "channel": "quiz",
+   "match": [
+    "فكر واربح"
+   ]
+  },
+  {
+   "q": "مسابقات التلفزيون الأردني التسعينات",
+   "country": "JO",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "أردني",
+    "الاردن",
+    "الأردن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "قرآن التلفزيون الأردني 1985",
+   "country": "JO",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "أردني",
+    "الأردن",
+    "الاردن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "منتخب الأردن 1997 الدورة العربية",
+   "country": "JO",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "الأردن",
+    "الاردن"
+   ],
+   "dated": true
+  },
+  {
+   "q": "اعلانات التلفزيون الأردني القديمة",
+   "country": "JO",
+   "decade": "80",
+   "channel": "ads",
+   "match": [
+    "أردني",
+    "الأردن",
+    "الاردن"
    ],
    "dated": true
   }
