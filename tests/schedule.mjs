@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { organise, readEpisode } from '../public/episodes.js';
+import { createSeen } from '../public/seen.js';
 import { readCategories, buildChannels } from '../public/mix.js';
 
 let n = 0;
@@ -69,5 +70,18 @@ for (const [decade, countries] of Object.entries(data.decades)) {
       times.forEach((t, i) => i % 2 && assert.equal(t.no, times[i - 1].no, `${where}: ${show.name} repeats the same day`));
     }
   }
+}
+// watched clips: skipped, remembered, and back again once nothing new is left
+{
+  const store = {};
+  const storage = () => ({ getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } });
+  const videos = 'abcdef'.split('').map(id => ({ id }));
+  let seen = createSeen(storage), i = 0;
+  const order = [];
+  for (let t = 1; t <= 9; t++) { i = seen.pick(videos, i, { now: t }); order.push(videos[i].id); seen.add(videos[i].id, t); i = (i + 1) % 6; }
+  assert.equal(order.join(''), 'abcdefabc');
+  seen = createSeen(storage);
+  assert.equal(videos[seen.pick(videos, 1, { now: 9e9 })].id, 'd'); // a, b and c were watched last
+  assert.equal(createSeen(() => { throw new Error('blocked'); }).pick(videos, 2), 2);
 }
 console.log('all passed');
