@@ -280,6 +280,24 @@ await check('iPhone: full screen works without the browser\'s own, and closes', 
   await p.click('.full-close');
   return box.width === 390 && box.height === 844 && !await p.evaluate(() => document.getElementById('screen').classList.contains('fill')) || box;
 });
+await check('YouTube\'s logo falls outside the screen, on every device and in full screen', async () => {
+  for (const [width, height, full] of [[320, 568], [390, 844], [768, 1024], [1440, 900], [390, 844, 1], [844, 390, 1], [667, 375, 1], [1180, 820, 1], [1920, 1080, 1]]) {
+    const p = await open('#70/MA/1', { viewport: { width, height } }); await ready(p);
+    const seen = await p.evaluate(full => {
+      const screen = document.getElementById('screen'), s = () => screen.getBoundingClientRect();
+      if (full) screen.classList.add('fill');
+      return ['yt', 'ytRetro'].map(id => {
+        const host = document.getElementById(id), f = document.createElement('iframe');
+        host.hidden = false; host.append(f);
+        const r = f.getBoundingClientRect(), out = { below: r.bottom - s().bottom, right: r.right - s().right, gap: r.left > s().left || r.top > s().top };
+        f.remove(); return out;
+      });
+    }, full);
+    if (!seen.every(o => (o.below > 96 || o.right > 126) && !o.gap)) return [width, height, full, seen]; // where YouTube's own stylesheet puts it
+    await p.close();
+  }
+  return true;
+});
 await check('the message on the screen is the channel number and a short title, nothing else', async () => {
   const p = await open('#80/MA/3'); await ready(p);
   await p.click('#powerBig'); await playing(p);
