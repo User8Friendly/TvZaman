@@ -31,17 +31,17 @@ Only controls a real set had are on it: power, channel and volume.
 Everything else is on the card beside the set: the country, the categories (all ticked at first, untick what you
 don't want) and the clip languages. In live mode the card lists the country's stations instead.
 
-**What the channels play** (`public/mix.js`): the ticked categories are mixed over 12 channels, so each channel is a
+**What the channels play** (`lib/mix.js`): the ticked categories are mixed over 12 channels, so each channel is a
 bit of everything that is ticked. Each category gets regular turns whatever its size, so thousands of cartoons don't
 drown the adverts. The order is the same for everyone and follows the clock, like a broadcast, except that
 each visitor skips what they have already seen.
 
-**Series** (`public/episodes.js`, `public/schedule.js`): the season and episode are read from each clip's title. A series
+**Series** (`lib/episodes.js`, `lib/schedule.js`): the season and episode are read from each clip's title. A series
 with two episodes or more leaves the mix and gets a home, one channel and one hour, where it shows an episode a day
 in order, repeated twelve hours later. Changing to that channel lands partway through, as with any programme. When
 only series are ticked they air one after another, still in order. Second uploads of the same thing are not aired: the
-same episode at about the same length, or nearly the same title and the same length. Nothing is deleted: all of this is worked out in the browser from
-`data/retro.json`, so new clips find their place by themselves. `node tests/schedule.mjs` checks it.
+same episode at about the same length, or nearly the same title and the same length. Nothing is deleted: all of this is worked out from
+`public/data/retro.json` when the site is built and when a channel is asked for, so new clips find their place by themselves. `node tests/schedule.mjs` checks it.
 
 **No repeats** (`public/seen.js`): the visitor's own browser remembers the clips they watched for half a minute or to
 the end, and the mix skips those. When a channel has nothing new left, the clips watched longest ago come round again.
@@ -81,25 +81,35 @@ for every country, together with its [channel database](https://github.com/iptv-
 4. Orders each channel's streams best first. The player tries them in order and falls back to the next one
    if a stream fails, and remembers broken streams in the browser.
 
-The GitHub Action in `.github/workflows/deploy.yml` rebuilds the list **every day** and deploys the site
-to GitHub Pages, so dead streams drop out and new ones appear without anyone curating anything.
+This happens every time the site is built, which is at least a few times a day, whenever the hourly search saves
+new clips. If the check goes wrong, the site keeps the list in the repository.
 
 ## Run it locally
 
 ```sh
-git clone --depth 1 https://github.com/iptv-org/database vendor/database
-git clone --depth 1 https://github.com/iptv-org/iptv vendor/iptv
-node scripts/build-playlists.mjs --check   # optional: refresh public/data/channels.json
-cd public && python3 -m http.server 8000   # then open http://localhost:8000
+node scripts/build-site.mjs   # builds dist/
+node scripts/serve.mjs 8000   # then open http://localhost:8000 (the panel is at /admin/, without a password here)
 ```
 
-No build step and no dependencies: plain HTML, CSS and JavaScript, with [hls.js](https://github.com/video-dev/hls.js)
-vendored in `public/vendor/`.
+No dependencies: plain HTML, CSS and JavaScript, with [hls.js](https://github.com/video-dev/hls.js)
+vendored in `public/vendor/`. `node tests/schedule.mjs` and `node tests/ui.mjs` check it.
 
-## Hosting on GitHub Pages
+## Hosting on Cloudflare Pages
 
-In the repository settings, open **Pages** and set **Source** to **GitHub Actions**.
-Pages is free for public repositories; a private repository needs a paid GitHub plan.
+The Cloudflare Pages project `zamantv` builds every push to `main` with `node scripts/build-site.mjs` and publishes
+`dist/`. The repository can be private. Set "fail open" off in the project (it is), so that nothing is served
+unprotected if the free daily allowance of 100,000 answers runs out.
+
+**The clip list stays on the server.** The page loads `data/guide.json`: countries, categories and how many clips
+there are, but no clips. For the channel that is on, it asks `/api/channel` (`functions/api/channel.js`,
+`lib/onair.js`) and gets eight clips and the series episodes that are on now and next, then more as they run out
+(`public/feed.js`). The clips are in files of the site under a random folder name that changes with every build and
+that only the function knows. The function answers the site's own page only, and slows down a visitor who asks more
+than about 30 times a minute. This makes copying the list slow, not impossible. For a stricter limit, add a rate
+limiting rule for `/api/channel` in Cloudflare once the domain is connected.
+
+**The admin panel** is at `/admin/` and asks for a password: the `ADMIN_PASSWORD` secret of the Pages project
+(Settings → Variables and secrets). Any user name will do. Without the secret there is no panel.
 
 ## Notes
 
@@ -110,7 +120,7 @@ Pages is free for public repositories; a private repository needs a paid GitHub 
 
 ## Admin panel: review clips before they air
 
-`admin.html` (not linked from the public page) is where the owner judges what the hourly search found.
+`/admin/` (not linked from the public page) is where the owner judges what the hourly search found.
 Each suggestion shows with its guessed country, decade and category. Tick as many countries, decades and categories as you
 like (the clip airs in every combination), then press **Keep** (K) or **Skip** (S). Tick a
 category with 1–9 or type a new one (a new category becomes a new TV channel). The **Kept** tab lets you move or

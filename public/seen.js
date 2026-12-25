@@ -10,6 +10,7 @@ export function createSeen(storage) {
   const save = () => { try { storage().setItem(KEY, JSON.stringify([...seen])); } catch {} };
 
   return {
+    has: id => seen.has(id),
     add(id, now = Date.now()) {
       seen.delete(id);
       seen.set(id, now);

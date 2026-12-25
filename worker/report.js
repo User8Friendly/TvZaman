@@ -2,7 +2,7 @@
 // The site is static, so this is the only part that can receive anything. The owner's address is a secret
 // (REPORT_TO), never in this public repository. Set up: see "Reporting a clip" in the README.
 
-const SITES = ['https://user8friendly.github.io', 'https://zamantv.com', 'https://www.zamantv.com'];
+const SITES = ['https://zamantv.pages.dev', 'https://zamantv.com', 'https://www.zamantv.com'];
 export const REASONS = {
   broken: 'Does not play',
   wrong: 'Wrong country, decade or category',
