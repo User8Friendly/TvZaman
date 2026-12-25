@@ -37,6 +37,8 @@ fs.rmSync(to(), { recursive: true, force: true });
 const privately = new Set(['data', 'admin.html', 'admin.js', 'admin.css']);
 fs.cpSync(from(), to(), { recursive: true, filter: f => !privately.has(path.relative(from(), f)) });
 write(to('data/channels.json'), read(from('data/channels.json')));
+// a page must never meet the scripts or styles of an older version in a visitor's browser
+execFileSync('node', [path.join(import.meta.dirname, 'stamp.mjs'), to()], { stdio: 'inherit' });
 
 const { guide, shelves } = shelve(read(from('data/retro.json')));
 write(to('data/guide.json'), guide);
