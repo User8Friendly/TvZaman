@@ -38,6 +38,7 @@ const state = {
   channel: 0,
   on: false,
   era: saved.era || '70',
+  dark: saved.dark === true, // night mode, switched by the viewer
   volume: saved.volume >= 0.1 ? saved.volume : 0.8, // never start a visit silent
   muted: false,
   autoMuted: false, // the browser refused sound: playing muted until the first tap
@@ -95,6 +96,7 @@ function persist() {
     badVideos: [...state.badVideos].slice(-500),
     era: state.era,
     volume: state.volume,
+    dark: state.dark,
     country: c?.code,
     picked: state.picked,
     channel: c?.channels[state.channel]?.id,
@@ -112,6 +114,13 @@ const channelIndex = (channels, id) => Math.max(0, channels.findIndex(ch => ch.i
 
 const room = createRoom();
 room.show(state.picked);
+function setDark(on) {
+  state.dark = on;
+  room.dark(on);
+  $('darkBtn').setAttribute('aria-pressed', on);
+}
+setDark(state.dark);
+const toggleDark = () => { setDark(!state.dark); persist(); };
 
 // ---------- static noise ----------
 const ctx = canvas.getContext('2d');
@@ -1051,6 +1060,7 @@ screen.addEventListener('touchend', e => {
   if (Math.abs(dy) > 60) changeChannel(dy < 0 ? 1 : -1);
 });
 document.querySelectorAll('.eras button').forEach(b => (b.onclick = () => setEra(b.dataset.era)));
+$('darkBtn').onclick = toggleDark;
 document.querySelectorAll('.modes button').forEach(b => (b.onclick = () => setMode(b.dataset.mode)));
 screen.addEventListener('dblclick', e => {
   // two quick taps on the power button are not a request for full screen
@@ -1088,6 +1098,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'arrowright') { e.preventDefault(); changeCountry(-1); }
   else if (k === 'm') toggleMute();
   else if (k === 'f') toggleFull();
+  else if (k === 'n') toggleDark();
   else if (k === 'p' || k === ' ') { e.preventDefault(); state.on ? powerOff() : powerOn(); }
 });
 

@@ -492,6 +492,20 @@ await check('the lamp is lit at night only', async () => {
   const light = async h => { const p = await open('', { init: `Date.prototype.getHours = () => ${h}` }); return p.evaluate(() => document.documentElement.dataset.light); };
   return await light(22) === 'night' && await light(6) === 'night' && await light(15) === 'day';
 });
+await check('the night button dims everything but the picture, by day too, and is remembered', async () => {
+  const p = await open('#70/MA/1', { init: 'Date.prototype.getHours = () => 15' }); await ready(p);
+  const look = () => p.evaluate(() => {
+    const dim = s => getComputedStyle(document.querySelector(s)).filter !== 'none';
+    const above = []; // a filter on anything around the screen would break full screen on an iPhone
+    for (let e = document.getElementById('screen'); e; e = e.parentElement) if (getComputedStyle(e).filter !== 'none') above.push(e.className);
+    return [document.documentElement.dataset.light, document.getElementById('darkBtn').getAttribute('aria-pressed'), getComputedStyle(document.querySelector('.program')).color, dim('.panel'), above.length].join();
+  });
+  const off = 'day,false,rgb(34, 26, 18),false,0', on = 'night,true,rgb(201, 189, 166),true,0', seen = [await look()];
+  await p.click('#darkBtn'); seen.push(await look());
+  await p.reload(); await ready(p); seen.push(await look());
+  await p.keyboard.press('n'); seen.push(await look());
+  return seen.join('|') === [off, on, on, off].join('|') || seen;
+});
 await check('the screen lights its frame and the room while it is on, in the colours of the clip', async () => {
   const p = await open(); await ready(p);
   const beam = () => p.evaluate(() => ['spill', 'glow'].map(id => Number(document.getElementById(id).style.getPropertyValue('--beam') || 0)));

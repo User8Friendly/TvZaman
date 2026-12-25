@@ -33,10 +33,11 @@ export function createRoom() {
   watch.observe(document.body);
   place();
 
-  // the lamp is lit when it is dark where the viewer is
+  // the lamp is lit when it is dark where the viewer is, or when they switch the lights down themselves
+  let dark = false;
   const clock = () => {
     const h = new Date().getHours();
-    document.documentElement.dataset.light = h >= 19 || h < 7 ? 'night' : 'day';
+    document.documentElement.dataset.light = dark || h >= 19 || h < 7 ? 'night' : 'day';
   };
   clock();
   setInterval(clock, 60000);
@@ -85,6 +86,12 @@ export function createRoom() {
     show(code) {
       document.documentElement.dataset.region = REGION[code] || 'maghreb';
       place();
+    },
+    // the viewer's own switch for watching at night: the room, the set and the card all go dim, never the picture
+    dark(on) {
+      dark = on;
+      document.documentElement.classList.toggle('dark', on);
+      clock();
     },
     // what the screen shows: 'off', 'snow', 'card' or 'picture' (with the clip's id, when there is one)
     light(kind, id = null) {
