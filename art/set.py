@@ -8,6 +8,7 @@ from mathutils import Vector
 BUILD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'build')+'/'
 era,layout,light=sys.argv[1:4]; pct=int(sys.argv[4]); spp=int(sys.argv[5]); out=sys.argv[6]
 R=json.load(open(BUILD+'rects.json'))[layout+era]; H=R['H']; wide=layout=='wide'
+legs=[(x,R['.legs'][1],w,R['.legs'][3]) for x,w in (((86.1,3.4),(10.5,3.4)) if wide else ((84.46,5.34),(10.2,5.34)))] if era=='70' else [(x,R['.legs'][1],8,R['.legs'][3]) for x in (83,9)]
 LEFT,RIGHT,TOP,BOTTOM=6,6,14,6 # what the picture shows around the set
 D,EX,EZ=350,50,H-56 # the camera: 3.5 sets away, its eye 56 above what the set stands on
 random.seed(4)
@@ -135,7 +136,7 @@ if era=='70':
     loft([(rounded(*grow(s,.35),.2),f),(rounded(*grow(s,.33),.2),f-.3),(rounded(*grow(s,.1),.2),f-.3),(rounded(*grow(s,0),.2),f)],alu)
     lx,lz,lw,lh=R['.legs']; dark=mat((.10,.045,.02),.45); brass=mat((.72,.50,.20),.25,1); bar=(7,lz-.4,86,lh*.34+.4); block(bar,.1,30,2.2,dark,.15)
     for back in (0,1):
-        for a,s0 in ((R['legsI'][1],-1),(R['legsI'][0],1)):
+        for a,s0 in ((legs[1],-1),(legs[0],1)):
             cx=a[0]+a[2]/2; y=4+22*back; t=lh*(1-.22); e=lambda q:(cx+s0*(q-.3)*lh*.24,lz+q*lh,y-q*.8)
             rod(e(.0),e(.78),1.25 if wide else 2,.72 if wide else 1.1,wood); rod(e(.78),e(1),.76 if wide else 1.15,.6 if wide else .9,brass)
     b=(41 if wide else 50); bak=mat((.018,.014,.012),.22,0,.5); k=1 if wide else 1.4
@@ -161,11 +162,11 @@ else:
     block((chin[0]+.05,chin[1]+.6,chin[2]-.1,chin[3]-.65),.5,.2,-.12,mat((.010,.010,.011),.16,0,.4),.12)
     funnel(fu,1.0,-.1,3.6 if dark else 2.8,inside)
     foot=mat((.01,.01,.01),.7); lz=R['.legs'][1]
-    for a in R['legsI']:
+    for a in legs:
         for y in (3,24): block((a[0],lz-.3,a[2],a[3]+.3),.15,y+5,y,foot,.1)
     if dark:
         gl=mat((.022,.003,.004),.08,0,1); well(grow(R['.display'],.15),.45,-.03,.0,shell,gl); loft([(rounded(*R['.display'],.35),-.08),(rounded(*grow(R['.display'],-.5),.3),-.08)],gl,True)
-        P=[q for q in R['presets']]; P[0]=[P[0][0],P[1][1],*P[0][2:]]; P[6 if not wide else 0][1]=P[7 if not wide else 1][1]; key=mat((.075,.075,.082),.36,noise=420,strength=.15,dist=.0003); gap=(min(q[0] for q in P)-.35,min(q[1] for q in P)-.35)
+        P=R['presets']; key=mat((.075,.075,.082),.36,noise=420,strength=.15,dist=.0003);
         for q in P: loft([(rounded(*grow(q,.32),.45),-.03),(rounded(*grow(q,-.5),.4),-.03)],void,True); block((q[0]+.05,q[1]+.05,q[2]-.1,q[3]-.1),.35,0,-1.0,key,.32)
         s=R['#volume']; m=s[1]+s[3]/2; loft([(rounded(s[0],m-.55,s[2],1.1,.5),-.03),(rounded(s[0]+.12,m-.42,s[2]-.24,.84,.42),-.1),(rounded(s[0]+.25,m-.3,s[2]-.5,.6,.3),-.02)],shell); loft([(rounded(s[0]+.22,m-.33,s[2]-.44,.66,.33),-.05),(rounded(s[0]+.4,m-.2,s[2]-.8,.4,.2),-.05)],void,True)
         q=R['#power']; loft([(rounded(*grow(q,.32),.45),-.03),(rounded(*grow(q,-.5),.4),-.03)],void,True); block(q,.4,0,-1.1,mat((.42,.022,.014),.30,0,.35),.34)
@@ -175,7 +176,7 @@ else:
             z0=s[1]+(i+.14)*p; L,Rr=s[0]+.2,s[0]+s[2]-.2; pr=[(z0,-.05),(z0+p*.08,-.42),(z0+p*.16,-.5),(z0+p*.52,-.34),(z0+p*.6,-.24),(z0+p*.62,-.02)]
             mesh([at(X,a,b) for X in (L,Rr) for a,b in pr],[(j,j+1,j+7,j+6) for j in range(5)],shell,None,True,60)
         loft([(rounded(*grow(s,.3),.5),-.02),(rounded(*grow(s,.25),.5),-.35),(rounded(*grow(s,.05),.4),-.35),(rounded(*s,.4),0)],shell,False,None,50)
-        if wide or True: # carry handle and aerial
+        if True: # carry handle and aerial
             hh=2.9; a,b=22,78; t=.62
             path=[(a,.6,12),(a,-hh+1.4,12),(a+.35,-hh+.5,12),(a+1.2,-hh,12),(b-1.2,-hh,12),(b-.35,-hh+.5,12),(b,-hh+1.4,12),(b,.6,12)]
             for p0,p1 in zip(path,path[1:]): rod(p0,p1,t,t,shell); ball(*p1,t,shell)
