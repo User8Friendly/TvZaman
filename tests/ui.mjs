@@ -513,6 +513,18 @@ await check('each region gets its own rooms, and the set stands on its spot in e
   }
   return true;
 });
+await check('the set has the shape its picture was made for, in every decade and size', async () => {
+  for (const options of [{ viewport: { width: 1920, height: 1080 } }, { viewport: { width: 1100, height: 700 } }, phone, { ...phone, viewport: { width: 600, height: 900 } }]) {
+    const p = await open('#70/MA/1', options); await ready(p);
+    for (const era of ['70', '80', '90']) {
+      await p.evaluate(h => { location.hash = h; }, `${era}/MA/1`);
+      await p.waitForTimeout(100);
+      const [is, made] = await p.evaluate(() => { const tv = document.getElementById('tv'); return [tv.offsetHeight / tv.offsetWidth * 100, Number(getComputedStyle(tv).getPropertyValue('--tall'))]; });
+      if (Math.abs(is - made) > .35) return [era, options.viewport.width, is, made];
+    }
+  }
+  return true;
+});
 await check('the lamp is lit at night only', async () => {
   const light = async h => { const p = await open('', { init: `Date.prototype.getHours = () => ${h}` }); return p.evaluate(() => document.documentElement.dataset.light); };
   return await light(22) === 'night' && await light(6) === 'night' && await light(15) === 'day';

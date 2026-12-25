@@ -42,6 +42,12 @@ export function createRoom() {
   clock();
   setInterval(clock, 60000);
 
+  // the other decades' sets are fetched ahead, or the set would be missing for a moment when the decade changes
+  addEventListener('load', () => setTimeout(() => {
+    const now = getComputedStyle(tv).getPropertyValue('--set').match(/set-\d+-(\w+-\w+)\.webp/)?.[1];
+    if (now) for (const era of [70, 80, 90]) new Image().src = `img/set-${era}-${now}.webp`;
+  }, 1500));
+
   // ---------- the light of the screen ----------
   // A page can't see the colours of a YouTube video. YouTube does publish three small stills of every clip,
   // from its beginning, middle and end: blown up and blurred they give the light its colours, and the

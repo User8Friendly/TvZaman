@@ -30,9 +30,7 @@
 
   <main class="room">
     <div class="tv" id="tv">
-      <div class="antenna" aria-hidden="true"><i></i><i></i></div>
       <div class="cabinet">
-        <div class="shade" aria-hidden="true"></div>
         <div class="grille grille-l" aria-hidden="true"></div>
         <div class="bezel">
           <div class="tube">
@@ -60,17 +58,6 @@
               </div>
               <div class="dot" aria-hidden="true"></div>
             </div>
-            <!-- the edge of the picture tube: a bulging opening drawn over the square-cut picture -->
-            <svg class="mask" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-              <g class="round">
-                <path class="edge" fill-rule="evenodd" d="M-2 -2H402V302H-2ZM36 8Q200 -1 364 8Q388 10 391 34Q401 150 391 266Q388 290 364 292Q200 301 36 292Q12 290 9 266Q-1 150 9 34Q12 10 36 8Z"/>
-                <path class="lip" d="M36 8Q200 -1 364 8Q388 10 391 34Q401 150 391 266Q388 290 364 292Q200 301 36 292Q12 290 9 266Q-1 150 9 34Q12 10 36 8Z"/>
-              </g>
-              <g class="flat">
-                <path class="edge" fill-rule="evenodd" d="M-2 -2H402V302H-2ZM16 4.5Q200 -1 384 4.5Q394 5 395 16Q401 150 395 284Q394 295 384 295.5Q200 301 16 295.5Q6 295 5 284Q-1 150 5 16Q6 5 16 4.5Z"/>
-                <path class="lip" d="M16 4.5Q200 -1 384 4.5Q394 5 395 16Q401 150 395 284Q394 295 384 295.5Q200 301 16 295.5Q6 295 5 284Q-1 150 5 16Q6 5 16 4.5Z"/>
-              </g>
-            </svg>
             <!-- the sloped inner sides of the frame, and the light of the picture on them -->
             <div class="spill" id="spill" aria-hidden="true"><i></i><i></i></div>
           </div>
@@ -78,6 +65,7 @@
         </div>
         <div class="grille grille-r" aria-hidden="true"></div>
 
+        <div class="body" aria-hidden="true"></div><!-- the set itself: a picture laid over the tube, with a hole for the screen -->
         <div class="panel" id="panel">
           <div class="brand" aria-hidden="true"><b>ZAMAN</b><small></small></div>
           <div class="display" id="display" aria-hidden="true"></div>
@@ -110,7 +98,7 @@
           <div class="speaker" aria-hidden="true"></div>
         </div>
       </div>
-      <div class="legs" aria-hidden="true"><i></i><i></i></div>
+      <div class="legs" aria-hidden="true"></div>
     </div>
 
     <aside class="program" id="program" aria-label="برنامج التلفزيون">

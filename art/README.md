@@ -20,6 +20,20 @@ The cabinet under the set in `gulf-70` is not in the photo. It is a 3D model, wh
 A photo by night, taken from the same spot, can replace the computed one: save it as `art/photos/gulf-80-night.jpg` and enlarge it too.
 `enlarge.py` then writes `gulf-80-night-big.png`, which `light.py` picks up.
 
+## The sets
+
+The three TV sets are 3D models too, lit like the rooms: by the window on the left, or by the lamp on the right. Each has a
+picture for computers and one for phones, by day and at night. The buttons and dials of the page lie on top of them.
+
+    node scripts/build-site.mjs && NODE_PATH=$(npm root -g) node art/rects.mjs                 # where the page has each part
+    python art/textures.py                                      # the wood
+    for layout in wide phone; do for era in 70 80 90; do for light in day night; do
+      python art/set.py $era $layout $light 100 48 art/build/set-$era-$layout-$light.png   # percent of full size, samples, output
+    done; done; done
+    python art/set-pack.py
+
+When a part of the set moves or changes size in `public/tv.css`, make the pictures again.
+
 ## Where the set stands
 
 `--span`, `--mid` and `--feet` in `public/style.css` say how large the set is in each picture and where its feet are.
