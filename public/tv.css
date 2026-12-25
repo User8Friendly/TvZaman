@@ -435,3 +435,66 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   body .tv, .screen.turning-on > *, .trouble #ytRetro { animation: none !important; }
   .knob { transition: none !important; }
 }
+
+/* ---------- the set as a picture ----------
+   Each cabinet is a 3D model lit like the room it stands in (art/set.py): .body lays its picture over the tube, with a hole
+   for the screen, and the page's own parts on top are only what moves or lights up. The picture reaches 6 hundredths of the
+   set's width beyond it to the sides and below, and 14 above. Its parts were placed from this page's own layout: when that
+   changes, it must be made again. */
+.body { position: absolute; left: calc(-6 * var(--u)); top: calc(-14 * var(--u)); width: calc(112 * var(--u)); height: calc((var(--tall) + 20) * var(--u)); background: var(--set) 0 0 / 100% 100% no-repeat; pointer-events: none; }
+.dark .body { filter: brightness(.6); }
+.tv .cabinet, .tv .bezel, .tv .panel, .tv .grille, .tv .speaker, .tv .display, .tv .dial, .tv .knob, .tv .power, .tv .presets button, .era-90 .rocker button, .tv .mute { background: none; box-shadow: none; }
+.tv .legs { visibility: hidden; }
+.tv .antenna, .tv .mask, .tv .cabinet::before, .tv .knob::before { display: none; }
+.tv .panel, .tv .chin, .tv .grille { position: relative; z-index: 1; }
+.tv .spill { background: none; z-index: 1; mix-blend-mode: screen; }
+.tv .panel :is(.power, .rocker button, .mute):active { background: rgba(0, 0, 0, .28); }
+.era-70 .brand { border: 0; height: calc(2.13 * var(--u)); line-height: calc(2.13 * var(--u)); box-shadow: none; opacity: .82; }
+.era-70 .knob::after { top: 13%; height: 25%; width: calc(.42 * var(--u)); left: calc(50% - .21 * var(--u)); background: linear-gradient(90deg, #7c2408, #d9622a 45%, #a8380f); box-shadow: 0 0 1px rgba(0, 0, 0, .8); }
+.era-70 .led { background: none; box-shadow: none; }
+.era-70 .led.on { background: radial-gradient(circle at 40% 35%, #fff2c4, #ff9a24 55%, #c84c06); box-shadow: 0 0 14px 4px rgba(255, 150, 40, .5); }
+.era-80 .presets .current { background: rgba(0, 0, 0, .5); box-shadow: inset 0 2px 5px #000; transform: none; }
+.era-80 .presets button::before { box-shadow: none; }
+.era-80 #volume::-webkit-slider-runnable-track { background: none; box-shadow: none; }
+.era-80 #volume::-moz-range-track { background: none; box-shadow: none; }
+.era-80 .led:not(.on) { background: none; box-shadow: none; }
+.era-80 .chin, .era-80 .panel { opacity: .92; }
+.era-90 .grille::after { opacity: .8; }
+[data-light=night] .era-90 .grille::after { opacity: .45; }
+@media not all and (max-width: 720px) { @media not all and (max-width: 900px) and (orientation: portrait) {
+  .era-70 .tv { --tall: 65.467; --set: url(img/set-70-wide-day.webp); }
+  .era-80 .tv { --tall: 64.156; --set: url(img/set-80-wide-day.webp); }
+  .era-90 .tv { --tall: 72.193; --set: url(img/set-90-wide-day.webp); }
+  [data-light=night] .era-70 .tv { --set: url(img/set-70-wide-night.webp); }
+  [data-light=night] .era-80 .tv { --set: url(img/set-80-wide-night.webp); }
+  [data-light=night] .era-90 .tv { --set: url(img/set-90-wide-night.webp); }
+  /* sizes that were in pixels would drift from the picture */
+  .tv .cap { height: calc(1.5 * var(--u)); line-height: calc(1.5 * var(--u)); }
+  .era-70 .bezel { margin-right: calc(.375 * var(--u)); }
+  .era-70 .power-wrap { gap: calc(1.125 * var(--u)); } .era-70 .led { width: calc(1.375 * var(--u)); height: calc(1.375 * var(--u)); }
+  .era-80 #volume { height: calc(3.75 * var(--u)); } .era-80 .ctl-volume { gap: calc(1.25 * var(--u)); } .era-80 .led { width: calc(1.125 * var(--u)); height: calc(1.125 * var(--u)); }
+  .era-80 .cap, .era-90 .cap { display: grid; justify-content: center; width: calc(3.63 * var(--u)); } .era-90 .ctl-channel .cap { width: calc(2.77 * var(--u)); }
+  .era-90 .led { width: calc(1.75 * var(--u)); height: calc(.625 * var(--u)); } .era-90 .power-wrap { gap: calc(1.125 * var(--u)); }
+} }
+@media (max-width: 720px), (max-width: 900px) and (orientation: portrait) {
+  .tv { --tall: 127.674; }
+  .body { left: calc(-2 * var(--u)); width: calc(104 * var(--u)); background-position: 50% 0; background-size: calc(112 * var(--u)) 100%; } /* no wider than the page */
+  .era-70 .tv { --set: url(img/set-70-phone-day.webp); }
+  .era-80 .tv { --tall: 119.732; --set: url(img/set-80-phone-day.webp); }
+  .era-90 .tv { --tall: 86.067; --set: url(img/set-90-phone-day.webp); }
+  [data-light=night] .era-70 .tv { --set: url(img/set-70-phone-night.webp); }
+  [data-light=night] .era-80 .tv { --set: url(img/set-80-phone-night.webp); }
+  [data-light=night] .era-90 .tv { --set: url(img/set-90-phone-night.webp); }
+  /* sizes that were in pixels would drift from the picture */
+  .tv .cap { height: calc(12 * var(--k)); line-height: calc(12 * var(--k)); }
+  .era-70 .brand { height: calc(12 * var(--k)); line-height: calc(12 * var(--k)); }
+  .era-70 .cabinet { padding: calc(10 * var(--k)); } .era-70 .bezel { --rim: calc(9 * var(--k)); padding: calc(10 * var(--k)); margin-bottom: calc(4 * var(--k)); } .era-70 .legs { height: calc(24 * var(--k)); }
+  .era-80 .cabinet { padding: calc(9 * var(--k)); gap: calc(9 * var(--k)); } .era-80 .bezel { --rim: calc(9 * var(--k)); padding: calc(9 * var(--k)) calc(9 * var(--k)) calc(4 * var(--k)); }
+  .era-80 .chin { font-size: calc(11 * var(--k)); padding-top: calc(10 * var(--k)); } .era-80 #volume { height: calc(30 * var(--k)); } .era-80 .ctl-volume .cap { width: calc(29 * var(--k)); }
+  .era-90 .cabinet { column-gap: calc(6 * var(--k)); padding: calc(9 * var(--k)) calc(8 * var(--k)) 0; } .era-90 .bezel { --rim: calc(8 * var(--k)); padding: calc(8 * var(--k)) calc(8 * var(--k)) calc(3 * var(--k)); }
+  .era-90 .chin { font-size: calc(11 * var(--k)); padding-top: calc(9 * var(--k)); } .era-90 .led { height: calc(4 * var(--k)); }
+  .era-80 .legs, .era-90 .legs { height: calc(6 * var(--k)); }
+}
+/* print has to stay legible on the dim silver */
+[data-light=night] .era-90 .panel { --ink: #dccaad; }
+.dark .era-90 .panel { filter: none; opacity: .8; }
