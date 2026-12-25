@@ -171,7 +171,7 @@ await check('a series is joined partway at its hour, then the mix carries on', a
 });
 await check('the page is given a few clips, not the list', async () => {
   const p = await open('#80/MA/1'); const answers = [];
-  p.on('response', r => { if (/json/.test(r.headers()['content-type'] || '')) answers.push(r.text().then(t => [r.url(), new Set(t.match(/"id":"[\w-]{11}"(?=,"title")/g)).size])); });
+  p.on('response', r => { if (/json/.test(r.headers()['content-type'] || '')) answers.push(r.text().catch(() => '').then(t => [r.url(), new Set(t.match(/"id":"[\w-]{11}"(?=,"title")/g)).size])); });
   await p.reload(); await ready(p); await p.click('#powerBig'); await playing(p);
   const got = (await Promise.all(answers)).filter(a => a[1]);
   return got.length === 1 && got[0][1] <= 20 || got;

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the site into dist/, where Cloudflare Pages publishes it from. Of the clip list only the guide goes to
-// visitors; the clips go into a folder whose name only the server function knows (lib/folder.gen.js).
+// visitors; the clips and the admin panel go into a folder whose name only the server functions know (lib/folder.gen.js).
 // On Cloudflare it also refreshes the live channels first. Run: node scripts/build-site.mjs
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -44,10 +44,10 @@ const folder = `s-${randomBytes(16).toString('hex')}`;
 for (const [place, shelf] of Object.entries(shelves)) write(to(folder, `${place}.json`), shelf);
 write(path.join(root, 'lib/folder.gen.js'), `export const FOLDER = '${folder}';\n`);
 
-// the panel, behind the password of functions/admin/_middleware.js
-fs.mkdirSync(to('admin/data'), { recursive: true });
-fs.copyFileSync(from('admin.html'), to('admin/index.html'));
-for (const f of ['admin.js', 'admin.css', 'data/review.json']) fs.copyFileSync(from(f), to('admin', f));
+// the panel, which functions/admin/[[path]].js gives to whoever has the password
+fs.mkdirSync(to(folder, 'admin/data'), { recursive: true });
+fs.copyFileSync(from('admin.html'), to(folder, 'admin/index.html'));
+for (const f of ['admin.js', 'admin.css', 'data/review.json']) fs.copyFileSync(from(f), to(folder, 'admin', f));
 
 // search engines should find the site at its own domain, not at Cloudflare's address
 write(to('_headers'), 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n');

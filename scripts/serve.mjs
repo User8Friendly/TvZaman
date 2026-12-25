@@ -25,6 +25,7 @@ export async function serve(port = 0, { before = () => {}, when = () => Date.now
       a.writeHead(r.status, Object.fromEntries(r.headers));
       return a.end(await r.text());
     }
+    if (url.pathname.startsWith('/admin/')) url.pathname = `/${FOLDER}${url.pathname}`; // no password here
     const f = path.join(root, url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname);
     if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { a.statusCode = 404; return a.end(); }
     a.setHeader('content-type', types[path.extname(f)] || 'text/plain');
