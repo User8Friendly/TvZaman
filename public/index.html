@@ -26,6 +26,7 @@
   <link rel="modulepreload" href="airing.js">
   <link rel="modulepreload" href="feed.js">
   <link rel="modulepreload" href="seen.js">
+  <link rel="modulepreload" href="fold.js">
 </head>
 <body class="era-70">
   <div class="curtain" aria-hidden="true"><i></i></div>
@@ -116,26 +117,31 @@
     </div>
 
     <aside class="program" id="program" aria-label="برنامج التلفزيون">
-      <nav class="modes" aria-label="نوع البث">
-        <button data-mode="retro" class="active">زمان</button>
-        <button data-mode="live">مباشر اليوم</button>
-      </nav>
-      <label class="country">البلد <select id="countrySelect"></select></label>
-      <div id="ticks">
-        <section>
-          <h2>ماذا تشاهد؟ <button id="allCategories" class="link"></button></h2>
-          <div class="checks" id="setCategories"></div>
-          <p class="note" id="noClips" hidden></p>
-        </section>
-        <section>
-          <h2>اللغة <button id="allLanguages" class="link"></button></h2>
-          <div class="checks" id="setLanguages"></div>
-        </section>
-      </div>
-      <ol class="stations" id="stations" hidden></ol>
-      <div class="actions">
-        <button id="fsBtn" class="link" title="ملء الشاشة (F)">ملء الشاشة</button>
-        <button id="flagBtn" class="link">أبلغ عن هذا المقطع</button>
+      <button class="fold" id="foldBtn" aria-expanded="true" aria-controls="leaf"><span>القائمة</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+      <div class="leaf" id="leaf">
+        <div>
+          <nav class="modes" aria-label="نوع البث">
+            <button data-mode="retro" class="active">زمان</button>
+            <button data-mode="live">مباشر اليوم</button>
+          </nav>
+          <label class="country">البلد <select id="countrySelect"></select></label>
+          <div id="ticks">
+            <section>
+              <h2>ماذا تشاهد؟ <button id="allCategories" class="link"></button></h2>
+              <div class="checks" id="setCategories"></div>
+              <p class="note" id="noClips" hidden></p>
+            </section>
+            <section>
+              <h2>اللغة <button id="allLanguages" class="link"></button></h2>
+              <div class="checks" id="setLanguages"></div>
+            </section>
+          </div>
+          <ol class="stations" id="stations" hidden></ol>
+          <div class="actions">
+            <button id="fsBtn" class="link" title="ملء الشاشة (F)">ملء الشاشة</button>
+            <button id="flagBtn" class="link">أبلغ عن هذا المقطع</button>
+          </div>
+        </div>
       </div>
     </aside>
   </main>

@@ -81,7 +81,8 @@ button { font: inherit; cursor: pointer; }
 }
 @media (min-width: 1061px) { /* a bit more of the room shows on the set's free side, where the lamp and the coffee are */
   .room { justify-content: flex-start; gap: 0; }
-  .room .program { margin-inline-start: 28px; }
+  .room > .tv, .room > .program { align-self: flex-start; } /* neither moves when the card folds */
+  .room .program { margin-inline-start: 28px; margin-top: clamp(0px, (100vh - 690px) * .3, 110px); }
   .room::before { content: ''; flex: 2 1 0; }
   .room::after { content: ''; flex: 1 1 0; }
   .era-70 .room { padding-bottom: min(240px, 12vw); } /* for the cabinet under the set */
@@ -297,6 +298,18 @@ html.filled .curtain { display: none; } /* full screen: the picture carries on, 
 .stations .current button { background: var(--p-key-on); box-shadow: var(--p-key-down); color: var(--p-on); }
 .stations .bad button { opacity: .5; }
 .actions { display: flex; justify-content: space-between; margin-top: 14px; padding-top: 9px; border-top: 1px solid var(--p-line); box-shadow: inset 0 1px 0 var(--p-edge); }
+
+/* its top bar stays when it is folded (fold.js) */
+.fold { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 32px; margin: -4px 0 8px; padding: 0 2px; border: 0; background: none; color: inherit; font: 700 1.05rem 'Reem Kufi', sans-serif; -webkit-tap-highlight-color: transparent; transition: margin .4s; }
+.fold svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: rotate .4s; }
+.leaf { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .4s ease-in-out, visibility .4s; }
+.leaf > div { min-height: 0; overflow: hidden; margin: 0 -4px; padding: 3px 4px 0; } /* the keys' shadows need some room */
+.folded .leaf { grid-template-rows: 0fr; visibility: hidden; }
+.folded .leaf > div { padding-top: 0; }
+.folded .fold { margin: -4px 0; }
+.folded .fold svg { rotate: 180deg; }
+@media (pointer: coarse) { .fold { min-height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .fold, .fold svg, .leaf { transition: none; } }
 
 /* 70s: an aluminium plate in a walnut frame, ivory keys, amber ticks */
 .era-70 .program {

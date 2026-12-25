@@ -10,6 +10,7 @@ import { LANGUAGES, languagesOf, ticked, choose } from './ticks.js';
 import { airtime } from './airing.js';
 import { createFeed } from './feed.js';
 import { createSeen } from './seen.js';
+import { createFold } from './fold.js';
 
 const $ = id => document.getElementById(id);
 
@@ -1177,4 +1178,5 @@ async function boot() {
   if (state.retro) room.isOpen.then(() => ensureRetroPlayer()).catch(() => {});
 }
 
+createFold(room.isOpen);
 room.open(boot());

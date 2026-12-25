@@ -62,7 +62,8 @@ async function open(where = '', { fake = {}, init, offline, slow = {}, ...option
   await page.goto(site + where);
   return page;
 }
-const ready = p => p.waitForFunction(() => document.getElementById('countrySelect').options.length > 0);
+// ready, and the card touched, so that it stays open
+const ready = async p => { await p.waitForFunction(() => document.getElementById('countrySelect').options.length > 0); await p.evaluate(() => document.getElementById('program').dispatchEvent(new Event('focusin'))); };
 const playing = p => p.waitForFunction(() => document.getElementById('screen').classList.contains('on') && !document.getElementById('screen').classList.contains('tuning'), null, { timeout: 12000 });
 const at = p => p.evaluate(() => decodeURIComponent(location.hash));
 const isOn = p => p.evaluate(() => document.getElementById('screen').classList.contains('on'));
@@ -527,6 +528,22 @@ await check('the set has the shape its picture was made for, in every decade and
   }
   return true;
 });
+await check('the card folds by itself after three seconds, unless it is in use, and moves nothing else', async () => {
+  for (const options of [{ viewport: { width: 1366, height: 650 } }, phone]) {
+    const p = await open('#90/MA/1', options);
+    await p.waitForFunction(() => !document.documentElement.classList.contains('loading'));
+    const look = () => p.evaluate(() => { const c = document.getElementById('program'), t = document.getElementById('tv').getBoundingClientRect(); return { folded: c.classList.contains('folded'), height: c.offsetHeight, ticks: document.getElementById('countrySelect').checkVisibility({ visibilityProperty: true }), tv: [t.x, t.y].join() }; });
+    const start = await look();
+    await p.waitForTimeout(2000); const soon = await look();
+    await p.waitForTimeout(2200); const later = await look();
+    await p.click('#foldBtn'); await p.waitForTimeout(3700); const again = await look();
+    await p.click('#foldBtn'); await p.waitForTimeout(600); const shut = await look();
+    if (start.folded || soon.folded || !soon.ticks || !later.folded || later.ticks || later.height > 90 || again.folded || !again.ticks || !shut.folded || new Set([start, later, again].map(x => x.tv)).size > 1) return [start, soon, later, again, shut];
+    const q = await open('#90/MA/1', options); await ready(q); await q.waitForTimeout(4500);
+    if (await q.evaluate(() => document.getElementById('program').classList.contains('folded'))) return 'folded while in use';
+  }
+  return true;
+}, true); // alone: it goes by the clock
 await check('the whole page shows at once, however slowly its pieces come, also in another room', async () => {
   // as the page is drawn, frame by frame: is it showing, and what is still missing?
   const watch = () => {
