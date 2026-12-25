@@ -2,7 +2,7 @@
 // and reports which ones actually play. Run in CI: node tests/smoke.mjs <site-url>
 import { chromium } from 'playwright';
 
-const base = process.argv[2] || 'https://user8friendly.github.io/TvZaman/';
+const base = process.argv[2] || 'https://zamantv.pages.dev/';
 const route = process.argv[4] || '70';        // '70', '80', '90' for Zaman mode, or 'live'
 const site = `${base}#${route}/`;
 const perCountry = Number(process.argv[3] || 3);

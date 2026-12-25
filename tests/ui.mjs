@@ -1,27 +1,27 @@
-// Checks the TV page and the admin panel in headless Chromium, against a pretend YouTube player and the
-// data in public/data, so it needs no network. Run: node tests/ui.mjs
-import http from 'node:http';
+// Builds the site and checks the TV page and the admin panel in headless Chromium, against a pretend YouTube
+// player and the data in public/data, so it needs no network. Run: node tests/ui.mjs
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { shortTitle } from '../public/titles.js';
-import { readCategories, buildChannels } from '../public/mix.js';
-import { organise } from '../public/episodes.js';
+import { shelve } from '../lib/shelf.js';
+import { channelsOf } from '../lib/onair.js';
+import { partAt } from '../public/airing.js';
+import { serve } from '../scripts/serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = path.join(import.meta.dirname, '../public');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp' };
-let delay = 0, dataFails = false;
-const server = http.createServer(async (q, a) => {
-  const p = new URL(q.url, 'http://x').pathname;
-  const f = path.join(root, p === '/' ? 'index.html' : p);
-  if (p.startsWith('/data/') && delay) await new Promise(r => setTimeout(r, delay));
-  if (!f.startsWith(root) || !fs.existsSync(f) || p.startsWith('/data/') && dataFails) { a.statusCode = 404; return a.end(); }
-  a.setHeader('content-type', types[path.extname(f)] || 'text/plain');
-  fs.createReadStream(f).pipe(a);
+execFileSync('node', [path.join(import.meta.dirname, '../scripts/build-site.mjs')], { env: { ...process.env, CF_PAGES: '' } });
+let delay = 0, dataFails = false, channelsFail = false;
+const { site, server } = await serve(0, {
+  before: async p => {
+    if (p.startsWith('/data/') && delay) await new Promise(r => setTimeout(r, delay));
+    if (p.startsWith('/data/') && dataFails) return { status: 404 };
+    if (p.startsWith('/api/') && channelsFail) return { status: 503 };
+  },
+  when: q => Date.now() + Number(q.headers['x-shift'] || 0), // for a page that is looked at some other day
 });
-await new Promise(r => server.listen(0, r));
-const site = `http://localhost:${server.address().port}/`;
 
 // window.fake: { blockSound: refuse to play unless muted (tellsBlock: and say so), error: YouTube error code,
 // slow: ms to buffer, slowLoads: which loads (1, 2...) hardly ever start }
@@ -105,6 +105,10 @@ const tick = (p, id) => p.locator(`#setCategories input[value="${id}"]`);
 const loads = p => p.evaluate(() => fake.loads.length);
 // the categories (as the site's data files them) of the clip that was loaded last
 const filed = JSON.parse(fs.readFileSync(path.join(root, 'data/retro.json')));
+const { shelves } = shelve(filed);
+const morocco90 = channelsOf(shelves['90-MA'], '90/MA');
+const episodeOn = (ch, when) => ch.episodesAt(when).episodes.map(e => ({ ...e, ...partAt(e, when) })).find(e => 'offset' in e);
+const atTime = when => ({ extraHTTPHeaders: { 'x-shift': String(when - Date.now()) } });
 const catsOf = async (p, decade, country) => {
   const id = await p.evaluate(() => fake.loads.at(-1).videoId);
   return filed.decades[decade].find(c => c.code === country).channels.filter(ch => ch.videos.some(v => v.id === id)).map(ch => ch.id);
@@ -136,11 +140,9 @@ await check('ticking one or two categories: every channel plays only those', asy
 });
 await check('clips already watched are skipped, also after a reload; flipping back finds the same clip', async () => {
   // at an hour when channel 1 has no series on, nor one starting soon
-  const cats = readCategories(filed.decades[90].find(c => c.code === 'MA').channels);
-  const [ch] = buildChannels(cats, '90/MA', organise([...new Set(cats.flatMap(c => c.videos))]));
   let when = Date.UTC(2027, 0, 5);
-  while (ch.episodeAt(when) || ch.episodeAt(when + 1800000)) when += 600000;
-  const p = await open('#90/MA/1', { init: `{ const shift = ${when} - Date.now(), now = Date.now.bind(Date); window.later = 0; Date.now = () => now() + shift + window.later; }` });
+  while (episodeOn(morocco90[0], when) || episodeOn(morocco90[0], when + 1800000)) when += 600000;
+  const p = await open('#90/MA/1', atTime(when));
   const last = () => p.evaluate(() => fake.loads.at(-1).videoId);
   await ready(p); await p.click('#powerBig'); await playing(p);
   const played = [await last()];
@@ -157,18 +159,41 @@ await check('clips already watched are skipped, also after a reload; flipping ba
   return !played.slice(0, 3).includes(await last()) || 'an old clip came back';
 });
 await check('a series is joined partway at its hour, then the mix carries on', async () => {
-  const cats = readCategories(filed.decades[90].find(c => c.code === 'MA').channels);
-  const channels = buildChannels(cats, '90/MA', organise([...new Set(cats.flatMap(c => c.videos))]));
   let when = Date.UTC(2027, 0, 5), k;
-  while ((k = channels.findIndex(c => c.episodeAt(when)?.offset >= 600)) < 0) when += 600000;
-  const found = { when, k, id: channels[k].episodeAt(when).videos[0].id };
-  const tv = await open(`#90/MA/${found.k + 1}`, { init: `{ const shift = ${found.when} - Date.now(), now = Date.now.bind(Date); Date.now = () => now() + shift; }` });
+  while ((k = morocco90.findIndex(c => episodeOn(c, when)?.offset >= 600)) < 0) when += 600000;
+  const found = { when, k, id: episodeOn(morocco90[k], when).videos[0].id };
+  const tv = await open(`#90/MA/${found.k + 1}`, atTime(when));
   await ready(tv); await tv.click('#powerBig'); await playing(tv);
   const first = await tv.evaluate(() => fake.loads.at(-1));
   if (first.videoId !== found.id || first.startSeconds < 590) return { first, found };
   await tv.evaluate(() => fake.player.set(0)); await tv.waitForFunction(() => fake.loads.length > 1);
   return await tv.evaluate(() => fake.loads.at(-1).videoId) !== found.id;
 });
+await check('the page is given a few clips, not the list', async () => {
+  const p = await open('#80/MA/1'); const answers = [];
+  p.on('response', r => { if (/json/.test(r.headers()['content-type'] || '')) answers.push(r.text().catch(() => '').then(t => [r.url(), new Set(t.match(/"id":"[\w-]{11}"(?=,"title")/g)).size])); });
+  await p.reload(); await ready(p); await p.click('#powerBig'); await playing(p);
+  const got = (await Promise.all(answers)).filter(a => a[1]);
+  return got.length === 1 && got[0][1] <= 20 || got;
+});
+await check('clips keep coming after the first handful', async () => {
+  const p = await open('#80/MA/1'); await ready(p); await tick(p, 'series').uncheck();
+  await p.click('#powerBig'); await playing(p);
+  const played = new Set();
+  for (let n = 1; n <= 20; n++) {
+    played.add(await p.evaluate(() => fake.loads.at(-1).videoId));
+    await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(n => fake.loads.length > n, n); await playing(p);
+  }
+  return played.size === 20 || played.size;
+});
+await check('when the site gives no clips: no signal, and it comes back by itself', async () => {
+  const p = await open('#80/MA/1'); await ready(p);
+  channelsFail = true;
+  await p.click('#powerBig'); await p.waitForSelector('#nosignal:not([hidden])', { timeout: 12000 });
+  channelsFail = false;
+  await p.keyboard.press('ArrowUp'); await playing(p);
+  return !await p.isVisible('#nosignal');
+}, true);
 await check('unticking what is on changes the clip; any other tick leaves it playing', async () => {
   const p = await open('#80/MA/2'); await ready(p);
   await p.click('#powerBig'); await playing(p);
@@ -619,7 +644,7 @@ await check('the public page says nothing about sources or running the site, not
 });
 
 // ---------- admin panel ----------
-const panel = async o => { const p = await open('admin.html', o); await p.waitForFunction(() => /to review/.test(document.getElementById('stats').textContent));
+const panel = async o => { const p = await open('admin/', o); await p.waitForFunction(() => /to review/.test(document.getElementById('stats').textContent));
   await p.selectOption('#fAi', 'any'); // the default list is empty once every sure clip is reviewed
   return p; };
 const store = p => p.evaluate(() => JSON.parse(localStorage['tvzaman:review:v1']));
