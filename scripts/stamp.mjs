@@ -1,11 +1,11 @@
 // Gives every script and stylesheet the site loads an address that changes with its content (style.css?v=1a2b3c4d).
 // Browsers keep files for a while: without this, the new page can meet the old stylesheet right after an update
-// and the TV falls apart. Run by deploy.yml on the copy that is published: node scripts/stamp.mjs [folder]
+// and the TV falls apart. build-site.mjs runs it on dist/, the copy that is published: node scripts/stamp.mjs dist
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 
-const root = process.argv[2] || 'public';
+const root = process.argv[2] || 'dist';
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const names = fs.readdirSync(root);
 const pages = names.filter(f => f.endsWith('.html')), scripts = names.filter(f => f.endsWith('.js')), sheets = names.filter(f => f.endsWith('.css'));

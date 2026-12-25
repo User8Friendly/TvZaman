@@ -6,8 +6,9 @@ import { createSet } from './tv.js';
 import { createSounds } from './sounds.js';
 import { createRoom } from './room.js';
 import { createReception } from './reception.js';
-import { readCategories, buildChannels } from './mix.js';
-import { organise } from './episodes.js';
+import { LANGUAGES, languagesOf, ticked, choose } from './ticks.js';
+import { airtime } from './airing.js';
+import { createFeed } from './feed.js';
 import { createSeen } from './seen.js';
 
 const $ = id => document.getElementById(id);
@@ -26,7 +27,7 @@ const STORE = 'tvzaman:v1';
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
 const state = {
   live: null,   // data/channels.json
-  retro: null,  // data/retro.json, normalised to { 70: [countries], 80: [...], 90: [...] }
+  retro: null,  // data/guide.json: { 70: [countries], 80: [...], 90: [...] }, with categories but no clips
   mode: saved.mode === 'live' ? 'live' : 'retro',
   // what the viewer unticked, so categories added later start out ticked (choices from before v3 meant something else)
   offCategories: new Set(saved.v === 3 ? saved.offCategories : []),
@@ -53,38 +54,16 @@ function lineup() {
   return state.retro?.[state.era] || null;
 }
 
-// The ticked part of a group. A group with nothing ticked counts as all ticked, not as a dead TV.
-function ticked(ids, off) {
-  const on = ids.filter(id => !off.has(id));
-  return new Set(on.length ? on : ids);
+// What the ticks leave of a Zaman country, worked out when asked for and kept until the ticks change.
+const choices = new Map();
+function choiceOf(c) {
+  if (!choices.has(c)) choices.set(c, choose(c, state.offCategories, state.offLanguages));
+  return choices.get(c);
 }
-const langsOf = v => [].concat(v.lang || 'ar');
-const languagesOf = c => Object.keys(LANGUAGES).filter(l => c.cats.some(cat => cat.videos.some(v => langsOf(v).includes(l))));
-const LANGUAGES = { ar: 'العربية', ber: 'Amazigh', fr: 'Français', en: 'English' };
-
-// The clips of a country that match the ticks, category by category.
-function chosen(c) {
-  const cats = ticked(c.cats.map(x => x.id), state.offCategories);
-  const langs = ticked(languagesOf(c), state.offLanguages);
-  const inCats = c.cats.filter(x => cats.has(x.id));
-  const out = inCats.map(x => ({ ...x, videos: x.videos.filter(v => langsOf(v).some(l => langs.has(l))) })).filter(x => x.videos.length);
-  return out.length ? out : inCats; // nothing in that language: better the wrong language than nothing
-}
-
-// Its series in order, and the clips uploaded twice: read from the titles once, whatever is ticked.
-const plans = new Map();
-function planOf(c) {
-  if (!plans.has(c)) plans.set(c, organise([...new Set(c.cats.flatMap(x => x.videos))]));
-  return plans.get(c);
-}
-
-// A Zaman country's channels are a mix of what is ticked, worked out when asked for and kept until the ticks change.
-const mixes = new Map();
-function mixOf(c, era) {
-  const key = `${era}/${c.code}`;
-  if (!mixes.has(key)) mixes.set(key, buildChannels(chosen(c), key, planOf(c)));
-  return mixes.get(key);
-}
+// Its channels: only their numbers. What is on them is asked for when one is tuned in (feed.js).
+const CHANNELS = 12;
+const dials = Array.from({ length: CHANNELS + 1 }, (_, n) => Array.from({ length: n }, (_, k) => ({ id: String(k + 1), zaman: true })));
+const channelsOf = c => dials[Math.min(CHANNELS, Math.max(1, choiceOf(c).clips))];
 
 function persist() {
   const c = lineup()?.[state.country];
@@ -214,7 +193,7 @@ let osdTimer;
 function showOSD(sticky = false) {
   const ch = lineup()[state.country].channels[state.channel];
   $('osdCh').textContent = toArabicDigits(state.channel + 1);
-  $('osdTitle').textContent = ch.videos ? shortTitle(nowPlaying?.title) : ch.nameAr || ch.name;
+  $('osdTitle').textContent = ch.zaman ? shortTitle(nowPlaying?.title) : ch.nameAr || ch.name;
   osd.classList.add('show');
   clearTimeout(osdTimer);
   if (!sticky) osdTimer = setTimeout(() => osd.classList.remove('show'), 4000);
@@ -224,7 +203,7 @@ function showOSD(sticky = false) {
 function categoryNow() {
   const c = state.mode === 'retro' && nowPlaying && lineup()?.[state.country];
   if (!c) return null;
-  const on = ticked(c.cats.map(x => x.id), state.offCategories);
+  const on = choiceOf(c).cats;
   return c.cats.find(x => x.id === (nowPlaying.cats.find(id => on.has(id)) || nowPlaying.cats[0]));
 }
 
@@ -361,22 +340,6 @@ const WATCHED = 30000; // on screen this long, or to its end: the clip counts as
 let nowPlaying = null;
 const eraLabel = () => ({ 70: 'السبعينات', 80: 'الثمانينات', 90: 'التسعينات' })[state.era];
 
-// A clip's start (v.start) skips an uploader's intro: the loop only counts the part after it.
-// On the clock a long clip counts for no more than SLOT seconds. Otherwise nearly every channel would be
-// showing the middle of a film or an episode at any moment, and hardly ever an advert or a song.
-const SLOT = 480;
-const airtime = v => Math.min(SLOT, Math.max(10, (v.secs || 300) - (v.start || 0)));
-function scheduleAt(videos, when = Date.now()) {
-  const lens = videos.map(airtime);
-  const total = lens.reduce((a, b) => a + b, 0);
-  let t = Math.floor(when / 1000) % total;
-  let i = 0;
-  while (t >= lens[i]) { t -= lens[i]; i++; }
-  // only the last seconds are left: start the next one instead of flashing an ending
-  if (lens[i] > 30 && lens[i] - t < 15) return { i: (i + 1) % videos.length, offset: 0 };
-  return { i, offset: Math.max(0, t - 2) };
-}
-
 // One YouTube player is created at page load and reused for every channel switch:
 // loading a new video into a ready player is much faster than building a new player each time.
 let retroPlayer = null;
@@ -422,27 +385,49 @@ const CARD = 1000; // the card between programmes stays at least this long, plus
 
 const MOST_FAILURES = 25; // in a row, before the TV says there is no signal
 
-function playRetro(ch, token) {
-  let videos = ch.videos.filter(v => !state.badVideos.has(v.id));
+const usable = v => !state.badVideos.has(v.id);
+
+// The clips of a channel as they are asked for, from what is on now.
+function feedOf(ch, live, added) {
+  const c = lineup()[state.country];
+  // only what this country has: the rest makes no difference to it
+  const off = c.cats.map(x => x.id).filter(id => state.offCategories.has(id)).join();
+  const nolang = languagesOf(c).filter(l => state.offLanguages.has(l)).join();
+  const query = { d: state.era, c: c.code, n: ch.id, ...(off && { off }), ...(nolang && { nolang }) };
+  return createFeed(query, { live, added, isNew: v => !seen.has(v.id) && usable(v) && !failedNow.has(v.id) });
+}
+
+let lastTuned = 0;
+async function playRetro(ch, token) {
+  // flipping through the channels: only ask for the one it stops at
+  const flipping = Date.now() - lastTuned < 350;
+  lastTuned = Date.now();
+  if (flipping) await new Promise(r => setTimeout(r, 200));
+  if (token !== tuneToken) throw new Error('stale');
+
+  let videos = [];
+  let feed = feedOf(ch, () => token === tuneToken, clips => videos.push(...clips.filter(usable)));
+  const retry = () => { nosignalTimer = setTimeout(() => token === tuneToken && state.on && tune(), 30000); }; // it may pass
+  const [player] = await Promise.all([ensureRetroPlayer(), feed.open()]).catch(e => { if (token === tuneToken) retry(); throw e; });
+  if (token !== tuneToken) throw new Error('stale');
+
+  const first = feed.clips[0];
+  videos = feed.clips.filter(usable);
   // every clip failed before: give them another chance rather than a channel that is dead for good
-  if (!videos.length) { for (const v of ch.videos) state.badVideos.delete(v.id); videos = ch.videos; }
-  if (!videos.length) return Promise.reject(new Error('no playable videos'));
+  if (!videos.length) { for (const v of feed.clips) state.badVideos.delete(v.id); videos = [...feed.clips]; }
+  if (!videos.length) throw new Error('no playable videos');
   const quick = videos.filter(v => !failedNow.has(v.id));
   if (quick.length) videos = quick;
-  let { i, offset } = scheduleAt(videos);
   // a channel of nothing but series keeps its order, so it repeats
-  if (!ch.inOrder) {
-    const k = seen.pick(videos, i, { back: true });
-    // as far into the other clip as the clock was into this one
-    if (k !== i) offset = Math.floor(offset * airtime(videos[k]) / airtime(videos[i]));
-    i = k;
-  }
+  let i = feed.inOrder ? 0 : seen.pick(videos, 0, { back: true });
+  // as far into the other clip as the clock was into this one
+  let offset = videos[i] === first ? feed.offset : Math.floor(feed.offset * airtime(videos[i]) / airtime(first));
   // An episode that is on now goes in front of the mix, and leaves the list again once it has been shown.
   const guests = new Set();
   let shownEpisode = null; // so that a late or broken episode isn't started over in the same turn
   const invite = () => {
-    const e = ch.episodeAt?.(Date.now());
-    if (!e || e.id === shownEpisode || e.videos.some(v => state.badVideos.has(v.id))) return null;
+    const e = feed.episodeNow();
+    if (!e || e.id === shownEpisode || !e.videos.every(usable)) return null;
     shownEpisode = e.id;
     return e;
   };
@@ -454,8 +439,7 @@ function playRetro(ch, token) {
     offset = episode.offset;
   }
 
-  return ensureRetroPlayer().then(player => new Promise((resolve, reject) => {
-    if (token !== tuneToken) return reject(new Error('stale'));
+  return new Promise((resolve, reject) => {
     let started = false;
     let failures = 0;
     let shown = false;  // the current clip's picture is up
@@ -504,6 +488,7 @@ function playRetro(ch, token) {
     };
     // Moves on to the next clip; true when it is the next part of the same episode.
     const advance = () => {
+      feed.stock();
       if (guests.delete(videos[i])) videos.splice(i, 1); else i++;
       i %= videos.length; // the end of the playlist loops back to the start
       if (guests.has(videos[i])) return true;
@@ -515,13 +500,13 @@ function playRetro(ch, token) {
         return false;
       }
       // an episode is due soon: prefer clips that end by then
-      const left = ch.untilEpisode?.(Date.now()) ?? Infinity;
-      if (!ch.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
+      const left = feed.untilEpisode();
+      if (!feed.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
       return false;
     };
     const watched = () => { if (!guests.has(videos[i])) seen.add(videos[i].id); };
     const isAd = v => v.cats?.includes('ads');
-    const next = (failed, code) => {
+    const next = async (failed, code) => {
       if (session !== s) return;
       const before = videos[i];
       if (failed) {
@@ -530,18 +515,23 @@ function playRetro(ch, token) {
         if ([100, 101, 150].includes(code)) { state.badVideos.add(videos[i].id); marked.push(videos[i].id); }
         failedNow.add(videos[i].id);
         failures++;
-        if (failures < MOST_FAILURES && !guests.size && videos.every(v => failedNow.has(v.id))) {
+        const dry = () => videos.every(v => failedNow.has(v.id));
+        if (failures < MOST_FAILURES && !guests.size && dry()) {
+          if (!feed.all) {
+            disarm();
+            const load = loads;
+            await feed.stock();
+            if (session !== s || load !== loads) return;
+          }
           // a short channel ran dry: carry on with what the other channels have
-          const more = new Map(lineup()[state.country].channels.flatMap(c => c.videos || []).map(v => [v.id, v]));
-          for (const id of [...failedNow, ...state.badVideos]) more.delete(id);
-          videos = [...videos, ...more.values()];
+          if (dry()) videos.push(...feed.more.filter(v => usable(v) && !failedNow.has(v.id)));
         }
         if (failures >= MOST_FAILURES || videos.every(v => failedNow.has(v.id))) {
           disarm();
           // so many in a row is trouble with YouTube, not with the clips: don't hold it against them
           for (const id of marked) state.badVideos.delete(id);
           failedNow.clear();
-          nosignalTimer = setTimeout(() => token === tuneToken && state.on && tune(), 30000); // it may pass: try again
+          retry();
           noise.stop();
           $('between').hidden = true;
           if (!started) reject(new Error('videos unavailable')); else $('nosignal').hidden = false;
@@ -592,14 +582,18 @@ function playRetro(ch, token) {
     };
     s.onError = code => next(true, code);
     // the ticks changed but the clip on screen is still wanted: let it finish, then carry on with the new mix
-    s.replace = to => {
-      ch = to;
-      const list = to.videos;
-      const at = list.findIndex(v => v.id === videos[i].id);
-      const clip = videos[i];
-      videos = list.filter(v => v.id === clip.id || !state.badVideos.has(v.id));
-      i = at >= 0 ? videos.findIndex(v => v.id === clip.id) : scheduleAt(videos).i;
-      if (at < 0) { videos.splice(i, 0, clip); guests.add(clip); }
+    s.replace = async () => {
+      const c = lineup()[state.country], choice = choiceOf(c);
+      const wanted = () => session === s && token === tuneToken && choiceOf(c) === choice;
+      const other = feedOf(lineup()[state.country].channels[state.channel], wanted, clips => { if (feed === other) videos.push(...clips.filter(usable)); });
+      try { await other.open(); } catch { if (wanted()) tune(); return; }
+      if (!wanted()) return;
+      // it ended meanwhile, and something the viewer no longer wants came after it
+      if (!choice.wants(videos[i])) return tune();
+      feed = other;
+      const rest = guests.has(videos[i]) ? videos.slice(i).filter(v => guests.has(v)) : [videos[i]];
+      videos = [...rest, ...feed.clips.filter(v => usable(v) && !rest.some(r => r.id === v.id))];
+      i = 0;
     };
     load(offset + (videos[i].start || 0));
     s.onBlocked = () => {
@@ -608,7 +602,7 @@ function playRetro(ch, token) {
       playMuted(() => { player.mute(); player.playVideo(); });
       arm();
     };
-  }));
+  });
 }
 
 // Picks the picture up again after the phone or the browser paused it.
@@ -689,7 +683,7 @@ async function tune() {
   setAddress();
   renderProgram();
 
-  if (ch.videos) {
+  if (ch.zaman) {
     try {
       await playRetro(ch, token);
       if (token !== tuneToken) return;
@@ -878,10 +872,10 @@ function relineup({ code, id } = {}) {
   fillCountries();
   renderProgram();
   if (!state.on || tuneKey() !== tuned) return tune();
-  if (state.mode !== 'retro' || !nowPlaying || !session?.replace) return;
+  if (state.mode !== 'retro') return;
+  if (!nowPlaying || !session?.replace) return tune(); // it was still being looked up, for the ticks from before
   // same channel, other ticks: only change the clip when it is one the viewer no longer wants
-  const c = countries[state.country];
-  if (chosen(c).some(cat => cat.videos.some(v => v.id === nowPlaying.id))) session.replace(c.channels[state.channel]);
+  if (choiceOf(countries[state.country]).wants(nowPlaying)) session.replace();
   else tune();
 }
 
@@ -989,7 +983,7 @@ function labelTicks() {
   }
 }
 function ticksChanged() {
-  mixes.clear();
+  choices.clear();
   labelTicks();
   relineup(here());
   persist();
@@ -1103,15 +1097,9 @@ document.addEventListener('keydown', e => {
 });
 
 // ---------- boot ----------
-function normaliseRetro(data) {
-  const out = {};
-  for (const [decade, countries] of Object.entries(data.decades || {})) {
-    out[decade] = countries.map(c => {
-      const country = { code: c.code, ar: c.ar, cats: readCategories(c.channels) };
-      return Object.defineProperty(country, 'channels', { get: () => mixOf(country, decade) });
-    });
-  }
-  return out;
+function readGuide({ decades }) {
+  for (const c of Object.values(decades).flat()) Object.defineProperty(c, 'channels', { get: () => channelsOf(c) });
+  return decades;
 }
 
 // The channel an address points at (#80/MA/3 or #live/MA/3), when there is one.
@@ -1141,9 +1129,9 @@ addEventListener('hashchange', () => {
 
 async function boot() {
   const getJSON = url => fetch(url, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  const [live, retro] = await Promise.all([getJSON('data/channels.json'), getJSON('data/retro.json')]);
+  const [live, retro] = await Promise.all([getJSON('data/channels.json'), getJSON('data/guide.json')]);
   state.live = live;
-  state.retro = retro ? normaliseRetro(retro) : null;
+  state.retro = retro ? readGuide(retro) : null;
   if (!state.retro) state.mode = 'live';
 
   // restore: the address wins over the last session
