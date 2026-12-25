@@ -34,7 +34,7 @@ function refreshLive() {
 if (process.env.CF_PAGES) refreshLive();
 
 fs.rmSync(to(), { recursive: true, force: true });
-const privately = new Set(['data', 'admin.html', 'admin.js', 'admin.css', 'yt-test.html']);
+const privately = new Set(['data', 'admin.html', 'admin.js', 'admin.css']);
 fs.cpSync(from(), to(), { recursive: true, filter: f => !privately.has(path.relative(from(), f)) });
 write(to('data/channels.json'), read(from('data/channels.json')));
 

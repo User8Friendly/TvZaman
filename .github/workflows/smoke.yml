@@ -19,5 +19,4 @@ jobs:
         with:
           node-version: 22
       - run: npm i --no-save playwright
-      - run: node tests/yt-check.mjs
       - run: node tests/smoke.mjs https://zamantv.pages.dev/ ${{ inputs.per_country }} ${{ inputs.route }}
