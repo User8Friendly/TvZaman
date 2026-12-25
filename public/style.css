@@ -210,6 +210,16 @@ body:is(.era-80, .era-90) .screen.turning-on > :not(.offscreen, .warm, .dot, .os
 .era-90 .between::before { content: ''; position: absolute; width: 58cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff, #ffd76a 14%, #e08a1c 48%, #7a3206 80%); opacity: .92; box-shadow: 0 3cqw 6cqw rgba(0, 0, 0, .5); }
 .era-90 .between b { padding: 0 7cqw; background: linear-gradient(100deg, rgba(8, 20, 70, .92), rgba(30, 80, 160, .85)); color: #fff; font-size: 10cqw; box-shadow: 0 1cqw 3cqw rgba(0, 0, 0, .5); border: solid rgba(255, 255, 255, .55); border-width: .4cqw 0; text-shadow: .3cqw .3cqw 0 #000; }
 
+/* ---------- the curtain: the page stays dark until all of it is there, then shows at once (room.js) ---------- */
+.curtain { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--dark); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.loading .curtain { opacity: 1; visibility: visible; transition: none; animation: curtain .35s 15s forwards; } /* should the scripts never arrive, it lifts by itself */
+@keyframes curtain { to { opacity: 0; visibility: hidden; } }
+.curtain i { width: 7px; height: 7px; border-radius: 50%; background: var(--text); opacity: 0; } /* a sign of life on a slow connection */
+.loading .curtain i { animation: waiting 1.6s 1s infinite; }
+@keyframes waiting { 50% { opacity: .55; } }
+.loading .glow { display: none; } /* its picture can come after the rest */
+html.filled .curtain { display: none; } /* full screen: the picture carries on, the room is out of sight */
+
 /* ---------- the room (room.js puts it in its place) ---------- */
 .backdrop { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .scene { --ratio: .5625; position: absolute; background: 0 0 / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(transparent, #000 7% 92%, transparent); mask-image: linear-gradient(transparent, #000 7% 92%, transparent); }

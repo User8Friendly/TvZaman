@@ -92,7 +92,12 @@ function here() {
 const channelIndex = (channels, id) => Math.max(0, channels.findIndex(ch => ch.id === id));
 
 const room = createRoom();
-room.show(state.picked);
+{ // the best guess until the list is here, so that the right pictures are already on their way
+  const [era, code] = location.hash.slice(1).split('/');
+  if (['70', '80', '90'].includes(era)) state.era = era;
+  markButtons();
+  room.show(code || state.picked || firstCountry());
+}
 function setDark(on) {
   state.dark = on;
   room.dark(on);
@@ -616,8 +621,16 @@ document.addEventListener('visibilitychange', resume);
 // back online while showing "no signal": try again
 window.addEventListener('online', () => { if (state.on && !$('nosignal').hidden) tune(); });
 
+// What plays the live channels is large and old TV doesn't need it: it comes when they are asked for.
+let hlsScript;
+const needHls = () => (hlsScript ||= new Promise(done => {
+  document.head.append(Object.assign(document.createElement('script'), { src: 'vendor/hls.min.js', onload: done, onerror: () => { hlsScript = null; done(); } }));
+}));
+
 // Resolves when the stream starts playing, rejects if it fails or stalls.
-function playStream(url, token) {
+async function playStream(url, token) {
+  if (!window.Hls) await needHls();
+  if (token !== tuneToken) throw new Error('stale');
   return new Promise((resolve, reject) => {
     const timeout = setTimeout(() => reject(new Error('timeout')), 8000);
     let playing = false;
@@ -848,6 +861,7 @@ function setEra(era) {
 function setMode(mode) {
   const place = here();
   state.mode = mode;
+  if (mode === 'live') needHls();
   document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
   relineup(place);
   persist();
@@ -1160,7 +1174,7 @@ async function boot() {
   renderProgram();
   if (state.on) tune(); // switched on while the list was loading
   // get YouTube ready before the first channel is tuned
-  if (state.retro) ensureRetroPlayer().catch(() => {});
+  if (state.retro) room.isOpen.then(() => ensureRetroPlayer()).catch(() => {});
 }
 
-boot();
+room.open(boot());
