@@ -40,6 +40,9 @@ jobs:
       - name: Build Arabic channel list (probing every stream)
         run: node scripts/build-playlists.mjs --check
 
+      - name: Make browsers load the scripts and styles that belong to this page
+        run: node scripts/stamp.mjs public
+
       - uses: actions/configure-pages@v6
 
       - uses: actions/upload-pages-artifact@v5
