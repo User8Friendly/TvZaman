@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="loading">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,8 +13,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Cairo:wght@400;700&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="tv.css">
+  <link rel="modulepreload" href="app.js">
+  <link rel="modulepreload" href="report.js">
+  <link rel="modulepreload" href="visitor.js">
+  <link rel="modulepreload" href="zones.js">
+  <link rel="modulepreload" href="abroad.js">
+  <link rel="modulepreload" href="tv.js">
+  <link rel="modulepreload" href="sounds.js">
+  <link rel="modulepreload" href="room.js">
+  <link rel="modulepreload" href="reception.js">
+  <link rel="modulepreload" href="ticks.js">
+  <link rel="modulepreload" href="airing.js">
+  <link rel="modulepreload" href="feed.js">
+  <link rel="modulepreload" href="seen.js">
 </head>
 <body class="era-70">
+  <div class="curtain" aria-hidden="true"><i></i></div>
   <div class="backdrop" aria-hidden="true"><div class="scene" id="scene"><div class="glow" id="glow"><i></i><i></i></div></div></div>
   <header class="top">
     <h1><span class="logo-ar">تلفزيون زمان</span><span class="logo-en">Zaman TV</span></h1>
@@ -132,7 +146,6 @@
     </p>
   </footer>
 
-  <script src="vendor/hls.min.js"></script>
   <script src="app.js" type="module"></script>
 </body>
 </html>

@@ -50,11 +50,13 @@ const fakeYouTube = `(() => {
 
 const browser = await chromium.launch();
 const errors = [];
-async function open(where = '', { fake = {}, init, offline, ...options } = {}) {
+async function open(where = '', { fake = {}, init, offline, slow = {}, ...options } = {}) {
   const page = await (await browser.newContext(options)).newPage();
   page.on('pageerror', e => errors.push(e.message));
   await page.route(u => u.origin !== new URL(site).origin, r => (offline && r.request().url().includes('ytimg') ? r.abort() : r.fulfill(
     r.request().url().includes('iframe_api') ? { contentType: 'text/javascript', body: fakeYouTube } : { status: 200, contentType: 'text/css', body: '' })));
+  // slow: { part of an address: how long it takes }
+  for (const [part, ms] of Object.entries(slow)) await page.route(u => u.pathname.includes(part), async r => { await new Promise(done => setTimeout(done, ms)); await r.continue().catch(() => {}); });
   await page.addInitScript(f => { window.fake = { loads: [], ...f }; window.opened = []; window.open = u => { opened.push(u); return null; }; }, fake);
   if (init) await page.addInitScript(init);
   await page.goto(site + where);
@@ -524,6 +526,40 @@ await check('the set has the shape its picture was made for, in every decade and
     }
   }
   return true;
+});
+await check('the whole page shows at once, however slowly its pieces come, also in another room', async () => {
+  // as the page is drawn, frame by frame: is it showing, and what is still missing?
+  const watch = () => {
+    window.early = []; window.dark = 0;
+    const look = () => {
+      requestAnimationFrame(look);
+      const curtain = document.querySelector('.curtain');
+      if (!curtain) return;
+      if (getComputedStyle(curtain).opacity === '1') { window.dark++; return; }
+      const css = (s, k) => getComputedStyle(document.querySelector(s)).getPropertyValue(k);
+      const here = new Set(performance.getEntriesByType('resource').filter(r => r.responseEnd).map(r => r.name));
+      for (const v of [css('.scene', 'background-image'), css('.tv', '--set'), css('.program', 'background-image'), css('.program', 'border-image-source')])
+        for (const [, u] of v.matchAll(/url\("?([^")]+)"?\)/g)) if (!here.has(new URL(u, document.baseURI).href)) early.push(u);
+      if (!document.querySelector('#setCategories input')) early.push('ticks');
+    };
+    look();
+  };
+  for (const options of [{ viewport: { width: 1400, height: 800 } }, phone]) {
+    const p = await open('#70/MA/1', { ...options, init: watch, slow: { 'room-': 700, 'set-': 1100, 'guide.json': 500, walnut: 300 } });
+    const shows = () => p.waitForFunction(() => !document.documentElement.classList.contains('loading') && getComputedStyle(document.querySelector('.curtain')).visibility === 'hidden');
+    await shows();
+    if (!await p.evaluate(() => dark)) return 'it did not wait';
+    await p.evaluate(() => { location.hash = '#90/KW/1'; }); await p.waitForTimeout(50); await shows(); // nothing of it was fetched ahead
+    await p.click('[data-era="80"]'); await p.click('[data-era="70"]'); await shows(); // changed one's mind
+    const early = await p.evaluate(() => early);
+    if (early.length) return [options.viewport.width, ...new Set(early)];
+  }
+  return true;
+});
+await check('a picture that never comes does not keep the page dark', async () => {
+  const p = await open('#70/MA/1', { slow: { 'room-maghreb-70': 11000 }, init: () => { const look = () => (document.querySelector('.curtain') && !document.documentElement.classList.contains('loading') ? window.shown = performance.now() : requestAnimationFrame(look)); look(); } });
+  const shown = await (await p.waitForFunction(() => window.shown)).jsonValue();
+  return shown < 10800 || shown;
 });
 await check('the lamp is lit at night only', async () => {
   const light = async h => { const p = await open('', { init: `Date.prototype.getHours = () => ${h}` }); return p.evaluate(() => document.documentElement.dataset.light); };

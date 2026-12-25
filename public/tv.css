@@ -24,14 +24,6 @@ body.era-90 .tv { --ratio: 1.36; }
 @media (max-width: 1060px) { .tv { --card: 0px; --side: 0px; --most: 800px; } }
 @media (pointer: coarse) { .tv { --least: 760px; } } /* fingers need bigger buttons */
 
-/* swapping the set when the decade changes */
-body.era-70 .tv { animation: set-70 .45s ease-out; }
-body.era-80 .tv { animation: set-80 .45s ease-out; }
-body.era-90 .tv { animation: set-90 .45s ease-out; }
-@keyframes set-70 { from { transform: translateX(-26px); opacity: 0; } }
-@keyframes set-80 { from { transform: translateY(18px); opacity: 0; } }
-@keyframes set-90 { from { transform: translateX(26px); opacity: 0; } }
-
 /* ---------- night mode ----------
    No filter on the cabinet or the bezel (see the top of this file): .body, the picture of the set, is dimmed instead. */
 .dark :is(.panel, .grille, .chin) { filter: brightness(.55); }
