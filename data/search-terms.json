@@ -19167,6 +19167,660 @@
    "aired": [
     "MA"
    ]
+  },
+  {
+   "q": "كرتون أمي نبع الحنان",
+   "country": "MA",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "نبع الحنان"
+   ]
+  },
+  {
+   "q": "مسلسل اللاعبون بالنار",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "اللاعبون بالنار"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل الإمام مسلم",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الإمام مسلم",
+    "الامام مسلم"
+   ],
+   "dated": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل المهنة طبيب",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "المهنة طبيب"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل عرس الصقر",
+   "country": "JO",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "عرس الصقر"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "برنامج أقواس سعيد سعيد العلوي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "أقواس",
+    "سعيد العلوي"
+   ]
+  },
+  {
+   "q": "برنامج تواصل القناة الأولى المغربية التسعينات",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "تواصل"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل جنان الكرمة",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "جنان الكرمة"
+   ]
+  },
+  {
+   "q": "سلسلة كنال 36 المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "كنال 36",
+    "canal 36"
+   ]
+  },
+  {
+   "q": "لحظة للطفل التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "لحظة للطفل"
+   ]
+  },
+  {
+   "q": "برنامج سنابل الأطفال القناة الأولى المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "سنابل"
+   ]
+  },
+  {
+   "q": "مسلسل الخروج من الدائرة",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الخروج من الدائرة"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "V les visiteurs série 1984 VF",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "visiteurs"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل الزوار مدبلج V",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "الزوار"
+   ],
+   "dated": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "بدون عائلة ريمي مسلسل",
+   "country": "XX",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "بدون عائلة"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل غدا تتفتح الزهور محمود ياسين",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "تتفتح الزهور"
+   ]
+  },
+  {
+   "q": "Billy le sportif بيلي الرياضي",
+   "country": "XX",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "billy",
+    "بيلي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل صور عائلية المغربي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "صور عائلية"
+   ]
+  },
+  {
+   "q": "برنامج مائدة شميشة القناة الأولى التسعينات",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "مائدة"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Hit international 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "hit international"
+   ]
+  },
+  {
+   "q": "مسلسل الشباب يعود يوما",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الشباب يعود يوما"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "كرتون الرغيف العجيب",
+   "country": "XX",
+   "decade": "90",
+   "channel": "cartoons",
+   "match": [
+    "الرغيف العجيب"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "فضاء المعارف القناة الأولى المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "فضاء المعارف"
+   ]
+  },
+  {
+   "q": "المسلسل اليوناني العطش مدبلج",
+   "country": "XX",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "العطش"
+   ],
+   "dated": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل لا تبحثوا عني المغربي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "لا تبحثوا عني"
+   ]
+  },
+  {
+   "q": "ملف الشهر القناة الأولى المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "ملف الشهر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل المولى إدريس الأكبر",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "المولى إدريس",
+    "المولى ادريس",
+    "مولاي إدريس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Cap danger série générique français",
+   "country": "XX",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "cap danger"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Madame est servie générique français",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "madame est servie"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل مازال النيل يجري",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "مازال النيل يجري",
+    "ما زال النيل يجري"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Bonjour les enfants 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "bonjour les enfants"
+   ]
+  },
+  {
+   "q": "نادي الأشبال 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "نادي الأشبال",
+    "نادي الاشبال"
+   ]
+  },
+  {
+   "q": "New York District générique français",
+   "country": "XX",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "new york district"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "New York Police Blues générique français",
+   "country": "XX",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "police blues"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Festival du rire de Montreux 1998",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "montreux"
+   ]
+  },
+  {
+   "q": "المجلة الرياضية 2M 1998",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "المجلة الرياضية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Trans World Sport 1998",
+   "country": "XX",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "trans world sport"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "سكيتش لحساب صابون",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "لحساب صابون",
+    "الحساب صابون"
+   ]
+  },
+  {
+   "q": "حكايات الطيب لعلج رمضان",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "الطيب لعلج",
+    "الطيب العلج"
+   ]
+  },
+  {
+   "q": "المسلسل المكسيكي من يكشف السر",
+   "country": "XX",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "يكشف السر"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "سكيتشات دنيا القناة الأولى رمضان 1997",
+   "country": "MA",
+   "decade": "90",
+   "channel": "comedy",
+   "match": [
+    "سكيتش"
+   ],
+   "dated": true
+  },
+  {
+   "q": "Inspecteur Derrick générique français",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "derrick"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل صراع المغربي القناة الأولى",
+   "country": "MA",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "صراع"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج رمضان والناس القناة الأولى",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "رمضان والناس"
+   ]
+  },
+  {
+   "q": "فيلم فرسان المجد المغربي Cavaliers de la gloire 1993",
+   "country": "MA",
+   "decade": "90",
+   "channel": "movies",
+   "match": [
+    "فرسان المجد",
+    "cavaliers de la gloire"
+   ]
+  },
+  {
+   "q": "مسرحية العب غيرها المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "theater",
+   "match": [
+    "غيرها"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسلسل كشف حساب القديم",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "كشف حساب"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "نافذة على المجتمع فرقة البدوي",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "نافذة على المجتمع",
+    "البدوي"
+   ]
+  },
+  {
+   "q": "جوق الإذاعة والتلفزة أحمد الوكيلي بطايحي رمل الماية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "music",
+   "match": [
+    "الوكيلي"
+   ]
+  },
+  {
+   "q": "الطيب كحل العيون تلاوة المسيرة القرآنية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "religious",
+   "match": [
+    "كحل العيون",
+    "المسيرة القرآنية"
+   ]
+  },
+  {
+   "q": "الدروس الحسنية الرمضانية 1993",
+   "country": "MA",
+   "decade": "90",
+   "channel": "religious",
+   "match": [
+    "الدروس الحسنية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "La panthère rose dessin animé années 70",
+   "country": "XX",
+   "decade": "70",
+   "channel": "cartoons",
+   "match": [
+    "panthère rose",
+    "panthere rose"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Portugal Italie 24 février 1993",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "portogallo",
+    "portugal"
+   ]
+  },
+  {
+   "q": "ألعاب البحر الأبيض المتوسط أثينا 1991 المغرب",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "1991"
+   ]
+  },
+  {
+   "q": "نهاية كأس العالم للشباب 1991 البرتغال البرازيل",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "1991"
+   ]
+  },
+  {
+   "q": "أسبوع الفرس 1991 الرباط",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "أسبوع الفرس"
+   ]
+  },
+  {
+   "q": "الواد سيد الشغال عادل إمام",
+   "country": "EG",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "سيد الشغال"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل الكواسر السوري",
+   "country": "XX",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الكواسر"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "أرض الرسالات وثائقي",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "أرض الرسالات"
+   ]
+  },
+  {
+   "q": "تدشين مسجد الحسن الثاني 30 غشت 1993",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "مسجد الحسن الثاني"
+   ],
+   "dated": true
+  },
+  {
+   "q": "في الأولى مجلة القناة الأولى 1997 جنريك",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "القناة الأولى"
+   ],
+   "dated": true
   }
  ]
 }
