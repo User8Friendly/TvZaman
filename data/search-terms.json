@@ -18642,6 +18642,531 @@
     "mauritanie"
    ],
    "dated": true
+  },
+  {
+   "q": "مسرحية عثمان أبو الفضول المحجوب الراجي",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "أبو الفضول",
+    "ابو الفضول",
+    "بو الفضول"
+   ]
+  },
+  {
+   "q": "مسرحية المحجوب الراجي فاطمة بنمزيان التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "المحجوب الراجي",
+    "بنمزيان"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مسرحية مغربية قديمة مصطفى فاكر",
+   "country": "MA",
+   "decade": "80",
+   "channel": "theater",
+   "match": [
+    "مصطفى فاكر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "الموسم الفلاحي التلفزة المغربية",
+   "country": "MA",
+   "decade": "80",
+   "channel": "tv",
+   "match": [
+    "الموسم الفلاحي"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ركن المفتي أسباب النزول التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "أسباب النزول"
+   ],
+   "dated": true
+  },
+  {
+   "q": "برنامج يقول المثل التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "يقول المثل"
+   ]
+  },
+  {
+   "q": "ذاكرة المدن مراكش القناة الأولى",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "ذاكرة المدن"
+   ]
+  },
+  {
+   "q": "برنامج المسابقات المسافر القناة الأولى المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "المسافر"
+   ],
+   "dated": true
+  },
+  {
+   "q": "2M en forme",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "2m en forme"
+   ]
+  },
+  {
+   "q": "2M Mag 2 magazine 1991",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "mag 2",
+    "mag2"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مقامات المجلة الثقافية القناة الثانية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "مقامات"
+   ],
+   "dated": true
+  },
+  {
+   "q": "ديكو الصغار 2M Diko junior",
+   "country": "MA",
+   "decade": "90",
+   "channel": "quiz",
+   "match": [
+    "ديكو",
+    "diko"
+   ]
+  },
+  {
+   "q": "2M International 1991",
+   "country": "MA",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "2m international"
+   ],
+   "dated": true
+  },
+  {
+   "q": "القناة الثانية أخبار 1991 2M",
+   "country": "MA",
+   "decade": "90",
+   "channel": "news",
+   "match": [
+    "2m",
+    "القناة الثانية"
+   ],
+   "dated": true
+  },
+  {
+   "q": "طرب الآلة الأندلسية التلفزة المغربية 1991",
+   "country": "MA",
+   "decade": "90",
+   "channel": "music",
+   "match": [
+    "آلة",
+    "الاندلس",
+    "الأندلس"
+   ],
+   "dated": true
+  },
+  {
+   "q": "أغاني وطنية عيد العرش 1991",
+   "country": "MA",
+   "decade": "90",
+   "channel": "music",
+   "match": [
+    "عيد العرش"
+   ],
+   "dated": true
+  },
+  {
+   "q": "مدرسة كرة القدم التلفزة المغربية",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "مدرسة كرة القدم"
+   ],
+   "dated": true
+  },
+  {
+   "q": "البطولة العربية لكرة اليد 1986",
+   "country": "MA",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "كرة اليد",
+    "handball"
+   ],
+   "dated": true
+  },
+  {
+   "q": "championnat d'Afrique judo 1986 Casablanca",
+   "country": "MA",
+   "decade": "80",
+   "channel": "sports",
+   "match": [
+    "judo",
+    "جيدو"
+   ],
+   "dated": true
+  },
+  {
+   "q": "نصف نهائي كأس إفريقيا 1994",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "1994"
+   ]
+  },
+  {
+   "q": "finale coppa Italia 1994 Sampdoria Ancona",
+   "country": "MA",
+   "decade": "90",
+   "channel": "sports",
+   "match": [
+    "ancona"
+   ]
+  },
+  {
+   "q": "مسلسل أزواج لكن غرباء",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "أزواج لكن غرباء",
+    "ازواج لكن غرباء"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل وجاء الإسلام بالسلام",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "جاء الإسلام بالسلام",
+    "جاء الاسلام بالسلام"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل محاكمة الدكتورة منى",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "محاكمة الدكتورة منى",
+    "محاكمة الدكتوره منى",
+    "محاكمة د منى"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل المحاكمة القديم الحلقة الأولى",
+   "country": "EG",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "المحاكمة"
+   ],
+   "dated": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل احذروا القديم",
+   "country": "EG",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "احذروا"
+   ],
+   "dated": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "فيلم عودة مواطن يحيى الفخراني 1986",
+   "country": "EG",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "عودة مواطن"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مغامرات بن بن لمياء وتابعها شيكو",
+   "country": "XX",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "بن بن",
+    "شيكو"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "المفتش كادجيت مدبلج",
+   "country": "XX",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "كادجيت",
+    "غادجيت",
+    "المفتش gadget"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "كرتون نجوم في سماء زرقاء",
+   "country": "XX",
+   "decade": "90",
+   "channel": "kids",
+   "match": [
+    "سماء زرقاء"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مغامرات روبي وبوبي كرتون",
+   "country": "XX",
+   "decade": "80",
+   "channel": "kids",
+   "match": [
+    "روبي وبوبي",
+    "روبي و بوبي"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "La porteuse de pain série 1973",
+   "country": "XX",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "porteuse de pain"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل بائعة الخبز مدبلج",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "بائعة الخبز"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "La Cinquième Dimension série 1985 VF",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "cinquième dimension",
+    "cinquieme dimension",
+    "5ème dimension",
+    "5eme dimension"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Hooker série générique français William Shatner",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "hooker"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Cosby Show version française",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "cosby"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Santa Barbara feuilleton générique français",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "santa barbara"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Top Models feuilleton TF1 1989",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "top models"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Rintintin junior ou Des jours et des vies générique français",
+   "country": "XX",
+   "decade": "80",
+   "channel": "series",
+   "match": [
+    "des jours et des vies"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Ushuaïa Nicolas Hulot 1991",
+   "country": "XX",
+   "decade": "90",
+   "channel": "tv",
+   "match": [
+    "ushuaïa",
+    "ushuaia"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل المفضلة المدبلج",
+   "country": "XX",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "المفضلة"
+   ],
+   "dated": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "الوجه الآخر للقمر مسلسل مدبلج",
+   "country": "XX",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "الوجه الآخر للقمر",
+    "الوجه الاخر للقمر"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "مسلسل ضريبة المجد",
+   "country": "XX",
+   "decade": "90",
+   "channel": "series",
+   "match": [
+    "ضريبة المجد"
+   ],
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "Honkytonk Man VF Clint Eastwood 1982",
+   "country": "XX",
+   "decade": "80",
+   "channel": "movies",
+   "match": [
+    "honkytonk"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
+  },
+  {
+   "q": "enquêtes à Washington série VF",
+   "country": "XX",
+   "decade": "70",
+   "channel": "series",
+   "match": [
+    "washington"
+   ],
+   "dubbed": true,
+   "aired": [
+    "MA"
+   ]
   }
  ]
 }
