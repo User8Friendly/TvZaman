@@ -48,14 +48,26 @@ button { font: inherit; cursor: pointer; }
 
 .selectors { display: flex; gap: 14px; flex-wrap: wrap; }
 .eras { display: flex; gap: 6px; }
-.eras button {
+.eras button, .dark-btn {
   background: rgba(0, 0, 0, .35);
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, .15);
   padding: 4px 14px;
   border-radius: 999px;
 }
-.eras button.active { background: var(--accent); color: #111; border-color: transparent; }
+.eras button.active, .dark-btn[aria-pressed="true"] { background: var(--accent); color: #111; border-color: transparent; }
+
+.dark-btn { display: flex; align-items: center; gap: 6px; }
+.dark-btn svg { width: 17px; height: 17px; fill: currentColor; }
+@media (max-width: 720px) { /* the decades and the moon share one line */
+  .top { padding-inline: 16px; }
+  .selectors { gap: 6px; flex-wrap: nowrap; }
+  .eras { gap: 4px; }
+  .eras button { padding: 4px 10px; }
+  .dark-btn { padding: 4px 8px; }
+  .dark-btn span { display: none; }
+}
+@media (max-width: 350px) { .eras button { font-size: 14px; } }
 
 /* ---------- the room, and the picture on the tube (the set itself is in tv.css) ---------- */
 .room {
@@ -310,6 +322,31 @@ body:is(.era-80, .era-90) .screen.turning-on > :not(.offscreen, .warm, .dot, .os
   box-shadow: 0 16px 28px rgba(0, 0, 0, .5), inset 0 2px 2px rgba(255, 255, 255, .85), inset 0 -4px 6px rgba(0, 0, 0, .35);
 }
 .era-90 .stations .current button { border-radius: 6px; }
+
+/* ---------- night mode: everything but the picture goes dim (the set's part is in tv.css) ---------- */
+.dark .scene { box-shadow: inset 0 0 0 200vmax rgba(0, 0, 0, .5); } /* over the room, under the light of the screen */
+.dark .era-80 .program { filter: brightness(.7); } /* black already */
+/* the two pale cards turn dark, with light print */
+.dark :is(.era-70, .era-90) .program {
+  --p-line: rgba(0, 0, 0, .6); --p-edge: rgba(255, 255, 255, .1);
+  --p-key: linear-gradient(#4a4640, #35322d 55%, #282521); --p-key-on: linear-gradient(#1b1916, #282521);
+  --p-key-up: 0 0 0 1px #0d0b09, inset 0 1px 0 rgba(255, 255, 255, .14); --p-key-down: 0 0 0 1px #0d0b09, inset 0 2px 4px #000;
+}
+.dark .era-70 .program {
+  --p-ink: #c9bda6; --p-on: #e59a45; --p-plate: linear-gradient(#2b2417, #352c1b); --p-plate-ink: #d6bd85; --p-tick: #d08a2c;
+  border-image-source: linear-gradient(#2c170b, #1f1007); border-image-slice: 1;
+  background: linear-gradient(rgba(24, 21, 17, .86), rgba(24, 21, 17, .86)) padding-box, url(img/brushed.webp) 0 0 / 512px 256px padding-box, #2a2620;
+  background-blend-mode: normal;
+  box-shadow: 0 20px 34px rgba(0, 0, 0, .6), inset 0 0 0 2px #4a463e, inset 0 0 0 3px #1c1a16;
+}
+.dark .era-90 .program {
+  --p-ink: #b9bec3; --p-on: #7fa9f0; --p-plate: linear-gradient(#2c342a, #353e32); --p-plate-ink: #a9c0a2; --p-tick: #46c257;
+  --p-key: linear-gradient(#4b5055, #3a3e42 50%, #2d3034); --p-key-on: linear-gradient(#1d1f22, #2a2d30);
+  background: url(img/grain.webp) 0 0 / 80px, linear-gradient(178deg, #3f4347, #2f3236 14%, #282b2e 74%, #1f2124);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, .5), inset 0 2px 2px rgba(255, 255, 255, .15), inset 0 -4px 6px rgba(0, 0, 0, .35);
+}
+.dark .top { filter: brightness(.72); }
+.dark .foot { opacity: .5; }
 
 /* ---------- footer ---------- */
 .foot { text-align: center; font-size: .8rem; opacity: .85; text-shadow: 0 1px 3px #000; padding: 0 16px 18px; }
