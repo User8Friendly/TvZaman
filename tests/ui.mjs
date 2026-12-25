@@ -32,6 +32,7 @@ const fakeYouTube = `(() => {
     set(s) { this.st = s; this.o.events?.onStateChange?.({ target: this, data: s }); }
     loadVideoById(x) { fake.loads.push(x); this.go(); }
     go() { clearTimeout(this.t); this.t = setTimeout(() => {
+      if (fake.dead && fake.dead(fake.loads.at(-1).videoId)) return this.o.events.onError({ data: 150 });
       if (fake.error) return this.o.events.onError({ data: fake.error });
       if (fake.blockSound && !this.m) { this.set(-1); if (fake.tellsBlock) this.o.events.onAutoplayBlocked?.({ target: this }); return; }
       const slow = fake.slowLoads?.includes(fake.loads.length) ? 60000 : fake.slow || 30;
@@ -278,6 +279,35 @@ await check('with no connection to YouTube it waits for the same clip, and says 
   await p.waitForSelector('#say', { state: 'visible', timeout: 8000 });
   await p.waitForTimeout(4500);
   return await p.evaluate(() => fake.loads.length) === 1;
+});
+const onlyCartoons = async p => { await p.click('#allCategories'); await tick(p, 'cartoons').click(); };
+await check('cartoons: when every clip is slow to start, it settles on one instead of "no signal"', async () => {
+  const p = await open('#90/MA/1', { fake: { slow: 12000 } }); await ready(p); await onlyCartoons(p);
+  await p.click('#powerBig');
+  await p.waitForFunction(() => !document.getElementById('nosignal').hidden || !document.getElementById('screen').classList.contains('tuning'), null, { timeout: 45000 });
+  return !await p.isVisible('#nosignal') && await loads(p) === 3 || await loads(p);
+});
+await check('cartoons: a channel whose own clips are all dead borrows from the others', async () => {
+  const p = await open('#90/MA/1'); await ready(p); await onlyCartoons(p);
+  await p.evaluate(() => { const first = new Set(); fake.dead = id => first.size < 12 && !!first.add(id); });
+  await p.click('#powerBig'); await playing(p);
+  return !await p.isVisible('#nosignal') && await loads(p) === 13 || await loads(p);
+});
+await check('cartoons: a dead clip among watched ones: a watched one airs again', async () => {
+  const p = await open('#90/MA/1'); await ready(p); await onlyCartoons(p);
+  await p.click('#powerBig'); await playing(p);
+  const id = await p.evaluate(() => fake.loads.at(-1).videoId);
+  // everything was watched but that clip, and now it doesn't play any more
+  await p.evaluate(ids => { localStorage['tvzaman:seen'] = JSON.stringify(ids.map((x, k) => [x, k + 1])); }, filed.decades[90].flatMap(c => c.channels.flatMap(ch => ch.videos.map(v => v.id))).filter(x => x !== id));
+  await p.addInitScript(x => { fake.dead = y => y === x; }, id);
+  await p.reload(); await ready(p); await p.click('#powerBig'); await playing(p);
+  return !await p.isVisible('#nosignal') && await p.evaluate(() => fake.loads.length) <= 2;
+});
+await check('no signal tries again by itself', async () => {
+  const p = await open('#90/MA/1', { fake: { error: 150 } }); await p.clock.install(); await ready(p);
+  await p.click('#powerBig'); await p.clock.runFor(20000); await p.waitForSelector('#nosignal:not([hidden])');
+  await p.evaluate(() => { fake.error = 0; }); await p.clock.runFor(35000); await playing(p);
+  return !await p.isVisible('#nosignal');
 });
 await check('the snow is short when the clip starts quickly', async () => {
   const p = await open(); await ready(p);

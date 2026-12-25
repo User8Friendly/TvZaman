@@ -404,17 +404,21 @@ function stopRetro() {
 
 // How long a clip may take to start before another one gets its place. Each skip in a row waits longer,
 // so a slow connection still ends up with a picture.
-const PATIENCE = [4000, 6000, 9000, 14000];
-const slowVideos = new Set(); // took too long since the page was opened: other clips go first
+// Two slow ones in a row and it isn't the clips (an advert before the video, a busy line): then it stays with
+// the next one long enough for that to pass, instead of skipping until nothing is left.
+const PATIENCE = [4000, 7000, 30000];
+const failedNow = new Set(); // didn't start since the page was opened: other clips go first
 
 const CARD = 1000; // the card between programmes stays at least this long, plus the time the next clip needs to start
+
+const MOST_FAILURES = 25; // in a row, before the TV says there is no signal
 
 function playRetro(ch, token) {
   let videos = ch.videos.filter(v => !state.badVideos.has(v.id));
   // every clip failed before: give them another chance rather than a channel that is dead for good
   if (!videos.length) { for (const v of ch.videos) state.badVideos.delete(v.id); videos = ch.videos; }
   if (!videos.length) return Promise.reject(new Error('no playable videos'));
-  const quick = videos.filter(v => !slowVideos.has(v.id));
+  const quick = videos.filter(v => !failedNow.has(v.id));
   if (quick.length) videos = quick;
   let { i, offset } = scheduleAt(videos);
   // a channel of nothing but series keeps its order, so it repeats
@@ -472,7 +476,6 @@ function playRetro(ch, token) {
           if (!fine && waits === 1) say('الإنترنت بطيء أو مقطوع، ننتظر الصورة');
           return arm(ms);
         }
-        slowVideos.add(videos[i].id);
         slowRow++;
         next(true);
       }, ms);
@@ -504,7 +507,7 @@ function playRetro(ch, token) {
       }
       // an episode is due soon: prefer clips that end by then
       const left = ch.untilEpisode?.(Date.now()) ?? Infinity;
-      if (!ch.inOrder) i = seen.pick(videos, i, { fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
+      if (!ch.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
       return false;
     };
     const watched = () => { if (!guests.has(videos[i])) seen.add(videos[i].id); };
@@ -516,10 +519,20 @@ function playRetro(ch, token) {
         console.warn(`[Zaman TV] skipping ${videos[i].id}${code ? ` (YouTube error ${code})` : ' (stuck)'}`);
         // only remember videos that are gone or not embeddable, not passing network trouble
         if ([100, 101, 150].includes(code)) { state.badVideos.add(videos[i].id); marked.push(videos[i].id); }
-        if (++failures >= Math.min(15, videos.length)) {
+        failedNow.add(videos[i].id);
+        failures++;
+        if (failures < MOST_FAILURES && !guests.size && videos.every(v => failedNow.has(v.id))) {
+          // a short channel ran dry: carry on with what the other channels have
+          const more = new Map(lineup()[state.country].channels.flatMap(c => c.videos || []).map(v => [v.id, v]));
+          for (const id of [...failedNow, ...state.badVideos]) more.delete(id);
+          videos = [...videos, ...more.values()];
+        }
+        if (failures >= MOST_FAILURES || videos.every(v => failedNow.has(v.id))) {
           disarm();
           // so many in a row is trouble with YouTube, not with the clips: don't hold it against them
           for (const id of marked) state.badVideos.delete(id);
+          failedNow.clear();
+          nosignalTimer = setTimeout(() => token === tuneToken && state.on && tune(), 30000); // it may pass: try again
           noise.stop();
           $('between').hidden = true;
           if (!started) reject(new Error('videos unavailable')); else $('nosignal').hidden = false;
@@ -542,6 +555,7 @@ function playRetro(ch, token) {
         failures = 0;
         slowRow = 0;
         marked.length = 0;
+        failedNow.delete(videos[i].id);
         if (shown) return; // back after a pause or a slow moment: nothing to announce
         const load = loads;
         // keep the snow up a moment longer while the first frames settle

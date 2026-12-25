@@ -19,10 +19,16 @@ export function createSeen(storage) {
     // The first clip from position i on that wasn't watched yet and passes `fits`, else the first unwatched one.
     // back: the viewer is coming to the channel, so what they watched a moment ago may still be on.
     // Once every clip was watched, the half watched longest ago comes round again.
-    pick(videos, i, { fits = () => true, back = false, now = Date.now() } = {}) {
+    // skip: clips that just failed to play. A watched clip is better than one of those.
+    pick(videos, i, { fits = () => true, skip = () => false, back = false, now = Date.now() } = {}) {
       const fresh = v => !seen.has(v.id) || (back && now - seen.get(v.id) < JUST_NOW);
-      const order = videos.map((_, k) => (i + k) % videos.length);
+      const all = videos.map((_, k) => (i + k) % videos.length);
+      const good = all.filter(k => !skip(videos[k]));
+      const order = good.length ? good : all;
       let open = order.filter(k => fresh(videos[k]));
+      if (!open.length && order.length < all.length) {
+        return order.reduce((a, b) => (seen.get(videos[b].id) < seen.get(videos[a].id) ? b : a));
+      }
       if (!open.length) {
         const ids = new Set(videos.map(v => v.id));
         const watched = [...seen.keys()].filter(id => ids.has(id));
