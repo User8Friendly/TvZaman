@@ -1,0 +1,33 @@
+/* the page about the site (about.html); the TV page has style.css */
+* { box-sizing: border-box; }
+body { margin: 0; background: #150c07; color: #f3e6cf; font: 1.08rem/1.85 'Cairo', system-ui, sans-serif; }
+header, main, footer { width: min(860px, 100%); margin-inline: auto; padding-inline: 20px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 16px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #f3e6cf; outline-offset: 3px; }
+.logo { text-decoration: none; white-space: nowrap; }
+.logo-ar { font: 700 1.6rem 'Reem Kufi', sans-serif; color: #e0a040; }
+.logo-en { font: 1.2rem 'VT323', monospace; letter-spacing: 2px; opacity: .75; margin-inline-start: 6px; }
+.button { display: inline-block; padding: 6px 20px; border-radius: 999px; background: #e0a040; color: #150c07; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.button:hover { background: #f0b45a; }
+h1, h2 { font-family: 'Reem Kufi', sans-serif; line-height: 1.35; }
+h1 { margin: 28px 0 10px; font-size: clamp(2.1rem, 7vw, 3.2rem); }
+h2 { margin: 0 0 10px; font-size: 1.5rem; color: #e0a040; }
+p { margin: 0 0 14px; max-width: 42em; }
+.lead { font-size: 1.28rem; }
+section { margin-top: 44px; }
+ul { list-style: none; margin: 0; padding: 0; }
+.decades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.decades a { display: flex; flex-direction: column; height: 100%; padding-bottom: 14px; overflow: hidden; border-radius: 10px; background: #25170e; text-decoration: none; line-height: 1.6; }
+.decades a:hover { box-shadow: 0 0 0 2px #e0a040; }
+.decades img { display: block; width: 100%; height: auto; }
+.decades :is(b, span) { padding-inline: 16px; }
+.decades b { margin-top: 10px; font: 700 1.5rem 'Reem Kufi', sans-serif; }
+.decades span { font-size: .95rem; }
+.countries { display: flex; flex-wrap: wrap; gap: 8px; }
+.countries a { display: block; padding: 5px 16px; border: 1px solid rgba(243, 230, 207, .35); border-radius: 999px; text-decoration: none; }
+.countries a:hover { border-color: #e0a040; color: #e0a040; }
+.other { font-size: 1rem; }
+.other h2 { font-size: 1.2rem; }
+footer { padding-block: 40px 56px; text-align: center; }
+@media (max-width: 640px) { .decades { grid-template-columns: 1fr; } .logo-ar { font-size: 1.4rem; } .logo-en { font-size: 1rem; letter-spacing: 1px; } .button { padding-inline: 14px; } }
