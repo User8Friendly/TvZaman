@@ -3,7 +3,7 @@
 import { partAt } from './airing.js';
 
 const LOW = 3;    // clips the visitor hasn't watched yet, at least, before asking for more
-const PAGES = 5;  // answers in a row, at most, for a visitor who has watched nearly everything
+const PAGES = 8;  // answers in a row, at most, for a visitor who has watched nearly everything
 const WAITS = [0, 1500, 4000]; // before each try
 
 const pause = ms => new Promise(r => setTimeout(r, ms));
@@ -44,11 +44,14 @@ export function createFeed(query, { isNew, live, added = () => {}, turned = () =
     // seconds until something else is due: an episode, or another part of the day
     left: () => Math.min(Infinity, ...[...feed.episodes.map(e => e.start), feed.until || Infinity].map(t => (t - feed.now()) / 1000).filter(s => s > 0)),
     over: () => !!feed.until && feed.now() >= feed.until,
+    // nothing left in hand that the visitor hasn't watched, but there is more to ask for
+    dry: () => !feed.all && !feed.inOrder && !feed.clips.some(isNew),
     async open() {
       const first = await page();
       feed.offset = first.offset;
       feed.inOrder = first.inOrder;
-      await fill().catch(() => {}); // there is something to show already
+      // one new clip is enough to start with: whoever flips through the channels doesn't stay for the others
+      await fill(1).catch(() => {}); // there is something to show already
       return feed;
     },
     // Asks for more when it is time to; the picture doesn't wait for it.
@@ -69,9 +72,9 @@ export function createFeed(query, { isNew, live, added = () => {}, turned = () =
     feed.clips.push(...fresh);
     return { ...a, fresh, another };
   }
-  async function fill() {
+  async function fill(low = LOW) {
     const late = () => feed.next !== null && feed.now() >= feed.next; // the episodes in hand are over
-    for (let n = 0; n < PAGES && (late() || feed.over() || (!feed.all && feed.clips.filter(isNew).length < LOW)); n++) {
+    for (let n = 0; n < PAGES && (late() || feed.over() || (!feed.all && feed.clips.filter(isNew).length < low)); n++) {
       const { fresh, another } = await page();
       (another ? turned : added)(fresh);
     }
