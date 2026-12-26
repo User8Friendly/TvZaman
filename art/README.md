@@ -43,3 +43,13 @@ Which countries share a region is in `public/room.js`.
 ## The About page
 
 `python3 art/about.py` puts each set in a room and saves the three small pictures of `public/about.html`.
+
+## The picture of a shared link
+
+`node art/share.mjs` makes `public/img/share.jpg`, which WhatsApp, Facebook and others show beside a link to the site.
+It also saves the logo as pictures: `public/img/icon.png` and `art/build/profile.png`, a square one for social pages.
+
+## The logo
+
+`python3 art/logo.py` draws `logo.svg` (the emblem), `logo-line.svg` (one line, for phones and the About page) and
+`icon.svg` (the browser tab). Run `node art/share.mjs` after it.

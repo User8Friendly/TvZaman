@@ -824,6 +824,19 @@ await check('panel: Later goes round at the end, ← goes back', async () => {
   const a = await t(); await p.keyboard.press('ArrowRight'); const b = await t(); await p.keyboard.press('ArrowLeft');
   return a !== b && a === await t();
 });
+await check('the site\'s emblem is drawn at every width, clear of the set, the decades and the card', async () => {
+  const p = await open('#70/MA/1');
+  for (const [width, height] of [[320, 568], [390, 664], [768, 1024], [1024, 768], [1200, 600], [1920, 1080]]) {
+    await p.setViewportSize({ width, height }); await p.waitForTimeout(400);
+    const bad = await p.evaluate(() => {
+      const img = document.querySelector('.top h1 img'), l = img.getBoundingClientRect();
+      if (!img.complete || !img.naturalWidth) return 'no picture';
+      return ['#tv', '.eras', '#program'].filter(q => { const r = document.querySelector(q).getBoundingClientRect(); return l.left < r.right && r.left < l.right && l.top < r.bottom && r.top < l.bottom; }).join();
+    });
+    if (bad) return [width, bad];
+  }
+  return true;
+});
 await check('about: opens from the TV page, and its links tune the TV', async () => {
   const p = await open(); await p.click('.foot a[href="about"]'); await p.waitForSelector('.countries');
   const links = await p.$$eval('.countries a, .decades a', as => as.map(a => a.getAttribute('href')));
@@ -832,6 +845,15 @@ await check('about: opens from the TV page, and its links tune the TV', async ()
   if (bad.length || links.length !== guide[80].length + 3) return [links.length, bad];
   await p.click('.countries a[href="/#80/EG"]'); await p.waitForFunction(() => document.getElementById('countrySelect')?.options.length);
   return await p.evaluate(() => document.body.classList.contains('era-80') && document.getElementById('countrySelect').selectedOptions[0].textContent.includes('مصر'));
+});
+await check('search engines: every page of the sitemap exists, names itself, and has its share picture', async () => {
+  const dist = path.join(root, '../dist'), pages = [...fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  const bad = pages.filter(u => {
+    const file = path.join(dist, u === 'https://zamantv.com/' ? 'index.html' : `${new URL(u).pathname}.html`), html = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    const picture = html.match(/og:image" content="https:\/\/zamantv\.com\/(.*?)"/)?.[1];
+    return !html.includes(`<link rel="canonical" href="${u}">`) || !picture || !fs.existsSync(path.join(dist, picture));
+  });
+  return (pages.length > 1 && !bad.length) || bad;
 });
 await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(...queue.shift()); }));
 await check('no script errors along the way', async () => (errors.length ? errors : true), true);
