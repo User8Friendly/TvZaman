@@ -116,7 +116,7 @@ const episodeOn = (ch, when) => ch.episodesAt(when).episodes.map(e => ({ ...e, .
 const atTime = (when, timezoneId = 'UTC') => ({ timezoneId, extraHTTPHeaders: { 'x-shift': String(when - Date.now()) } });
 const catsOf = async (p, decade, country) => {
   const id = await p.evaluate(() => fake.loads.at(-1).videoId);
-  return filed.decades[decade].find(c => c.code === country).channels.filter(ch => ch.videos.some(v => v.id === id)).map(ch => ch.id);
+  return shelves[`${decade}-${country}`].clips.find(v => v.id === id)?.cats || [];
 };
 await check('every category starts ticked, once, also for someone with choices from the old settings', async () => {
   const p = await open('#80/MA', { init: () => { localStorage['tvzaman:v1'] = JSON.stringify({ v: 2, offCategories: ['ads', 'songs'], offCountries: ['MA'], offLanguages: ['fr'] }); } });
@@ -156,12 +156,14 @@ await check('clips already watched are skipped, also after a reload; flipping ba
     played.push(await last());
   }
   if (new Set(played).size !== 4) return played;
-  if ((await p.evaluate(() => JSON.parse(localStorage['tvzaman:seen']).map(x => x[0]))).join() !== played.slice(0, 3).join()) return 'not remembered';
+  // adverts come round again, so they aren't remembered
+  const watched = played.slice(0, 3).filter(id => !shelves['90-MA'].clips.find(v => v.id === id).cats.includes('ads'));
+  if ((await p.evaluate(() => JSON.parse(localStorage['tvzaman:seen']).map(x => x[0]))).join() !== watched.join()) return 'not remembered';
   await p.keyboard.press('ArrowUp'); await playing(p); await p.keyboard.press('ArrowDown'); await playing(p);
   if (await last() !== played[0]) return 'flipping back changed the clip';
   await p.evaluate(() => { localStorage['tvzaman:seen'] = JSON.stringify(JSON.parse(localStorage['tvzaman:seen']).map(([id]) => [id, 0])); });
   await p.reload(); await ready(p); await p.click('#powerBig'); await playing(p);
-  return !played.slice(0, 3).includes(await last()) || 'an old clip came back';
+  return !watched.includes(await last()) || 'an old clip came back';
 });
 await check('a series is joined partway at its hour, then the mix carries on', async () => {
   let when = Date.UTC(2027, 0, 5), k;
@@ -197,6 +199,18 @@ await check('when the hour of the cartoons is over, the next clip is of the next
   await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(n => fake.loads.length > n, before[0]);
   const after = await p.evaluate(() => fake.loads.at(-1).videoId);
   return ids(seven).includes(after) || after;
+});
+await check('adverts come after a programme, a few at a time, also for somebody who has seen most programmes', async () => {
+  const when = Date.UTC(2027, 0, 5, 12, 20);
+  const known = shelves['90-MA'].clips.filter((v, i) => i % 3).map(v => [v.id, when]);
+  const p = await open('#90/MA/1', { ...atTime(when), init: `localStorage['tvzaman:seen'] = '${JSON.stringify(known)}'` });
+  await ready(p); await p.click('#powerBig'); await playing(p);
+  let line = '';
+  for (let n = 1; n <= 24; n++) {
+    line += (await catsOf(p, 90, 'MA')).includes('ads') ? 'a' : '-';
+    await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(n => fake.loads.length > n, n); await playing(p);
+  }
+  return /-a+-/.test(line) && !/a{4}/.test(line) || line;
 });
 await check('the page is given a few clips, not the list', async () => {
   const p = await open('#80/MA/1'); const answers = [];

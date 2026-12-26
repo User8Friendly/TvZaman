@@ -391,6 +391,7 @@ const CARD = 1000; // the card between programmes stays at least this long, plus
 
 const MOST_FAILURES = 25; // in a row, before the TV says there is no signal
 
+const isAd = v => !!v.cats?.includes('ads');
 const usable = v => !state.badVideos.has(v.id);
 
 // The clips of a channel as they are asked for, from what is on now.
@@ -400,7 +401,9 @@ function feedOf(ch, live, added, turned) {
   const off = c.cats.map(x => x.id).filter(id => state.offCategories.has(id)).join();
   const nolang = languagesOf(c).filter(l => state.offLanguages.has(l)).join();
   const query = { d: state.era, c: c.code, n: ch.id, ...(off && { off }), ...(nolang && { nolang }) };
-  return createFeed(query, { live, added, turned, isNew: v => !seen.has(v.id) && usable(v) && !failedNow.has(v.id) });
+  // adverts come round again, so they say nothing about how much there is left to see, unless they are all there is
+  const onlyAds = c.cats.every(x => x.id === 'ads' || state.offCategories.has(x.id));
+  return createFeed(query, { live, added, turned, isNew: v => (onlyAds || !isAd(v)) && !seen.has(v.id) && usable(v) && !failedNow.has(v.id) });
 }
 
 let lastTuned = 0;
@@ -508,6 +511,7 @@ async function playRetro(ch, token) {
     // Moves on to the next clip; true when it is the next part of the same episode.
     const advance = () => {
       feed.stock();
+      const wasAd = isAd(videos[i]);
       if (guests.delete(videos[i])) videos.splice(i, 1); else i++;
       i %= videos.length; // the end of the playlist loops back to the start
       if (guests.has(videos[i])) return true;
@@ -520,11 +524,12 @@ async function playRetro(ch, token) {
       }
       // an episode is due soon: prefer clips that end by then
       const left = feed.left();
-      if (!feed.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
+      // adverts come after a programme: not again when the programmes since the last ones were passed over
+      const noAds = wasAd && !isAd(videos[i]);
+      if (!feed.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id) || (noAds && isAd(v)), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
       return false;
     };
-    const watched = () => { if (!guests.has(videos[i])) seen.add(videos[i].id); };
-    const isAd = v => v.cats?.includes('ads');
+    const watched = () => { if (!guests.has(videos[i]) && !isAd(videos[i])) seen.add(videos[i].id); };
     const next = async (failed, code) => {
       if (session !== s) return;
       const before = videos[i];

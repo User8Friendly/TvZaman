@@ -6,6 +6,7 @@ import { createSeen } from '../public/seen.js';
 import { shelve, unshelve } from '../lib/shelf.js';
 import { answer, channelsOf, scheduleAt } from '../lib/onair.js';
 import { choose } from '../public/ticks.js';
+import { spotOrNot } from '../lib/spots.js';
 import { partOfDay, homesOf } from '../lib/grid.js';
 
 let n = 0;
@@ -43,6 +44,14 @@ assert.equal(readEpisode('إشهار زبدة لابريري سنة 1998'), null
   assert.equal(o.copies.size, 1);
 }
 
+// adverts: short ones air wherever they were filed, collections don't
+for (const [title, secs, cats, what] of [
+  ['PUB maroc 80s اشهارات مغربية قديمة', 607, ['ads'], 'collection'], ['الاعلانات التجارية عام 1987', 90, ['ads'], 'collection'],
+  ['إشهار صابون تيد 1993', 45, ['ads'], 'spot'], ['Publicité Tide Maroc', 46, ['theater'], 'spot'],
+  ['أحسن و أغرب 10 إشهارات التسعينات', 332, ['theater'], 'collection'], ['JINGLE PUB 2M MAROC 1996', 374, ['tv'], 'collection'],
+  ['جيهان نصر: بدأت في الإعلانات', 805, ['tv'], null], ['كوكتيل أغاني التسعينات', 5175, ['songs'], null], ['إعلان الوحدة اليمنية', 91, ['news'], null],
+]) assert.equal(spotOrNot({ title, secs }, cats), what, title);
+
 // the real lineup: every decade and country
 const data = JSON.parse(fs.readFileSync(new URL('../public/data/retro.json', import.meta.url)));
 const { guide, shelves } = shelve(data);
@@ -72,6 +81,10 @@ for (const [decade, countries] of Object.entries(data.decades)) {
       for (const ch of channels) {
         const { videos } = ch.programmeAt(t);
         assert(videos.length, `${where}: nothing on channel ${ch.id} in ${part.id}`);
+        // a few short adverts between programmes
+        const line = videos.map(v => (v.cats.includes('ads') ? 'a' : '-')).join('');
+        assert(!/a{4}/.test(line), `${where}: a long break on channel ${ch.id} in ${part.id}`);
+        assert(videos.every(v => !v.cats.includes('ads') || v.secs - (v.start || 0) <= 120), `${where}: a long advert`);
         for (const v of videos) assert(!plan.copies.has(v.id) && !inShow.has(v.id), `${where}: ${v.id} airs in the mix`);
       }
       t = part.end;

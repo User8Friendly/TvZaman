@@ -49,6 +49,10 @@ only series are ticked they air one after another, still in order. Second upload
 same episode at about the same length, or nearly the same title and the same length. Nothing is deleted: all of this is worked out from
 `public/data/retro.json` when the site is built and when a channel is asked for, so new clips find their place by themselves. `node tests/schedule.mjs` checks it.
 
+**Adverts and jingles** (`lib/spots.js`): up to three short ones come between two programmes, never in the middle of one.
+Anything over two minutes, or a string of adverts in one video, stays off the air, also when it was filed under another
+category. This is decided from the title and the length when the site is built, so new clips follow the same rule.
+
 **No repeats** (`public/seen.js`): the visitor's own browser remembers the clips they watched for half a minute or to
 the end, and the mix skips those. When a channel has nothing new left, the clips watched longest ago come round again.
 Series keep their hour and order whatever was watched.
