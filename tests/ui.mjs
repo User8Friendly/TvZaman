@@ -525,7 +525,19 @@ await check('phone: the small controls answer a finger that lands just beside th
   await near('#muteBtn', .5, -.4); const muted = await p.getAttribute('#muteBtn', 'aria-pressed');
   await near('#power', .5, 1.2);
   await p.waitForFunction(() => !document.getElementById('screen').classList.contains('on'), null, { timeout: 3000 }); // it takes a moment to go dark
-  return a === '04' && louder === true && b === '07' && +d === +c % 12 + 1 && muted === 'true' || [a, louder, b, c, d, muted];
+  await p.click('[data-era="00"]'); await near('#power', .5, -.2); await playing(p);
+  const e = await osd(p); await near('#chUp', .5, 1.3); const f = await osd(p);
+  return a === '04' && louder === true && b === '07' && +d === +c % 12 + 1 && muted === 'true' && +f === +e % 12 + 1 || [a, louder, b, c, d, muted, e, f];
+});
+await check('phone: the four decades and the moon fit on one line, down to the smallest phones', async () => {
+  for (const width of [320, 360, 390, 430]) {
+    const p = await open('#00/MA/3', { ...phone, viewport: { width, height: 700 } }); await ready(p);
+    const r = await p.locator('.eras button, .dark-btn').evaluateAll(l => l.map(b => b.getBoundingClientRect()).map(b => [b.left, b.right, b.top]));
+    if (r.length !== 5 || r.some(([l, right, top]) => l < 4 || right > width || Math.abs(top - r[0][2]) > 4)) return [width, r];
+    if (await p.evaluate(() => document.documentElement.scrollWidth) > width) return [width, 'the page is wider than the phone'];
+    await p.context().close();
+  }
+  return true;
 });
 await check('the set carries only power, channel and volume', async () => {
   const p = await open('#70/MA/3'); await ready(p);
@@ -545,7 +557,7 @@ await check('sound refused: the mute button shows it and turns the sound on', as
 await check('the room fills the page behind the set, which stands on its floor, in every decade and size', async () => {
   for (const viewport of [{ width: 1440, height: 900 }, { width: 2560, height: 1300 }, { width: 800, height: 1100 }, { width: 390, height: 844 }]) {
     const p = await open('#70/MA/1', { viewport }); await ready(p);
-    for (const era of [70, 80, 90]) {
+    for (const era of [70, 80, 90, '00']) {
       await p.click(`[data-era="${era}"]`); await p.waitForFunction(() => !document.getElementById('tv').getAnimations().length);
       const r = await p.evaluate(() => {
         const s = document.getElementById('scene').getBoundingClientRect(), t = document.getElementById('tv').getBoundingClientRect(), d = document.documentElement, feet = Number(getComputedStyle(document.getElementById('scene')).getPropertyValue('--feet'));
@@ -560,7 +572,7 @@ await check('the room fills the page behind the set, which stands on its floor, 
 await check('each region gets its own rooms, and the set stands on its spot in every one', async () => {
   for (const options of [{ viewport: { width: 1920, height: 1080 } }, { viewport: { width: 1366, height: 768 } }, { viewport: { width: 2560, height: 1080 } }, phone]) {
     const p = await open('#80/KW/1', options); await ready(p);
-    for (const [era, country, picture] of [['KW', 'gulf'], ['YE', 'gulf'], ['EG', 'egypt'], ['IQ', 'levant'], ['MA', 'maghreb'], ['MR', 'maghreb']].flatMap(([country, region]) => ['70', '80', '90'].map(era => [era, country, `room-${region}-${era}`]))) {
+    for (const [era, country, picture] of [['KW', 'gulf'], ['YE', 'gulf'], ['EG', 'egypt'], ['IQ', 'levant'], ['MA', 'maghreb'], ['MR', 'maghreb']].flatMap(([country, region]) => ['70', '80', '90', '00'].map(era => [era, country, `room-${region}-${era}`]))) {
       await p.evaluate(h => { location.hash = h; }, `${era}/${country}/1`);
       await p.waitForTimeout(100);
       await p.evaluate(() => Promise.all(document.getElementById('tv').getAnimations().map(a => a.finished))); // the set slides in
@@ -577,7 +589,7 @@ await check('each region gets its own rooms, and the set stands on its spot in e
 await check('the set has the shape its picture was made for, in every decade and size', async () => {
   for (const options of [{ viewport: { width: 1920, height: 1080 } }, { viewport: { width: 1100, height: 700 } }, phone, { ...phone, viewport: { width: 600, height: 900 } }]) {
     const p = await open('#70/MA/1', options); await ready(p);
-    for (const era of ['70', '80', '90']) {
+    for (const era of ['70', '80', '90', '00']) {
       await p.evaluate(h => { location.hash = h; }, `${era}/MA/1`);
       await p.waitForTimeout(100);
       const [is, made] = await p.evaluate(() => { const tv = document.getElementById('tv'); return [tv.offsetHeight / tv.offsetWidth * 100, Number(getComputedStyle(tv).getPropertyValue('--tall'))]; });
@@ -603,7 +615,7 @@ await check('the card folds by itself after three seconds, unless it is in use, 
   return true;
 }, true); // alone: it goes by the clock
 await check('phone: the bar of the folded card is in sight without scrolling, under a set as wide as the page', async () => {
-  for (const era of [70, 80, 90]) {
+  for (const era of [70, 80, 90, '00']) {
     const p = await open(`#${era}/MA/1`, { ...phone, viewport: { width: 390, height: 664 } }); // what the browser's own bars leave of an iPhone's screen
     await p.waitForFunction(() => document.getElementById('program').classList.contains('folded')); await p.waitForTimeout(600);
     const [bar, feet, wide] = await p.evaluate(() => { const c = document.getElementById('program').getBoundingClientRect(), t = document.getElementById('tv').getBoundingClientRect(); return [c.bottom, c.top - t.bottom, t.width]; });
@@ -842,7 +854,7 @@ await check('about: opens from the TV page, and its links tune the TV', async ()
   const links = await p.$$eval('.countries a, .decades a', as => as.map(a => a.getAttribute('href')));
   const guide = JSON.parse(fs.readFileSync(path.join(root, '../dist/data/guide.json'))).decades;
   const bad = links.filter(h => { const [era, code] = h.slice(2).split('/'); return !guide[era] || (code && !guide[era].some(c => c.code === code)); });
-  if (bad.length || links.length !== guide[80].length + 3) return [links.length, bad];
+  if (bad.length || links.length !== guide[80].length + Object.keys(guide).length) return [links.length, bad];
   await p.click('.countries a[href="/#80/EG"]'); await p.waitForFunction(() => document.getElementById('countrySelect')?.options.length);
   return await p.evaluate(() => document.body.classList.contains('era-80') && document.getElementById('countrySelect').selectedOptions[0].textContent.includes('مصر'));
 });

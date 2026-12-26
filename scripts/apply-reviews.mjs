@@ -4,6 +4,7 @@
 //
 //   keep MA 80 ads: id1 id2 ...      keep these clips on that country's 80s "ads" channel
 //   keep MA,DZ 70,80 ads,songs: id3  several countries, decades or categories: the clip airs in each
+//   keep MA 00 series: id9           00 = the 2000s
 //   keep XX 80 cartoons: id4         XX = every country (dubbed cartoons and the like)
 //   keep MA 70 ads lang=ar,fr: id5   the clip's languages (ar, ber = Amazigh, fr, en)
 //   keep MA 70 ads: id6@12           start the clip 12 seconds in, past the uploader's intro
@@ -49,7 +50,7 @@ for (const line of body.split('\n').map(l => l.trim())) {
     const secs = Number(m[1]), who = m[2].trim();
     if (secs) reviews.intros[who] = secs; else delete reviews.intros[who];
     notes.push(secs ? `Clips from ${who} now start ${secs} s in, past its intro.` : `Clips from ${who} start at the beginning again.`);
-  } else if ((m = /^keep\s+([A-Z]{2}(?:,[A-Z]{2})*)\s+((?:70|80|90)(?:,(?:70|80|90))*)\s+([\p{L}\p{N}-]{2,30}(?:,[\p{L}\p{N}-]{2,30})*)(?:\s+lang=((?:ar|ber|fr|en)(?:,(?:ar|ber|fr|en))*))?:\s*(.*)$/u.exec(line))) {
+  } else if ((m = /^keep\s+([A-Z]{2}(?:,[A-Z]{2})*)\s+((?:70|80|90|00)(?:,(?:70|80|90|00))*)\s+([\p{L}\p{N}-]{2,30}(?:,[\p{L}\p{N}-]{2,30})*)(?:\s+lang=((?:ar|ber|fr|en)(?:,(?:ar|ber|fr|en))*))?:\s*(.*)$/u.exec(line))) {
     const [countries, decades, channels] = m.slice(1, 4).map(x => [...new Set(x.split(','))]);
     const languages = m[4] ? [...new Set(m[4].split(','))] : null;
     const ids = m[5];

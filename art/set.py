@@ -92,6 +92,7 @@ def ball(x,z,y,r,m): bpy.ops.mesh.primitive_uv_sphere_add(radius=r*U,location=at
 def opening(): # the edge of the picture tube, as in the .mask of index.html, in the 400 x 300 of its view box
     P=[(36,8),((200,-1),(364,8)),((388,10),(391,34)),((401,150),(391,266)),((388,290),(364,292)),((200,301),(36,292)),((12,290),(9,266)),((-1,150),(9,34)),((12,10),(36,8))]
     if era=='90': P=[(16,4.5),((200,-1),(384,4.5)),((394,5),(395,16)),((401,150),(395,284)),((394,295),(384,295.5)),((200,301),(16,295.5)),((6,295),(5,284)),((-1,150),(5,16)),((6,5),(16,4.5))]
+    if era=='00': P=[(6,2),((200,1),(394,2)),((398,2),(398,6)),((399,150),(398,294)),((398,298),(394,298)),((200,299),(6,298)),((2,298),(2,294)),((1,150),(2,6)),((2,2),(6,2))]
     p=[];q=P[0]; x,z,w,h=R['.tube']
     for c,e in P[1:]:
         for i in range(24): t=i/24; p.append(tuple((1-t)**2*q[j]+2*t*(1-t)*c[j]+t*t*e[j] for j in (0,1)))
@@ -108,7 +109,7 @@ def funnel(r,rad,y0,deep,m): # the frame's inner sides, sloping from the rectang
     loft([(mix(t),y0+deep*d) for t,d in ((0,0),(.03,.012),(.07,.05),(.25,.24),(.5,.5),(.75,.76),(.95,.95),(1,1.02),(1.0,1.2))],m,False,None,60)
     g=bpy.data.materials.new('hole'); g.use_nodes=True; g.node_tree.nodes.clear(); N=g.node_tree.nodes; o=N.new('ShaderNodeOutputMaterial'); hh=N.new('ShaderNodeHoldout'); g.node_tree.links.new(hh.outputs[0],o.inputs[0])
     loft([(tube,y0+deep*1.05),([(cx+(a-cx)*.5,cz+(b-cz)*.5) for a,b in tube],y0+deep*1.05)],g,True)
-x,z,w,h=R['.cabinet']; bez=R['.bezel']; tub=R['.tube']; pan=R['.panel']; rim={'70':2.7,'80':2.1,'90':1.5}[era]
+x,z,w,h=R['.cabinet']; bez=R['.bezel']; tub=R['.tube']; pan=R['.panel']; rim={'70':2.7,'80':2.1,'90':1.5,'00':1.3}[era]
 if not wide: rim=tub[0]-bez[0]
 if era=='70':
     wood=mat((.3,.15,.07),.33,0,.25,img=(BUILD+'walnut.png',1.0,.62)); alu=mat((.62,.585,.51),.36,1,noise=60,strength=.35,dist=.0006,stretch=(.6,1,34),aniso=.5,vary=.10)
@@ -149,18 +150,19 @@ if era=='70':
     for g in (-52,44):
         s,c=math.sin(math.radians(g)),math.cos(math.radians(g)); o=lambda q:(b+(.8*k if g>0 else -.8*k)+s*L*q,-1.5*k-c*L*q,14); rod(o(0),o(.42),.36*k,.36*k,chrome); rod(o(.42),o(.75),.25*k,.25*k,chrome); rod(o(.75),o(1),.14*k,.14*k,chrome); ball(*o(1),.5*k,chrome)
 else:
-    dark=era=='80'
+    dark=era=='80'; flat=era=='00'
     if dark: shell=mat((.032,.032,.035),.44,noise=330,strength=.32,dist=.0005,vary=.06); inside=mat((.013,.013,.014),.34,noise=500,strength=.15,dist=.0003); rads=(1.4,1.0)
+    elif flat: shell=mat((.72,.735,.755),.31,.40,.2,noise=420,strength=.06,dist=.0003,vary=.04); inside=mat((.045,.048,.054),.34,.2,noise=500,strength=.12,dist=.0003); rads=(1.3,.9)
     else: shell=mat((.50,.515,.53),.36,.35,.12,noise=420,strength=.10,dist=.0004,vary=.05); inside=mat((.028,.029,.032),.36,noise=500,strength=.15,dist=.0003); rads=(2.3,1.9)
-    r=(x,z,w,h); B=1.1
+    r=(x,z,w,h); B=1.1; fu=(bez[0],bez[1],bez[2],tub[1]+tub[3]+rim-bez[1])
+    if flat: full,bez=bez,fu # the name stands on the silver itself
     loft([(rounded(*grow(r,-7),3),34),(rounded(*grow(r,-3.5),3),16),(rounded(*grow(r,-.6),rads[0]),8),(rounded(*r,rads[0]),7),(rounded(*r,rads[0]),B)]+[(rounded(*grow(r,-B*(1-math.cos(a))),rads[0]),B*(1-math.sin(a))) for a in (.3,.6,.9,1.2,1.5708)]+[(rounded(*bez,.9),0)],shell,False,None,60)
     # the front is flat; the openings are laid a hair in front of it
-    fu=(bez[0],bez[1],bez[2],tub[1]+tub[3]+rim-bez[1])
     edge=.35
     loft([(rounded(*grow(bez,edge),1.1),-.02),(rounded(*grow(bez,edge*.8),1.05),-.32),(rounded(*grow(bez,edge*.3),1),-.38),(rounded(*bez,.9),-.25),(rounded(*bez,.9),0)],shell,False,None,50)
     chin=(bez[0],fu[1]+fu[3]-.6,bez[2],bez[1]+bez[3]-fu[1]-fu[3]+.6)
-    block((chin[0]+.05,chin[1]+.6,chin[2]-.1,chin[3]-.65),.5,.2,-.12,mat((.010,.010,.011),.16,0,.4),.12)
-    funnel(fu,1.0,-.1,3.6 if dark else 2.8,inside)
+    if not flat: block((chin[0]+.05,chin[1]+.6,chin[2]-.1,chin[3]-.65),.5,.2,-.12,mat((.010,.010,.011),.16,0,.4),.12)
+    funnel(fu,1.0,-.1,3.6 if dark else 1.7 if flat else 2.8,inside)
     foot=mat((.01,.01,.01),.7); lz=R['.legs'][1]
     for a in legs:
         for y in (3,24): block((a[0],lz-.3,a[2],a[3]+.3),.15,y+5,y,foot,.1)
@@ -182,17 +184,30 @@ else:
             for p0,p1 in zip(path,path[1:]): rod(p0,p1,t,t,shell); ball(*p1,t,shell)
             g=math.radians(-64); o=lambda q:(17+math.sin(g)*7*q,.2-math.cos(g)*7*q,16); rod(o(0),o(.45),.36,.36,chrome); rod(o(.45),o(.8),.25,.25,chrome); rod(o(.8),o(1),.14,.14,chrome); ball(*o(1),.48,chrome)
     else:
-        sil=mat((.56,.575,.59),.28,.5,.25); mesht=holes((.40,.41,.425)); pitch=.72 if wide else 1.3
+        sil=mat((.56,.575,.59),.28,.5,.25); mesht=holes((.33,.345,.365) if flat else (.40,.41,.425)); pitch=(.55 if flat else .72) if wide else 1.3; gr=.55 if flat else 1.2
         for s in (R['.grille-l'],R['.grille-r']):
-            loft([(rounded(*grow(s,.28),1.35),-.02),(rounded(*grow(s,.12),1.25),-.0),(rounded(*s,1.2),.0)],shell)
-            loft([(rounded(*grow(s,.32),1.4),-.02),(rounded(*grow(s,.28),1.4),-.26),(rounded(*grow(s,.10),1.3),-.26),(rounded(*s,1.2),-.04)],shell,False,None,50)
-            pts=rounded(*s,1.2); V=[at(a,b,-.04) for a,b in pts]; mesh(V,[tuple(range(len(V)))],mesht,lambda p,vi,pts=pts:(pts[vi][0]/pitch,pts[vi][1]/pitch),False)
+            loft([(rounded(*grow(s,.28),gr+.15),-.02),(rounded(*grow(s,.12),gr+.05),-.0),(rounded(*s,gr),.0)],shell)
+            loft([(rounded(*grow(s,.32),gr+.2),-.02),(rounded(*grow(s,.28),gr+.2),-.26),(rounded(*grow(s,.10),gr+.1),-.26),(rounded(*s,gr),-.04)],shell,False,None,50)
+            pts=rounded(*s,gr); V=[at(a,b,-.04) for a,b in pts]; mesh(V,[tuple(range(len(V)))],mesht,lambda p,vi,pts=pts:(pts[vi][0]/pitch,pts[vi][1]/pitch),False)
         for k in ('#chDown','#chUp','#volDown','#volUp','#muteBtn'):
-            q=R[k]; loft([(rounded(*grow(q,.28),3),-.03),(rounded(*grow(q,-.5),2),-.03)],void,True); block(q,q[3]/2,0,-.85,sil,.4)
+            q=R[k]; loft([(rounded(*grow(q,.28),3),-.03),(rounded(*grow(q,-.5),2),-.03)],void,True); block(q,(.6 if wide else 1.1) if flat else q[3]/2,0,-.7 if flat else -.85,sil,.4)
         cx,cz,r=centre(R['#power']); turned(cx,cz,0,[(r*1.18,.02),(r*1.15,.25),(r*1.08,.28),(r*1.04,.1)],chrome); turned(cx,cz,0,[(r,0),(r*.98,.8),(r*.9,1.0),(r*.7,1.02),(.01,.9)],sil)
-        q=R['#led']; loft([(rounded(*grow(q,.12),.3),-.03),(rounded(*grow(q,-.1),.2),-.03)],void,True)
+        q=R['#led']
+        if not flat: loft([(rounded(*grow(q,.12),.3),-.03),(rounded(*grow(q,-.1),.2),-.03)],void,True)
+        else:
+            cx,cz,r=centre(q); turned(cx,cz,0,[(r*1.5,0),(r*1.45,.15),(r*1.1,.1)],chrome); turned(cx,cz,0,[(r*1.05,.05),(r*.75,.25),(.01,.35)],mat((.02,.03,.05),.12,0,.7))
+            line=R['.grille-l'][1]-(.75 if wide else 1.1); block((1.1,line,97.8,.22 if wide else .35),.1,.05,-.18,chrome,.05) # the front's lower part, set off by a thin line
+            # a satellite receiver on top: a flat black box, its window where the page shows the channel
+            d=R['.display']; a,b=(33,67) if wide else (27,75); t=d[1]-(.85 if wide else 1.4); box=(a,t,b-a,-.55-t); shiny=mat((.016,.017,.019),.2,.1,.4); y=5
+            block(box,.35,26,y,mat((.05,.052,.057),.38,.5,noise=420,strength=.1,dist=.0003),.18)
+            block((a+.5,t+.4,b-a-1,-t-1.35),.3,y,y-.35,shiny,.1) # its glossy front
+            for x0 in (a+3,b-4.6): block((x0,-.6,1.6,.75),.1,y+2,y+1,mat((.01,.01,.01),.7),.05)
+            loft([(rounded(*d,.25),y-.42),(rounded(*grow(d,-.4),.2),y-.42)],mat((.004,.012,.006),.08,0,1),True)
+            cx=a+2.6; cz=t+(-.55-t)/2; k=1 if wide else 1.5
+            turned(cx,cz,y-.3,[(.95*k,0),(.93*k,.3),(.8*k,.42),(.01,.4)],mat((.45,.46,.48),.25,.9))
+            for i in range(3): block((a+5.4*k+i*2.3*k,cz-.35*k,1.6*k,.7*k),.2,y-.3,y-.6,mat((.30,.31,.33),.3,.7),.08)
 # ---- what it stands on takes its shadow
-q=mesh([(-1.2,-.2,0),(1.2,-.2,0),(1.2,.42,0),(-1.2,.42,0)],[(0,1,2,3)],mat({'70':(.20,.09,.04),'80':(.16,.07,.035),'90':(.30,.17,.08)}[era],.4)); q.is_shadow_catcher=True
+q=mesh([(-1.2,-.2,0),(1.2,-.2,0),(1.2,.42,0),(-1.2,.42,0)],[(0,1,2,3)],mat({'70':(.20,.09,.04),'80':(.16,.07,.035),'90':(.30,.17,.08),'00':(.16,.08,.05)}[era],.4)); q.is_shadow_catcher=True
 # ---- light
 def area(loc,to,sx,sy,power,color):
     l=bpy.data.lights.new('a','AREA'); l.shape='RECTANGLE'; l.size=sx; l.size_y=sy; l.energy=power; l.color=color; o=bpy.data.objects.new('a',l); o.location=loc; o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); C.objects.link(o); return o
@@ -203,7 +218,7 @@ if light=='day': # the window on the left, a little in front of the set, and the
 else: # the lamp on the right, beside the set, and a dim room
     bg.inputs[0].default_value=(1,.66,.38,1); bg.inputs[1].default_value=.13
     l=bpy.data.lights.new('b','POINT'); l.energy=11; l.color=(1,.60,.28); l.shadow_soft_size=.13; o=bpy.data.objects.new('b',l); o.location=(1.12,-.22,.62); C.objects.link(o)
-    area((1.4,-2.6,1.5),(0,0,.3),1.8,1.4,19 if era=='90' else 12,(1,.70,.42)); area((-2,-2.4,1.2),(0,0,.3),1.5,1.5,3,(.55,.68,1))
+    area((1.4,-2.6,1.5),(0,0,.3),1.8,1.4,19 if era in ('90','00') else 12,(1,.70,.42)); area((-2,-2.4,1.2),(0,0,.3),1.5,1.5,3,(.55,.68,1))
 # ---- camera: the front plane fills the frame to the hundredth
 w_,h_=100+LEFT+RIGHT,H+TOP+BOTTOM; cam=bpy.data.cameras.new('c'); cam.sensor_fit='HORIZONTAL'; cam.sensor_width=36; cam.lens=36*D/w_
 cam.shift_x=(50+(RIGHT-LEFT)/2-EX)/w_; cam.shift_y=(EZ-(H+BOTTOM-TOP)/2)/w_

@@ -14,7 +14,7 @@ with the channel knob, the arrow keys or the mouse wheel. Between channels you g
 | F (or double-click the screen) | Fullscreen |
 | P or Space | Power |
 
-The URL keeps your place (`#80/MA/3` is the 80s, Morocco, channel 3), so a channel can be shared as a link.
+The URL keeps your place (`#80/MA/3` is the 80s, Morocco, channel 3; `00` is the 2000s), so a channel can be shared as a link.
 
 **The first country** (`public/visitor.js`): a link that names a country wins, then the country the visitor last picked.
 Otherwise it follows the browser's time zone, with nothing sent to an outside service. Outside the TV's countries it is
@@ -27,6 +27,8 @@ Only controls a real set had are on it: power, channel and volume.
 - **70s**, walnut on legs: two rotary dials, channel and volume. Turn a knob, or press a number printed around it.
 - **80s**, black plastic: twelve numbered channel buttons, a red LED channel number and a sliding volume control.
 - **90s**, silver stereo: + and − buttons under the screen and a green on-screen volume bar.
+- **2000s**, pearl silver with a flat screen: small keys between two speakers, and a satellite receiver on top with the
+  channel number in green.
 
 Everything else is on the card beside the set: the country, the categories (all ticked at first, untick what you
 don't want) and the clip languages. In live mode the card lists the country's stations instead.
@@ -168,6 +170,9 @@ the TV. Skipped clips never air either way.
   its country, decade and category. Edit that file freely to add names;
 - the uploads of archive channels (official ones in `data/archive-channels.json`, plus channels the searches keep
   finding with dated old clips).
+
+A year from the 2000s in a title is often only the day of a home video, so an unreviewed clip of the 2000s waits off the
+air until it has been researched or kept. In the data, and in the panel's text commands, the decade is `00`.
 
 Commentary, reactions and top-10 videos are dropped by title before they reach the queue, and the panel learns
 your category for an uploader from what you kept before.

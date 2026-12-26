@@ -7,7 +7,7 @@ on:
         description: Channels to try per country
         default: '2'
       route:
-        description: "70, 80, 90 (Zaman mode) or live"
+        description: "70, 80, 90, 00 (Zaman mode) or live"
         default: '70'
 
 jobs:

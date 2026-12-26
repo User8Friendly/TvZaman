@@ -19,7 +19,7 @@ await page.setContent(`<!DOCTYPE html><html lang="ar"><link href="https://fonts.
 .words img{position:static;display:block;width:330px;margin:0 0 24px}p{margin:0;font:700 32px/1.6 Cairo}</style>
 <img src="${data('room-maghreb-70-day.webp')}" style="left:${left}px;top:${top}px;width:${room}px"><div class="screen"></div>
 <img src="${data('set-70-wide-day.webp')}" style="left:${385 - set / 2}px;top:${545 - set * 1326 / 1792}px;width:${set}px"><div class="shade"></div>
-<div class="words" dir="rtl"><img src="${data('logo.svg')}"><p>تلفزيون السبعينات<br>والثمانينات والتسعينات<br>على شاشتك</p></div>`, { waitUntil: 'networkidle' });
+<div class="words" dir="rtl"><img src="${data('logo.svg')}"><p>من السبعينات<br>إلى الألفينات<br>على شاشتك</p></div>`, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: path.join(img, 'share.jpg'), type: 'jpeg', quality: 84 });
 // the logo as pictures: the icon of a phone's home screen, and a square one for profiles (Facebook, YouTube and so on)

@@ -45,6 +45,7 @@ body:
         - "70"
         - "80"
         - "90"
+        - "00"
     validations:
       required: true
   - type: dropdown

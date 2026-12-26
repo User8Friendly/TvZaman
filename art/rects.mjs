@@ -5,7 +5,7 @@ const {chromium}=createRequire(process.env.NODE_PATH ? path.join(process.env.NOD
 const here=import.meta.dirname;
 const {site,server:srv}=await serve();
 const b=await chromium.launch();const out={};
-for(const [lay,w,h] of [['wide',1920,1080],['phone',390,844]]) for(const era of ['70','80','90']){
+for(const [lay,w,h] of [['wide',1920,1080],['phone',390,844]]) for(const era of ['70','80','90','00']){
  const c=await b.newContext({viewport:{width:w,height:h},isMobile:w<800,hasTouch:w<800,reducedMotion:'reduce'});const p=await c.newPage();
  await p.route(u=>u.origin!==new URL(site).origin,r=>r.fulfill({status:200,contentType:'text/html',body:''}));
  await p.goto(site+`#${era}/MA/1`);await p.waitForFunction(()=>document.querySelectorAll('#presets button').length>1);await p.waitForTimeout(700);

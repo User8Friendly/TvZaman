@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 // Builds public/data/retro.json: old Arabic TV (ads, series, songs, TV archive, cartoons) from the
-// 70s, 80s and 90s on YouTube, by country and decade, without a hand-made playlist.
+// 70s, 80s, 90s and 2000s on YouTube, by country and decade, without a hand-made playlist.
 //
 // How clips are chosen, so the list is old TV and not people talking about old TV:
 //  1. Arabic YouTube searches ("اعلانات مغربية قديمة الثمانينات", "اعلان مغربي 1985", ...) find candidates
 //     and, more importantly, the channels that upload them.
-//  2. A channel that keeps turning up with clips dated to the 70s-90s is treated as an archive channel,
+//  2. A channel that keeps turning up with clips dated to those decades is treated as an archive channel,
 //     as are the official archives listed in data/archive-channels.json (e.g. Maspero Zaman). Their
 //     uploads are read directly.
 //  3. A clip is kept only if its title is dated to the decade (a year like 1985 or the decade's name),
 //     or it comes from an official archive. Reactions, commentary, "where are they now", top-10 lists,
 //     shorts and re-mixes are dropped by title, and very short or very long videos by length.
+//     A 2000s year in a title is often only the day of a home video or an upload, so a clip of the 2000s ('00')
+//     also waits off the air until it is researched or kept.
 //  3b. data/search-terms.json adds searches by name: singers, series, plays, films, shows, cartoons.
 //     A clip found that way needs the name in its title rather than a date; the name gives its decade.
 //     A term with "dated": true (a show that ran for years) also needs a year or decade in the title.
@@ -80,6 +82,7 @@ const DECADES = {
   70: { words: ['السبعينات', 'السبعينيات', '70s', '70\'s'], from: 1970, to: 1979, mid: 1977 },
   80: { words: ['الثمانينات', 'الثمانينيات', '80s', '80\'s'], from: 1980, to: 1989, mid: 1985 },
   90: { words: ['التسعينات', 'التسعينيات', '90s', '90\'s'], from: 1990, to: 1999, mid: 1995 },
+  '00': { words: ['الألفينات', 'الالفينات', 'الألفينيات', '2000s'], from: 2000, to: 2009, mid: 2004 },
 };
 
 const CATEGORIES = [
@@ -118,10 +121,11 @@ const yearsIn = t => [...toAscii(t).matchAll(/(?<!\d)(19[5-9]\d|20[0-2]\d)(?!\d)
 // Which decades a title is dated to (by year or by the decade's name).
 function decadesOf(title) {
   const ys = yearsIn(title);
-  if (ys.some(y => y > 2001)) return null; // dated after the 90s: not what we want
+  if (ys.some(y => y > 2009)) return null; // dated after the 2000s: not what we want
+  if (ys.some(y => y > 2001) && ys.some(y => y < 2000)) return null; // an old clip put online later, or a story told later: unclear
   const out = new Set();
   for (const [d, m] of Object.entries(DECADES)) {
-    if (ys.some(y => y >= m.from - 1 && y <= m.to)) out.add(d);
+    if (ys.some(y => y >= m.from - (d === '00' ? 0 : 1) && y <= m.to)) out.add(d);
     if (m.words.some(w => title.includes(w))) out.add(d);
   }
   return out;
@@ -467,7 +471,7 @@ function tasks() {
 // ---------- your YouTube playlists: re-read every run ----------
 // Playlists on the channel in data/youtube-source.json named "TvZaman | MA | 80s | ads" are found
 // automatically; data/playlists.json holds any connected by hand through the Add clips form.
-const NAME = /^\s*TvZaman\s*[|｜]\s*([A-Za-z]{2})\s*[|｜]\s*(?:19)?(70|80|90)'?s?\s*[|｜]\s*(.+?)\s*$/i;
+const NAME = /^\s*TvZaman\s*[|｜]\s*([A-Za-z]{2})\s*[|｜]\s*(?:19|20)?(70|80|90|00)'?s?\s*[|｜]\s*(.+?)\s*$/i;
 const source = readJSON('data/youtube-source.json', {});
 const discovered = [];
 if (source.channel) {
@@ -576,7 +580,7 @@ const add = (decade, country, cat, v, rank) => {
 const place = (decade, country, cat, v, rank, fixed) => {
   if (inEnglish(v, cat)) return;
   const a = ai[v.id];
-  if (!a) return addRaw(decade, country, cat, v, rank);
+  if (!a) return addRaw(decade, country, cat, decade === '00' ? { ...v, hide: true } : v, rank);
   if (a.skip && a.conf === 'high') return addRaw(decade, country, cat, { ...v, hide: true }, rank);
   // strict research said the era isn't proven: keep it off the air until you keep it
   if (a.sure === false) return addRaw(decade, country, cat, { ...v, hide: true }, rank);
@@ -616,8 +620,11 @@ for (const term of terms) {
     if (!ds || (term.dated && !ds.size)) continue;
     if (term.classic && !/(?<!\d)19[2-6]\d(?!\d)/.test(v.title)) continue;
     if (term.dubbed && !DUBBED.test(v.title) && !THEME.test(v.title)) continue;
+    // a singer of the 70s in a concert of 2005 is not what the 70s term looks for
+    const when = [...ds].filter(d => d !== '00' || term.decade === '00');
+    if (ds.size && !when.length) continue;
     const fromArchive = data.archives[v.channelId] ? 1 : 0;
-    for (const d of ds.size ? ds : [term.decade]) add(d, term.country, term.channel, { ...v, via: term.q, aired: term.aired }, 2 + fromArchive + (d === term.decade ? 1 : 0));
+    for (const d of when.length ? when : [term.decade]) add(d, term.country, term.channel, { ...v, via: term.q, aired: term.aired }, 2 + fromArchive + (d === term.decade ? 1 : 0));
   }
 }
 // archive uploads: dated ones, plus undated ones from official archives
@@ -629,7 +636,7 @@ for (const a of Object.values(data.archives)) {
     if (!ds) continue;
     const cat = categoryOf(v.title);
     if (ds.size) for (const d of ds) add(d, a.country, cat, vv, a.official ? 5 : 4);
-    else if (a.official) for (const d of Object.keys(DECADES)) add(d, a.country, cat, vv, 1);
+    else if (a.official) for (const d of ['70', '80', '90']) add(d, a.country, cat, vv, 1);
   }
 }
 

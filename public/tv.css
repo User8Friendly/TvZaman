@@ -1,7 +1,8 @@
-/* The TV set. One set of controls, three cabinets:
+/* The TV set. One set of controls, four cabinets:
      70s  walnut veneer box on legs, brushed-aluminium fascia, two rotary dials, sliding volume pot
      80s  black moulded plastic with a carry handle, preset buttons with paper labels, LED channel number
      90s  silver-grey stereo set, speakers either side, one row of small buttons under the screen
+     2000s  pearl silver with a flat screen from side to side, speakers below it, a satellite receiver on top
    --w is the width of the set and --u one hundredth of it, so everything scales with the set.
    #screen goes full page on iPhones (position: fixed), so its ancestors must not get a transform,
    filter, containment or z-index while the set is at rest. */
@@ -21,6 +22,7 @@
 }
 @supports (height: 100dvh) { .tv { --high: 100dvh; } }
 body.era-90 .tv { --ratio: 1.36; }
+body.era-00 .tv { --ratio: 1.12; }
 @media (max-width: 1060px) { .tv { --card: 0px; --side: 0px; --most: 800px; } }
 @media (pointer: coarse) { .tv { --least: 760px; } } /* fingers need bigger buttons */
 
@@ -44,6 +46,7 @@ body.era-90 .tv { --ratio: 1.36; }
   background: #050605; border-radius: 9% / 11%;
 }
 body.era-90 .screen { border-radius: 4% / 5%; }
+body.era-00 .screen { border-radius: 1% / 1.33%; } /* the flat tubes of the time */
 .screen:fullscreen { border-radius: 0; aspect-ratio: auto; }
 .screen.fill { border-radius: 0; }
 
@@ -160,7 +163,7 @@ body.era-90 .screen { border-radius: 4% / 5%; }
 /* carry handle */
 
 /* 80s and 90s sets stand on their feet, on the sideboard in the room */
-.era-80 .legs, .era-90 .legs { height: calc(.9 * var(--u)); display: flex; justify-content: space-between; padding: 0 9%; }
+.era-80 .legs, .era-90 .legs, .era-00 .legs { height: calc(.9 * var(--u)); display: flex; justify-content: space-between; padding: 0 9%; }
 
 /* ---------- the frame's inner sides ----------
    They slope from the bulging glass out towards the viewer. .spill covers the tube and a rim around it, with
@@ -173,6 +176,7 @@ body.era-90 .screen { border-radius: 4% / 5%; }
   mask: var(--open) 50% / var(--cut) var(--cut) no-repeat, linear-gradient(#000 0 0); mask-composite: exclude;
 }
 body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M16 4.5Q200 -1 384 4.5Q394 5 395 16Q401 150 395 284Q394 295 384 295.5Q200 301 16 295.5Q6 295 5 284Q-1 150 5 16Q6 5 16 4.5Z'/%3E%3C/svg%3E"); }
+body.era-00 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' preserveAspectRatio='none'%3E%3Cpath d='M6 2Q200 1 394 2Q398 2 398 6Q399 150 398 294Q398 298 394 298Q200 299 6 298Q2 298 2 294Q1 150 2 6Q2 2 6 2Z'/%3E%3C/svg%3E"); }
 /* only a breath of colour: plastic gives back mostly the brightness of a picture, hardly its tint */
 .spill i { inset: -6%; background-blend-mode: normal; filter: blur(calc(2.4 * var(--u))) saturate(.4) brightness(1.1); }
 .spill::before { content: ''; position: absolute; inset: 0; z-index: 1; background: conic-gradient(rgba(0, 0, 0, .45) 53deg, #000 53.3deg, rgba(0, 0, 0, .22) 54deg 126deg, #000 126.7deg, transparent 127.2deg 232.8deg, #000 233.3deg, rgba(0, 0, 0, .22) 234deg 306deg, #000 306.7deg, rgba(0, 0, 0, .45) 307deg); opacity: .8; }
@@ -181,6 +185,7 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .era-70 .bezel { --rim: calc(2.5 * var(--u)); }
 .era-80 .bezel { --rim: calc(2 * var(--u)); }
 .era-90 .bezel { --rim: calc(1.5 * var(--u)); }
+.era-00 .bezel { --rim: calc(1.3 * var(--u)); }
 
 /* a slap on the cabinet */
 .tv.slapped { animation: slap .26s linear !important; }
@@ -205,6 +210,31 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .era-90 .power { width: calc(4.4 * var(--u)); height: calc(4.4 * var(--u)); display: grid; place-items: center; font-size: calc(1.5 * var(--u)) !important; }
 .era-90 .led { width: 14px; height: 5px; border-radius: 2px; background: #c22318; box-shadow: 0 0 0 1px #4d5155, 0 0 5px #ff3b2f; } /* standby red, green when on */
 .era-90 .led.on { background: #43e25a; box-shadow: 0 0 0 1px #4d5155, 0 0 7px #43e25a; }
+
+/* ---------- 2000s: pearl silver, a flat screen ---------- */
+.era-00 .cabinet { grid-template: 'bezel bezel bezel' auto 'left panel right' auto / calc(24 * var(--u)) 1fr calc(24 * var(--u)); column-gap: calc(1.5 * var(--u)); padding: calc(1.7 * var(--u)) calc(1.8 * var(--u)) calc(1.9 * var(--u)); }
+.era-00 .bezel { grid-area: bezel; padding: calc(1.3 * var(--u)) calc(1.3 * var(--u)) calc(.5 * var(--u)); }
+.era-00 .chin { display: flex; justify-content: center; align-items: center; direction: ltr; color: #3a4046; font-size: calc(1.45 * var(--u)); padding-top: calc(2 * var(--u)); line-height: 1.3; }
+.era-00 .chin b { font: 700 1em/1.4 'Helvetica Neue', Arial, sans-serif; letter-spacing: .34em; }
+.era-00 .grille { display: block; position: relative; }
+.era-00 .grille-l { grid-area: left; } .era-00 .grille-r { grid-area: right; }
+.era-00 .panel { --ink: #3a4046; grid-area: panel; display: flex; align-items: center; justify-content: space-between; direction: ltr; padding: calc(1.2 * var(--u)) calc(1 * var(--u)); }
+.era-00 .brand { display: none; }
+.era-00 .panel button:active, .era-00 .mute[aria-pressed="true"] { background: rgba(0, 0, 0, .28); }
+.era-00 .rocker { gap: calc(.7 * var(--u)); }
+.era-00 .rocker button { flex: none; font: 700 calc(1.6 * var(--u))/1 Arial, sans-serif; }
+.era-00 :is(.rocker button, .mute) { position: relative; width: calc(4 * var(--u)); height: calc(2.5 * var(--u)); border-radius: calc(.6 * var(--u)); }
+.era-00 .ctl-volume { display: flex; align-items: center; gap: calc(1 * var(--u)); }
+.era-00 .mute { display: grid; font-size: calc(1 * var(--u)) !important; }
+.era-00 .power-wrap { display: flex; align-items: center; gap: calc(.9 * var(--u)); }
+.era-00 .power { position: relative; width: calc(3.8 * var(--u)); height: calc(3.8 * var(--u)); border-radius: 50%; display: grid; place-items: center; font-size: calc(1.3 * var(--u)) !important; }
+.era-00 .led { width: calc(1 * var(--u)); height: calc(1 * var(--u)); border-radius: 50%; background: #c22318; box-shadow: 0 0 4px #ff3b2f; } /* standby red, blue when on */
+.era-00 .led.on { background: radial-gradient(circle at 40% 35%, #e6fbff, #4cc3ff 60%, #1583d6); box-shadow: 0 0 9px 1px #38b6ff; }
+@media (pointer: coarse) { .era-00 :is(.rocker button, .mute, .power)::after { content: ''; position: absolute; inset: calc(-1.6 * var(--u)) calc(-.4 * var(--u)); } }
+/* the channel number in the window of the receiver on top. Placed from the panel's corner, --px and --py from the set's own */
+.era-00 .display { --px: 27.3; --py: 77.88; display: flex; justify-content: center; align-items: center; gap: calc(.35 * var(--u)); direction: ltr; position: absolute; left: calc((57.5 - var(--px)) * var(--u)); top: calc((-4.18 - var(--py)) * var(--u)); width: calc(7 * var(--u)); height: calc(2.75 * var(--u)); background: #0a100c; border-radius: 2px; box-shadow: inset 0 1px 3px #000; }
+.era-00 .display svg { width: calc(1.15 * var(--u)); height: calc(2.07 * var(--u)); stroke: none; fill: #0b2411; transform: skewX(-6deg); }
+.era-00 .display .lit { fill: #5dff7a; filter: drop-shadow(0 0 2px #2dff55); }
 
 /* ---------- phones: the front moves under the screen ----------
    A portable of the time, seen from the front: small controls grouped at one side and a speaker beside them. Nothing is
@@ -278,7 +308,25 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   .era-90 .power { width: calc(31 * var(--k)); height: calc(31 * var(--k)); font-size: calc(10.5 * var(--k)) !important; }
   .era-90 .led { width: calc(10 * var(--k)); height: 4px; }
 
-  .era-80 .legs, .era-90 .legs { height: 6px; }
+  /* the same front, its buttons under their names and the speakers narrower */
+  .era-00 .tv { margin-top: 38px; }
+  .era-00 .cabinet { grid-template-columns: calc(44 * var(--k)) 1fr calc(44 * var(--k)); column-gap: calc(7 * var(--k)); padding: calc(8 * var(--k)) calc(8 * var(--k)) calc(9 * var(--k)); }
+  .era-00 .bezel { --rim: calc(7 * var(--k)); padding: calc(7 * var(--k)) calc(7 * var(--k)) calc(2 * var(--k)); }
+  .era-00 .chin { font-size: calc(10 * var(--k)); padding-top: calc(9 * var(--k)); }
+  .era-00 .panel { align-items: end; padding: calc(3 * var(--k)) 0 calc(4 * var(--k)); }
+  .era-00 .rocker { display: grid; grid-template-columns: auto auto; gap: calc(4 * var(--k)) calc(6 * var(--k)); }
+  .era-00 .rocker .cap { grid-area: 1 / 1 / 2 / 3; text-align: center; }
+  .era-00 .ctl-volume { align-items: end; gap: calc(8 * var(--k)); }
+  .era-00 :is(.rocker button, .mute) { width: calc(32 * var(--k)); height: calc(18 * var(--k)); border-radius: calc(4 * var(--k)); font-size: calc(12 * var(--k)) !important; }
+  .era-00 .mute { font-size: calc(8 * var(--k)) !important; }
+  .era-00 .power-wrap { gap: calc(6 * var(--k)); }
+  .era-00 .power { width: calc(27 * var(--k)); height: calc(27 * var(--k)); font-size: calc(9.5 * var(--k)) !important; }
+  .era-00 .led { width: calc(6 * var(--k)); height: calc(6 * var(--k)); }
+  .era-00 :is(.rocker button, .mute, .power)::after { content: ''; position: absolute; inset: calc(-9 * var(--k)) calc(-3 * var(--k)); }
+  .era-00 .display { --px: 15.78; --py: 79.68; left: calc((60 - var(--px)) * var(--u)); top: calc((-9.8 - var(--py)) * var(--u)); width: calc(11 * var(--u)); height: calc(5.8 * var(--u)); }
+  .era-00 .display svg { width: calc(2.2 * var(--u)); height: calc(3.96 * var(--u)); }
+
+  .era-80 .legs, .era-90 .legs, .era-00 .legs { height: 6px; }
   .nosignal { place-content: end center; padding-bottom: 16%; }
 }
 
@@ -307,21 +355,24 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
 .era-80 #volume::-moz-range-track { background: none; box-shadow: none; }
 .era-80 .led:not(.on) { background: none; box-shadow: none; }
 .era-80 .chin, .era-80 .panel { opacity: .92; }
+.era-00 .led:not(.on) { box-shadow: none; }
 .era-90 .grille::after { opacity: .8; }
 [data-light=night] .era-90 .grille::after { opacity: .45; }
 @media not all and (max-width: 720px) { @media not all and (max-width: 900px) and (orientation: portrait) {
   .era-70 .tv { --tall: 65.467; --set: url(img/set-70-wide-day.webp); }
   .era-80 .tv { --tall: 64.156; --set: url(img/set-80-wide-day.webp); }
   .era-90 .tv { --tall: 72.193; --set: url(img/set-90-wide-day.webp); }
+  .era-00 .tv { --tall: 86.871; --set: url(img/set-00-wide-day.webp); }
   [data-light=night] .era-70 .tv { --set: url(img/set-70-wide-night.webp); }
   [data-light=night] .era-80 .tv { --set: url(img/set-80-wide-night.webp); }
   [data-light=night] .era-90 .tv { --set: url(img/set-90-wide-night.webp); }
+  [data-light=night] .era-00 .tv { --set: url(img/set-00-wide-night.webp); }
   /* sizes that were in pixels would drift from the picture */
   .tv .cap { height: calc(1.5 * var(--u)); line-height: calc(1.5 * var(--u)); }
   .era-70 .bezel { margin-right: calc(.375 * var(--u)); }
   .era-70 .power-wrap { gap: calc(1.125 * var(--u)); } .era-70 .led { width: calc(1.375 * var(--u)); height: calc(1.375 * var(--u)); }
   .era-80 #volume { height: calc(3.75 * var(--u)); } .era-80 .ctl-volume { gap: calc(1.25 * var(--u)); } .era-80 .led { width: calc(1.125 * var(--u)); height: calc(1.125 * var(--u)); }
-  .era-80 .cap, .era-90 .cap { display: grid; justify-content: center; width: calc(3.63 * var(--u)); } .era-90 .ctl-channel .cap { width: calc(2.77 * var(--u)); }
+  .era-80 .cap, .era-90 .cap, .era-00 .cap { display: grid; justify-content: center; width: calc(3.63 * var(--u)); } .era-90 .ctl-channel .cap { width: calc(2.77 * var(--u)); }
   .era-90 .led { width: calc(1.75 * var(--u)); height: calc(.625 * var(--u)); } .era-90 .power-wrap { gap: calc(1.125 * var(--u)); }
 } }
 @media (max-width: 720px), (max-width: 900px) and (orientation: portrait) {
@@ -330,9 +381,11 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   .era-70 .tv { --set: url(img/set-70-phone-day.webp); }
   .era-80 .tv { --tall: 119.732; --set: url(img/set-80-phone-day.webp); }
   .era-90 .tv { --tall: 86.067; --set: url(img/set-90-phone-day.webp); }
+  .era-00 .tv { --tall: 94.652; --set: url(img/set-00-phone-day.webp); }
   [data-light=night] .era-70 .tv { --set: url(img/set-70-phone-night.webp); }
   [data-light=night] .era-80 .tv { --set: url(img/set-80-phone-night.webp); }
   [data-light=night] .era-90 .tv { --set: url(img/set-90-phone-night.webp); }
+  [data-light=night] .era-00 .tv { --set: url(img/set-00-phone-night.webp); }
   /* sizes that were in pixels would drift from the picture */
   .tv .cap { height: calc(12 * var(--k)); line-height: calc(12 * var(--k)); }
   .era-70 .brand { height: calc(12 * var(--k)); line-height: calc(12 * var(--k)); }
@@ -341,7 +394,7 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   .era-80 .chin { font-size: calc(11 * var(--k)); padding-top: calc(10 * var(--k)); } .era-80 #volume { height: calc(30 * var(--k)); } .era-80 .ctl-volume .cap { width: calc(29 * var(--k)); }
   .era-90 .cabinet { column-gap: calc(6 * var(--k)); padding: calc(9 * var(--k)) calc(8 * var(--k)) 0; } .era-90 .bezel { --rim: calc(8 * var(--k)); padding: calc(8 * var(--k)) calc(8 * var(--k)) calc(3 * var(--k)); }
   .era-90 .chin { font-size: calc(11 * var(--k)); padding-top: calc(9 * var(--k)); } .era-90 .led { height: calc(4 * var(--k)); }
-  .era-80 .legs, .era-90 .legs { height: calc(6 * var(--k)); }
+  .era-80 .legs, .era-90 .legs, .era-00 .legs { height: calc(6 * var(--k)); }
   /* for more than twelve channels: two small buttons between the display and the light, so that nothing below moves */
   .era-80 .many .ctl-channel .rocker { position: absolute; left: calc(68.3 * var(--u)); top: calc(1.87 * var(--u)); gap: calc(.8 * var(--u)); }
   .era-80 .many .ctl-channel .cap { display: none; }
@@ -349,5 +402,6 @@ body.era-90 .spill { --open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3
   .era-80 .ctl-channel .rocker button::after { content: ''; position: absolute; inset: calc(-1.8 * var(--u)) calc(-.4 * var(--u)); }
 }
 /* print has to stay legible on the dim silver */
-[data-light=night] .era-90 .panel { --ink: #dccaad; }
-.dark .era-90 .panel { filter: none; opacity: .8; }
+[data-light=night] :is(.era-90, .era-00) .panel { --ink: #dccaad; }
+[data-light=night] .era-00 .chin { color: #dccaad; }
+.dark :is(.era-90, .era-00) .panel { filter: none; opacity: .8; }

@@ -1,10 +1,10 @@
-# The three decade pictures of the About page: each set in one of its rooms, cut from the site's own pictures.
+# The four decade pictures of the About page: each set in one of its rooms, cut from the site's own pictures.
 # Run: python3 art/about.py (needs Pillow). span, mid and feet are those of the room in public/style.css.
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 
 IMG = Path(__file__).parent.parent / 'public/img'
-for era, region, span, mid, feet in [(70, 'maghreb', 4.135, .5015, .6138), (80, 'egypt', 3.84, .4762, .6349), (90, 'gulf', 3.124, .4733, .8280)]:
+for era, region, span, mid, feet in [(70, 'maghreb', 4.135, .5015, .6138), (80, 'egypt', 3.84, .4762, .6349), (90, 'gulf', 3.124, .4733, .8280), ('00', 'levant', 3.491, .4911, .6323)]:
     room = Image.open(IMG / f'room-{region}-{era}-day.webp').convert('RGBA')
     tv = Image.open(IMG / f'set-{era}-wide-day.webp').convert('RGBA')
     w = round(room.width / span)

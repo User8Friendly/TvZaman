@@ -47,7 +47,7 @@ const prev = reviews.flagged?.[id];
   title: field('title').slice(0, 200) || prev?.title || '',
   uploader: field('uploader').slice(0, 100) || prev?.uploader || '',
   ...(/^[A-Z]{2}$/.test(country || '') ? { country } : {}),
-  ...(/^(70|80|90)$/.test(decade || '') ? { decade } : {}),
+  ...(/^(70|80|90|00)$/.test(decade || '') ? { decade } : {}),
   ...(/^[\p{L}\p{N}-]{2,30}$/u.test(channel || '') ? { channel } : {}),
   at: new Date().toISOString().slice(0, 10),
 };
