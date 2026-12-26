@@ -1,6 +1,6 @@
 // The report form: a visitor says what is wrong with the clip on screen, and it reaches the owner by email.
-// Where reports go (worker/report.js). Empty: there is nowhere to send them yet, so the button is hidden.
-export const REPORT_URL = '';
+// Where reports go (worker/report.js, saved in a Cloudflare D1 database). Empty: the button is hidden.
+export const REPORT_URL = 'https://zamantv-report.serraj-mohamed.workers.dev';
 
 const REASONS = [
   ['broken', 'الفيديو لا يعمل'],

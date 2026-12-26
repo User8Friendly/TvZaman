@@ -202,15 +202,15 @@ pages, the run goes on through the API. The key stays inside the free daily quot
 ## Flagging a clip
 
 A visitor presses "report this clip" under the TV and fills in a short form. `worker/report.js`, a small
-Cloudflare Worker, checks it and emails it to the owner. The email holds a link that opens the owner's own
-"Flag clip" issue: the `Flag clip` workflow (`scripts/apply-flags.mjs`) saves it in `flagged` in
-`data/reviews.json`, the clip stops airing, and it goes to the top of the review panel with the reason (pick
-"⚑ Flagged" in the research filter to see only those) until it is kept or skipped again.
+Cloudflare Worker, checks it and saves it to the `reports` table of the Cloudflare D1 database `zamantv-reports`
+(schema in `worker/schema.sql`). Nothing is emailed. The owner reads them in the Cloudflare dashboard
+(Storage & Databases → D1 → zamantv-reports → Console: `SELECT * FROM reports ORDER BY id DESC LIMIT 50`), and
+flags a clip with the `Flag clip` workflow (`scripts/apply-flags.mjs`), which stops it airing and puts it at the top
+of the review panel until it is kept or skipped again.
 
-To set the worker up: add the domain to Cloudflare Email Service, verify the owner's address as a destination,
-then in `worker/` run `npx wrangler deploy` and `npx wrangler secret put` for `REPORT_TO` (the owner's address)
-and `REPORT_FROM` (an address on the domain). Put the worker's address in `REPORT_URL` in `public/report.js`.
-While that is empty, the report button is hidden.
+To set the worker up: in the Cloudflare dashboard create a worker named `zamantv-report` with the code of
+`worker/report.js`, add a D1 binding named `DB` to the database `zamantv-reports`, and deploy. (Or run `npx wrangler deploy`
+in `worker/`.) Put the worker's address in `REPORT_URL` in `public/report.js`. While that is empty, the report button is hidden.
 
 For the focus countries, every clip found goes to the review queue (only the best 40 of each channel air
 unreviewed), and long archive channels are read past their newest 100 videos (`--upload-pages`, default 6).
