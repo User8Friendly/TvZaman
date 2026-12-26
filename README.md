@@ -31,17 +31,27 @@ Only controls a real set had are on it: power, channel and volume.
 Everything else is on the card beside the set: the country, the categories (all ticked at first, untick what you
 don't want) and the clip languages. In live mode the card lists the country's stations instead.
 
-**What the channels play** (`lib/mix.js`): the ticked categories are mixed over 12 channels, so each channel is a
-bit of everything that is ticked. Each category gets regular turns whatever its size, so thousands of cartoons don't
-drown the adverts. The order is the same for everyone and follows the clock, like a broadcast, except that
-each visitor skips what they have already seen.
+**What the channels play** (`lib/grid.js`, `lib/mix.js`): programmes come at the hours Arab television had them, by
+the visitor's own clock. On a school day: the Quran at dawn, repeats in the morning, cartoons from 16:30, quizzes and
+variety from 19:00, the news at 20:30 (21:00 in Egypt and Sudan, 21:30 in the Gulf), then the series, the film or the
+play, and songs and the Quran towards midnight. On days off children's programmes come in the morning and sport at
+15:00; those days are Saturday and Sunday in Morocco, Tunisia and Lebanon, Thursday and Friday elsewhere. Friday noon is
+for religious programmes. The hours come from newspaper listings of 1975 to 1998. Each part of the day gives every
+category a share of the time, spread over 12 channels, so most channels follow the hour and a few show something else. The
+ticks come first: with only cartoons ticked, there are cartoons at any hour. The order is the same for everyone in the
+same time zone, except that each visitor skips what they have already seen.
 
 **Series** (`lib/episodes.js`, `lib/schedule.js`): the season and episode are read from each clip's title. A series
 with two episodes or more leaves the mix and gets a home, one channel and one hour, where it shows an episode a day
-in order, repeated twelve hours later. Changing to that channel lands partway through, as with any programme. When
+in order: cartoons late in the afternoon, the others around the evening news. Each episode is repeated the next day,
+earlier. Changing to that channel lands partway through, as with any programme. When
 only series are ticked they air one after another, still in order. Second uploads of the same thing are not aired: the
 same episode at about the same length, or nearly the same title and the same length. Nothing is deleted: all of this is worked out from
 `public/data/retro.json` when the site is built and when a channel is asked for, so new clips find their place by themselves. `node tests/schedule.mjs` checks it.
+
+**Adverts and jingles** (`lib/spots.js`): up to three short ones come between two programmes, never in the middle of one.
+Anything over two minutes, or a string of adverts in one video, stays off the air, also when it was filed under another
+category. This is decided from the title and the length when the site is built, so new clips follow the same rule.
 
 **No repeats** (`public/seen.js`): the visitor's own browser remembers the clips they watched for half a minute or to
 the end, and the mix skips those. When a channel has nothing new left, the clips watched longest ago come round again.

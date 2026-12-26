@@ -14,13 +14,15 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const root = path.join(import.meta.dirname, '../public');
 execFileSync('node', [path.join(import.meta.dirname, '../scripts/build-site.mjs')], { env: { ...process.env, CF_PAGES: '' } });
 let delay = 0, dataFails = false, channelsFail = false;
+// what is on depends on the hour, so the pages are looked at on a Tuesday at noon, or on a day of their own (atTime)
+const usual = Date.UTC(2027, 0, 5, 12, 20) - Date.now();
 const { site, server } = await serve(0, {
   before: async p => {
     if (p.startsWith('/data/') && delay) await new Promise(r => setTimeout(r, delay));
     if (p.startsWith('/data/') && dataFails) return { status: 404 };
     if (p.startsWith('/api/') && channelsFail) return { status: 503 };
   },
-  when: q => Date.now() + Number(q.headers['x-shift'] || 0), // for a page that is looked at some other day
+  when: q => Date.now() + Number(q.headers['x-shift'] || usual),
 });
 
 // window.fake: { blockSound: refuse to play unless muted (tellsBlock: and say so), error: YouTube error code,
@@ -111,10 +113,10 @@ const filed = JSON.parse(fs.readFileSync(path.join(root, 'data/retro.json')));
 const { shelves } = shelve(filed);
 const morocco90 = channelsOf(shelves['90-MA'], '90/MA');
 const episodeOn = (ch, when) => ch.episodesAt(when).episodes.map(e => ({ ...e, ...partAt(e, when) })).find(e => 'offset' in e);
-const atTime = when => ({ extraHTTPHeaders: { 'x-shift': String(when - Date.now()) } });
+const atTime = (when, timezoneId = 'UTC') => ({ timezoneId, extraHTTPHeaders: { 'x-shift': String(when - Date.now()) } });
 const catsOf = async (p, decade, country) => {
   const id = await p.evaluate(() => fake.loads.at(-1).videoId);
-  return filed.decades[decade].find(c => c.code === country).channels.filter(ch => ch.videos.some(v => v.id === id)).map(ch => ch.id);
+  return shelves[`${decade}-${country}`].clips.find(v => v.id === id)?.cats || [];
 };
 await check('every category starts ticked, once, also for someone with choices from the old settings', async () => {
   const p = await open('#80/MA', { init: () => { localStorage['tvzaman:v1'] = JSON.stringify({ v: 2, offCategories: ['ads', 'songs'], offCountries: ['MA'], offLanguages: ['fr'] }); } });
@@ -154,12 +156,14 @@ await check('clips already watched are skipped, also after a reload; flipping ba
     played.push(await last());
   }
   if (new Set(played).size !== 4) return played;
-  if ((await p.evaluate(() => JSON.parse(localStorage['tvzaman:seen']).map(x => x[0]))).join() !== played.slice(0, 3).join()) return 'not remembered';
+  // adverts come round again, so they aren't remembered
+  const watched = played.slice(0, 3).filter(id => !shelves['90-MA'].clips.find(v => v.id === id).cats.includes('ads'));
+  if ((await p.evaluate(() => JSON.parse(localStorage['tvzaman:seen']).map(x => x[0]))).join() !== watched.join()) return 'not remembered';
   await p.keyboard.press('ArrowUp'); await playing(p); await p.keyboard.press('ArrowDown'); await playing(p);
   if (await last() !== played[0]) return 'flipping back changed the clip';
   await p.evaluate(() => { localStorage['tvzaman:seen'] = JSON.stringify(JSON.parse(localStorage['tvzaman:seen']).map(([id]) => [id, 0])); });
   await p.reload(); await ready(p); await p.click('#powerBig'); await playing(p);
-  return !played.slice(0, 3).includes(await last()) || 'an old clip came back';
+  return !watched.includes(await last()) || 'an old clip came back';
 });
 await check('a series is joined partway at its hour, then the mix carries on', async () => {
   let when = Date.UTC(2027, 0, 5), k;
@@ -172,12 +176,48 @@ await check('a series is joined partway at its hour, then the mix carries on', a
   await tv.evaluate(() => fake.player.set(0)); await tv.waitForFunction(() => fake.loads.length > 1);
   return await tv.evaluate(() => fake.loads.at(-1).videoId) !== found.id;
 });
+await check('what is on follows the visitor\'s own clock', async () => {
+  // the same moment on a Tuesday: five in the afternoon in Tunis, one at night in Tokyo
+  const when = Date.UTC(2027, 0, 5, 16, 5), kinds = {};
+  for (const zone of ['Africa/Tunis', 'Asia/Tokyo']) {
+    const p = await open('#90/MA/1', atTime(when, zone)); await ready(p); await p.click('#powerBig');
+    kinds[zone] = 0;
+    for (let i = 0; i < 12; i++) { await playing(p); if ((await catsOf(p, 90, 'MA')).some(c => ['cartoons', 'kids'].includes(c))) kinds[zone]++; await p.keyboard.press('ArrowUp'); await p.waitForTimeout(400); }
+  }
+  return kinds['Africa/Tunis'] >= 7 && kinds['Asia/Tokyo'] <= 1 || kinds;
+});
+await check('when the hour of the cartoons is over, the next clip is of the next programme', async () => {
+  const seven = Date.UTC(2027, 0, 5, 19);
+  const k = morocco90.findIndex(c => !episodeOn(c, seven - 15000) && !episodeOn(c, seven + 60000));
+  const p = await open(`#90/MA/${k + 1}`, { ...atTime(seven - 15000), init: () => { Math.random = () => 0; } });
+  await ready(p); await p.click('#powerBig'); await playing(p);
+  const ids = t => morocco90[k].programmeAt(t).videos.map(v => v.id);
+  const before = await p.evaluate(() => [fake.loads.length, fake.loads.at(-1).videoId]);
+  if (!ids(seven - 1).includes(before[1])) return 'not in the hour before';
+  await p.waitForTimeout(19000);
+  if (await loads(p) !== before[0]) return 'the clip was cut off';
+  await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(n => fake.loads.length > n, before[0]);
+  const after = await p.evaluate(() => fake.loads.at(-1).videoId);
+  return ids(seven).includes(after) || after;
+});
+await check('adverts come after a programme, a few at a time, also for somebody who has seen most programmes', async () => {
+  const when = Date.UTC(2027, 0, 5, 12, 20);
+  const known = shelves['90-MA'].clips.filter((v, i) => i % 3).map(v => [v.id, when]);
+  const p = await open('#90/MA/1', { ...atTime(when), init: `localStorage['tvzaman:seen'] = '${JSON.stringify(known)}'` });
+  await ready(p); await p.click('#powerBig'); await playing(p);
+  let line = '';
+  for (let n = 1; n <= 24; n++) {
+    line += (await catsOf(p, 90, 'MA')).includes('ads') ? 'a' : '-';
+    await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(n => fake.loads.length > n, n); await playing(p);
+  }
+  return /-a+-/.test(line) && !/a{4}/.test(line) || line;
+});
 await check('the page is given a few clips, not the list', async () => {
   const p = await open('#80/MA/1'); const answers = [];
   p.on('response', r => { if (/json/.test(r.headers()['content-type'] || '')) answers.push(r.text().catch(() => '').then(t => [r.url(), new Set(t.match(/"id":"[\w-]{11}"(?=,"title")/g)).size])); });
   await p.reload(); await ready(p); await p.click('#powerBig'); await playing(p);
   const got = (await Promise.all(answers)).filter(a => a[1]);
-  return got.length === 1 && got[0][1] <= 20 || got;
+  return got.length === 1 && got[0][1] <= 30 || got; // eight clips, a dozen spare ones and the episodes
 });
 await check('clips keep coming after the first handful', async () => {
   const p = await open('#80/MA/1'); await ready(p); await tick(p, 'series').uncheck();
