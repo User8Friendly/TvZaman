@@ -25,12 +25,14 @@ async function ask(query, live) {
 }
 
 // query: which channel. isNew(clip): the visitor can still be shown it. live(): the channel is still wanted.
-// added(clips): called with clips that came after the first answer.
-export function createFeed(query, { isNew, live, added = () => {} }) {
+// added(clips): called with clips that came after the first answer. turned(clips): the same, when another part of the
+// day has begun, with other programmes (lib/grid.js): these take the place of the clips in hand.
+export function createFeed(query, { isNew, live, added = () => {}, turned = () => {} }) {
   const had = new Set();
+  const tz = -new Date().getTimezoneOffset();
   let from, served = 0, ahead = 0, busy = null;
   const feed = {
-    clips: [], offset: 0, inOrder: false, more: [], episodes: [], next: null,
+    clips: [], offset: 0, inOrder: false, more: [], episodes: [], next: null, part: null, until: null,
     all: false, // every clip of the channel has been handed over
     // the time by the site's clock, which the programme follows
     now: () => Date.now() + ahead,
@@ -39,7 +41,9 @@ export function createFeed(query, { isNew, live, added = () => {} }) {
       for (const e of feed.episodes) { const at = partAt(e, feed.now()); if (at) return { ...e, ...at }; }
       return null;
     },
-    untilEpisode: () => Math.min(Infinity, ...feed.episodes.map(e => (e.start - feed.now()) / 1000).filter(s => s > 0)),
+    // seconds until something else is due: an episode, or another part of the day
+    left: () => Math.min(Infinity, ...[...feed.episodes.map(e => e.start), feed.until || Infinity].map(t => (t - feed.now()) / 1000).filter(s => s > 0)),
+    over: () => !!feed.until && feed.now() >= feed.until,
     async open() {
       const first = await page();
       feed.offset = first.offset;
@@ -51,21 +55,26 @@ export function createFeed(query, { isNew, live, added = () => {} }) {
     stock: () => (busy ||= fill().catch(() => {}).finally(() => (busy = null))),
   };
   async function page() {
-    const q = new URLSearchParams(query);
-    if (from !== undefined) q.set('from', from);
+    const q = new URLSearchParams({ ...query, tz });
+    if (from !== undefined) { q.set('from', from); q.set('part', feed.part); }
     const a = await ask(q, live);
     ahead = a.now - Date.now();
     ({ from } = a);
+    const another = feed.part !== null && a.part !== feed.part;
+    if (another) { had.clear(); served = 0; feed.clips.length = 0; }
     served += a.clips.length;
     feed.all = served >= a.total;
-    Object.assign(feed, { episodes: a.episodes, next: a.next, more: a.more });
+    Object.assign(feed, { episodes: a.episodes, next: a.next, more: a.more, part: a.part, until: a.until });
     const fresh = a.clips.filter(v => !had.has(v.id) && had.add(v.id));
     feed.clips.push(...fresh);
-    return { ...a, fresh };
+    return { ...a, fresh, another };
   }
   async function fill() {
     const late = () => feed.next !== null && feed.now() >= feed.next; // the episodes in hand are over
-    for (let n = 0; n < PAGES && (late() || (!feed.all && feed.clips.filter(isNew).length < LOW)); n++) added((await page()).fresh);
+    for (let n = 0; n < PAGES && (late() || feed.over() || (!feed.all && feed.clips.filter(isNew).length < LOW)); n++) {
+      const { fresh, another } = await page();
+      (another ? turned : added)(fresh);
+    }
   }
   return feed;
 }

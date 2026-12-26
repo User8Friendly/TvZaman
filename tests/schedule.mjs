@@ -6,7 +6,7 @@ import { createSeen } from '../public/seen.js';
 import { shelve, unshelve } from '../lib/shelf.js';
 import { answer, channelsOf, scheduleAt } from '../lib/onair.js';
 import { choose } from '../public/ticks.js';
-import { partAt } from '../public/airing.js';
+import { partOfDay, homesOf } from '../lib/grid.js';
 
 let n = 0;
 const clip = (title, secs = 2400, channel = 'a') => ({ id: `v${n++}`, title, secs, channel });
@@ -46,7 +46,7 @@ assert.equal(readEpisode('إشهار زبدة لابريري سنة 1998'), null
 // the real lineup: every decade and country
 const data = JSON.parse(fs.readFileSync(new URL('../public/data/retro.json', import.meta.url)));
 const { guide, shelves } = shelve(data);
-const HOUR = 3600000, start = Date.UTC(2026, 11, 24);
+const HOUR = 3600000, DAY = 24 * HOUR, MINUTE = 60000, start = Date.UTC(2026, 11, 24);
 for (const [decade, countries] of Object.entries(data.decades)) {
   for (const c of countries) {
     const where = `${decade}/${c.code}`;
@@ -59,27 +59,70 @@ for (const [decade, countries] of Object.entries(data.decades)) {
     for (const [off, langs] of [[[], []], [['ads', 'songs'], []], [[], ['ar']], [shelf.cats.slice(1).map(x => x.id), ['fr', 'en']]].map(x => x.map(y => new Set(y)))) {
       assert.equal(channelsOf(shelf, where, off, langs).length, Math.min(12, choose(inGuide, off, langs).clips), `${where}: channels in the guide`);
     }
-    const mixed = new Set(channels.flatMap(ch => ch.videos.map(v => v.id)));
-    for (const id of plan.copies) assert(!mixed.has(id), `${where}: copy ${id} airs`);
-    if (!channels[0].episodesAt) continue;
-    // sixty days, looked at every hour, half a minute in
+    if (!channels[0].episodesAt) {
+      const aired = new Set(channels.flatMap(ch => ch.videos.map(v => v.id)));
+      for (const id of plan.copies) assert(!aired.has(id), `${where}: copy ${id} airs`);
+      continue;
+    }
+    // ten days of the mix, part by part: no copies, no episodes, always something on, and the clock never runs backwards
+    const inShow = new Set(plan.shows.flatMap(s => s.episodes.flat().map(v => v.id)));
+    for (let t = start; t < start + 10 * DAY;) {
+      const { part } = channels[0].programmeAt(t);
+      assert(part.start === t && part.end > t, `${where}: ${part.id} follows the part before`);
+      for (const ch of channels) {
+        const { videos } = ch.programmeAt(t);
+        assert(videos.length, `${where}: nothing on channel ${ch.id} in ${part.id}`);
+        for (const v of videos) assert(!plan.copies.has(v.id) && !inShow.has(v.id), `${where}: ${v.id} airs in the mix`);
+      }
+      t = part.end;
+    }
+    // sixty days of series
     const aired = new Map();
-    for (let h = 0; h < 60 * 24; h++) channels.forEach((ch, k) => {
-      const when = start + h * HOUR + 30000;
-      const e = ch.episodesAt(when).episodes[0];
-      if (!e || partAt(e, when)?.offset !== 30) return;
-      const show = plan.shows.find(s => s.episodes.includes(e.videos)) || plan.shows.find(s => s.episodes.some(x => x[0] === e.videos[0]));
-      (aired.get(show) || aired.set(show, []).get(show)).push({ h, k, no: show.episodes.findIndex(x => x[0] === e.videos[0]) });
-      assert(!mixed.has(e.videos[0].id), `${where}: an episode airs in the mix too`);
+    channels.forEach((ch, k) => {
+      const all = new Map();
+      for (let t = start; t < start + 60 * DAY; t += HOUR) for (const e of ch.episodesAt(t).episodes) all.set(e.id, e);
+      for (const { start: at, videos } of all.values()) {
+        const show = plan.shows.find(s => s.episodes.some(x => x[0].id === videos[0].id));
+        const day = Math.floor((at - start) / DAY);
+        (aired.get(show) || aired.set(show, []).get(show)).push({ k, day, minute: (at - start - day * DAY) / MINUTE, no: show.episodes.findIndex(x => x[0].id === videos[0].id) });
+      }
     });
     assert.equal(aired.size, plan.shows.length, `${where}: every series airs`);
+    const hours = homesOf(c.code);
     for (const [show, times] of aired) {
-      assert.equal(new Set(times.map(t => `${t.k}/${t.h % 12}`)).size, 1, `${where}: ${show.key} keeps its channel and hour`);
-      const nos = times.filter((t, i) => i % 2 === 0).map(t => t.no);
-      nos.forEach((no, i) => assert.equal(no, (nos[0] + i) % show.episodes.length, `${where}: ${show.key} in order`));
-      times.forEach((t, i) => i % 2 && assert.equal(t.no, times[i - 1].no, `${where}: ${show.key} repeats the same day`));
+      const child = show.episodes[0][0].cats.some(x => x === 'cartoons' || x === 'kids');
+      const isFirst = t => (child ? hours.children : hours.grown).some(([first]) => t.minute >= first && t.minute <= first + 20);
+      const firsts = times.filter(isFirst).sort((a, b) => a.day - b.day), repeats = times.filter(t => !isFirst(t));
+      assert.equal(new Set(firsts.map(t => `${t.k}/${t.minute}`)).size, 1, `${where}: ${show.key} keeps its channel and hour`);
+      firsts.forEach((t, i) => assert.equal(t.no, (firsts[0].no + i) % show.episodes.length, `${where}: ${show.key} in order`));
+      const first = new Map(firsts.map(t => [t.day, t.no]));
+      for (const t of repeats) if (first.has(t.day - 1)) assert.equal(t.no, first.get(t.day - 1), `${where}: ${show.key} repeats the day after`);
     }
   }
+}
+// the hours of the day: Morocco in the 80s and 90s has enough of everything
+{
+  const on = (decade, code, local, off = new Set()) => {
+    const lists = channelsOf(shelves[`${decade}-${code}`], `${decade}/${code}`, off).map(ch => ch.programmeAt(local).videos.filter(v => !v.cats.includes('ads')));
+    return ids => lists.filter(vs => { const { i } = scheduleAt(vs, 600); return vs[i].cats.some(x => ids.includes(x)); }).length;
+  };
+  const day = (d, h, m = 0) => Date.UTC(2027, 0, d, h, m); // 1 January 2027 is a Friday
+  const mostly = (what, count) => assert(count >= 6, `${what}: ${count} channels of 12`);
+  for (const era of ['80', '90']) {
+    mostly('cartoons on Monday at 17:00', on(era, 'MA', day(4, 17))(['cartoons', 'kids']));
+    mostly('sports on Sunday afternoon', on(era, 'MA', day(3, 16))(['sports']));
+    mostly('films, plays, songs and series after midnight', on(era, 'MA', day(4, 0, 30))(['movies', 'theater', 'songs', 'series']));
+    assert(on(era, 'MA', day(4, 22))(['cartoons', 'kids']) <= 1, 'no cartoons late in the evening');
+  }
+  // the ticks rule: cartoons alone are on at any hour
+  const others = new Set(shelves['90-MA'].cats.map(x => x.id).filter(id => id !== 'cartoons'));
+  for (const h of [3, 12, 22]) assert.equal(on('90', 'MA', day(4, h), others)(['cartoons']), 12, `only cartoons at ${h}:00`);
+  assert.equal(partOfDay('MA', day(4, 20, 30)).weights.news, 8);
+  assert.equal(partOfDay('EG', day(4, 21)).weights.news, 8);
+  assert.equal(partOfDay('SA', day(4, 21, 30)).weights.news, 8);
+  assert.equal(partOfDay('SA', day(1, 12, 30)).weights.religious, 8);
+  assert.equal(partOfDay('SA', day(1, 16)).weights.sports, 8);
+  assert.equal(partOfDay('MA', day(1, 17)).weights.cartoons, 7);
 }
 // watched clips: skipped, remembered, and back again once nothing new is left
 {
@@ -103,13 +146,25 @@ for (const [decade, countries] of Object.entries(data.decades)) {
   };
   const when = start + 5 * HOUR;
   const a = await ask('d=80&c=MA&n=3', page, { when, limit: false });
-  const { videos } = channelsOf(shelves['80-MA'], '80/MA')[2];
-  const at = scheduleAt(videos, when);
+  const here = channelsOf(shelves['80-MA'], '80/MA')[2];
+  const { videos, part } = here.programmeAt(when);
+  const at = scheduleAt(videos, (when - part.start) / 1000);
   assert.deepEqual([a.status, a.clips.length, a.clips[0].id, a.offset, a.total], [200, 8, videos[at.i].id, at.offset, videos.length]);
-  assert.equal((await ask(`d=80&c=MA&n=3&from=${a.from}`)).clips[0].id, videos[(at.i + 8) % videos.length].id);
+  assert.equal((await ask(`d=80&c=MA&n=3&from=${a.from}&part=${a.part}`, page, { when, limit: false })).clips[0].id, videos[(at.i + 8) % videos.length].id);
+  // once that part of the day is over, what is on now
+  const later = await ask(`d=80&c=MA&n=3&from=${a.from}&part=${a.part}`, page, { when: a.until, limit: false });
+  assert.notEqual(later.part, a.part);
+  assert.deepEqual([later.clips[0].id, later.offset], [here.programmeAt(a.until).videos[0].id, 0]);
+  // the visitor's own clock: the same moment is another hour in Casablanca, Dubai and Los Angeles
+  for (const tz of [60, 240, -480]) {
+    const x = await ask(`d=80&c=MA&n=3&tz=${tz}`, page, { when, limit: false });
+    const local = here.programmeAt(when + tz * MINUTE).part;
+    assert.deepEqual([x.part, x.until], [local.id, local.end - tz * MINUTE]);
+    for (const e of x.episodes) assert(Math.abs(e.start - when) < DAY);
+  }
   const songs = await ask(`d=80&c=MA&n=3&off=${shelves['80-MA'].cats.map(c => c.id).filter(id => id !== 'songs')}`);
   assert(songs.clips.every(v => v.cats.includes('songs')));
-  for (const [q, status] of [['d=80&c=XX&n=1', 404], ['d=80&c=MA&n=13', 404], ['d=80&c=MA', 404], ['d=../x&c=MA&n=1', 400], ['d=80&c=MA&n=1&from=-1', 400], ['d=80&c=MA&n=1&off=%2F', 400]]) assert.equal((await ask(q)).status, status, q);
+  for (const [q, status] of [['d=80&c=XX&n=1', 404], ['d=80&c=MA&n=13', 404], ['d=80&c=MA', 404], ['d=../x&c=MA&n=1', 400], ['d=80&c=MA&n=1&from=-1', 400], ['d=80&c=MA&n=1&off=%2F', 400], ['d=80&c=MA&n=1&tz=9999', 400], ['d=80&c=MA&n=1&tz=x', 400]]) assert.equal((await ask(q)).status, status, q);
   assert.equal((await ask('d=80&c=MA&n=1', {})).status, 403);
   assert.equal((await ask('d=80&c=MA&n=1', { 'Sec-Fetch-Site': 'cross-site' })).status, 403);
   assert.equal((await ask('d=80&c=MA&n=1', { Referer: 'https://tv.test/' })).status, 200);

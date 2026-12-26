@@ -394,13 +394,13 @@ const MOST_FAILURES = 25; // in a row, before the TV says there is no signal
 const usable = v => !state.badVideos.has(v.id);
 
 // The clips of a channel as they are asked for, from what is on now.
-function feedOf(ch, live, added) {
+function feedOf(ch, live, added, turned) {
   const c = lineup()[state.country];
   // only what this country has: the rest makes no difference to it
   const off = c.cats.map(x => x.id).filter(id => state.offCategories.has(id)).join();
   const nolang = languagesOf(c).filter(l => state.offLanguages.has(l)).join();
   const query = { d: state.era, c: c.code, n: ch.id, ...(off && { off }), ...(nolang && { nolang }) };
-  return createFeed(query, { live, added, isNew: v => !seen.has(v.id) && usable(v) && !failedNow.has(v.id) });
+  return createFeed(query, { live, added, turned, isNew: v => !seen.has(v.id) && usable(v) && !failedNow.has(v.id) });
 }
 
 let lastTuned = 0;
@@ -412,7 +412,21 @@ async function playRetro(ch, token) {
   if (token !== tuneToken) throw new Error('stale');
 
   let videos = [];
-  let feed = feedOf(ch, () => token === tuneToken, clips => videos.push(...clips.filter(usable)));
+  let i = 0;
+  const guests = new Set(); // the clips of an episode that is on now
+  // what is on screen, with the rest of its episode, and then other clips
+  const turnTo = clips => {
+    const rest = guests.has(videos[i]) ? videos.slice(i).filter(v => guests.has(v)) : [videos[i]];
+    videos = [...rest, ...clips.filter(v => usable(v) && !rest.some(r => r.id === v.id))];
+    i = 0;
+  };
+  // get the next part of the day in while the last clip of this one is still on; not everybody at the same second
+  const watchClock = f => f.until && setTimeout(async () => {
+    if (token !== tuneToken || feed !== f) return;
+    await f.stock();
+    watchClock(f);
+  }, Math.max(5000, f.until - f.now() + Math.random() * 20000));
+  let feed = feedOf(ch, () => token === tuneToken, clips => videos.push(...clips.filter(usable)), turnTo);
   const retry = () => { nosignalTimer = setTimeout(() => token === tuneToken && state.on && tune(), 30000); }; // it may pass
   const [player] = await Promise.all([ensureRetroPlayer(), feed.open()]).catch(e => { if (token === tuneToken) retry(); throw e; });
   if (token !== tuneToken) throw new Error('stale');
@@ -425,11 +439,10 @@ async function playRetro(ch, token) {
   const quick = videos.filter(v => !failedNow.has(v.id));
   if (quick.length) videos = quick;
   // a channel of nothing but series keeps its order, so it repeats
-  let i = feed.inOrder ? 0 : seen.pick(videos, 0, { back: true });
+  i = feed.inOrder ? 0 : seen.pick(videos, 0, { back: true });
   // as far into the other clip as the clock was into this one
   let offset = videos[i] === first ? feed.offset : Math.floor(feed.offset * airtime(videos[i]) / airtime(first));
   // An episode that is on now goes in front of the mix, and leaves the list again once it has been shown.
-  const guests = new Set();
   let shownEpisode = null; // so that a late or broken episode isn't started over in the same turn
   const invite = () => {
     const e = feed.episodeNow();
@@ -506,7 +519,7 @@ async function playRetro(ch, token) {
         return false;
       }
       // an episode is due soon: prefer clips that end by then
-      const left = feed.untilEpisode();
+      const left = feed.left();
       if (!feed.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
       return false;
     };
@@ -591,17 +604,17 @@ async function playRetro(ch, token) {
     s.replace = async () => {
       const c = lineup()[state.country], choice = choiceOf(c);
       const wanted = () => session === s && token === tuneToken && choiceOf(c) === choice;
-      const other = feedOf(lineup()[state.country].channels[state.channel], wanted, clips => { if (feed === other) videos.push(...clips.filter(usable)); });
+      const other = feedOf(lineup()[state.country].channels[state.channel], wanted, clips => { if (feed === other) videos.push(...clips.filter(usable)); }, clips => { if (feed === other) turnTo(clips); });
       try { await other.open(); } catch { if (wanted()) tune(); return; }
       if (!wanted()) return;
       // it ended meanwhile, and something the viewer no longer wants came after it
       if (!choice.wants(videos[i])) return tune();
       feed = other;
-      const rest = guests.has(videos[i]) ? videos.slice(i).filter(v => guests.has(v)) : [videos[i]];
-      videos = [...rest, ...feed.clips.filter(v => usable(v) && !rest.some(r => r.id === v.id))];
-      i = 0;
+      turnTo(feed.clips);
+      watchClock(feed);
     };
     load(offset + (videos[i].start || 0));
+    watchClock(feed);
     s.onBlocked = () => {
       if (session !== s || silent()) return;
       soundRefused = true;
