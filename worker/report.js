@@ -22,6 +22,14 @@ function flagLink(r) {
 }
 
 export default {
+  // mail to abuse@zamantv.com: kept in the database, forwarded to no one
+  async email(message, env) {
+    const raw = await new Response(message.raw).text();
+    await env.DB.prepare('INSERT INTO mail (at, from_addr, to_addr, subject, raw) VALUES (?, ?, ?, ?, ?)')
+      .bind(new Date().toISOString(), line(message.from, 200), line(message.to, 200), line(message.headers.get('subject'), 300), raw.slice(0, 50000))
+      .run();
+  },
+
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
     const headers = { 'Access-Control-Allow-Origin': SITES.includes(origin) ? origin : SITES[0], Vary: 'Origin' };
