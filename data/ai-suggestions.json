@@ -39227,17 +39227,17 @@
     "XX"
    ],
    "d": [
-    "00"
+    "90"
    ],
    "k": [
     "cartoons"
    ],
-   "conf": "high",
+   "conf": "medium",
    "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
+   "why": "Not sure: cannot tell from the title if it is the old version",
    "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
+   "at": "2026-12-23",
+   "sure": false
   },
   "SMJO0qVfd_8": {
    "c": [
@@ -44102,17 +44102,17 @@
     "XX"
    ],
    "d": [
-    "00"
+    "80"
    ],
    "k": [
     "cartoons"
    ],
-   "conf": "high",
+   "conf": "medium",
    "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
+   "why": "Not sure: cannot tell from the title that it is the old version",
    "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
+   "at": "2026-12-23",
+   "sure": false
   },
   "Htt0vqYm9yg": {
    "c": [
@@ -45566,17 +45566,17 @@
     "XX"
    ],
    "d": [
-    "00"
+    "90"
    ],
    "k": [
     "cartoons"
    ],
-   "conf": "high",
+   "conf": "medium",
    "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
+   "why": "Not sure: cannot tell from the title that it is the old version",
    "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
+   "at": "2026-12-23",
+   "sure": false
   },
   "bcgJDw9PpFo": {
    "c": [
@@ -47558,17 +47558,17 @@
     "XX"
    ],
    "d": [
-    "00"
+    "90"
    ],
    "k": [
     "cartoons"
    ],
-   "conf": "high",
+   "conf": "medium",
    "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
+   "why": "Not sure: cannot tell from the title that it is the old version",
    "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
+   "at": "2026-12-23",
+   "sure": false
   },
   "X46MyPD9cz0": {
    "c": [
@@ -48444,17 +48444,17 @@
     "XX"
    ],
    "d": [
-    "00"
+    "90"
    ],
    "k": [
     "cartoons"
    ],
-   "conf": "high",
+   "conf": "medium",
    "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
+   "why": "Not sure: cannot tell from the title that it is the old version",
    "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
+   "at": "2026-12-23",
+   "sure": false
   },
   "w-xbAPrWOoQ": {
    "c": [
@@ -291730,17 +291730,17 @@
     "XX"
    ],
    "d": [
-    "00"
+    "90"
    ],
    "k": [
     "cartoons"
    ],
-   "conf": "high",
+   "conf": "medium",
    "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
+   "why": "Not sure: the date is not proven, or the picture is edited, still or phone-shaped",
    "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
+   "at": "2026-12-24",
+   "sure": false
   },
   "_CB9Dv2-hxA": {
    "c": [
@@ -397510,23 +397510,6 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "2vJ15oA1P0Y": {
-   "c": [
-    "TN"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "wkam998GsMs": {
    "c": [
     "TN"
@@ -397562,23 +397545,6 @@
    "sure": true
   },
   "2w2uIIdui2o": {
-   "c": [
-    "TN"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "DlXKRUprBfA": {
    "c": [
     "TN"
    ],
@@ -401692,125 +401658,6 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "xE__j9h6JgQ": {
-   "c": [
-    "EG"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Q3gpGTvRKTk": {
-   "c": [
-    "EG"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "8tj2msI41EY": {
-   "c": [
-    "EG"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "I4AYrOj1Xio": {
-   "c": [
-    "EG"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "9_yqOGU2Kzo": {
-   "c": [
-    "EG"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "6wwZMA7j3L4": {
-   "c": [
-    "EG"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "BbNBOY6nO2A": {
-   "c": [
-    "EG"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "5K_EJSGut7o": {
    "c": [
     "EG"
@@ -404123,23 +403970,6 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "noN5FCgTpz4": {
-   "c": [
-    "AE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "IeOWaPMwGK8": {
    "c": [
     "AE"
@@ -404175,23 +404005,6 @@
    "sure": true
   },
   "PH5rFiO67I8": {
-   "c": [
-    "AE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "eWO7g_oQ-aM": {
    "c": [
     "AE"
    ],
@@ -404294,40 +404107,6 @@
    "sure": true
   },
   "ULSJv0BcpPQ": {
-   "c": [
-    "AE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "FagMCrknTSo": {
-   "c": [
-    "AE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Lktg-TytpO4": {
    "c": [
     "AE"
    ],
@@ -404616,23 +404395,6 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "ngdjfmxeRxE": {
-   "c": [
-    "AE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "comedy"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "LSxkx4CZgGA": {
    "c": [
     "AE"
@@ -404855,23 +404617,6 @@
    "sure": true
   },
   "UBirGGD1ibU": {
-   "c": [
-    "LB"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "quiz"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Y7e4_r1cKaU": {
    "c": [
     "LB"
    ],
@@ -411926,109 +411671,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "Hkuw5LsZGq8": {
-   "c": [
-    "YE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "comedy"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "UeIDmlJ3vFc": {
-   "c": [
-    "YE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "comedy"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "q2GmK-2LxLc": {
-   "c": [
-    "YE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "comedy"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "pQbxHaBfHys": {
-   "c": [
-    "YE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "comedy"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "R5dAoOxe-zk": {
-   "c": [
-    "YE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "comedy"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "SCX3zBN5UHI": {
-   "c": [
-    "YE"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "comedy"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "InmY1r8gLP8": {
    "c": [
     "YE"
    ],
@@ -413779,74 +413422,6 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "1uZImI4IEUY": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "kIqT7Hq0baI": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "zRBcsriqUpo": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "AbCB4ITSTfg": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "4ISW9-wmu9k": {
    "c": [
     "XX"
@@ -413881,58 +413456,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "hphH1UneQWc": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "pVb1SctekAo": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "1AuHg9bFcFI": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "gEY_fG0uVJ8": {
    "c": [
     "XX"
    ],
@@ -413966,159 +413490,6 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "RQP473t6Ud4": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "pd3TA8z90UM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "9gZhtqfpfto": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "0kh-XKWXFmM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "QyZ1IOf2Lqc": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "bO9TK5iDbF4": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "X0WTHIVZnmw": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "QyudTw0BcU0": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Q2EmsELZu1I": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "gXLsexf38HM": {
    "c": [
     "XX"
@@ -414136,92 +413507,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "0QCbpog_i8E": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "mlwjNB6-1eM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "B03EJKvdH6g": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "HmIHYhrMyeU": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "XbZCZujWD3M": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "4CvqHgu2RJA": {
    "c": [
     "XX"
    ],
@@ -414272,177 +413558,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "kkTWjmA5Jss": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Nlx-rjEQtec": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "vxcZtZGshjo": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "w7aZymS6A3k": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "cukWO7Y-sto": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "rYIROfJwdyw": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "qqvfKdHk1gg": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "ywqIsU3BQP8": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Bs3QIR1io5w": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "LI1I_rRibZ0": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "WxUF051haRY": {
    "c": [
     "XX"
    ],
@@ -414476,75 +413592,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "kbmYCv70Dbg": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "JuYduDbMsCw": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "HyBG4C8TwwU": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "TeGF8ypGQMM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "4ddwBQZOJL4": {
    "c": [
     "XX"
    ],
@@ -414595,58 +413643,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "z-3ekhs1KSM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "xicD8oScGwg": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "h6khTSl-tF0": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "WsyNv1DR8XQ": {
    "c": [
     "XX"
    ],
@@ -414680,126 +413677,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "pCuuOrouZ8o": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Q9bEWd4qboU": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "KsoDGD6qJp4": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "SyvJ3ezCD80": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "oLTNzGjXXBk": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "_oHt0nceFxM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "Riloqd6bnII": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "r1Ko25r7IU4": {
    "c": [
     "XX"
    ],
@@ -414833,177 +413711,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "e0-wgy-5_ao": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "RC9BUe4mMuo": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "j4_Fy5UstWE": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "L_t5Tna4pHE": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "h8siL_Tl1pM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "K1lZ2TjfYC0": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "E3ThRrNlx_4": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "CvEtg5-6-tQ": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "rNfGX7wfPy8": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "KIS78tRDXR8": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "fAkmD2eSxfA": {
    "c": [
     "XX"
    ],
@@ -415037,75 +413745,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "JKgLBpPnh5g": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "a5Sol_xr0Pw": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "TNGqQbLvoyc": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "j5vpBG-oEJQ": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "p9AlCNStxx4": {
    "c": [
     "XX"
    ],
@@ -415139,126 +413779,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "owGd1Vo6NxY": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "D1dY_PNDdWo": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "1H6OyPDEPoo": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "lYpsKd-UgOY": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "eC7tKXPiw30": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Yfm3sc55f5M": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "8f3piOWxALM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "ZTfWzHBiwxE": {
    "c": [
     "XX"
    ],
@@ -415309,75 +413830,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "H_hrjBnFGIY": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "TDDBKc4GJ8A": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "-iG_-LmBFaE": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "VvZX8zHbMH0": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "zIqi3Hjy6BQ": {
    "c": [
     "XX"
    ],
@@ -415411,75 +413864,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "iPRrJe2BomI": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "1SnDymrEp_A": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "aCnurE6ep5k": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "KZ4BFkvcCjs": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "UqMCANl-esg": {
    "c": [
     "XX"
    ],
@@ -415513,109 +413898,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "E3-2rMEOskU": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "921XzHjjOfQ": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "3Sz6V5wYjV0": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "R2IhfVbMr6w": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Wubp8QaDXq0": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "mzJfH94Nk9E": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "BTgzFiGmR_M": {
    "c": [
     "XX"
    ],
@@ -415649,40 +413932,6 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "amVWgvpDo6E": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "mUYC8NKpOG8": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "MCU3Bya2v9A": {
    "c": [
     "XX"
@@ -415700,126 +413949,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "rh5g0xF63hM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "XbpPeBFFOFc": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "I1g7_OF5hCI": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "UmQqBx9DUcs": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "m_1EPNrh53M": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "F2pw97R4160": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "SgYhn_uWPVU": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "c1eXJe5r-08": {
    "c": [
     "XX"
    ],
@@ -415870,75 +414000,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "-BVg2AU7p0o": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "aVps7M4DH4s": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "jyYrrT2ZY0g": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "DZziWafoRUk": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "RR9hzNicNLc": {
    "c": [
     "XX"
    ],
@@ -415972,177 +414034,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "4gjG1ulCsuA": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "BwRtzDVS84U": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "hT4vns6EumM": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "qib9n2ox_Mk": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "-vW4W0MyMUI": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "7t_Ht6v4GkQ": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "pA2xHCChMsw": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Jfx6pW4iEKk": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "svP_6XNu9DI": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "m5IbW0CY54Y": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "JyAxvco16jE": {
    "c": [
     "XX"
    ],
@@ -416176,75 +414068,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "3oJ-vYtumLs": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "1Amj_9-CPVg": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "jDiAhXiYT_M": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "FpC_uhkuijs": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "a6-tE3ik6n8": {
    "c": [
     "XX"
    ],
@@ -416278,159 +414102,6 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "WGHuQIvwGIk": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "r9PvSueq5vE": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "ezauQP2iMTk": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "oLnhJayTB9Q": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "hZnniHmIZyw": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "iHDAfcwIj0s": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "cujz9gPSI2M": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "I608Zuutvlo": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "UOD8UvEPObw": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "wcMh6jHdC5Q": {
    "c": [
     "XX"
@@ -416448,75 +414119,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "boELY9_zL0A": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "O92RyBJAkTg": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "HWHQr6TiBAA": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "azcAwEyxIcE": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "GDsIP-yZyH8": {
    "c": [
     "XX"
    ],
@@ -416584,23 +414187,6 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "40DKbgQYFdk": {
-   "c": [
-    "IQ"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "aZpsG9uY-uk": {
    "c": [
     "IQ"
@@ -416636,23 +414222,6 @@
    "sure": true
   },
   "GZgpCQKaYPI": {
-   "c": [
-    "IQ"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "c6a-u1yGTCg": {
    "c": [
     "IQ"
    ],
@@ -416789,40 +414358,6 @@
    "sure": true
   },
   "hWTBhAuJ_To": {
-   "c": [
-    "IQ"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "vuEHd_ptI4Y": {
-   "c": [
-    "IQ"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "mF8ytrtHuZo": {
    "c": [
     "IQ"
    ],
@@ -417247,75 +414782,7 @@
    "at": "2026-12-26",
    "sure": true
   },
-  "xlkDgyQu3_8": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "hWthgC3nD9w": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
   "vVwT7VPZEwo": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "0n-ZwP2J9RI": {
-   "c": [
-    "XX"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "cartoons"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "OJ9Z9IvIew8": {
    "c": [
     "XX"
    ],
@@ -417351,13 +414818,13 @@
   },
   "K6PgjkUD244": {
    "c": [
-    "IQ"
+    "SA"
    ],
    "d": [
     "00"
    ],
    "k": [
-    "comedy"
+    "songs"
    ],
    "conf": "high",
    "skip": false,
@@ -417368,13 +414835,13 @@
   },
   "27slwA-3T0I": {
    "c": [
-    "IQ"
+    "SA"
    ],
    "d": [
     "00"
    ],
    "k": [
-    "comedy"
+    "songs"
    ],
    "conf": "high",
    "skip": false,
@@ -417385,13 +414852,13 @@
   },
   "7hVNUPZwsig": {
    "c": [
-    "IQ"
+    "SA"
    ],
    "d": [
     "00"
    ],
    "k": [
-    "comedy"
+    "songs"
    ],
    "conf": "high",
    "skip": false,
@@ -417436,13 +414903,13 @@
   },
   "sya98gQVdcQ": {
    "c": [
-    "IQ"
+    "SA"
    ],
    "d": [
     "00"
    ],
    "k": [
-    "comedy"
+    "songs"
    ],
    "conf": "high",
    "skip": false,
@@ -417453,30 +414920,13 @@
   },
   "tLp99lu9Hg0": {
    "c": [
-    "IQ"
+    "SA"
    ],
    "d": [
     "00"
    ],
    "k": [
-    "comedy"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "PjyQGBgGBVg": {
-   "c": [
-    "IQ"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "comedy"
+    "songs"
    ],
    "conf": "high",
    "skip": false,
@@ -418523,23 +415973,6 @@
    "sure": true
   },
   "mLw3Ry7UhWk": {
-   "c": [
-    "KW"
-   ],
-   "d": [
-    "00"
-   ],
-   "k": [
-    "series"
-   ],
-   "conf": "high",
-   "skip": false,
-   "why": "Sure: the year is in the title, or the show or upload date gives it",
-   "by": "claude",
-   "at": "2026-12-26",
-   "sure": true
-  },
-  "Og_qw3244JM": {
    "c": [
     "KW"
    ],
