@@ -48,9 +48,9 @@ button { font: inherit; cursor: pointer; }
   flex-wrap: wrap;
 }
 
-.top h1 { margin: 0; display: flex; align-items: baseline; gap: 12px; }
-.logo-ar { font-family: 'Reem Kufi', sans-serif; font-size: 2rem; color: var(--accent); text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 50%, transparent); }
-.logo-en { font-family: 'VT323', monospace; font-size: 1.4rem; opacity: .7; letter-spacing: 2px; }
+.top h1 { margin: 0; height: 48px; } /* the emblem hangs below the line of buttons, so that it takes no room from the TV */
+.top h1 img { display: block; width: auto; height: 60px; margin-top: -7px; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6)); }
+@media (min-width: 1200px) { .top h1 img { height: 84px; } }
 
 .selectors { display: flex; gap: 14px; flex-wrap: wrap; }
 .eras { display: flex; gap: 6px; }
@@ -67,7 +67,8 @@ button { font: inherit; cursor: pointer; }
 .dark-btn svg { width: 17px; height: 17px; fill: currentColor; }
 @media (max-width: 720px) { /* the decades and the moon share one line */
   .top { padding: 6px 16px 8px; gap: 4px 16px; } /* close together, so that the card's bar fits under the set without scrolling */
-  .top h1 { line-height: 1.3; }
+  .top h1 { height: 41px; }
+  .top h1 img { height: 40px; margin-top: 1px; }
   .selectors { gap: 6px; flex-wrap: nowrap; }
   .eras { gap: 4px; }
   .eras button { padding: 4px clamp(5px, 1.7vw, 10px); font-size: min(16px, 3.7vw); }
