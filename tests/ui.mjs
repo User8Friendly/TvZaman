@@ -806,6 +806,15 @@ await check('panel: Later goes round at the end, ← goes back', async () => {
   const a = await t(); await p.keyboard.press('ArrowRight'); const b = await t(); await p.keyboard.press('ArrowLeft');
   return a !== b && a === await t();
 });
+await check('about: opens from the TV page, and its links tune the TV', async () => {
+  const p = await open(); await p.click('.foot a[href="about"]'); await p.waitForSelector('.countries');
+  const links = await p.$$eval('.countries a, .decades a', as => as.map(a => a.getAttribute('href')));
+  const guide = JSON.parse(fs.readFileSync(path.join(root, '../dist/data/guide.json'))).decades;
+  const bad = links.filter(h => { const [era, code] = h.slice(2).split('/'); return !guide[era] || (code && !guide[era].some(c => c.code === code)); });
+  if (bad.length || links.length !== guide[80].length + 3) return [links.length, bad];
+  await p.click('.countries a[href="/#80/EG"]'); await p.waitForFunction(() => document.getElementById('countrySelect')?.options.length);
+  return await p.evaluate(() => document.body.classList.contains('era-80') && document.getElementById('countrySelect').selectedOptions[0].textContent.includes('مصر'));
+});
 await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(...queue.shift()); }));
 await check('no script errors along the way', async () => (errors.length ? errors : true), true);
 
