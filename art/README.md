@@ -39,3 +39,7 @@ When a part of the set moves or changes size in `public/tv.css`, make the pictur
 `--span`, `--mid` and `--feet` in `public/style.css` say how large the set is in each picture and where its feet are.
 The set must look its real size, 75 to 90 cm wide, next to the furniture, and always stand on something.
 Which countries share a region is in `public/room.js`.
+
+## The About page
+
+`python3 art/about.py` puts each set in a room and saves the three small pictures of `public/about.html`.
