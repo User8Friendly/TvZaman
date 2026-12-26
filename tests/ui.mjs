@@ -841,7 +841,7 @@ await check('about: opens from the TV page, and its links tune the TV', async ()
   const links = await p.$$eval('.countries a, .decades a', as => as.map(a => a.getAttribute('href')));
   const guide = JSON.parse(fs.readFileSync(path.join(root, '../dist/data/guide.json'))).decades;
   const bad = links.filter(h => { const [era, code] = h.slice(2).split('/'); return !guide[era] || (code && !guide[era].some(c => c.code === code)); });
-  if (bad.length || links.length !== guide[80].length + 3) return [links.length, bad];
+  if (bad.length || links.length !== guide[80].length + Object.keys(guide).length) return [links.length, bad];
   await p.click('.countries a[href="/#80/EG"]'); await p.waitForFunction(() => document.getElementById('countrySelect')?.options.length);
   return await p.evaluate(() => document.body.classList.contains('era-80') && document.getElementById('countrySelect').selectedOptions[0].textContent.includes('مصر'));
 });
