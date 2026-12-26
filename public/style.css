@@ -60,7 +60,8 @@ button { font: inherit; cursor: pointer; }
 .dark-btn { display: flex; align-items: center; gap: 6px; }
 .dark-btn svg { width: 17px; height: 17px; fill: currentColor; }
 @media (max-width: 720px) { /* the decades and the moon share one line */
-  .top { padding-inline: 16px; }
+  .top { padding: 6px 16px 8px; gap: 4px 16px; } /* close together, so that the card's bar fits under the set without scrolling */
+  .top h1 { line-height: 1.3; }
   .selectors { gap: 6px; flex-wrap: nowrap; }
   .eras { gap: 4px; }
   .eras button { padding: 4px 10px; }
@@ -92,8 +93,10 @@ button { font: inherit; cursor: pointer; }
   .room .program { width: min(600px, 100%); }
 }
 @media (max-width: 720px) {
-  .room { padding: 4px 8px 22px; gap: 60px; } /* a bit of the room shows between the set and the card */
-  .era-70 .room { gap: 122px; } /* there the set stands on a cabinet */
+  .room { padding: 4px 8px 60px; gap: 10px; } /* the room shows below the card when it is folded */
+  .era-70 .room { gap: 6px; }
+  body .program.folded { padding-block: 9px; }
+  body.era-70 .program.folded { padding-block: 4px; } /* its frame is thick already */
 }
 @media (pointer: coarse) { .program .checks label { min-height: 40px; } .program .link { padding: 8px 0; } }
 
