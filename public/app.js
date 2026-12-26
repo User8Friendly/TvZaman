@@ -7,7 +7,7 @@ import { createSounds } from './sounds.js';
 import { createRoom } from './room.js';
 import { createReception } from './reception.js';
 import { LANGUAGES, languagesOf, ticked, choose } from './ticks.js';
-import { airtime } from './airing.js';
+import { airtime, BETWEEN } from './airing.js';
 import { createFeed } from './feed.js';
 import { createSeen } from './seen.js';
 import { createFold } from './fold.js';
@@ -392,6 +392,8 @@ const CARD = 1000; // the card between programmes stays at least this long, plus
 
 const MOST_FAILURES = 25; // in a row, before the TV says there is no signal
 
+const BREAK = 3; // adverts in a row, at most
+const AWAY = 5 * 60000; // gone this long, the viewer comes back to what is on now
 const isAd = v => !!v.cats?.includes('ads');
 const usable = v => !state.badVideos.has(v.id);
 
@@ -450,7 +452,8 @@ async function playRetro(ch, token) {
   const quick = videos.filter(v => !failedNow.has(v.id));
   if (quick.length) videos = quick;
   // a channel of nothing but series keeps its order, so it repeats
-  i = feed.inOrder ? 0 : seen.pick(videos, 0, { back: true });
+  // It opens with a programme: whoever flips through the channels, or has seen a lot, would get one advert after another.
+  i = feed.inOrder ? 0 : seen.pick(videos, 0, { back: true, skip: isAd });
   // as far into the other clip as the clock was into this one
   let offset = videos[i] === first ? feed.offset : Math.floor(feed.offset * airtime(videos[i]) / airtime(first));
   // An episode that is on now goes in front of the mix, and leaves the list again once it has been shown.
@@ -476,6 +479,8 @@ async function playRetro(ch, token) {
     let loads = 0;      // tells a late event of the previous clip from the current one's
     const marked = [];  // clips given up on since something last played
     const s = session = { watchdog: 0 };
+    let aired = 0;      // seconds of programmes since the last adverts
+    let adverts = 0;    // in a row
     let slowRow = 0;    // clips skipped in a row for being slow
     let waits = 0;      // rounds the current clip was given
     let watch = 0;      // tells whether the wait a check belongs to is still on
@@ -518,9 +523,10 @@ async function playRetro(ch, token) {
       arm();
     };
     // Moves on to the next clip; true when it is the next part of the same episode.
-    const advance = () => {
+    const advance = failed => {
       feed.stock();
       const wasAd = isAd(videos[i]);
+      if (wasAd) { aired = 0; adverts++; } else { adverts = 0; if (!failed) aired += airtime(videos[i]); }
       if (guests.delete(videos[i])) videos.splice(i, 1); else i++;
       i %= videos.length; // the end of the playlist loops back to the start
       if (guests.has(videos[i])) return true;
@@ -533,8 +539,9 @@ async function playRetro(ch, token) {
       }
       // an episode is due soon: prefer clips that end by then
       const left = feed.left();
-      // adverts come after a programme: not again when the programmes since the last ones were passed over
-      const noAds = wasAd && !isAd(videos[i]);
+      // Adverts come where the schedule has them, after enough of the programmes were shown. When programmes were passed
+      // over, because they were watched before or don't play, the adverts after them are too.
+      const noAds = !isAd(videos[i]) || (wasAd ? adverts >= BREAK : aired < BETWEEN);
       if (!feed.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id) || (noAds && isAd(v)), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
       return false;
     };
@@ -571,7 +578,17 @@ async function playRetro(ch, token) {
           return;
         }
       }
-      const sameEpisode = advance();
+      if (feed.over()) {
+        // another part of the day has begun: wait for its programmes, but not for long
+        disarm();
+        $('ytRetro').hidden = true;
+        shown = false;
+        if (!failed) { $('between').hidden = false; staticOn(false); }
+        const load = loads;
+        await Promise.race([feed.stock(), new Promise(r => setTimeout(r, 6000))]);
+        if (session !== s || load !== loads) return;
+      }
+      const sameEpisode = advance(failed);
       if (failed || sameEpisode || (isAd(before) && isAd(videos[i]))) return load(videos[i].start || 0, !failed); // adverts follow one another
       // a programme is over: the station's card, long enough to be read, while the next one gets ready
       $('ytRetro').hidden = true;
@@ -613,6 +630,7 @@ async function playRetro(ch, token) {
         } else setTimeout(() => session === s && resume(), 400);
       }
     };
+    s.over = () => feed.over();
     s.onError = code => next(true, code);
     // The picture fades out in the last seconds, not the sound, and with it the links to other videos that uploaders lay over the
     // end. It moves on just before the end, or the player would put up links of its own.
@@ -660,7 +678,15 @@ function resume() {
   if (yt?.getPlayerState?.() === YT.PlayerState.PAUSED) yt.playVideo();
   if (video.currentSrc && video.paused && video.readyState > 0) video.play().catch(() => {});
 }
-document.addEventListener('visibilitychange', resume);
+// A phone stops the page while it is out of sight, with the clip where it was. After a while away, in another part of
+// the day, the TV shows what is on now instead of finishing the morning in the afternoon.
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  const away = hiddenAt && Date.now() - hiddenAt;
+  hiddenAt = 0;
+  if (state.on && away > AWAY && session?.over?.()) tune(); else resume();
+});
 // back online while showing "no signal": try again
 window.addEventListener('online', () => { if (state.on && !$('nosignal').hidden) tune(); });
 

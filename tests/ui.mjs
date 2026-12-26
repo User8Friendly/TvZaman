@@ -212,6 +212,37 @@ await check('adverts come after a programme, a few at a time, also for somebody 
   }
   return /-a+-/.test(line) && !/a{4}/.test(line) || line;
 });
+await check('flipping through the channels opens on programmes, not adverts, also for somebody who has seen most of them', async () => {
+  const when = Date.UTC(2026, 11, 26, 16, 37);
+  const known = shelves['90-MA'].clips.filter((v, i) => i % 10).map(v => [v.id, 0]);
+  const p = await open('#90/MA/1', { ...atTime(when), init: `localStorage['tvzaman:seen'] = '${JSON.stringify(known)}'` });
+  await ready(p); await p.click('#powerBig');
+  for (let i = 1; i <= 12; i++) {
+    await playing(p);
+    if ((await catsOf(p, 90, 'MA')).includes('ads')) return `an advert on channel ${i}`;
+    await p.keyboard.press('ArrowUp'); await p.waitForTimeout(400);
+  }
+  return true;
+});
+await check('back after hours away, the TV shows what is on now, not the clip from before; after a minute it carries on', async () => {
+  const morning = Date.UTC(2026, 11, 26, 10, 30), HOUR = 3600000;
+  const p = await open('#90/MA/1', atTime(morning)); await ready(p); await p.click('#powerBig'); await playing(p);
+  const away = ms => p.evaluate(ms => {
+    const turn = hidden => { Object.defineProperty(document, 'hidden', { value: hidden, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); };
+    turn(true);
+    const now = Date.now; Date.now = () => now() + ms;
+    turn(false);
+  }, ms);
+  const n = await loads(p);
+  await away(60000); await p.waitForTimeout(700);
+  if (await loads(p) !== n) return 'cut off after a minute';
+  await p.context().setExtraHTTPHeaders({ 'x-shift': String(morning + 5 * HOUR - Date.now()) });
+  await away(5 * HOUR);
+  await p.waitForFunction(n => fake.loads.length > n, n); await playing(p);
+  const id = await p.evaluate(() => fake.loads.at(-1).videoId);
+  const now = morocco90[0], on = [...now.programmeAt(morning + 5 * HOUR).videos, ...now.episodesAt(morning + 5 * HOUR).episodes.flatMap(e => e.videos)];
+  return on.some(v => v.id === id) || await catsOf(p, 90, 'MA');
+});
 await check('the picture, not the sound, fades out in a clip\'s last five seconds and the next one is at full strength; adverts don\'t fade', async () => {
   const p = await open('#90/MA/1', atTime(Date.UTC(2027, 0, 5, 12, 20))); await ready(p); await p.click('#powerBig'); await playing(p);
   const at = async t => { await p.evaluate(t => { fake.length = 600; fake.time = t; }, t); await p.waitForTimeout(700); return p.evaluate(() => [Number(getComputedStyle(document.getElementById('ytRetro')).opacity), fake.volume]); };

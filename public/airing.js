@@ -4,6 +4,8 @@
 // On the clock a long clip counts for no more than SLOT seconds. Otherwise nearly every channel would be
 // showing the middle of a film or an episode at any moment, and hardly ever an advert or a song.
 const SLOT = 480;
+// Seconds of programmes, at least, between two breaks for adverts.
+export const BETWEEN = 360;
 export const airtime = v => Math.min(SLOT, Math.max(10, (v.secs || 300) - (v.start || 0)));
 
 const UNKNOWN = 1500; // seconds, for an episode whose length isn't known

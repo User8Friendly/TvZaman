@@ -128,6 +128,8 @@ for (const [decade, countries] of Object.entries(data.decades)) {
     mostly('films, plays, songs and series after midnight', on(era, 'MA', day(4, 0, 30))(['movies', 'theater', 'songs', 'series']));
     assert(on(era, 'MA', day(4, 22))(['cartoons', 'kids']) <= 1, 'no cartoons late in the evening');
   }
+  // where an hour is short of clips, cartoons and prayers don't fill it as long as there is something else
+  for (const code of ['SA', 'MA', 'EG', 'KW', 'JO']) for (const h of [14, 22]) assert.equal(on('90', code, day(4, h))(['cartoons', 'kids', 'religious']), 0, `90/${code}: cartoons or prayers at ${h}:00`);
   // the ticks rule: cartoons alone are on at any hour
   const others = new Set(shelves['90-MA'].cats.map(x => x.id).filter(id => id !== 'cartoons'));
   for (const h of [3, 12, 22]) assert.equal(on('90', 'MA', day(4, h), others)(['cartoons']), 12, `only cartoons at ${h}:00`);
