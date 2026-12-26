@@ -53,6 +53,9 @@ same episode at about the same length, or nearly the same title and the same len
 Anything over two minutes, or a string of adverts in one video, stays off the air, also when it was filed under another
 category. This is decided from the title and the length when the site is built, so new clips follow the same rule.
 
+**No links to other videos** (`public/airing.js`): uploaders can lay suggested videos over the last 20 seconds of a clip.
+The TV moves on 21 seconds before the end of clips of three minutes or more. Shorter ones and adverts run to the end.
+
 **No repeats** (`public/seen.js`): the visitor's own browser remembers the clips they watched for half a minute or to
 the end, and the mix skips those. When a channel has nothing new left, the clips watched longest ago come round again.
 Series keep their hour and order whatever was watched.

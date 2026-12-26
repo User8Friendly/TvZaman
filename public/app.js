@@ -7,7 +7,7 @@ import { createSounds } from './sounds.js';
 import { createRoom } from './room.js';
 import { createReception } from './reception.js';
 import { LANGUAGES, languagesOf, ticked, choose } from './ticks.js';
-import { airtime } from './airing.js';
+import { airtime, lastSecond } from './airing.js';
 import { createFeed } from './feed.js';
 import { createSeen } from './seen.js';
 import { createFold } from './fold.js';
@@ -605,6 +605,15 @@ async function playRetro(ch, token) {
       }
     };
     s.onError = code => next(true, code);
+    const clock = setInterval(() => {
+      if (session !== s) return clearInterval(clock);
+      if (!shown || player.getPlayerState() !== YT.PlayerState.PLAYING) return;
+      const secs = player.getDuration?.();
+      if (!secs || player.getCurrentTime() < lastSecond(videos[i], secs)) return;
+      watched();
+      player.stopVideo();
+      next(false);
+    }, 500);
     // the ticks changed but the clip on screen is still wanted: let it finish, then carry on with the new mix
     s.replace = async () => {
       const c = lineup()[state.country], choice = choiceOf(c);
