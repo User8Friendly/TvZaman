@@ -1,8 +1,7 @@
-// Deploy: npx wrangler deploy, then npx wrangler secret put REPORT_TO (and REPORT_FROM)
 {
   "name": "zamantv-report",
   "main": "report.js",
   "compatibility_date": "2026-12-01",
-  "send_email": [{ "name": "EMAIL" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "zamantv-reports", "database_id": "276448b7-d098-4128-b2a3-5e5f4a386494" }],
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
 }
