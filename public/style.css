@@ -383,7 +383,8 @@ html.filled .curtain { display: none; } /* full screen: the picture carries on, 
 /* keep the hidden attribute working on elements that set their own display */
 [hidden] { display: none !important; }
 /* the reusable YouTube player stays laid out while hidden, so it can load in the background */
-#ytRetro[hidden] { display: block !important; visibility: hidden; }
+#ytRetro { transition: opacity .2s linear; }
+#ytRetro[hidden] { transition: none; display: block !important; visibility: hidden; }
 
 /* the browser refused sound: a note on the screen, one tap turns it on */
 .sound-hint {

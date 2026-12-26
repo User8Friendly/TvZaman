@@ -43,8 +43,8 @@ const fakeYouTube = `(() => {
     playVideo() { if (this.st !== 1) this.go(); }
     stopVideo() { clearTimeout(this.t); this.st = 5; }
     destroy() { this.f.remove(); }
-    mute() { this.m = true; } unMute() { if (this.m && fake.blockSound && this.st === 1) this.set(2); this.m = false; } setVolume() {}
-    getPlayerState() { return this.st; } getCurrentTime() { return 5; }
+    mute() { this.m = true; } unMute() { if (this.m && fake.blockSound && this.st === 1) this.set(2); this.m = false; } setVolume(v) { fake.volume = v; }
+    getPlayerState() { return this.st; } getCurrentTime() { return fake.time || 5; } getDuration() { return fake.length || 0; }
   }
   window.YT = { Player, PlayerState: S };
   setTimeout(() => window.onYouTubeIframeAPIReady?.());
@@ -212,6 +212,24 @@ await check('adverts come after a programme, a few at a time, also for somebody 
   }
   return /-a+-/.test(line) && !/a{4}/.test(line) || line;
 });
+await check('the picture, not the sound, fades out in a clip\'s last five seconds and the next one is at full strength; adverts don\'t fade', async () => {
+  const p = await open('#90/MA/1', atTime(Date.UTC(2027, 0, 5, 12, 20))); await ready(p); await p.click('#powerBig'); await playing(p);
+  const at = async t => { await p.evaluate(t => { fake.length = 600; fake.time = t; }, t); await p.waitForTimeout(700); return p.evaluate(() => [Number(getComputedStyle(document.getElementById('ytRetro')).opacity), fake.volume]); };
+  const kinds = {};
+  for (let n = 0; n < 12 && !(kinds.ads && kinds.other); n++) {
+    await p.waitForSelector('#ytRetro:not([hidden])'); // the station's card is over
+    const kind = (await catsOf(p, 90, 'MA')).includes('ads') ? 'ads' : 'other', before = await loads(p);
+    const full = await at(594), half = await at(597.2);
+    if (full[0] !== 1) return { kind, full };
+    if (kind === 'other' && !(half[0] > 0.3 && half[0] < 0.7 && half[1] === full[1])) return { full, half };
+    if (kind === 'ads' && (half[0] !== 1 || half[1] !== full[1])) return { kind, half };
+    if (kind === 'other') await p.evaluate(() => { fake.time = 599.6; }); else await p.evaluate(() => fake.player.set(0));
+    await p.waitForFunction(n => fake.loads.length > n, before);
+    await p.evaluate(() => { fake.length = fake.time = 0; });
+    kinds[kind] = true;
+  }
+  return !!(kinds.ads && kinds.other) || kinds;
+}, true); // it measures time
 await check('the page is given a few clips, not the list', async () => {
   const p = await open('#80/MA/1'); const answers = [];
   p.on('response', r => { if (/json/.test(r.headers()['content-type'] || '')) answers.push(r.text().catch(() => '').then(t => [r.url(), new Set(t.match(/"id":"[\w-]{11}"(?=,"title")/g)).size])); });
@@ -384,7 +402,7 @@ await check('the snow is short when the clip starts quickly', async () => {
   await p.waitForFunction(() => document.getElementById('screen').classList.contains('tuning')).catch(() => {});
   await playing(p);
   return Date.now() - t < 1000 || Date.now() - t;
-});
+}, true); // it measures time, so nothing else may run
 await check('a visit never starts silent', async () => {
   const p = await open('#90/MA/1', { init: () => { localStorage['tvzaman:v1'] = JSON.stringify({ v: 2, volume: 0 }); } }); await ready(p);
   await p.click('#powerBig'); await playing(p);
@@ -626,7 +644,7 @@ await check('a picture that never comes does not keep the page dark', async () =
   const p = await open('#70/MA/1', { slow: { 'room-maghreb-70': 11000 }, init: () => { const look = () => (document.querySelector('.curtain') && !document.documentElement.classList.contains('loading') ? window.shown = performance.now() : requestAnimationFrame(look)); look(); } });
   const shown = await (await p.waitForFunction(() => window.shown)).jsonValue();
   return shown < 10800 || shown;
-});
+}, true); // it measures time, so nothing else may run
 await check('the lamp is lit at night only', async () => {
   const light = async h => { const p = await open('', { init: `Date.prototype.getHours = () => ${h}` }); return p.evaluate(() => document.documentElement.dataset.light); };
   return await light(22) === 'night' && await light(6) === 'night' && await light(15) === 'day';
