@@ -407,6 +407,13 @@ function feedOf(ch, live, added, turned) {
 }
 
 let lastTuned = 0;
+const FADE = 5; // seconds a clip's picture takes to fade out
+let faded = false;
+function fade(level) {
+  faded = level < 1;
+  $('ytRetro').style.opacity = faded ? level : '';
+}
+
 async function playRetro(ch, token) {
   // flipping through the channels: only ask for the one it stops at
   const flipping = Date.now() - lastTuned < 350;
@@ -503,6 +510,7 @@ async function playRetro(ch, token) {
       waits = 0;
       loads++;
       nowPlaying = videos[i];
+      fade(1);
       player.setVolume(Math.round(state.volume * 100));
       silent() ? player.mute() : player.unMute();
       player.loadVideoById({ videoId: videos[i].id, startSeconds });
@@ -605,6 +613,21 @@ async function playRetro(ch, token) {
       }
     };
     s.onError = code => next(true, code);
+    // The picture fades out in the last seconds, not the sound, and with it the links to other videos that uploaders lay over the
+    // end. It moves on just before the end, or the player would put up links of its own.
+    const clock = setInterval(() => {
+      if (session !== s) return clearInterval(clock);
+      if (!shown || isAd(videos[i]) || player.getPlayerState() !== YT.PlayerState.PLAYING) return;
+      const secs = player.getDuration?.();
+      const left = secs >= FADE * 6 ? secs - player.getCurrentTime() : Infinity;
+      if (left < 0.6) {
+        watched();
+        player.stopVideo();
+        return next(false);
+      }
+      const level = Math.min(1, (left - 0.6) / (FADE - 0.6));
+      if (level < 1 || faded) fade(level);
+    }, 200);
     // the ticks changed but the clip on screen is still wanted: let it finish, then carry on with the new mix
     s.replace = async () => {
       const c = lineup()[state.country], choice = choiceOf(c);
