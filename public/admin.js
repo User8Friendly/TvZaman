@@ -49,7 +49,7 @@ const lists = v => {
     languages: v.languages || w.languages || [].concat(v.lang || []),
   };
 };
-const describe = l => [l.countries.join(', '), l.decades.map(d => `${d}s`).join(', '), l.channels.map(catName).join(', '), l.languages.join(', ')].filter(Boolean).join(' · ');
+const describe = l => [l.countries.join(', '), l.decades.map(d => (d === '00' ? '2000s' : `${d}s`)).join(', '), l.channels.map(catName).join(', '), l.languages.join(', ')].filter(Boolean).join(' · ');
 const uploaderOf = v => (v.uploader || '').replace(/\s+/g, ' ').trim(); // one line: it goes into an issue line
 // seconds to skip at the start: the clip's own, else its uploader's intro
 const startOf = v => v.start ?? v.was?.start ?? st.intros[uploaderOf(v)] ?? st.sentMeta?.intros[uploaderOf(v)] ?? st.data.intros?.[uploaderOf(v)] ?? null;
@@ -373,7 +373,7 @@ function ticks() {
   const order = (set, all) => [...set].sort((a, b) => all.indexOf(a) - all.indexOf(b));
   return {
     countries: order(c.countries, ['XX', ...Object.keys(st.data.countries)]),
-    decades: order(c.decades, ['70', '80', '90']),
+    decades: order(c.decades, ['70', '80', '90', '00']),
     channels: order(c.channels, Object.keys(allCategories())),
     languages: order(c.languages, Object.keys(LANGS)),
   };
@@ -591,7 +591,7 @@ document.addEventListener('keydown', e => {
   if (k === 'z' && !e.altKey) { undo(); return e.preventDefault(); }
   if (!st.cur) return;
   if (st.selected.size && ['k', 'enter', 's', 'x'].includes(k)) return toast(`${st.selected.size} clips are ticked: use the buttons, or Clear first`);
-  if (e.altKey && ['7', '8', '9'].includes(k)) { $('decades').querySelector(`[data-d="${k}0"]`).click(); e.preventDefault(); return; }
+  if (e.altKey && ['7', '8', '9', '0'].includes(k)) { $('decades').querySelector(`[data-d="${k}0"]`).click(); e.preventDefault(); return; }
   if (e.altKey) return;
   if (k === 'k' || k === 'enter') decide(true);
   else if (k === 's' || k === 'x') decide(false);

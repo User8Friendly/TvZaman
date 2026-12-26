@@ -3,7 +3,7 @@
 Every region has a living room for each decade: `maghreb`, `egypt` (with Sudan), `levant` (with Iraq) and `gulf` (with Yemen).
 For each there is a picture by day, one at night with the lamp lit, and one of the light the screen alone throws.
 
-They start as pictures made with Gemini, kept in `art/photos`. They are doubled in size, and `light.py` then adds the
+They start as pictures made with Gemini (the 2000s with FLUX.2, from the same grey layout), kept in `art/photos`. They are doubled in size, and `light.py` then adds the
 shadow of the set, the night with the lamp lit and the light of the screen. A new picture needs a line in `light.py`.
 
     pip install onnxruntime pillow numpy
@@ -22,12 +22,12 @@ A photo by night, taken from the same spot, can replace the computed one: save i
 
 ## The sets
 
-The three TV sets are 3D models too, lit like the rooms: by the window on the left, or by the lamp on the right. Each has a
+The four TV sets are 3D models too, lit like the rooms: by the window on the left, or by the lamp on the right. Each has a
 picture for computers and one for phones, by day and at night. The buttons and dials of the page lie on top of them.
 
     node scripts/build-site.mjs && NODE_PATH=$(npm root -g) node art/rects.mjs                 # where the page has each part
     python art/textures.py                                      # the wood
-    for layout in wide phone; do for era in 70 80 90; do for light in day night; do
+    for layout in wide phone; do for era in 70 80 90 00; do for light in day night; do
       python art/set.py $era $layout $light 100 48 art/build/set-$era-$layout-$light.png   # percent of full size, samples, output
     done; done; done
     python art/set-pack.py
@@ -42,4 +42,4 @@ Which countries share a region is in `public/room.js`.
 
 ## The About page
 
-`python3 art/about.py` puts each set in a room and saves the three small pictures of `public/about.html`.
+`python3 art/about.py` puts each set in a room and saves the four small pictures of `public/about.html`.

@@ -1,5 +1,5 @@
 // Zaman TV: a retro TV for Arabic television, country by country.
-// "Zaman" mode plays old TV from the 70s, 80s and 90s; "live" mode tunes into today's channels.
+// "Zaman" mode plays old TV from the 70s to the 2000s; "live" mode tunes into today's channels.
 import { openReport, REPORT_URL } from './report.js';
 import { firstCountry, USUAL } from './visitor.js';
 import { createSet } from './tv.js';
@@ -23,12 +23,13 @@ const screen = $('screen');
 const canvas = $('static');
 const osd = $('osd');
 
+const ERAS = ['70', '80', '90', '00']; // '00': the 2000s
 const STORE = 'tvzaman:v1';
 // storage can be full, blocked (private windows) or hold something broken: the TV works without it
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
 const state = {
   live: null,   // data/channels.json
-  retro: null,  // data/guide.json: { 70: [countries], 80: [...], 90: [...] }, with categories but no clips
+  retro: null,  // data/guide.json: { 70: [countries], 80: [...], 90: [...], '00': [...] }, with categories but no clips
   mode: saved.mode === 'live' ? 'live' : 'retro',
   // what the viewer unticked, so categories added later start out ticked (choices from before v3 meant something else)
   offCategories: new Set(saved.v === 3 ? saved.offCategories : []),
@@ -95,7 +96,7 @@ const channelIndex = (channels, id) => Math.max(0, channels.findIndex(ch => ch.i
 const room = createRoom();
 { // the best guess until the list is here, so that the right pictures are already on their way
   const [era, code] = location.hash.slice(1).split('/');
-  if (['70', '80', '90'].includes(era)) state.era = era;
+  if (ERAS.includes(era)) state.era = era;
   markButtons();
   room.show(code || state.picked || firstCountry());
 }
@@ -344,7 +345,7 @@ function playYouTube(stream, token, useChannel) {
 const seen = createSeen(() => localStorage);
 const WATCHED = 30000; // on screen this long, or to its end: the clip counts as watched
 let nowPlaying = null;
-const eraLabel = () => ({ 70: 'السبعينات', 80: 'الثمانينات', 90: 'التسعينات' })[state.era];
+const eraLabel = () => ({ 70: 'السبعينات', 80: 'الثمانينات', 90: 'التسعينات', '00': 'الألفينات' })[state.era];
 
 // One YouTube player is created at page load and reused for every channel switch:
 // loading a new video into a ready player is much faster than building a new player each time.
@@ -834,8 +835,8 @@ function setCountry(i) {
 }
 
 // How long the tube takes to warm up, and how long the white dot stays when it goes out (style.css has the same).
-const WARM = { 70: 2000, 80: 900, 90: 500 };
-const DOT = { 70: 1500, 80: 1000, 90: 650 };
+const WARM = { 70: 2000, 80: 900, 90: 500, '00': 400 };
+const DOT = { 70: 1500, 80: 1000, 90: 650, '00': 500 };
 const COLLAPSE = 450;
 let powerTimers = [];
 const later = (fn, ms) => powerTimers.push(setTimeout(fn, ms));
@@ -1163,7 +1164,7 @@ function readAddress() {
   let parts;
   try { parts = decodeURIComponent(location.hash.slice(1)).split('/'); } catch { return {}; }
   if (parts[0] === 'live' && state.live) state.mode = 'live';
-  else if (['70', '80', '90'].includes(parts[0]) && state.retro?.[parts[0]]?.length) { state.mode = 'retro'; state.era = parts[0]; }
+  else if (ERAS.includes(parts[0]) && state.retro?.[parts[0]]?.length) { state.mode = 'retro'; state.era = parts[0]; }
   else return {};
   return { code: parts[1], channel: parts[2] };
 }
@@ -1194,7 +1195,7 @@ async function boot() {
   const { code: hc, channel: hn } = readAddress();
   // a decade with nothing in it yet: start on one that has something
   if (state.mode === 'retro' && !state.retro[state.era]?.length) {
-    state.era = ['70', '80', '90'].find(d => state.retro[d]?.length) || state.era;
+    state.era = ERAS.find(d => state.retro[d]?.length) || state.era;
   }
   if (!lineup()) {
     $('offscreen').querySelector('p').textContent = 'تعذّر تحميل قائمة القنوات. اضغط للمحاولة من جديد';

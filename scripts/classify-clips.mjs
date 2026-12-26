@@ -39,9 +39,9 @@ const todo = review.queue
   .slice(0, MAX);
 console.log(`${review.queue.length - Object.keys(file.items).length} clips not researched yet; doing ${todo.length}.`);
 
-const SYSTEM = `You research old Arabic television clips for a retro TV website (70s, 80s and 90s). For each YouTube video you get its title, the uploader, its length and the website's rough guess. Work out:
+const SYSTEM = `You research old Arabic television clips for a retro TV website (70s, 80s, 90s and 2000s). For each YouTube video you get its title, the uploader, its length and the website's rough guess. Work out:
 - c: the countries the CONTENT belongs to: where the series, show, singer, film or ad was made or broadcast. A Lebanese series uploaded by an Egyptian channel is "LB". Use only these codes: ${Object.keys(countries).join(', ')}, or "XX" for content shared by every Arab country (Arabic-dubbed cartoons, pan-Arab shows). Give one country unless the content really is shared (at most 3). Empty list if you cannot tell.
-- d: the decades, from "70", "80", "90": from the year in the title or what you know. Usually one.
+- d: the decades, from "70", "80", "90", "00" (2000 to 2009): from the year in the title or what you know. Usually one.
 - k: categories, from: ${categories.join(', ')}. Usually one.
 - conf: "high" only when the title or well-known facts settle it (a named country, a famous series or singer). "medium" for a reasoned guess. "low" when you are unsure. Never guess a famous work you do not recognise.
 - skip: true when it is not old Arab TV content: commentary or reactions, modern material, foreign-language material with no Arabic TV connection, home videos, tourism clips.
@@ -67,7 +67,7 @@ const clean = (a, ids) => {
   const pick = (v, ok, n) => [...new Set((Array.isArray(v) ? v : []).map(String).filter(ok))].slice(0, n);
   return {
     c: pick(a.c, x => x === 'XX' || x in countries, 3),
-    d: pick(a.d, x => ['70', '80', '90'].includes(x), 3),
+    d: pick(a.d, x => ['70', '80', '90', '00'].includes(x), 3),
     k: pick(a.k, x => categories.includes(x), 3),
     conf: ['high', 'medium', 'low'].includes(a.conf) ? a.conf : 'low',
     skip: a.skip === true,

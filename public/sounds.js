@@ -1,5 +1,5 @@
 // The sounds of the set itself, made on the spot: the clunk of a 70s dial, the click of an 80s button,
-// the beep of a 90s one, and the switch. `context` gives the audio context, or nothing when it must be silent.
+// the beep of a 90s one, the soft key of a 2000s one, and the switch. `context` gives the audio context, or nothing when it must be silent.
 export function createSounds({ context, era }) {
   // a burst of filtered noise: a click, a snap, a crackle
   function burst(ac, at, { type = 'lowpass', freq, q = 0.7, decay, gain }) {
@@ -41,6 +41,10 @@ export function createSounds({ context, era }) {
       burst(ac, t + 0.055, { type: 'bandpass', freq: 3600, decay: 0.002, gain: 0.35 });
     },
     90(ac, t) { tone(ac, t, { freq: 1050, attack: 0.008, length: 0.09, gain: 0.05 }); },
+    '00'(ac, t) { // a small rubber key, hardly a sound
+      burst(ac, t, { freq: 1900, decay: 0.003, gain: 0.32 });
+      burst(ac, t + 0.07, { freq: 2600, decay: 0.002, gain: 0.14 });
+    },
   };
   const start = {
     70(ac, t) { press[70](ac, t); tone(ac, t + 0.05, { type: 'triangle', freq: 100, attack: 0.9, length: 2.1, gain: 0.05, cut: 320 }); }, // the valves hum as they warm up
@@ -48,6 +52,11 @@ export function createSounds({ context, era }) {
     90(ac, t) { // a relay, and the "dunnng" of the coil that clears the tube
       burst(ac, t, { type: 'bandpass', freq: 1800, decay: 0.004, gain: 0.5 });
       tone(ac, t + 0.04, { type: 'sawtooth', freq: 100, attack: 0.02, length: 0.75, gain: 0.13, cut: 260 });
+    },
+    '00'(ac, t) { // the relay again, a shorter coil, and the two notes of the receiver on top
+      burst(ac, t, { type: 'bandpass', freq: 2200, decay: 0.003, gain: 0.35 });
+      tone(ac, t + 0.03, { type: 'sawtooth', freq: 100, attack: 0.02, length: 0.4, gain: 0.07, cut: 240 });
+      tone(ac, t + 0.12, { freq: 1320, attack: 0.006, length: 0.08, gain: 0.03 });
     },
   };
   const play = sound => {

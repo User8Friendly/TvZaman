@@ -64,7 +64,7 @@ export function createRoom() {
     if (fetching || navigator.connection?.saveData) return;
     fetching = true;
     const [room, set] = pictures(), { light, region } = page.dataset, era = document.body.className.slice(-2);
-    const other = light === 'day' ? 'night' : 'day', eras = ['70', '80', '90'].filter(e => e !== era);
+    const other = light === 'day' ? 'night' : 'day', eras = ['70', '80', '90', '00'].filter(e => e !== era);
     const looks = [...eras.map(e => [region, e, light]), [region, era, other],
       ...['maghreb', 'egypt', 'levant', 'gulf'].filter(r => r !== region).map(r => [r, era, light])];
     const next = ['walnut', 'brushed', 'grain'].map(n => set.replace(/set-[\w-]+/, n)); // what the cards are made of

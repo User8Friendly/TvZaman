@@ -5,6 +5,7 @@
 // 70s: two rotary dials, channel and volume. Turn the knob, or press a number printed around it.
 // 80s: a numbered button for every channel, a red LED number and a sliding volume control.
 // 90s: plain +/- buttons and the green on-screen volume bar.
+// 2000s: the same buttons, smaller, and a satellite receiver on top that shows the channel in green.
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
   const e = Object.assign(document.createElement(tag), props);
