@@ -525,7 +525,19 @@ await check('phone: the small controls answer a finger that lands just beside th
   await near('#muteBtn', .5, -.4); const muted = await p.getAttribute('#muteBtn', 'aria-pressed');
   await near('#power', .5, 1.2);
   await p.waitForFunction(() => !document.getElementById('screen').classList.contains('on'), null, { timeout: 3000 }); // it takes a moment to go dark
-  return a === '04' && louder === true && b === '07' && +d === +c % 12 + 1 && muted === 'true' || [a, louder, b, c, d, muted];
+  await p.click('[data-era="00"]'); await near('#power', .5, -.2); await playing(p);
+  const e = await osd(p); await near('#chUp', .5, 1.3); const f = await osd(p);
+  return a === '04' && louder === true && b === '07' && +d === +c % 12 + 1 && muted === 'true' && +f === +e % 12 + 1 || [a, louder, b, c, d, muted, e, f];
+});
+await check('phone: the four decades and the moon fit on one line, down to the smallest phones', async () => {
+  for (const width of [320, 360, 390, 430]) {
+    const p = await open('#00/MA/3', { ...phone, viewport: { width, height: 700 } }); await ready(p);
+    const r = await p.locator('.eras button, .dark-btn').evaluateAll(l => l.map(b => b.getBoundingClientRect()).map(b => [b.left, b.right, b.top]));
+    if (r.length !== 5 || r.some(([l, right, top]) => l < 4 || right > width || Math.abs(top - r[0][2]) > 4)) return [width, r];
+    if (await p.evaluate(() => document.documentElement.scrollWidth) > width) return [width, 'the page is wider than the phone'];
+    await p.context().close();
+  }
+  return true;
 });
 await check('the set carries only power, channel and volume', async () => {
   const p = await open('#70/MA/3'); await ready(p);
