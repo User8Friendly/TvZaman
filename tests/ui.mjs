@@ -43,7 +43,7 @@ const fakeYouTube = `(() => {
     playVideo() { if (this.st !== 1) this.go(); }
     stopVideo() { clearTimeout(this.t); this.st = 5; }
     destroy() { this.f.remove(); }
-    mute() { this.m = true; } unMute() { if (this.m && fake.blockSound && this.st === 1) this.set(2); this.m = false; } setVolume() {}
+    mute() { this.m = true; } unMute() { if (this.m && fake.blockSound && this.st === 1) this.set(2); this.m = false; } setVolume(v) { fake.volume = v; }
     getPlayerState() { return this.st; } getCurrentTime() { return fake.time || 5; } getDuration() { return fake.length || 0; }
   }
   window.YT = { Player, PlayerState: S };
@@ -212,22 +212,24 @@ await check('adverts come after a programme, a few at a time, also for somebody 
   }
   return /-a+-/.test(line) && !/a{4}/.test(line) || line;
 });
-await check('a clip is left before the links to other videos come up, an advert is not', async () => {
+await check('the picture, not the sound, fades out in a clip\'s last five seconds and the next one is at full strength; adverts don\'t fade', async () => {
   const p = await open('#90/MA/1', atTime(Date.UTC(2027, 0, 5, 12, 20))); await ready(p); await p.click('#powerBig'); await playing(p);
+  const at = async t => { await p.evaluate(t => { fake.length = 600; fake.time = t; }, t); await p.waitForTimeout(700); return p.evaluate(() => [Number(getComputedStyle(document.getElementById('ytRetro')).opacity), fake.volume]); };
   const kinds = {};
   for (let n = 0; n < 12 && !(kinds.ads && kinds.other); n++) {
+    await p.waitForSelector('#ytRetro:not([hidden])'); // the station's card is over
     const kind = (await catsOf(p, 90, 'MA')).includes('ads') ? 'ads' : 'other', before = await loads(p);
-    await p.evaluate(() => { fake.length = 600; fake.time = 578; }); await p.waitForTimeout(1200);
-    if (await loads(p) !== before) return `${kind}: left too early`;
-    await p.evaluate(() => { fake.time = 580; }); await p.waitForTimeout(kind === 'ads' ? 1500 : 4000);
-    if ((await loads(p) === before) !== (kind === 'ads')) return `${kind}: wrong`;
-    kinds[kind] = true;
+    const full = await at(594), half = await at(597.2);
+    if (full[0] !== 1) return { kind, full };
+    if (kind === 'other' && !(half[0] > 0.3 && half[0] < 0.7 && half[1] === full[1])) return { full, half };
+    if (kind === 'ads' && (half[0] !== 1 || half[1] !== full[1])) return { kind, half };
+    if (kind === 'other') await p.evaluate(() => { fake.time = 599.6; }); else await p.evaluate(() => fake.player.set(0));
+    await p.waitForFunction(n => fake.loads.length > n, before);
     await p.evaluate(() => { fake.length = fake.time = 0; });
-    if (kind === 'ads') { await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(n => fake.loads.length > n, before); }
-    await playing(p); await p.waitForTimeout(700);
+    kinds[kind] = true;
   }
   return !!(kinds.ads && kinds.other) || kinds;
-});
+}, true); // it measures time
 await check('the page is given a few clips, not the list', async () => {
   const p = await open('#80/MA/1'); const answers = [];
   p.on('response', r => { if (/json/.test(r.headers()['content-type'] || '')) answers.push(r.text().catch(() => '').then(t => [r.url(), new Set(t.match(/"id":"[\w-]{11}"(?=,"title")/g)).size])); });
