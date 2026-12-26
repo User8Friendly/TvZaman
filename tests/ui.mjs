@@ -815,6 +815,15 @@ await check('about: opens from the TV page, and its links tune the TV', async ()
   await p.click('.countries a[href="/#80/EG"]'); await p.waitForFunction(() => document.getElementById('countrySelect')?.options.length);
   return await p.evaluate(() => document.body.classList.contains('era-80') && document.getElementById('countrySelect').selectedOptions[0].textContent.includes('مصر'));
 });
+await check('search engines: every page of the sitemap exists, names itself, and has its share picture', async () => {
+  const dist = path.join(root, '../dist'), pages = [...fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  const bad = pages.filter(u => {
+    const file = path.join(dist, u === 'https://zamantv.com/' ? 'index.html' : `${new URL(u).pathname}.html`), html = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+    const picture = html.match(/og:image" content="https:\/\/zamantv\.com\/(.*?)"/)?.[1];
+    return !html.includes(`<link rel="canonical" href="${u}">`) || !picture || !fs.existsSync(path.join(dist, picture));
+  });
+  return (pages.length > 1 && !bad.length) || bad;
+});
 await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(...queue.shift()); }));
 await check('no script errors along the way', async () => (errors.length ? errors : true), true);
 
