@@ -243,6 +243,30 @@ await check('back after hours away, the TV shows what is on now, not the clip fr
   const now = morocco90[0], on = [...now.programmeAt(morning + 5 * HOUR).videos, ...now.episodesAt(morning + 5 * HOUR).episodes.flatMap(e => e.videos)];
   return on.some(v => v.id === id) || await catsOf(p, 90, 'MA');
 });
+await check('flipping back to a long film finds it where it would be by then, and not a clip from the start', async () => {
+  let when = Date.UTC(2027, 0, 5);
+  while (episodeOn(morocco90[0], when) || episodeOn(morocco90[0], when + 1800000)) when += 600000;
+  const p = await open('#90/MA/1', atTime(when)); await ready(p); await p.click('#powerBig'); await playing(p);
+  const film = await p.evaluate(() => { fake.length = 6000; fake.time = 2400; return fake.loads.at(-1).videoId; });
+  await p.evaluate(() => { localStorage['tvzaman:seen'] = JSON.stringify([[fake.loads.at(-1).videoId, 0]]); });
+  await p.keyboard.press('ArrowUp'); await playing(p);
+  await p.keyboard.press('ArrowDown'); await playing(p);
+  const back = await p.evaluate(() => fake.loads.at(-1));
+  if (back.videoId !== film || back.startSeconds < 2400 || back.startSeconds > 2430) return { film, back };
+  await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(n => fake.loads.length > n, await loads(p));
+  return await p.evaluate(() => fake.loads.at(-1).videoId) !== film;
+});
+await check('somebody who has watched all but one of a channel\'s clips is shown that one, and nothing is forgotten', async () => {
+  let when = Date.UTC(2027, 0, 5), list;
+  while (episodeOn(morocco90[0], when) || episodeOn(morocco90[0], when + 1800000)) when += 600000;
+  list = morocco90[0].programmeAt(when).videos.filter(v => !v.cats.includes('ads')).map(v => v.id);
+  const known = shelves['90-MA'].clips.map((v, i) => [v.id, i + 1]).filter(([id]) => id !== list[5]);
+  const p = await open('#90/MA/1', { ...atTime(when), init: `localStorage['tvzaman:seen'] ||= '${JSON.stringify(known)}'` });
+  await ready(p); await p.click('#powerBig'); await playing(p);
+  if (await p.evaluate(() => fake.loads.at(-1).videoId) !== list[5]) return 'not the new one';
+  await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(() => fake.loads.length > 1); await playing(p);
+  return await p.evaluate(() => JSON.parse(localStorage['tvzaman:seen']).length) === known.length + 1;
+});
 await check('the picture, not the sound, fades out in a clip\'s last five seconds and the next one is at full strength; adverts don\'t fade', async () => {
   const p = await open('#90/MA/1', atTime(Date.UTC(2027, 0, 5, 12, 20))); await ready(p); await p.click('#powerBig'); await playing(p);
   const at = async t => { await p.evaluate(t => { fake.length = 600; fake.time = t; }, t); await p.waitForTimeout(700); return p.evaluate(() => [Number(getComputedStyle(document.getElementById('ytRetro')).opacity), fake.volume]); };
