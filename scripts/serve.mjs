@@ -7,7 +7,7 @@ import path from 'node:path';
 import { answer } from '../lib/onair.js';
 
 const root = path.join(import.meta.dirname, '../dist');
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 
 // before(path, request): called first; an answer { status } ends it there. when(request): the time to answer for.
 export async function serve(port = 0, { before = () => {}, when = () => Date.now() } = {}) {

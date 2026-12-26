@@ -824,6 +824,19 @@ await check('panel: Later goes round at the end, ← goes back', async () => {
   const a = await t(); await p.keyboard.press('ArrowRight'); const b = await t(); await p.keyboard.press('ArrowLeft');
   return a !== b && a === await t();
 });
+await check('the site\'s emblem is drawn at every width, clear of the set, the decades and the card', async () => {
+  const p = await open('#70/MA/1');
+  for (const [width, height] of [[320, 568], [390, 664], [768, 1024], [1024, 768], [1200, 600], [1920, 1080]]) {
+    await p.setViewportSize({ width, height }); await p.waitForTimeout(400);
+    const bad = await p.evaluate(() => {
+      const img = document.querySelector('.top h1 img'), l = img.getBoundingClientRect();
+      if (!img.complete || !img.naturalWidth) return 'no picture';
+      return ['#tv', '.eras', '#program'].filter(q => { const r = document.querySelector(q).getBoundingClientRect(); return l.left < r.right && r.left < l.right && l.top < r.bottom && r.top < l.bottom; }).join();
+    });
+    if (bad) return [width, bad];
+  }
+  return true;
+});
 await check('about: opens from the TV page, and its links tune the TV', async () => {
   const p = await open(); await p.click('.foot a[href="about"]'); await p.waitForSelector('.countries');
   const links = await p.$$eval('.countries a, .decades a', as => as.map(a => a.getAttribute('href')));
