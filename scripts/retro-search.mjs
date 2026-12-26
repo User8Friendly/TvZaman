@@ -429,7 +429,7 @@ data.termHits ||= {};
 const ai = readJSON('data/ai-suggestions.json', {}).items || {};
 const BASE_CATEGORIES = new Set(['ads', 'series', 'songs', 'tv', 'cartoons']); // the channels unreviewed clips air in
 const reviews = readJSON(REVIEWS, {});
-const kept = reviews.kept || {};       // id -> { title, secs, uploader, countries, decades, channels, languages, start, at }
+const kept = reviews.kept || {};       // id -> { title, secs, uploader, countries, decades, channels, languages, start, year (when the title doesn't say it), at }
 const intros = reviews.intros || {};   // uploader -> seconds of channel intro to skip at the start of each clip
 const skipped = reviews.skipped || {}; // id -> date
 // id -> { count, reasons, owner, title, uploader, country, decade, channel, at }: clips flagged on the TV
@@ -751,7 +751,7 @@ const many = (k, list, one) => k[list] || (k[one] ? [k[one]] : []);
 const keptList = Object.entries(kept).sort((a, b) => (a[1].at || '').localeCompare(b[1].at || '')).flatMap(([id, k]) =>
   many(k, 'countries', 'country').flatMap(country => many(k, 'decades', 'decade').flatMap(decade => many(k, 'channels', 'channel').map(channel =>
     ({ id, title: k.title, secs: k.secs, uploader: k.uploader, country, decade, channel, review: true,
-      lang: k.languages?.length ? (k.languages.length === 1 ? k.languages[0] : k.languages) : undefined, start: k.start })))));
+      lang: k.languages?.length ? (k.languages.length === 1 ? k.languages[0] : k.languages) : undefined, start: k.start, year: k.year })))));
 const keptUnknown = [...new Set(keptList.map(k => k.id))].filter(id => !(id in known));
 if (keptUnknown.length) { const ok = await embeddable(keptUnknown); for (const id of keptUnknown) known[id] = ok.has(id); }
 // a kept clip with country XX (e.g. a dubbed cartoon) airs in every country of its decade
@@ -782,7 +782,7 @@ for (const m of manual) {
     const rank = id => { const i = CATEGORY_ORDER.indexOf(id); return i < 0 ? 50 : i; };
     c.channels.sort((a, b) => rank(a.id) - rank(b.id) || a.id.localeCompare(b.id));
   }
-  ch.videos = [{ id: m.id, title: m.title, secs: m.secs || 0, channel: m.uploader || '', ...(m.review ? {} : { pick: true }), ...(m.lang ? { lang: m.lang } : {}), ...(m.start ? { start: m.start } : {}) }, ...ch.videos.filter(v => v.id !== m.id)];
+  ch.videos = [{ id: m.id, title: m.title, secs: m.secs || 0, channel: m.uploader || '', ...(m.review ? {} : { pick: true }), ...(m.lang ? { lang: m.lang } : {}), ...(m.start ? { start: m.start } : {}), ...(m.year ? { year: m.year } : {}) }, ...ch.videos.filter(v => v.id !== m.id)];
 }
 // every clip gets its language, and skips its uploader's intro unless the owner set its own start
 for (const list of Object.values(data.decades)) {

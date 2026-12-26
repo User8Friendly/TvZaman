@@ -63,7 +63,8 @@ for (const line of body.split('\n').map(l => l.trim())) {
       if (!v) { bad++; notes.push(`⚠️ ${id}: not found on YouTube`); continue; }
       reviews.kept[id] = {
         title: v.title, secs: v.secs || 0, uploader: v.uploader || '', countries, decades, channels,
-        ...(languages ? { languages } : {}), ...(at !== undefined ? { start: Number(at) } : {}), at: reviews.kept[id]?.at || today,
+        ...(languages ? { languages } : {}), ...(at !== undefined ? { start: Number(at) } : {}),
+        ...(reviews.kept[id]?.year ? { year: reviews.kept[id].year } : {}), at: reviews.kept[id]?.at || today,
       };
       delete reviews.skipped[id];
       if (reviews.flagged) delete reviews.flagged[id]; // reviewed again: the flag is settled
