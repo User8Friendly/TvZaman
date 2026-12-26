@@ -64,8 +64,8 @@ async function open(where = '', { fake = {}, init, offline, slow = {}, ...option
   await page.goto(site + where);
   return page;
 }
-// ready, and the card touched, so that it stays open
-const ready = async p => { await p.waitForFunction(() => document.getElementById('countrySelect').options.length > 0); await p.evaluate(() => document.getElementById('program').dispatchEvent(new Event('focusin'))); };
+// ready, and the card open to stay: touched on a computer, opened on a phone
+const ready = async p => { await p.waitForFunction(() => document.getElementById('countrySelect').options.length > 0); await p.evaluate(() => document.getElementById('program').dispatchEvent(new Event('focusin'))); await p.evaluate(() => document.querySelector('.folded #foldBtn')?.click()); };
 const playing = p => p.waitForFunction(() => document.getElementById('screen').classList.contains('on') && !document.getElementById('screen').classList.contains('tuning'), null, { timeout: 12000 });
 const at = p => p.evaluate(() => decodeURIComponent(location.hash));
 const isOn = p => p.evaluate(() => document.getElementById('screen').classList.contains('on'));
@@ -599,7 +599,7 @@ await check('the set has the shape its picture was made for, in every decade and
   return true;
 });
 await check('the card folds by itself after three seconds, unless it is in use, and moves nothing else', async () => {
-  for (const options of [{ viewport: { width: 1366, height: 650 } }, phone]) {
+  for (const options of [{ viewport: { width: 1366, height: 650 } }]) {
     const p = await open('#90/MA/1', options);
     await p.waitForFunction(() => !document.documentElement.classList.contains('loading'));
     const look = () => p.evaluate(() => { const c = document.getElementById('program'), t = document.getElementById('tv').getBoundingClientRect(); return { folded: c.classList.contains('folded'), height: c.offsetHeight, ticks: document.getElementById('countrySelect').checkVisibility({ visibilityProperty: true }), tv: [t.x, t.y].join() }; });
@@ -614,6 +614,19 @@ await check('the card folds by itself after three seconds, unless it is in use, 
   }
   return true;
 }, true); // alone: it goes by the clock
+await check('phone: the card is folded from the first moment, and opens and folds at a press', async () => {
+  const watch = () => { window.seen = new Set(); const look = () => { requestAnimationFrame(look); const c = document.getElementById('program'); if (c && document.querySelector('.curtain') && !document.documentElement.classList.contains('loading')) seen.add(c.offsetHeight); }; look(); };
+  for (const viewport of [{ width: 390, height: 664 }, { width: 844, height: 390 }]) {
+    const p = await open('#90/MA/1', { ...phone, viewport, init: watch });
+    await p.waitForFunction(() => window.seen.size); await p.waitForTimeout(3800);
+    const heights = await p.evaluate(() => [...seen]);
+    const ticks = () => p.evaluate(() => document.getElementById('countrySelect').checkVisibility({ visibilityProperty: true }));
+    await p.tap('#foldBtn'); await p.waitForTimeout(4200); const opened = await ticks();
+    await p.tap('#foldBtn'); await p.waitForTimeout(600); const shut = await ticks();
+    if (heights.length !== 1 || heights[0] > 90 || !opened || shut) return [viewport.width, heights, opened, shut];
+  }
+  return true;
+}, true);
 await check('phone: the bar of the folded card is in sight without scrolling, under a set as wide as the page', async () => {
   for (const era of [70, 80, 90, '00']) {
     const p = await open(`#${era}/MA/1`, { ...phone, viewport: { width: 390, height: 664 } }); // what the browser's own bars leave of an iPhone's screen
