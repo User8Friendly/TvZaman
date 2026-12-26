@@ -8,5 +8,12 @@ export function yearOf(v) {
   return years.length && Math.max(...years) - Math.min(...years) <= 1 ? years[0] : null;
 }
 
+// The year of a programme on a decade's TV ("80", "00"). A title with another decade's year speaks of something else: a
+// race of 2000 metres, a cartoon's first year. Adverts keep theirs: one of 1993 has no place in the 70s.
+export function programmeYear(v, decade) {
+  const y = yearOf(v), from = (decade === '00' ? 2000 : 1900) + Number(decade);
+  return y !== null && y >= from - 1 && y <= from + 10 ? y : null;
+}
+
 const NEAR = 2; // years an advert may be from the programmes around it
 export const together = (a, b) => a === null || b === null || Math.abs(a - b) <= NEAR;

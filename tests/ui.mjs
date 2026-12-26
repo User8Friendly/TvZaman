@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { shortTitle } from '../public/titles.js';
 import { shelve } from '../lib/shelf.js';
 import { channelsOf } from '../lib/onair.js';
-import { yearOf, together } from '../public/years.js';
+import { yearOf, programmeYear, together } from '../public/years.js';
 import { partAt } from '../public/airing.js';
 import { serve } from '../scripts/serve.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -209,7 +209,7 @@ await check('adverts come after a programme, a few at a time, also for somebody 
   let line = '', year = null;
   for (let n = 1; n <= 24; n++) {
     line += (await catsOf(p, 90, 'MA')).includes('ads') ? 'a' : '-';
-    const id = await p.evaluate(() => fake.loads.at(-1).videoId), y = yearOf(shelves['90-MA'].clips.find(v => v.id === id));
+    const id = await p.evaluate(() => fake.loads.at(-1).videoId), clip = shelves['90-MA'].clips.find(v => v.id === id), y = line.endsWith('-') ? programmeYear(clip, '90') : yearOf(clip);
     if (line.endsWith('-')) year = y ?? year;
     else if (!together(y, year)) return `an advert of ${y} after a programme of ${year}`;
     await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(n => fake.loads.length > n, n); await playing(p);

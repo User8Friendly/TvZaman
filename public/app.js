@@ -8,7 +8,7 @@ import { createRoom } from './room.js';
 import { createReception } from './reception.js';
 import { LANGUAGES, languagesOf, ticked, choose } from './ticks.js';
 import { airtime, BETWEEN } from './airing.js';
-import { yearOf, together } from './years.js';
+import { yearOf, programmeYear, together } from './years.js';
 import { createFeed } from './feed.js';
 import { createSeen } from './seen.js';
 import { createFold } from './fold.js';
@@ -431,6 +431,7 @@ async function playRetro(ch, token) {
 
   let videos = [];
   let i = 0;
+  const era = state.era;
   let leftover = null; // the clip of an earlier list that is still on: it doesn't come round again
   const guests = new Set(); // the clips of an episode that is on now
   // what is on screen, with the rest of its episode, and then other clips
@@ -544,7 +545,7 @@ async function playRetro(ch, token) {
     const advance = failed => {
       feed.stock();
       const wasAd = isAd(videos[i]);
-      if (wasAd) { aired = 0; adverts++; } else { adverts = 0; year = yearOf(videos[i]) ?? year; if (!failed) aired += airtime(videos[i]); }
+      if (wasAd) { aired = 0; adverts++; } else { adverts = 0; year = programmeYear(videos[i], era) ?? year; if (!failed) aired += airtime(videos[i]); }
       if (guests.delete(videos[i]) || (videos[i] === leftover && videos.length > 1)) videos.splice(i, 1); else i++;
       leftover = null;
       i %= videos.length; // the end of the playlist loops back to the start
@@ -562,7 +563,7 @@ async function playRetro(ch, token) {
       // over, because they were watched before or don't play, the adverts after them are too. Nor are there any from
       // other years than the programme, such as after an episode.
       const noAds = !isAd(videos[i]) || !together(yearOf(videos[i]), year) || (wasAd ? adverts >= BREAK : aired < BETWEEN);
-      if (!feed.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id) || (noAds && isAd(v)), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
+      if (!feed.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id) || (isAd(v) && (noAds || !together(yearOf(v), year))), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
       return false;
     };
     const watched = () => { if (!guests.has(videos[i]) && !isAd(videos[i])) seen.add(videos[i].id); };

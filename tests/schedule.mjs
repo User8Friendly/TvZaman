@@ -6,7 +6,7 @@ import { createSeen } from '../public/seen.js';
 import { shelve, unshelve } from '../lib/shelf.js';
 import { answer, channelsOf, scheduleAt } from '../lib/onair.js';
 import { choose } from '../public/ticks.js';
-import { yearOf, together } from '../public/years.js';
+import { yearOf, programmeYear, together } from '../public/years.js';
 import { spotOrNot } from '../lib/spots.js';
 import { partOfDay, homesOf } from '../lib/grid.js';
 
@@ -56,6 +56,9 @@ for (const [title, secs, cats, what] of [
 
 // the year a clip is from
 for (const [title, year] of [['إشهار تيد سنة ١٩٩٣', 1993], ['Pub Tide 1994-1995', 1994], ['Dallas 1978 - 1991', null], ['مسلسل قديم', null], ['Tel 05221998123', null]]) assert.equal(yearOf({ title }), year, title);
+assert.equal(programmeYear({ title: 'سباق 2000 متر' }, '80'), null);
+assert.equal(programmeYear({ title: 'مباراة 2000' }, '90'), 2000);
+assert.equal(programmeYear({ title: 'مباراة 2004' }, '00'), 2004);
 
 // the real lineup: every decade and country
 const data = JSON.parse(fs.readFileSync(new URL('../public/data/retro.json', import.meta.url)));
@@ -76,6 +79,10 @@ for (const [decade, countries] of Object.entries(data.decades)) {
     if (!channels[0].episodesAt) {
       const aired = new Set(channels.flatMap(ch => ch.videos.map(v => v.id)));
       for (const id of plan.copies) assert(!aired.has(id), `${where}: copy ${id} airs`);
+      for (const ch of channels) ch.videos.forEach((v, i) => {
+        const before = ch.videos[i - 1];
+        if (before && v.cats.includes('ads') && !before.cats.includes('ads')) assert(together(yearOf(v), programmeYear(before, decade)), `${where}: an advert of ${yearOf(v)} among the series`);
+      });
       continue;
     }
     // the next day never brings a channel's programmes back in the same order
@@ -99,7 +106,7 @@ for (const [decade, countries] of Object.entries(data.decades)) {
         assert(videos.every(v => !v.cats.includes('ads') || v.secs - (v.start || 0) <= 120), `${where}: a long advert`);
         let year = null; // of the last programme that says it
         for (const v of videos) {
-          if (!v.cats.includes('ads')) year = yearOf(v) ?? year;
+          if (!v.cats.includes('ads')) year = programmeYear(v, decade) ?? year;
           else assert(together(yearOf(v), year), `${where}: an advert of ${yearOf(v)} after a programme of ${year} on channel ${ch.id} in ${part.id}`);
         }
         for (const v of videos) assert(!plan.copies.has(v.id) && !inShow.has(v.id), `${where}: ${v.id} airs in the mix`);
@@ -142,7 +149,7 @@ for (const place of ['80-MA', '90-MA', '00-MA', '80-EG', '90-SA']) {
   for (const ch of channelsOf(shelves[place], place.replace('-', '/'))) for (let h = 0; h < 72; h++) {
     const { part, videos } = ch.programmeAt(start + h * HOUR);
     if (part.start !== start + h * HOUR) continue;
-    const years = videos.filter(v => !v.cats.includes('ads')).map(yearOf).filter(y => y !== null);
+    const years = videos.filter(v => !v.cats.includes('ads')).map(v => programmeYear(v, place.split('-')[0])).filter(y => y !== null);
     years.slice(1).forEach((y, i) => { all++; near += together(y, years[i]); });
   }
   assert(near / all > 0.65, `${place}: only ${near} of ${all} programmes are from around the year of the one before`);
