@@ -8,6 +8,7 @@ import { createRoom } from './room.js';
 import { createReception } from './reception.js';
 import { LANGUAGES, languagesOf, ticked, choose } from './ticks.js';
 import { airtime, BETWEEN } from './airing.js';
+import { yearOf, together } from './years.js';
 import { createFeed } from './feed.js';
 import { createSeen } from './seen.js';
 import { createFold } from './fold.js';
@@ -481,6 +482,7 @@ async function playRetro(ch, token) {
     const s = session = { watchdog: 0 };
     let aired = 0;      // seconds of programmes since the last adverts
     let adverts = 0;    // in a row
+    let year = null;    // of the last programme, when it is known
     let slowRow = 0;    // clips skipped in a row for being slow
     let waits = 0;      // rounds the current clip was given
     let watch = 0;      // tells whether the wait a check belongs to is still on
@@ -526,7 +528,7 @@ async function playRetro(ch, token) {
     const advance = failed => {
       feed.stock();
       const wasAd = isAd(videos[i]);
-      if (wasAd) { aired = 0; adverts++; } else { adverts = 0; if (!failed) aired += airtime(videos[i]); }
+      if (wasAd) { aired = 0; adverts++; } else { adverts = 0; year = yearOf(videos[i]) ?? year; if (!failed) aired += airtime(videos[i]); }
       if (guests.delete(videos[i])) videos.splice(i, 1); else i++;
       i %= videos.length; // the end of the playlist loops back to the start
       if (guests.has(videos[i])) return true;
@@ -540,8 +542,9 @@ async function playRetro(ch, token) {
       // an episode is due soon: prefer clips that end by then
       const left = feed.left();
       // Adverts come where the schedule has them, after enough of the programmes were shown. When programmes were passed
-      // over, because they were watched before or don't play, the adverts after them are too.
-      const noAds = !isAd(videos[i]) || (wasAd ? adverts >= BREAK : aired < BETWEEN);
+      // over, because they were watched before or don't play, the adverts after them are too. Nor are there any from
+      // other years than the programme, such as after an episode.
+      const noAds = !isAd(videos[i]) || !together(yearOf(videos[i]), year) || (wasAd ? adverts >= BREAK : aired < BETWEEN);
       if (!feed.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id) || (noAds && isAd(v)), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
       return false;
     };
