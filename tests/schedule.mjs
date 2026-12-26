@@ -74,8 +74,15 @@ for (const [decade, countries] of Object.entries(data.decades)) {
       for (const id of plan.copies) assert(!aired.has(id), `${where}: copy ${id} airs`);
       continue;
     }
+    // the next day never brings a channel's programmes back in the same order
+    for (let t = start, before = null; t < start + 7 * DAY; t += DAY) {
+      const lists = channels.map(ch => ch.programmeAt(t + 17 * HOUR).videos.filter(v => !v.cats.includes('ads')).map(v => v.id));
+      if (before) lists.forEach((l, k) => assert(l.length < 6 || l.join() !== before[k].join(), `${where}: channel ${k + 1} repeats the day before`));
+      before = lists;
+    }
     // ten days of the mix, part by part: no copies, no episodes, always something on, and the clock never runs backwards
     const inShow = new Set(plan.shows.flatMap(s => s.episodes.flat().map(v => v.id)));
+    let twice = 0, looks = 0;
     for (let t = start; t < start + 10 * DAY;) {
       const { part } = channels[0].programmeAt(t);
       assert(part.start === t && part.end > t, `${where}: ${part.id} follows the part before`);
@@ -88,8 +95,14 @@ for (const [decade, countries] of Object.entries(data.decades)) {
         assert(videos.every(v => !v.cats.includes('ads') || v.secs - (v.start || 0) <= 120), `${where}: a long advert`);
         for (const v of videos) assert(!plan.copies.has(v.id) && !inShow.has(v.id), `${where}: ${v.id} airs in the mix`);
       }
+      // flipping through the channels finds different things: over the first half, hardly ever one clip on two channels, where there are enough
+      for (let s = 60; s < (part.end - part.start) / 2000; s += 300, looks++) {
+        const now = channels.map(ch => { const { videos } = ch.programmeAt(t); return videos[scheduleAt(videos, s).i]; }).filter(v => !v.cats.includes('ads')).map(v => v.id);
+        twice += now.length - new Set(now).size;
+      }
       t = part.end;
     }
+    assert(shelf.clips.length < 300 || twice < looks, `${where}: the same clip on several channels: ${twice} in ${looks} looks`);
     // sixty days of series
     const aired = new Map();
     channels.forEach((ch, k) => {
@@ -128,6 +141,8 @@ for (const [decade, countries] of Object.entries(data.decades)) {
     mostly('films, plays, songs and series after midnight', on(era, 'MA', day(4, 0, 30))(['movies', 'theater', 'songs', 'series']));
     assert(on(era, 'MA', day(4, 22))(['cartoons', 'kids']) <= 1, 'no cartoons late in the evening');
   }
+  // where an hour is short of clips, cartoons and prayers don't fill it as long as there is something else
+  for (const code of ['SA', 'MA', 'EG', 'KW', 'JO']) for (const h of [14, 22]) assert.equal(on('90', code, day(4, h))(['cartoons', 'kids', 'religious']), 0, `90/${code}: cartoons or prayers at ${h}:00`);
   // the ticks rule: cartoons alone are on at any hour
   const others = new Set(shelves['90-MA'].cats.map(x => x.id).filter(id => id !== 'cartoons'));
   for (const h of [3, 12, 22]) assert.equal(on('90', 'MA', day(4, h), others)(['cartoons']), 12, `only cartoons at ${h}:00`);
@@ -149,6 +164,11 @@ for (const [decade, countries] of Object.entries(data.decades)) {
   assert.equal(order.join(''), 'abcdefabc');
   seen = createSeen(storage);
   assert.equal(videos[seen.pick(videos, 1, { now: 9e9 })].id, 'd'); // a, b and c were watched last
+  assert.equal(JSON.parse(store['tvzaman:seen']).length, 6); // and none is forgotten
+  // two tabs: neither forgets what was watched in the other
+  const [one, two] = [createSeen(storage), createSeen(storage)];
+  one.add('x', 20); two.add('y', 21); one.add('z', 22);
+  assert.deepEqual(JSON.parse(store['tvzaman:seen']).slice(-3).map(x => x[0]), ['x', 'y', 'z']);
   assert.equal(createSeen(() => { throw new Error('blocked'); }).pick(videos, 2), 2);
 }
 // what the server gives away: a few clips at a time, to the site's own page only

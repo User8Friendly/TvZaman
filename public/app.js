@@ -7,7 +7,7 @@ import { createSounds } from './sounds.js';
 import { createRoom } from './room.js';
 import { createReception } from './reception.js';
 import { LANGUAGES, languagesOf, ticked, choose } from './ticks.js';
-import { airtime } from './airing.js';
+import { airtime, BETWEEN } from './airing.js';
 import { createFeed } from './feed.js';
 import { createSeen } from './seen.js';
 import { createFold } from './fold.js';
@@ -375,7 +375,7 @@ function ensureRetroPlayer() {
 }
 
 function stopRetro() {
-  if (session) { clearTimeout(session.watchdog); session = null; }
+  if (session) { session.leave?.(); clearTimeout(session.watchdog); session = null; }
   nowPlaying = null;
   $('ytRetro').hidden = true;
   try { retroPlayer?.stopVideo(); } catch {}
@@ -392,6 +392,8 @@ const CARD = 1000; // the card between programmes stays at least this long, plus
 
 const MOST_FAILURES = 25; // in a row, before the TV says there is no signal
 
+const BREAK = 3; // adverts in a row, at most
+const AWAY = 5 * 60000; // gone this long, the viewer comes back to what is on now
 const isAd = v => !!v.cats?.includes('ads');
 const usable = v => !state.badVideos.has(v.id);
 
@@ -408,6 +410,10 @@ function feedOf(ch, live, added, turned) {
 }
 
 let lastTuned = 0;
+// What was on when the viewer left a channel. Flipping back within a quarter of an hour finds it again, as far on as it
+// would be by then, also when it is a film that began long before.
+const BACK = 15 * 60000;
+const leftOn = new Map(); // channel -> { on, at, pos, secs, guests, episode }
 const FADE = 5; // seconds a clip's picture takes to fade out
 let faded = false;
 function fade(level) {
@@ -424,10 +430,12 @@ async function playRetro(ch, token) {
 
   let videos = [];
   let i = 0;
+  let leftover = null; // the clip of an earlier list that is still on: it doesn't come round again
   const guests = new Set(); // the clips of an episode that is on now
   // what is on screen, with the rest of its episode, and then other clips
   const turnTo = clips => {
     const rest = guests.has(videos[i]) ? videos.slice(i).filter(v => guests.has(v)) : [videos[i]];
+    if (!guests.has(videos[i])) leftover = videos[i];
     videos = [...rest, ...clips.filter(v => usable(v) && !rest.some(r => r.id === v.id))];
     i = 0;
   };
@@ -450,7 +458,8 @@ async function playRetro(ch, token) {
   const quick = videos.filter(v => !failedNow.has(v.id));
   if (quick.length) videos = quick;
   // a channel of nothing but series keeps its order, so it repeats
-  i = feed.inOrder ? 0 : seen.pick(videos, 0, { back: true });
+  // It opens with a programme: whoever flips through the channels, or has seen a lot, would get one advert after another.
+  i = feed.inOrder ? 0 : seen.pick(videos, 0, { back: true, skip: isAd });
   // as far into the other clip as the clock was into this one
   let offset = videos[i] === first ? feed.offset : Math.floor(feed.offset * airtime(videos[i]) / airtime(first));
   // An episode that is on now goes in front of the mix, and leaves the list again once it has been shown.
@@ -461,8 +470,18 @@ async function playRetro(ch, token) {
     shownEpisode = e.id;
     return e;
   };
-  const episode = invite();
-  if (episode) {
+  const place = tuned, left = leftOn.get(place);
+  leftOn.delete(place);
+  const gone = left && Date.now() - left.at, wanted = v => usable(v) && choiceOf(lineup()[state.country]).wants(v);
+  const resumed = left && gone < BACK && wanted(left.on) && left.pos + gone / 1000 < left.secs - 15;
+  const episode = !resumed && invite();
+  if (resumed) {
+    videos = [left.on, ...left.guests, ...videos.slice(i).filter(v => v.id !== left.on.id), ...videos.slice(0, i).filter(v => v.id !== left.on.id)];
+    i = 0;
+    offset = Math.floor(left.pos + gone / 1000) - (left.on.start || 0);
+    shownEpisode = left.episode;
+    if (left.episode) for (const v of [left.on, ...left.guests]) guests.add(v); else leftover = left.on;
+  } else if (episode) {
     const rest = episode.videos.slice(episode.i);
     rest.forEach(v => guests.add(v));
     videos = [...videos.slice(0, i), ...rest, ...videos.slice(i)];
@@ -476,6 +495,8 @@ async function playRetro(ch, token) {
     let loads = 0;      // tells a late event of the previous clip from the current one's
     const marked = [];  // clips given up on since something last played
     const s = session = { watchdog: 0 };
+    let aired = 0;      // seconds of programmes since the last adverts
+    let adverts = 0;    // in a row
     let slowRow = 0;    // clips skipped in a row for being slow
     let waits = 0;      // rounds the current clip was given
     let watch = 0;      // tells whether the wait a check belongs to is still on
@@ -518,10 +539,12 @@ async function playRetro(ch, token) {
       arm();
     };
     // Moves on to the next clip; true when it is the next part of the same episode.
-    const advance = () => {
+    const advance = failed => {
       feed.stock();
       const wasAd = isAd(videos[i]);
-      if (guests.delete(videos[i])) videos.splice(i, 1); else i++;
+      if (wasAd) { aired = 0; adverts++; } else { adverts = 0; if (!failed) aired += airtime(videos[i]); }
+      if (guests.delete(videos[i]) || (videos[i] === leftover && videos.length > 1)) videos.splice(i, 1); else i++;
+      leftover = null;
       i %= videos.length; // the end of the playlist loops back to the start
       if (guests.has(videos[i])) return true;
       const e = invite();
@@ -533,8 +556,9 @@ async function playRetro(ch, token) {
       }
       // an episode is due soon: prefer clips that end by then
       const left = feed.left();
-      // adverts come after a programme: not again when the programmes since the last ones were passed over
-      const noAds = wasAd && !isAd(videos[i]);
+      // Adverts come where the schedule has them, after enough of the programmes were shown. When programmes were passed
+      // over, because they were watched before or don't play, the adverts after them are too.
+      const noAds = !isAd(videos[i]) || (wasAd ? adverts >= BREAK : aired < BETWEEN);
       if (!feed.inOrder) i = seen.pick(videos, i, { skip: v => failedNow.has(v.id) || (noAds && isAd(v)), fits: v => (v.secs || 0) - (v.start || 0) <= left + 300 });
       return false;
     };
@@ -571,7 +595,17 @@ async function playRetro(ch, token) {
           return;
         }
       }
-      const sameEpisode = advance();
+      if (feed.over() || (!guests.size && feed.dry())) {
+        // another part of the day has begun, or only watched clips are in hand: wait for others, but not for long
+        disarm();
+        $('ytRetro').hidden = true;
+        shown = false;
+        if (!failed) { $('between').hidden = false; staticOn(false); }
+        const load = loads;
+        await Promise.race([feed.stock(), new Promise(r => setTimeout(r, 6000))]);
+        if (session !== s || load !== loads) return;
+      }
+      const sameEpisode = advance(failed);
       if (failed || sameEpisode || (isAd(before) && isAd(videos[i]))) return load(videos[i].start || 0, !failed); // adverts follow one another
       // a programme is over: the station's card, long enough to be read, while the next one gets ready
       $('ytRetro').hidden = true;
@@ -595,7 +629,11 @@ async function playRetro(ch, token) {
           if (session !== s || load !== loads || retroPlayer.getPlayerState?.() !== YT.PlayerState.PLAYING) return;
           $('ytRetro').hidden = false;
           shown = true;
-          setTimeout(() => session === s && load === loads && watched(), WATCHED);
+          setTimeout(() => {
+            if (session !== s || load !== loads) return;
+            watched();
+            feed.stock(); // the viewer is staying: have the next clips ready
+          }, WATCHED);
           if (!started) { started = true; resolve(); } else { staticOff(); showOSD(); }
           tryUnmute();
         }, 450);
@@ -612,6 +650,14 @@ async function playRetro(ch, token) {
           playMuted(() => { player.mute(); player.playVideo(); });
         } else setTimeout(() => session === s && resume(), 400);
       }
+    };
+    s.over = () => feed.over();
+    // the channel is being left: remember what is on
+    s.leave = () => {
+      const v = videos[i], secs = shown && !isAd(v) && player.getDuration?.();
+      if (!secs) return;
+      const own = guests.has(v);
+      leftOn.set(place, { on: v, at: Date.now(), pos: player.getCurrentTime(), secs, guests: own ? videos.slice(i + 1).filter(x => guests.has(x)) : [], episode: own ? shownEpisode : null });
     };
     s.onError = code => next(true, code);
     // The picture fades out in the last seconds, not the sound, and with it the links to other videos that uploaders lay over the
@@ -660,7 +706,18 @@ function resume() {
   if (yt?.getPlayerState?.() === YT.PlayerState.PAUSED) yt.playVideo();
   if (video.currentSrc && video.paused && video.readyState > 0) video.play().catch(() => {});
 }
-document.addEventListener('visibilitychange', resume);
+// A phone stops the page while it is out of sight, with the clip where it was. After a while away, in another part of
+// the day, the TV shows what is on now instead of finishing the morning in the afternoon.
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  const away = hiddenAt && Date.now() - hiddenAt;
+  hiddenAt = 0;
+  // a live channel that the phone stopped would go on from where it was, hours behind
+  const stoppedLive = state.mode === 'live' && (yt ? yt.getPlayerState?.() === YT.PlayerState.PAUSED : video.paused);
+  if (!state.on || !(away > AWAY) || !(session ? session.over?.() : stoppedLive)) return resume();
+  tune(true);
+});
 // back online while showing "no signal": try again
 window.addEventListener('online', () => { if (state.on && !$('nosignal').hidden) tune(); });
 
@@ -722,7 +779,8 @@ const tuneKey = () => {
   return [state.mode, state.mode === 'retro' && state.era, c.code, ch.id].join();
 };
 
-async function tune() {
+// fresh: what is on now, not what was on when the viewer left.
+async function tune(fresh = false) {
   if (!lineup()) return;
   if (!state.on) { renderProgram(); setAddress(); persist(); return; } // the dials turn with the set off too
   const token = ++tuneToken;
@@ -732,6 +790,7 @@ async function tune() {
   clearTimeout(nosignalTimer);
   $('nosignal').hidden = true;
   stopPlayback();
+  if (fresh) leftOn.clear();
   $('between').hidden = true;
   staticOn();
   showOSD(true);
