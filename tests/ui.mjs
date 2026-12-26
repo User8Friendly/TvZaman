@@ -125,7 +125,7 @@ await check('every category starts ticked, once, also for someone with choices f
   return boxes.length > 8 && boxes.every(b => b[1]) && new Set(boxes.map(b => b[0])).size === boxes.length || boxes;
 });
 await check('with everything ticked, the channels show different kinds of programme', async () => {
-  const p = await open('#80/MA/1'); await ready(p);
+  const p = await open('#80/MA/1', atTime(Date.UTC(2027, 0, 5, 15, 30))); await ready(p);
   await p.click('#powerBig');
   const kinds = new Set();
   for (let i = 1; i <= 12; i++) { await p.locator('#presets button').nth(i - 1).click(); await playing(p); for (const c of await catsOf(p, 80, 'MA')) kinds.add(c); }
@@ -266,6 +266,23 @@ await check('somebody who has watched all but one of a channel\'s clips is shown
   if (await p.evaluate(() => fake.loads.at(-1).videoId) !== list[5]) return 'not the new one';
   await p.evaluate(() => fake.player.set(0)); await p.waitForFunction(() => fake.loads.length > 1); await playing(p);
   return await p.evaluate(() => JSON.parse(localStorage['tvzaman:seen']).length) === known.length + 1;
+});
+await check('a live channel the phone stopped for hours tunes in again; after a minute it only carries on', async () => {
+  const p = await open('#live/MA/1', { init: () => {
+    const real = window.fetch;
+    window.fetch = (u, o) => (String(u).includes('channels.json') ? Promise.resolve(Response.json({ countries: [{ code: 'MA', ar: 'المغرب', channels: [{ id: 'x', name: 'x', streams: [{ type: 'youtube', videoId: 'aaaaaaaaaaa' }] }] }] })) : real(u, o));
+  } }); await ready(p); await p.click('#powerBig'); await playing(p);
+  const away = ms => p.evaluate(ms => {
+    const turn = hidden => { Object.defineProperty(document, 'hidden', { value: hidden, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); };
+    turn(true); fake.player.set(2);
+    const now = Date.now; Date.now = () => now() + ms;
+    window.was = fake.player; turn(false);
+  }, ms);
+  await away(60000); await p.waitForTimeout(500);
+  if (await p.evaluate(() => fake.player !== was)) return 'started again after a minute';
+  await away(5 * 3600000); await p.waitForTimeout(500);
+  if (await p.evaluate(() => fake.player === was)) return 'still the old one';
+  await playing(p); return true;
 });
 await check('the picture, not the sound, fades out in a clip\'s last five seconds and the next one is at full strength; adverts don\'t fade', async () => {
   const p = await open('#90/MA/1', atTime(Date.UTC(2027, 0, 5, 12, 20))); await ready(p); await p.click('#powerBig'); await playing(p);

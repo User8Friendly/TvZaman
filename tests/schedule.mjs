@@ -82,6 +82,7 @@ for (const [decade, countries] of Object.entries(data.decades)) {
     }
     // ten days of the mix, part by part: no copies, no episodes, always something on, and the clock never runs backwards
     const inShow = new Set(plan.shows.flatMap(s => s.episodes.flat().map(v => v.id)));
+    let twice = 0, looks = 0;
     for (let t = start; t < start + 10 * DAY;) {
       const { part } = channels[0].programmeAt(t);
       assert(part.start === t && part.end > t, `${where}: ${part.id} follows the part before`);
@@ -95,14 +96,13 @@ for (const [decade, countries] of Object.entries(data.decades)) {
         for (const v of videos) assert(!plan.copies.has(v.id) && !inShow.has(v.id), `${where}: ${v.id} airs in the mix`);
       }
       // flipping through the channels finds different things: over the first half, hardly ever one clip on two channels, where there are enough
-      let twice = 0, looks = 0;
       for (let s = 60; s < (part.end - part.start) / 2000; s += 300, looks++) {
         const now = channels.map(ch => { const { videos } = ch.programmeAt(t); return videos[scheduleAt(videos, s).i]; }).filter(v => !v.cats.includes('ads')).map(v => v.id);
         twice += now.length - new Set(now).size;
       }
-      assert(shelf.clips.length < 300 || twice <= looks * 3, `${where}: the same clip on several channels in ${part.id}: ${twice} in ${looks} looks`);
       t = part.end;
     }
+    assert(shelf.clips.length < 300 || twice < looks, `${where}: the same clip on several channels: ${twice} in ${looks} looks`);
     // sixty days of series
     const aired = new Map();
     channels.forEach((ch, k) => {
