@@ -1,7 +1,8 @@
 // The card beside the set folds up into its own top bar. It is open when a visitor lands, so that they see what is
-// in it, and folds by itself a moment later, unless they are already using it.
+// in it, and folds by itself a moment later, unless they are already using it. On a phone it starts folded.
 const $ = id => document.getElementById(id);
 const OPEN_FOR = 3000;
+const PHONE = '(max-width: 720px), (pointer: coarse) and (max-height: 500px)'; // upright, or on its side
 
 // shown: a promise, for the moment the page comes into sight
 export function createFold(shown) {
@@ -17,5 +18,6 @@ export function createFold(shown) {
   }
   for (const kind of ['pointerdown', 'focusin']) card.addEventListener(kind, () => { left = true; clearTimeout(timer); });
   button.onclick = () => { left = true; clearTimeout(timer); fold(!card.classList.contains('folded')); };
+  if (matchMedia(PHONE).matches) return fold(true); // the page isn't in sight yet
   shown.then(() => { if (!left) timer = setTimeout(byItself, OPEN_FOR); });
 }

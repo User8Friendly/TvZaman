@@ -336,6 +336,7 @@ html.filled .curtain { display: none; } /* full screen: the picture carries on, 
 .folded .fold svg { rotate: 180deg; }
 @media (pointer: coarse) { .fold { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .fold, .fold svg, .leaf { transition: none; } }
+.loading :is(.fold, .fold svg, .leaf) { transition: none; } /* folded from the first moment on a phone */
 
 /* 70s: an aluminium plate in a walnut frame, ivory keys, amber ticks */
 .era-70 .program {

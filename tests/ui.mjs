@@ -64,8 +64,8 @@ async function open(where = '', { fake = {}, init, offline, slow = {}, ...option
   await page.goto(site + where);
   return page;
 }
-// ready, and the card touched, so that it stays open
-const ready = async p => { await p.waitForFunction(() => document.getElementById('countrySelect').options.length > 0); await p.evaluate(() => document.getElementById('program').dispatchEvent(new Event('focusin'))); };
+// ready, and the card open to stay: touched on a computer, opened on a phone
+const ready = async p => { await p.waitForFunction(() => document.getElementById('countrySelect').options.length > 0); await p.evaluate(() => document.getElementById('program').dispatchEvent(new Event('focusin'))); await p.evaluate(() => document.querySelector('.folded #foldBtn')?.click()); };
 const playing = p => p.waitForFunction(() => document.getElementById('screen').classList.contains('on') && !document.getElementById('screen').classList.contains('tuning'), null, { timeout: 12000 });
 const at = p => p.evaluate(() => decodeURIComponent(location.hash));
 const isOn = p => p.evaluate(() => document.getElementById('screen').classList.contains('on'));
@@ -599,7 +599,7 @@ await check('the set has the shape its picture was made for, in every decade and
   return true;
 });
 await check('the card folds by itself after three seconds, unless it is in use, and moves nothing else', async () => {
-  for (const options of [{ viewport: { width: 1366, height: 650 } }, phone]) {
+  for (const options of [{ viewport: { width: 1366, height: 650 } }]) {
     const p = await open('#90/MA/1', options);
     await p.waitForFunction(() => !document.documentElement.classList.contains('loading'));
     const look = () => p.evaluate(() => { const c = document.getElementById('program'), t = document.getElementById('tv').getBoundingClientRect(); return { folded: c.classList.contains('folded'), height: c.offsetHeight, ticks: document.getElementById('countrySelect').checkVisibility({ visibilityProperty: true }), tv: [t.x, t.y].join() }; });
@@ -614,6 +614,19 @@ await check('the card folds by itself after three seconds, unless it is in use, 
   }
   return true;
 }, true); // alone: it goes by the clock
+await check('phone: the card is folded from the first moment, and opens and folds at a press', async () => {
+  const watch = () => { window.seen = new Set(); const look = () => { requestAnimationFrame(look); const c = document.getElementById('program'); if (c && document.querySelector('.curtain') && !document.documentElement.classList.contains('loading')) seen.add(c.offsetHeight); }; look(); };
+  for (const viewport of [{ width: 390, height: 664 }, { width: 844, height: 390 }]) {
+    const p = await open('#90/MA/1', { ...phone, viewport, init: watch });
+    await p.waitForFunction(() => window.seen.size); await p.waitForTimeout(3800);
+    const heights = await p.evaluate(() => [...seen]);
+    const ticks = () => p.evaluate(() => document.getElementById('countrySelect').checkVisibility({ visibilityProperty: true }));
+    await p.tap('#foldBtn'); await p.waitForTimeout(4200); const opened = await ticks();
+    await p.tap('#foldBtn'); await p.waitForTimeout(600); const shut = await ticks();
+    if (heights.length !== 1 || heights[0] > 90 || !opened || shut) return [viewport.width, heights, opened, shut];
+  }
+  return true;
+}, true);
 await check('phone: the bar of the folded card is in sight without scrolling, under a set as wide as the page', async () => {
   for (const era of [70, 80, 90, '00']) {
     const p = await open(`#${era}/MA/1`, { ...phone, viewport: { width: 390, height: 664 } }); // what the browser's own bars leave of an iPhone's screen
@@ -730,29 +743,33 @@ await check('bad reception passes by itself', async () => {
   await p.clock.fastForward('00:08');
   return a && !await rolling();
 });
-// ---------- the report form, sent to the real worker with a pretend mailbox ----------
+// ---------- the report form, sent to the real worker with a pretend database ----------
 const { default: worker } = await import('../worker/report.js');
 const reporting = { init: () => { window.REPORT_URL = 'https://report.test/'; } };
+function database(broken) {
+  const rows = [];
+  const db = { prepare: () => ({ bind: (...v) => ({ run: async () => { if (broken) throw new Error('down'); rows.push(v); } }) }) };
+  return { rows, env: { DB: db } };
+}
 async function mailbox(p, broken) {
-  const mails = [];
-  const env = { REPORT_TO: 'owner@example.com', REPORT_FROM: 'site@example.com', EMAIL: { send: async m => { if (broken) throw new Error('down'); mails.push(m); } } };
+  const { rows, env } = database(broken);
   await p.route('https://report.test/', async route => {
     const q = route.request();
     const a = await worker.fetch(new Request(q.url(), { method: q.method(), headers: { ...q.headers(), origin: 'https://zamantv.com' }, body: q.postData() ?? undefined }), env);
     await route.fulfill({ status: a.status, headers: { ...Object.fromEntries(a.headers), 'access-control-allow-origin': '*' }, body: await a.text() });
   });
-  return mails;
+  return rows;
 }
-await check('report: a visitor fills in the form and the owner gets an email about that clip', async () => {
-  const p = await open('#80/MA/1', { ...reporting, ...phone }); const mails = await mailbox(p); await ready(p);
+await check('report: a visitor fills in the form and the report is saved in the database', async () => {
+  const p = await open('#80/MA/1', { ...reporting, ...phone }); const rows = await mailbox(p); await ready(p);
   await p.click('#powerBig'); await playing(p);
   const id = await p.evaluate(() => fake.loads.at(-1).videoId);
   await p.click('#flagBtn'); await p.click('.report [value="wrong"]');
   await p.fill('.report textarea', 'this is not from Morocco, pmf'); await p.fill('.report [type=email]', 'viewer@example.com');
   await p.click('.report .send'); await p.waitForSelector('#say', { state: 'visible' });
-  const m = mails[0];
-  return mails.length === 1 && m.to === 'owner@example.com' && m.replyTo === 'viewer@example.com' && m.text.includes(`youtu.be/${id}`) && m.text.includes('not from Morocco') &&
-    await isOn(p) && !await p.isVisible('.report') && await p.evaluate(() => opened.length === 0) || mails;
+  const r = rows[0];
+  return rows.length === 1 && r[1] === id && r[2] === 'Wrong country, decade or category' && r[6] === 'this is not from Morocco, pmf' && r[7] === 'viewer@example.com' &&
+    await isOn(p) && !await p.isVisible('.report') && await p.evaluate(() => opened.length === 0) || rows;
 });
 await check('report: when it cannot be sent it says so and keeps what was written', async () => {
   const p = await open('#80/MA/1', reporting); await mailbox(p, true); await ready(p);
@@ -765,15 +782,14 @@ await check('report: without an address for reports there is no button', async (
   const p = await open(); await ready(p); return !await p.isVisible('#flagBtn') || await p.evaluate(() => import('./report.js').then(m => !!m.REPORT_URL));
 });
 await check('report worker: refuses other sites, robots, floods and nonsense', async () => {
-  const sent = [];
-  const env = { REPORT_TO: 'o@example.com', REPORT_FROM: 's@example.com', EMAIL: { send: async m => sent.push(m) } };
+  const { rows, env } = database(false);
   const good = { clip: 'abcdefghijk', reason: 'broken', title: 'x\r\nBcc: a@b.c' };
   const post = (body, origin = 'https://zamantv.com', e = env) => worker.fetch(new Request('https://w/', { method: 'POST', headers: { origin }, body: typeof body === 'string' ? body : JSON.stringify(body) }), e).then(r => r.status);
   const got = [await post(good, 'https://evil.example'), await post({ ...good, website: 'spam' }), await post({ ...good, clip: 'nope' }), await post({ ...good, reason: 'toString' }), await post('{'), await post('null'), await post('x'.repeat(6000)),
     await post(good, undefined, { ...env, LIMIT: { limit: async () => ({ success: false }) } })];
-  const before = sent.length;
+  const before = rows.length;
   const ok = await post(good);
-  return got.join() === '403,200,400,400,400,400,413,429' && before === 0 && ok === 200 && sent.length === 1 && !/[\r\n]/.test(sent[0].subject) || [got, before, ok];
+  return got.join() === '403,200,400,400,400,400,413,429' && before === 0 && ok === 200 && rows.length === 1 && !/[\r\n]/.test(rows[0][4]) || [got, before, ok];
 });
 await check('flagging with nothing on says why', async () => {
   const p = await open('', reporting); await ready(p);

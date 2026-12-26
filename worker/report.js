@@ -1,6 +1,7 @@
-// Receives the report form of the TV page and emails it to the owner. Runs on Cloudflare Workers.
-// The site is static, so this is the only part that can receive anything. The owner's address is a secret
-// (REPORT_TO), never in this public repository. Set up: see "Reporting a clip" in the README.
+// Receives the report form of the TV page and keeps it in a Cloudflare D1 table (binding DB). Nothing is emailed.
+// The site is static, so this is the only part that can receive anything. Read the reports with
+// `npx wrangler d1 execute zamantv-reports --remote --command "SELECT * FROM reports ORDER BY id DESC LIMIT 50"`.
+// Set up: see "Reporting a clip" in the README.
 
 const SITES = ['https://zamantv.pages.dev', 'https://zamantv.com', 'https://www.zamantv.com'];
 export const REASONS = {
@@ -14,12 +15,6 @@ export const REASONS = {
 
 // one line, no control characters: safe in a subject line
 const line = (v, max) => String(v ?? '').replace(/[\s\p{Cc}]+/gu, ' ').trim().slice(0, max);
-
-// Opens the owner's own "Flag clip" form, which takes the clip off the air and into the review panel.
-function flagLink(r) {
-  const body = [`reason: ${r.reason}${r.note ? ` - ${line(r.note, 150)}` : ''}`, '', `flag: ${r.clip}`, `where: ${r.where}`, `title: ${r.title}`, `uploader: ${r.uploader}`].join('\n');
-  return `https://github.com/User8Friendly/TvZaman/issues/new?${new URLSearchParams({ title: `Flag clip: ${r.title.slice(0, 80) || r.clip}`, body })}`;
-}
 
 export default {
   // mail to abuse@zamantv.com: kept in the database, forwarded to no one
@@ -61,28 +56,12 @@ export default {
       note: String(form.note ?? '').replace(/\r/g, '').trim().slice(0, 1000),
       email: line(form.email, 200),
     };
-    const canReply = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(r.email);
     try {
-      await env.EMAIL.send({
-        to: env.REPORT_TO,
-        from: env.REPORT_FROM,
-        ...(canReply ? { replyTo: r.email } : {}),
-        subject: `Zaman TV report: ${r.reason}${r.title ? ` (${r.title.slice(0, 60)})` : ''}`,
-        text: [
-          `Reason: ${r.reason}`,
-          `Clip: ${r.title}`,
-          `Watch: https://youtu.be/${r.clip}`,
-          `On: ${r.where}`,
-          `Uploader: ${r.uploader}`,
-          ...(r.note ? ['', 'The visitor wrote:', r.note] : []),
-          ...(canReply ? ['', `Reply to this email to answer them (${r.email}).`] : []),
-          '',
-          'Take it off the air and send it to the review panel:',
-          flagLink(r),
-        ].join('\n'),
-      });
+      await env.DB.prepare('INSERT INTO reports (at, clip, reason, where_on, title, uploader, note, email) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(new Date().toISOString(), r.clip, r.reason, r.where, r.title, r.uploader, r.note, r.email)
+        .run();
     } catch (e) {
-      console.error('email not sent', e?.code || e?.message);
+      console.error('report not saved', e?.message);
       return answer(502, false);
     }
     return answer(200, true);
