@@ -544,6 +544,15 @@ await check('the card folds by itself after three seconds, unless it is in use, 
   }
   return true;
 }, true); // alone: it goes by the clock
+await check('phone: the bar of the folded card is in sight without scrolling, under a set as wide as the page', async () => {
+  for (const era of [70, 80, 90]) {
+    const p = await open(`#${era}/MA/1`, { ...phone, viewport: { width: 390, height: 664 } }); // what the browser's own bars leave of an iPhone's screen
+    await p.waitForFunction(() => document.getElementById('program').classList.contains('folded')); await p.waitForTimeout(600);
+    const [bar, feet, wide] = await p.evaluate(() => { const c = document.getElementById('program').getBoundingClientRect(), t = document.getElementById('tv').getBoundingClientRect(); return [c.bottom, c.top - t.bottom, t.width]; });
+    if (bar > 664 || feet < 0 || wide < 370) return [era, bar, feet, wide];
+  }
+  return true;
+});
 await check('the whole page shows at once, however slowly its pieces come, also in another room', async () => {
   // as the page is drawn, frame by frame: is it showing, and what is still missing?
   const watch = () => {
